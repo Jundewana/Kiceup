@@ -65,6 +65,8 @@ def models_for(agen: str) -> list[str]:
     load_dotenv(ROOT / ".env")
     up = agen.upper()
     bawaan = {"qa": "groq/openai/gpt-oss-120b"}.get(agen.lower(), "gemini/gemini-3.1-flash-lite")   # CLAUDE.md: QA = Groq gpt-oss-120b
+    if not kunci_untuk(bawaan) and shutil.which("claude"):      # tanpa kunci gratis: cukup login Claude Code
+        bawaan = f"{AWALAN_CLAUDE}sonnet"
     main = os.getenv(f"{up}_MODEL") or os.getenv("DALANG_DEFAULT_MODEL") or bawaan
     fb = _split(os.getenv(f"{up}_FALLBACK_MODEL", "")) or _split(os.getenv("LLM_FALLBACK_MODEL", ""))
     return [main] + [m for m in fb if m != main]

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-from dalang import antrean, audio_tren, buffer, edit, events, facebook, kiriman, lagu_luar, persetujuan, revisi, skill_terpakai, youtube
+from dalang import antrean, audio_tren, buffer, edit, events, facebook, gatotkaca, kiriman, lagu_luar, persetujuan, revisi, skill_terpakai, youtube
 from dalang import gambar as gambar_mod
 from dalang import plan as plan_mod
 from dalang.board import Board
@@ -189,50 +189,62 @@ def _kejadian_terakhir(root: Path, ev_path: Path | None) -> dict[str, dict]:
     return {e["id_tugas"]: e for e in events.read_events(ev_path or events.events_path(root)) if e.get("id_tugas")}
 
 
-def tersambung(root: Path = ROOT) -> list[str]:
-    """Platform di luar Instagram yang pengunggahnya ada DAN sudah login. Hanya namanya; nilai .env tidak pernah keluar."""
+def kanal_unggah(root: Path = ROOT) -> dict[str, dict]:
+    """Status terakhir tiap platform menurut jalurnya (Buffer atau langsung). Hanya keadaan; nilai .env tidak pernah keluar."""
     env = dotenv_values(root / ".env")
+    lewat = buffer.kanal_terakhir(root) if buffer.ada_kunci(env) else {}
     masuk = all((env.get(n) or "").strip() for n in ("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CHANNEL_ID"))
-    kanal = buffer.kanal_terakhir(root) if buffer.ada_kunci(env) else {}
-    return ((["YouTube"] if masuk else []) + [nama for p, nama in buffer.PLATFORM.items() if (kanal.get(p) or {}).get("tersambung")]
-            + (["Facebook"] if _facebook(root, env).get("tersambung") else []))
+    langsung = {"instagram": lambda: kiriman.kanal_terakhir(root, "instagram"), "youtube": lambda: {"tersambung": masuk, "siap": masuk},
+                "facebook": lambda: kiriman.kanal_terakhir(root, "facebook") if facebook.ada_token(env) else {}}
+    return {p: (langsung[p]() if p in langsung and gatotkaca.jalur(root, p) == "langsung" else lewat.get(p) or {}) for p in buffer.PLATFORM}
 
 
-def _facebook(root: Path, env: dict) -> dict:
-    return kiriman.kanal_terakhir(root, "facebook") if facebook.ada_token(env) else {}
+URUT_LAIN = ("youtube", "tiktok", "facebook")          # platform selain Instagram, menurut urutan tampilnya
+
+
+def tersambung(root: Path = ROOT) -> list[str]:
+    """Platform di luar Instagram yang sudah tersambung."""
+    k = kanal_unggah(root)
+    return [buffer.PLATFORM[p] for p in URUT_LAIN if k[p].get("tersambung")]
 
 
 def instagram(root: Path = ROOT) -> dict | None:
     """Status akun Instagram dari pemeriksaan terakhir penjaga Panggung; None bila belum pernah diperiksa."""
-    d = kiriman.kanal_terakhir(root, "instagram")
+    d = kanal_unggah(root)["instagram"]
+    akun = d.get("akun") or []
     return {"tersambung": bool(d.get("tersambung")), "siap": bool(d.get("siap")), "masalah": str(d.get("masalah") or ""),
-            "akun": next((a.get("nama", "") for a in d.get("akun") or []), "")} if d else None
+            "akun": next((a.get("nama", "") for a in sorted(akun, key=lambda a: not a.get("dipakai"))), "")} if d else None
 
 
 def belum_didaftarkan(root: Path = ROOT) -> list[str]:
-    """Tersambung, tetapi akunnya belum ditulis di akun_unggah atau izinnya kurang: tidak ada yang dikirim ke sana."""
-    kanal, fb = buffer.kanal_terakhir(root), _facebook(root, dotenv_values(root / ".env"))
-    return [nama for p, nama in buffer.PLATFORM.items() if (kanal.get(p) or {}).get("tersambung") and not kanal[p].get("siap")] + (
-        ["Facebook"] if fb.get("tersambung") and not fb.get("siap") else [])
+    """Tersambung, tetapi akunnya belum dipilih atau izinnya kurang: tidak ada yang dikirim ke sana."""
+    k = kanal_unggah(root)
+    return [buffer.PLATFORM[p] for p in URUT_LAIN if k[p].get("tersambung") and not k[p].get("siap")]
 
 
 def _unggahan(t, root: Path, sambungan: list[str]) -> list[dict]:
     """Sudah terunggah di mana: satu butir per platform yang berlaku untuk konten ini (url kosong bila tidak diketahui)."""
-    ig = bool(t.ig_media_id) or t.status in (Status.tayang, Status.dievaluasi)
+    lewat = {p: kiriman.baca(root, t.id, nama) for p, nama in buffer.CATATAN.items()}
+    terbit = {p for p, d in lewat.items() if d.get("status") == "sent"}
+    # Tayang tanpa catatan = diunggah langsung atau oleh admin sendiri; bila yang terbit platform lain dan Instagram tidak dipakai, bukan
+    ig = bool(t.ig_media_id) or "instagram" in terbit or (
+        t.status in (Status.tayang, Status.dievaluasi) and not (terbit and not gatotkaca.akun_terdaftar(root, "instagram")))
     tautan = (_insights(t.id, root) or {}).get("permalink") or ""
     if not tautan and (m := re.search(r"https://www\.instagram\.com/\S+", t.catatan or "")):
         tautan = m.group(0).rstrip(".,;)")
+    tautan = tautan or str(lewat["instagram"].get("url") or "")
     out = [{"platform": "Instagram", "terunggah": ig, "privat": False, "url": tautan if ig else ""}]
     yt = _json(root / "data" / "tasks" / t.id / "youtube.json")
     vid = str(yt.get("video_id") or "")
-    if vid or ("YouTube" in sambungan and t.format.value in youtube.FORMAT_VIDEO):
+    yt_buffer = "youtube" in terbit
+    if vid or yt_buffer or ("YouTube" in sambungan and t.format.value in youtube.FORMAT_VIDEO):
         c = (yt.get("cuplikan") or [{}])[-1]                           # bacaan terakhir Sadewa
         privasi = c.get("privasi") or yt.get("privasi")                # sebelum dibaca Sadewa: jawaban Google saat unggah
-        out.append({"platform": "YouTube", "terunggah": bool(vid), "privat": bool(vid) and privasi != "public",
+        out.append({"platform": "YouTube", "terunggah": bool(vid) or yt_buffer, "privat": bool(vid) and privasi != "public",
                     "dibaca": bool(c), "tayangan": c.get("views"),
-                    "url": f"https://youtu.be/{vid}" if vid else ""})
-    for p, nama in {**buffer.PLATFORM, "facebook": "Facebook"}.items():
-        b = kiriman.baca(root, t.id, p)
+                    "url": f"https://youtu.be/{vid}" if vid else str(lewat["youtube"].get("url") or "")})
+    for p, nama in (("tiktok", "TikTok"), ("facebook", "Facebook")):
+        b = lewat[p]
         if b.get("post_id") or nama in sambungan:
             out.append({"platform": nama, "terunggah": b.get("status") == "sent", "privat": False, "url": str(b.get("url") or "")})
     return out

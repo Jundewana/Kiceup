@@ -1,4 +1,4 @@
-"""Halaman Sambungan: status TikTok lewat Buffer (hanya membaca). Kunci Buffer tidak pernah dikirim ke halaman."""
+"""Halaman Sambungan: status platform yang lewat Buffer (hanya membaca). Kunci Buffer tidak pernah dikirim ke halaman."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from fastapi import FastAPI
 
 from dalang import buffer, gatotkaca, kiriman
 
-SEGAR_DETIK = 60
+SEGAR_DETIK = 15 * 60          # Buffer gratis membatasi permintaan per bulan
 
 
 def pasang(app: FastAPI, root: Path, http: Callable[[], httpx.Client]) -> None:
@@ -19,7 +19,7 @@ def pasang(app: FastAPI, root: Path, http: Callable[[], httpx.Client]) -> None:
         env = kiriman.env_segar(root)
         d = buffer.segarkan(root, env=env, http=http(), umur=SEGAR_DETIK)
         kosong = {"tersambung": False, "akun": [], "siap": False,
-                  "masalah": "" if buffer.ada_kunci(env) else "Isi dulu TIKTOK_BUFFER di .env (kunci API dari Buffer)."}
+                  "masalah": "" if buffer.ada_kunci(env) else "Kunci Buffer belum diisi. Sambungkan di halaman Mulai."}
         return {"platform": [{"id": p, "nama": nama, "galat": d.get("galat") or "", "otomatis": (env.get("BUFFER_OTOMATIS") or "1").strip() != "0",
                               "terdaftar": gatotkaca.akun_terdaftar(root, p), **kosong,
-                              **((d.get("kanal") or {}).get(p) or {})} for p, nama in buffer.PLATFORM.items()]}
+                              **((d.get("kanal") or {}).get(p) or {})} for p, nama in buffer.lewat_buffer(root).items()]}

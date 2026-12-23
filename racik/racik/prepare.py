@@ -55,12 +55,20 @@ def _best_moment(scene) -> float | None:
     return round(max(curve, key=lambda p: p[1])[0], 2) if curve else None
 
 
+FONT_TAK_IKUT = ("ClashDisplay", "Satoshi")
+FONT_CADANGAN = "Plus_Jakarta_Sans/static/PlusJakartaSans-Bold.ttf"
+
+
 def _copy_fonts() -> None:
-    """Font semua gaya kit → public/_brand/fonts/<path> (gagal jelas bila font tidak ada; tanpa fallback diam-diam)."""
+    """Font semua gaya kit → public/_brand/fonts/<path>. ClashDisplay dan Satoshi tidak boleh dibagikan, jadi di komputer baru belum ada:
+    tempatnya diisi Plus Jakarta Sans dan dikatakan. Font lain yang hilang = gagal jelas."""
     gaya = json.loads(paths.KIT_GAYA.read_text(encoding="utf-8"))
     for g in gaya.values():
         for rel in g["font"].values():
             src, dst = paths.asset("fonts", rel), paths.PUBLIC / "_brand" / "fonts" / rel
+            if not src.is_file() and Path(rel).parts[0] in FONT_TAK_IKUT:
+                print(f"Font {rel} belum dipasang; memakai {FONT_CADANGAN} (lihat README).", flush=True)
+                src = paths.asset("fonts", FONT_CADANGAN)
             if not src.is_file():
                 raise FileNotFoundError(f"Font gaya tidak ada: {src}")
             if not dst.exists() or dst.stat().st_size != src.stat().st_size:

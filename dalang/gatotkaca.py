@@ -361,13 +361,43 @@ def _tunggu_selesai(g: Graph, container: str, tidur: Callable[[float], None], pe
     raise UnggahGagal(f"Meta belum selesai memproses container {container} setelah {percobaan * jeda / 60:.0f} menit; tidak diterbitkan.")
 
 
+JALUR = ("buffer", "langsung")
+AKUN_SAYA = "akun_saya.yaml"          # pendaftaran milik pengguna komputer ini; tidak ikut git, menimpa config/akun.yaml
+
+
+def _pendaftaran(root: Path, bagian: str, platform: str) -> str:
+    """Nilai satu platform di `bagian` (akun_unggah | jalur_unggah). Berkas yang rusak = tidak ada yang terdaftar."""
+    nilai = ""
+    for nama in ("akun.yaml", AKUN_SAYA):
+        p = root / "config" / nama
+        try:
+            isi = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get(bagian) or {}
+            if not isinstance(isi, dict):
+                return ""
+            if platform in isi:
+                nilai = str(isi[platform] or "").strip()
+        except FileNotFoundError:
+            continue
+        except (OSError, UnicodeDecodeError, yaml.YAMLError, AttributeError, TypeError):
+            return ""
+    return nilai
+
+
 def akun_terdaftar(root: Path, platform: str) -> str:
-    """Handle yang didaftarkan operator di config/akun.yaml `akun_unggah`; kosong = belum ada yang boleh dipakai."""
-    try:
-        b = yaml.safe_load((root / "config" / "akun.yaml").read_text(encoding="utf-8")) or {}
-    except (OSError, yaml.YAMLError):
-        b = {}
-    return str((b.get("akun_unggah") or {}).get(platform) or "").strip().lstrip("@").lower()
+    """Handle yang didaftarkan di `akun_unggah` (config/akun_saya.yaml, lalu config/akun.yaml); kosong = tidak ada yang boleh dipakai."""
+    return _pendaftaran(root, "akun_unggah", platform).lstrip("@").lower()
+
+
+def jalur(root: Path, platform: str) -> str:
+    """Lewat mana platform ini diunggahi: `buffer` (bawaan) atau `langsung` (API resmi platformnya). Satu platform satu jalur."""
+    nilai = _pendaftaran(root, "jalur_unggah", platform).lower()
+    return nilai if nilai in JALUR else "buffer"
+
+
+def tolak_jalur(root: Path, platform: str) -> str:
+    """Alasan jalur langsung tidak boleh dipakai (kosong = boleh); mencegah satu konten terbit dua kali lewat dua jalur."""
+    return "" if jalur(root, platform) == "langsung" else (
+        f"{platform} diatur lewat Buffer. Untuk mengunggah langsung, pilih jalur Ahli di halaman Mulai.")
 
 
 def tolak_akun_lain(handle: str, root: Path, platform: str) -> str:
@@ -375,9 +405,9 @@ def tolak_akun_lain(handle: str, root: Path, platform: str) -> str:
     pernah bisa dipakai mengunggah atau membaca, karena hanya handle yang terdaftar yang diterima."""
     boleh = akun_terdaftar(root, platform)
     if not boleh:
-        return f"akun_unggah.{platform} di config/akun.yaml masih kosong; daftarkan handle akunnya dulu."
+        return f"Akun {platform} belum didaftarkan; pilih akunnya di halaman Mulai (akun_unggah di config/{AKUN_SAYA})."
     if handle.strip().lstrip("@").lower() != boleh:
-        return f"@{handle.lstrip('@') or '?'} bukan akun terdaftar (@{boleh}) di config/akun.yaml; dibatalkan."
+        return f"@{handle.lstrip('@') or '?'} bukan akun terdaftar (@{boleh}); dibatalkan."
     return ""
 
 
@@ -491,6 +521,8 @@ def jatuh_tempo(root: Path, board: Board, kini: float) -> list:
         c = catatan.get(t.id) or {}
         if c.get("jadwal") == jadwal and (c.get("percobaan", 0) >= MAKS_COBA or kini - c.get("terakhir", 0) < SELANG_COBA):
             continue
+        if _baca_json(root / "data" / "tasks" / t.id / "instagram_buffer.json").get("status") not in (None, "error"):
+            continue                                  # sudah dikirim lewat Buffer sebelum jalurnya diganti
         s = _baca_json(root / "data" / "tasks" / t.id / "unggah.json")
         if s.get("menerbitkan") and not s.get("media_id"):
             continue                                  # perintah terbit sudah terkirim, hasilnya tak diketahui: jangan diulang sendiri
@@ -503,7 +535,7 @@ def otomatis(root: Path = ROOT, *, env: Mapping[str, str], kini: float | None = 
     """Unggah SATU konten yang jamnya sudah tiba, di proses terpisah; mengembalikan ID-nya atau None.
 
     Dipanggil penjaga Panggung. Persetujuan admin (status Terjadwal) adalah izinnya. `GATOTKACA_OTOMATIS=0` mematikannya."""
-    if (env.get("GATOTKACA_OTOMATIS") or "1").strip() == "0":
+    if (env.get("GATOTKACA_OTOMATIS") or "1").strip() == "0" or jalur(root, "instagram") != "langsung":
         return None
     try:
         konfigurasi(env)                              # hanya akun tes, dengan kredensial lengkap
@@ -537,6 +569,10 @@ def unggah(t, root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client |
     """Unggah satu konten Terjadwal ke akun tes. Mengembalikan {media_id, username, permalink} (dry-run: rencananya saja)."""
     board = board or Board(root / "data" / "board.csv", root / "data" / "logs" / "board.log")
     syarat(t)
+    if alasan := tolak_jalur(root, "instagram"):
+        raise UnggahGagal(alasan)
+    if _baca_json(root / "data" / "tasks" / t.id / "instagram_buffer.json").get("status") not in (None, "error"):
+        raise UnggahGagal(f"{t.id} sudah dikirim ke Instagram lewat Buffer.")
     m = kumpulkan(t, root)
     periksa_media(m, probe)
     teks = "" if m.jenis == "story" else teks_caption(t, root)

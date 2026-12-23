@@ -19,7 +19,7 @@ def alat(tmp_path, monkeypatch):
     for nama in ("client_id_yt", "client_secret_yt", "YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CHANNEL_ID", "YOUTUBE_PRIVASI"):
         monkeypatch.setenv(nama, "")
     (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "akun.yaml").write_text("akun_unggah:\n  youtube: '@kanaltes'\n", encoding="utf-8")
+    (tmp_path / "config" / "akun.yaml").write_text("akun_unggah:\n  youtube: '@kanaltes'\njalur_unggah: {youtube: langsung}\n", encoding="utf-8")
     (tmp_path / ".env").write_text("client_id_yt=id-tes\nclient_secret_yt=rahasia-tes\n", encoding="utf-8")
 
     def buat(tiruan):

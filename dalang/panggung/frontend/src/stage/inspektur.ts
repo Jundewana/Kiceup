@@ -51,10 +51,10 @@ const TENTANG: Record<string, [string, string, string]> = {     // [tentang, per
   QA: ['Memeriksa fakta, aturan brand, narasi, teks layar, dan caption sebelum sampai ke Anda.', 'python main.py dalang qa <ID>', 'Belum ada konten yang diperiksa.'],
   SetujuTayang: ['Gerbang Anda: tidak ada yang tayang tanpa persetujuan.', '', 'Tidak ada hasil yang menunggu keputusan.'],
   Unggah: ['Mengantar konten yang Anda setujui ke Instagram, Facebook, YouTube, dan TikTok. Selama Panggung menyala, yang jamnya tiba diunggah sendiri; yang terlewat paling lama sehari langsung menyusul. Tombol unggah belum dibuat.', 'python main.py dalang unggah <ID>', 'Belum ada konten terjadwal.'],
-  Instagram: ['Dikirim langsung lewat API resmi Meta. Konten yang Anda setujui terbit saat jam tayangnya selama Panggung menyala; yang terlewat paling lama sehari langsung menyusul.', 'python main.py dalang unggah-cek', 'Belum ada konten yang tayang.'],
-  TikTok: ['Tujuan unggah lewat Buffer. Belum tersambung: isi TIKTOK_BUFFER di .env dan sambungkan akun TikTok di Buffer.', 'python main.py dalang buffer-cek', 'Belum ada konten di sini.'],
-  Facebook: ['Tujuan unggah langsung lewat Meta. Belum tersambung: jalankan python main.py dalang tukar_token_fb. Alasannya ada di halaman Sambungan.', 'python main.py dalang facebook-cek', 'Belum ada konten di sini.'],
-  YouTube: ['Tujuan unggah untuk video (Shorts). Belum tersambung: login dulu, baru video yang Anda setujui dikirim ke sini.', 'python main.py dalang youtube-masuk', 'Belum ada konten di sini.'],
+  Instagram: ['Dikirim lewat API resmi Meta atau Buffer, sesuai pilihan di halaman Mulai. Konten yang Anda setujui terbit saat jam tayangnya selama Panggung menyala; yang terlewat paling lama sehari langsung menyusul.', 'python main.py dalang unggah-cek', 'Belum ada konten yang tayang.'],
+  TikTok: ['Tujuan unggah lewat Buffer. Belum tersambung: pilih akunnya di halaman Mulai.', 'python main.py dalang buffer-cek', 'Belum ada konten di sini.'],
+  Facebook: ['Tujuan unggah. Belum tersambung: pilih Halamannya di halaman Mulai. Alasannya ada di halaman Sambungan.', 'python main.py dalang facebook-cek', 'Belum ada konten di sini.'],
+  YouTube: ['Tujuan unggah untuk video (Shorts). Belum tersambung: pilih kanalnya di halaman Mulai, baru video yang Anda setujui dikirim ke sini.', 'python main.py dalang youtube-masuk', 'Belum ada konten di sini.'],
   X: ['Tujuan unggah berikutnya. Belum tersambung: pengunggah ke X belum dibuat, dan konten tidak dikirim ke sini.', '', 'Belum ada konten di sini.'],
   Threads: ['Tujuan unggah berikutnya. Belum tersambung: pengunggah ke Threads belum dibuat, dan konten tidak dikirim ke sini.', '', 'Belum ada konten di sini.'],
   Analis: ['Membaca Insights konten yang sudah tayang di Instagram (jangkauan, tayangan, suka, komentar) lewat API resmi Meta, lalu menulis ringkasan untuk Riset dan Perencana. Data bisa terlambat sampai 48 jam. Selama Panggung menyala, dibaca sendiri tiap 6 jam. Angka video YouTube juga dibaca, tetapi tidak dipakai Riset dan Perencana karena videonya masih privat.', 'python main.py dalang insights', 'Belum ada Insights yang dibaca.'],
@@ -118,8 +118,8 @@ export function insightsRingkas(i: InsightsKonten): { angka: [string, number][];
 
 const TERSAMBUNG: Record<string, [string, string, string]> = {
   YouTube: ['Video yang Anda setujui terbit saat jam tayangnya selama Panggung menyala; yang terlewat paling lama sehari langsung menyusul. Carousel dan poster tidak ikut.', 'python main.py dalang insights', 'Belum ada video yang terunggah.'],
-  TikTok: ['Tersambung lewat Buffer. Konten yang Anda setujui terbit saat jam tayangnya selama Panggung menyala; yang terlewat paling lama sehari langsung menyusul, asal akunnya terdaftar di akun_unggah.', 'python main.py dalang buffer-cek', 'Belum ada konten yang terbit di TikTok.'],
-  Facebook: ['Tersambung langsung lewat Meta. Konten yang Anda setujui terbit saat jam tayangnya selama Panggung menyala; yang terlewat paling lama sehari langsung menyusul, asal Halamannya terdaftar di akun_unggah.', 'python main.py dalang facebook-cek', 'Belum ada konten yang terbit di Facebook.'],
+  TikTok: ['Tersambung lewat Buffer. Konten yang Anda setujui terbit saat jam tayangnya selama Panggung menyala; yang terlewat paling lama sehari langsung menyusul, asal akunnya sudah dipilih di halaman Mulai.', 'python main.py dalang buffer-cek', 'Belum ada konten yang terbit di TikTok.'],
+  Facebook: ['Tersambung. Konten yang Anda setujui terbit saat jam tayangnya selama Panggung menyala; yang terlewat paling lama sehari langsung menyusul, asal Halamannya sudah dipilih di halaman Mulai.', 'python main.py dalang facebook-cek', 'Belum ada konten yang terbit di Facebook.'],
 }
 
 export function rincianSimpul(id: string, tugas: Tugas[], kejadian: Kejadian[], tersambung: string[] = []): Rincian {

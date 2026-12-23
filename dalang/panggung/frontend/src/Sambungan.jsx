@@ -1,10 +1,12 @@
-// Halaman Sambungan: akun tempat konten diunggah. Instagram dan Facebook langsung lewat Meta, TikTok lewat Buffer (hanya status). YouTube bisa
+// Halaman Sambungan: akun tempat konten diunggah, menurut jalurnya (Buffer atau langsung). Yang lewat Buffer hanya status. YouTube langsung bisa
 // login dari sini; kanal ditampilkan dulu, baru disimpan.
 import React, { useCallback, useEffect, useState } from 'react'
 import { minta } from './Arsip.jsx'
 
 const PRIVASI = { public: 'Publik', unlisted: 'Tidak terdaftar', private: 'Privat' }
 
+// Buffer bisa memegang beberapa akun sejenis: yang ditampilkan hanya yang dipilih, bila sudah ada.
+const dipakai = (p) => { const a = p.akun.filter((x) => x.dipakai); return a.length ? a : p.akun }
 // Status baca-saja satu platform. `lewat` = jalurnya, mis. "lewat Buffer".
 function Kanal({ p, lewat, galat }) {
   const j = `j-${p.id}`
@@ -12,10 +14,10 @@ function Kanal({ p, lewat, galat }) {
     <section aria-labelledby={j}>
       <h3 id={j}>{p.nama}</h3>
       {!p.periksa ? <p className="meta" role="status">{galat || 'Memeriksa sambungan…'}</p> : <>
-        <p className={`lampu ${p.tersambung ? 'nyala' : ''}`} role="status">{p.tersambung ? `Tersambung ${lewat} ke ${p.akun.map((a) => a.nama).join(', ')}` : 'Belum tersambung'}</p>
+        <p className={`lampu ${p.tersambung ? 'nyala' : ''}`} role="status">{p.tersambung ? `Tersambung ${lewat} ke ${dipakai(p).map((a) => a.nama).join(', ')}` : 'Belum tersambung'}</p>
         {p.tersambung && (
           <dl>
-            <dt>Akun</dt><dd>{p.akun.map((a) => (/^https:\/\//.test(a.url) ? <a key={a.url} href={a.url} target="_blank" rel="noreferrer">{a.nama}</a> : <span key={a.nama}>{a.nama}</span>))}</dd>
+            <dt>Akun</dt><dd>{dipakai(p).map((a) => (/^https:\/\//.test(a.url) ? <a key={a.url} href={a.url} target="_blank" rel="noreferrer">{a.nama}</a> : <span key={a.nama}>{a.nama}</span>))}</dd>
             <dt>Siap mengunggah</dt><dd>{p.siap ? 'Ya, akunnya terdaftar' : 'Belum'}</dd>
             <dt>Unggah otomatis</dt><dd>{!p.siap ? 'Mati sampai masalah di bawah beres' : p.otomatis ? OTOMATIS : 'Mati'}</dd>
           </dl>
@@ -35,7 +37,7 @@ function Status({ alamat, bawaan, lewat }) {
   useEffect(() => { minta(alamat).then((r) => (r.galat ? setGalat(r.galat) : setB(r.data))) }, [alamat])
   return (b ? b.platform.map((p) => ({ ...p, periksa: true })) : bawaan).map((p) => <Kanal key={p.id} p={p} lewat={lewat} galat={galat} />)
 }
-const META = [{ id: 'instagram', nama: 'Instagram' }, { id: 'facebook', nama: 'Facebook' }]
+const META = [{ id: 'instagram', nama: 'Instagram' }]
 const BUFFER = [{ id: 'tiktok', nama: 'TikTok' }]
 
 export default function Sambungan({ nonaktif }) {
@@ -49,6 +51,7 @@ export default function Sambungan({ nonaktif }) {
     else setS(r.data)
   }, [])
   useEffect(() => { muat() }, [muat])
+  const youtubeLangsung = s?.jalur === 'langsung'
 
   const masuk = async () => {
     setSibuk(true); setGalat('')
@@ -67,9 +70,10 @@ export default function Sambungan({ nonaktif }) {
   return (
     <main id="isi-utama" tabIndex={-1} className="sambungan container">
       <h2>Sambungan</h2>
+      <p className="meta">Status akun tujuan. Menambah atau mengganti akun: halaman <a href="#mulai">Mulai</a>.</p>
       <Status alamat="/api/meta" bawaan={META} lewat="langsung lewat Meta" />
       <Status alamat="/api/buffer" bawaan={BUFFER} lewat="lewat Buffer" />
-      <section aria-labelledby="j-youtube">
+      {(!s || youtubeLangsung) && <section aria-labelledby="j-youtube">
         <h3 id="j-youtube">YouTube</h3>
         {!s ? <p className="meta" role="status">{galat || 'Memeriksa sambungan…'}</p> : <>
           <p className={`lampu ${s.tersambung ? 'nyala' : ''}`} role="status">{s.tersambung ? `Tersambung ke ${s.nama}` : 'Belum tersambung'}</p>
@@ -97,7 +101,7 @@ export default function Sambungan({ nonaktif }) {
           ) : <p className="meta">Isi dulu client_id_yt dan client_secret_yt di berkas .env (dari Google Cloud Console).</p>}
           {galat && <p className="galat" role="alert">{galat}</p>}
         </>}
-      </section>
+      </section>}
     </main>
   )
 }

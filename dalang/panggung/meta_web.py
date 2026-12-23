@@ -1,4 +1,4 @@
-"""Halaman Sambungan: status Instagram dan Facebook dari Meta (hanya membaca). Token tidak pernah dikirim ke halaman."""
+"""Halaman Sambungan: status Instagram dan Facebook yang memakai jalur langsung ke Meta (hanya membaca). Token tidak pernah dikirim ke halaman."""
 
 from __future__ import annotations
 
@@ -27,10 +27,11 @@ def pasang(app: FastAPI, root: Path, http: Callable[[], httpx.Client]) -> None:
     @app.get("/api/meta")
     def status():
         env = kiriman.env_segar(root)
-        ig = segarkan_instagram(root, env, http(), SEGAR_DETIK)
-        fb = facebook.segarkan(root, env=env, http=http(), umur=SEGAR_DETIK)
         satu = lambda p, nama, d, sakelar, kurang: {
             "id": p, "nama": nama, "terdaftar": gatotkaca.akun_terdaftar(root, p), "galat": d.get("galat") or "",
             "otomatis": (env.get(sakelar) or "1").strip() != "0", **KOSONG, **({} if d.get("waktu") else {"masalah": kurang}), **(d.get("kanal") or {})}
-        return {"platform": [satu("instagram", "Instagram", ig, "GATOTKACA_OTOMATIS", "Isi dulu IG_USER_ID dan IG_ACCESS_TOKEN di .env."),
-                             satu("facebook", "Facebook", fb, "FACEBOOK_OTOMATIS", f"Token Facebook belum ada. {facebook.CARA_TOKEN}")]}
+        isi = {"instagram": lambda: satu("instagram", "Instagram", segarkan_instagram(root, env, http(), SEGAR_DETIK), "GATOTKACA_OTOMATIS",
+                                         "Isi dulu IG_USER_ID dan IG_ACCESS_TOKEN di .env."),
+               "facebook": lambda: satu("facebook", "Facebook", facebook.segarkan(root, env=env, http=http(), umur=SEGAR_DETIK),
+                                        "FACEBOOK_OTOMATIS", f"Token Facebook belum ada. {facebook.CARA_TOKEN}")}
+        return {"platform": [f() for p, f in isi.items() if gatotkaca.jalur(root, p) == "langsung"]}

@@ -102,6 +102,10 @@ def _profil_akun(root: Path, pilar: str) -> str:
         lines.append(f"Dunia: {b['konsep']}")
     for t in _tokoh(root):
         lines.append(f"Tokoh {t.get('nama')}: {t.get('sifat')}. Tampilan: {t.get('visual')}. Kalimat khas: {t.get('kalimat_khas') or '-'}")
+    aktif = {t.get("id") for t in _tokoh(root)}
+    if aktif and not {"ujang", "euis"} <= aktif:             # admin mengganti pemerannya (halaman Atur); aturan prompt masih menyebut mereka
+        lines.append("Hanya tokoh di atas yang boleh muncul. Bila aturan menyebut Ujang (yang salah paham) atau Euis (yang meluruskan), "
+                     "peran itu dimainkan tokoh di atas yang sifatnya paling cocok.")
     if pilar in PILAR_FAKTA:
         sah = fakta.fakta_terverifikasi(root)
         lines.append("Fakta TERVERIFIKASI (satu-satunya fakta dan angka yang boleh ditulis): "

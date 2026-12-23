@@ -16,7 +16,7 @@ from dotenv import dotenv_values
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import RedirectResponse
 
-from dalang import youtube
+from dalang import gatotkaca, youtube
 
 BERLAKU_DETIK = 600      # login yang dimulai tetapi tidak diselesaikan, dan hasil yang belum dibenarkan
 SEGAR_DETIK = 300        # status kanal ditanyakan ulang ke Google paling sering tiap 5 menit
@@ -51,7 +51,7 @@ def pasang(app: FastAPI, root: Path, jaga_tulis: Callable, host_boleh: tuple[str
         siap = bool(e.get("client_id_yt") and e.get("client_secret_yt"))
         masuk = siap and bool(e.get("YOUTUBE_REFRESH_TOKEN") and e.get("YOUTUBE_CHANNEL_ID"))
         calon = baru if baru and time.time() - baru["waktu"] < BERLAKU_DETIK else {}
-        return {"siap": siap, "privasi": (e.get("YOUTUBE_PRIVASI") or "private").strip().lower(),
+        return {"siap": siap, "jalur": gatotkaca.jalur(root, "youtube"), "privasi": (e.get("YOUTUBE_PRIVASI") or "private").strip().lower(),
                 "otomatis": (e.get("YOUTUBE_OTOMATIS") or "1").strip() != "0",
                 **(kanal(e) if masuk else {"tersambung": False}),
                 "calon": {"nama": calon["nama"], "handle": calon["handle"]} if calon else None,

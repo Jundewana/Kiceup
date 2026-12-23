@@ -29,7 +29,8 @@ def jpeg(lebar=1080, tinggi=1350, ekstra=0) -> bytes:
 
 def siapkan(tmp_path, format=Format.reels_broll, n_gambar=0, status=Status.terjadwal, caption=True):
     (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "akun.yaml").write_text(yaml.safe_dump({"instagram": {"main": "@gangsakedap"}, "akun_unggah": {"instagram": "@akun_decoy"}}),
+    (tmp_path / "config" / "akun.yaml").write_text(yaml.safe_dump({"instagram": {"main": "@gangsakedap"}, "akun_unggah": {"instagram": "@akun_decoy"},
+                                                                    "jalur_unggah": {"instagram": "langsung"}}),
                                                     encoding="utf-8")
     b = Board(tmp_path / "data" / "board.csv", tmp_path / "data" / "logs" / "board.log")
     b.add_plan(Plan(minggu="2026-W49", items=[PlanItem(pilar=Pilar.skit, format=format, judul_kerja="Ujang benerin galon",
@@ -169,9 +170,9 @@ def test_akun_di_luar_daftar_tidak_pernah_dipakai(tmp_path, username):
 
 def test_daftar_akun_kosong_menolak_semua(tmp_path):
     siapkan(tmp_path)
-    (tmp_path / "config" / "akun.yaml").write_text(yaml.safe_dump({"akun_unggah": {"instagram": ""}}), encoding="utf-8")
+    (tmp_path / "config" / "akun.yaml").write_text(yaml.safe_dump({"akun_unggah": {"instagram": ""}, "jalur_unggah": {"instagram": "langsung"}}), encoding="utf-8")
     meta = Meta()
-    with pytest.raises(gatotkaca.UnggahGagal, match="masih kosong"):
+    with pytest.raises(gatotkaca.UnggahGagal, match="belum didaftarkan"):
         jalankan(tmp_path, meta)
     assert meta.pos("/media") == [] and meta.pos("/media_publish") == []
 

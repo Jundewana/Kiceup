@@ -60,7 +60,7 @@ export default function SemuaKonten({ data, galat, saringan, setSaringan, kilat,
           <p>Tidak ada konten yang cocok dengan saringan ini.</p>
           <button type="button" className="tombol" onClick={() => setSaringan(SARINGAN_AWAL)}>Hapus saringan</button>
         </div>
-      ) : <p className="meta">Belum ada konten. Minta lewat bot, misalnya “susun jadwal minggu depan”.</p>)}
+      ) : <p className="meta">Belum ada konten. Buka Susun jadwal seminggu di halaman Panggung.</p>)}
     </main>
   )
 }

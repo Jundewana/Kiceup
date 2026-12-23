@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent
 FRONTEND = ROOT / "dalang" / "panggung" / "frontend"
 PORT = 8766
 
-BANTUAN = """Dalang: orkestrator agen media sosial Kiceup
+BANTUAN = """Dalang: orkestrator agen media sosial
 
 Pemakaian: python main.py [perintah] [pilihan]
 
@@ -54,7 +54,7 @@ MODUL = {"typer": ("CLI", True), "pydantic": ("skema data", True), "yaml": ("kon
          "pytest": ("tes", False)}
 PROGRAM = {"node": "Node.js: render video", "npm": "Node.js: bangun Panggung", "ffmpeg": "FFmpeg: video dan audio",
            "ffprobe": "FFmpeg: pemeriksaan video", "claude": "Claude Code: tombol Revisi dan slash command"}
-KUNCI = {"GEMINI_API_KEY": "agen Kreatif", "GROQ_API_KEY": "agen QA", "TELEGRAM_BOT_TOKEN": "bot Telegram",
+KUNCI = {"BUFFER_API_KEY": "unggah jalur mudah", "GEMINI_API_KEY": "suara dan naskah", "GROQ_API_KEY": "agen QA", "TELEGRAM_BOT_TOKEN": "bot Telegram",
          "TELEGRAM_ADMIN_CHAT_ID": "bot Telegram", "DISCORD_BOT_TOKEN": "bot Discord", "DISCORD_ADMIN_USER_ID": "bot Discord"}
 KUNCI_BOT = (("TELEGRAM_BOT_TOKEN", "TELEGRAM_ADMIN_CHAT_ID"), ("DISCORD_BOT_TOKEN", "DISCORD_ADMIN_USER_ID"))
 

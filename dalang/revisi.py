@@ -542,10 +542,25 @@ def cek_tokoh(task_id: str, root: Path) -> str:
             continue
         if re.search(rf"\b(?:const|function|class|let|var)\s+{k}\b", kode):
             masalah.append(f"`{k}` tidak boleh digambar ulang; impor dari '../../kit'")
-        sebutan = " ".join(re.findall(r"[A-Z][a-z]+", k))                # MangGalon → "Mang Galon"
+        sebutan = " ".join(re.findall(r"[A-Z][a-z]+|\d+", k))            # MangGalon → "Mang Galon", Ujang2045 → "Ujang 2045"
         if k != "PakDudung" and re.search(rf"\b{sebutan}\b", adegan, re.I) and not re.search(rf"<{k}\b", kode):
             masalah.append(f"{t.get('nama')} ada di naskah tetapi `<{k} …/>` dari '../../kit' tidak dipakai")
     return "\n".join(masalah)
+
+
+KOMPONEN_SKILL = {"Ujang", "Euis", "MangGalon", "PakDudung"}         # cara pakainya sudah ada di skill racik-animasi
+
+
+def info_tokoh_tambahan(root: Path) -> str:
+    """Tokoh buatan admin (dalang/gambar_tokoh.py) yang belum disebut skill, supaya Nakula tahu komponennya ada."""
+    try:
+        daftar = yaml.safe_load((root / "config" / "tokoh.yaml").read_text(encoding="utf-8")).get("tokoh") or []
+    except (OSError, AttributeError, yaml.YAMLError):
+        return ""
+    baru = [t for t in daftar if t.get("status") == "aktif" and t.get("komponen") and t["komponen"] not in KOMPONEN_SKILL]
+    return "" if not baru else ("\n\n## Tokoh tetap tambahan\nSama wajibnya dengan tokoh tetap lain: impor dari '../../kit', jangan digambar ulang. Prop-nya "
+                                "sama dengan `Ujang` (`x`, `y`, `ukuran`, `ekspresi`, `aksi`, `arah`, `lirik`).\n"
+                                + "\n".join(f"- `{t['komponen']}`: {t.get('nama')}, {t.get('sifat')}" for t in baru) + "\n")
 
 
 def _bagian_prompt(root: Path, nama: str) -> list[str]:
@@ -636,6 +651,8 @@ def kerjakan(task_id: str, root: Path, claude: Claude, perintah: Perintah) -> di
         catatan_suara = CATATAN_SUARA_MANUSIA if manusia else CATATAN_NASKAH_ADMIN if dikunci else ""
         if catatan_suara and "{catatan_suara}" not in utama:            # prompt animasi belum punya tempatnya
             utama += "{catatan_suara}"
+        if not footage:
+            utama += info_tokoh_tambahan(root)
         info_gaya = "" if footage else edit.info_gaya(task_id, root)             # animasi: gaya yang ditetapkan program
         nama_resep, info_resep, contoh_resep = "", "", []                         # resep edit: dari catatan papan, atau dipilihkan program
         url_contoh = referensi.tautan_dalam(job.get("catatan", ""))

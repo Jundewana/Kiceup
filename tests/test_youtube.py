@@ -50,7 +50,7 @@ def tugas(status=Status.terjadwal, fmt=Format.reels_broll):
 @pytest.fixture
 def proyek(tmp_path):
     (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "akun.yaml").write_text("akun_unggah:\n  youtube: '@kanaltes'\n", encoding="utf-8")
+    (tmp_path / "config" / "akun.yaml").write_text("akun_unggah:\n  youtube: '@kanaltes'\njalur_unggah: {youtube: langsung}\n", encoding="utf-8")
     d = tmp_path / "data" / "tasks" / "T01-01"
     d.mkdir(parents=True)
     (d / "caption.json").write_text(json.dumps({"caption": "Hook <kuat> di sini\nIsi.", "hashtags": ["#bandung"]}), encoding="utf-8")
@@ -150,7 +150,7 @@ def test_otomatis_saat_jam_tayang_dan_menyusul_paling_lama_sehari(proyek):
     (proyek / "data" / "tasks" / "T01-01" / "youtube.json").write_text('{"video_id": "vid123"}', encoding="utf-8")
     assert pakai(jam + 60) is None                                        # sudah terunggah
     (proyek / "data" / "tasks" / "T01-01" / "youtube.json").unlink()
-    (proyek / "config" / "akun.yaml").write_text("akun_unggah: {youtube: ''}\n", encoding="utf-8")
+    (proyek / "config" / "akun.yaml").write_text("akun_unggah: {youtube: ''}\njalur_unggah: {youtube: langsung}\n", encoding="utf-8")
     assert pakai(jam + 60) is None                                        # kanal tidak terdaftar
 
 

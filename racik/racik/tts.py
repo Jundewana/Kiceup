@@ -25,7 +25,7 @@ def bersihkan(teks: str) -> str:
     return re.sub(r"[ \t]+", " ", teks.replace("\r", "")).strip()
 
 
-async def _stream(teks: str, suara: str, rate: str, pitch: str) -> tuple[bytes, list[dict]]:
+async def _sekali(teks: str, suara: str, rate: str, pitch: str) -> tuple[bytes, list[dict]]:
     import edge_tts
 
     audio, kata = bytearray(), []
@@ -35,6 +35,22 @@ async def _stream(teks: str, suara: str, rate: str, pitch: str) -> tuple[bytes, 
         elif ch["type"] == "WordBoundary":
             kata.append({"start": ch["offset"] / 1e7, "end": (ch["offset"] + ch["duration"]) / 1e7, "text": ch["text"]})
     return bytes(audio), kata
+
+
+JEDA_ULANG = (2, 5)                                             # detik; layanan Edge kadang memutus satu kalimat lalu normal lagi
+
+
+async def _stream(*a, **k):
+    """`_sekali`, diulang bila sambungannya putus atau tidak ada audio. Galat terakhir diteruskan ke pemanggil."""
+    for jeda in (*JEDA_ULANG, None):
+        try:
+            hasil = await _sekali(*a, **k)
+            if hasil[0] or jeda is None:
+                return hasil
+        except Exception:
+            if jeda is None:
+                raise
+        await asyncio.sleep(jeda)
 
 
 def _durasi(path: Path) -> float:

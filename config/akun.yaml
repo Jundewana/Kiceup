@@ -10,13 +10,20 @@ konsep: "Gang Sakedap, gang kecil fiksi yang penghuninya selalu bilang 'sakedap'
 instagram:
   main: "@gangsakedap.id"
 
-# PENGAMAN UNGGAH: hanya akun di sini yang boleh dipakai token di .env. Kosong = semua unggahan dan pembacaan statistik ditolak.
-# Isi sesudah akunnya benar-benar dibuat dan tokennya milik akun itu.
+# PENGAMAN UNGGAH: hanya akun yang terdaftar yang boleh dipakai. Kosong = semua unggahan dan pembacaan statistik ditolak.
+# JANGAN diisi di sini: berkas ini ikut git, jadi siapa pun yang menyalin proyek ikut mewarisi isinya. Akun Anda sendiri ditulis di
+# config/akun_saya.yaml (tidak ikut git), lewat halaman Mulai di Panggung atau dengan menyalin config/akun_saya.contoh.yaml.
 akun_unggah:
-  instagram: "gangsakedap.id"
-  youtube: "gangsakedap"
-  tiktok: "gangsakedap"              # lewat Buffer (TIKTOK_BUFFER di .env)
-  facebook: "1517696331432115"       # ID Halaman "Gang Sakedap" (langsung lewat Meta)
+  instagram: ""
+  tiktok: ""
+  facebook: ""
+  youtube: ""
+# Jalur tiap platform: buffer (bawaan, mudah: satu kunci Buffer) atau langsung (ahli: API resmi platformnya; TikTok hanya lewat Buffer).
+jalur_unggah:
+  instagram: buffer
+  tiktok: buffer
+  facebook: buffer
+  youtube: buffer
 
 logo:
   file: ""                # belum ada; pita gambar memakai nama akun saja

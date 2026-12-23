@@ -141,6 +141,30 @@ code { font: var(--text-sm)/1.5 var(--font-outlier); }
 .sambungan .calon { display: grid; gap: var(--space-sm); padding: var(--space-md); border: var(--rule-hair) solid var(--color-accent); border-radius: var(--radius-card); background: var(--color-accent-soft); }
 .sambungan .pilihan { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .sambungan .tombol.utama { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; }
+.sambungan .isi-kunci { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-xs); width: 100%; }
+.sambungan .isi-kunci label { display: grid; gap: var(--space-2xs); flex: 1 1 260px; font-size: var(--text-sm); }
+.sambungan :is(input, textarea) { width: 100%; padding: var(--space-xs); font: inherit; color: inherit; background: var(--color-paper, transparent); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.sambungan .isi-kunci .galat { flex-basis: 100%; }
+.sambungan ol { list-style: decimal; display: grid; gap: var(--space-2xs); margin: 0; padding-left: 1.3em; }
+.susun-minggu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); padding-block: var(--space-sm); }
+.susun-minggu p { flex-basis: 100%; margin: 0; }
+.daftar-akun { display: grid; width: 100%; margin: 0; padding: 0; list-style: none; }
+.daftar-akun > li { display: grid; justify-items: start; gap: var(--space-xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.daftar-akun h4 { margin: 0; }
+.daftar-akun details { width: 100%; font-size: var(--text-sm); }
+.daftar-akun details[open] { display: grid; gap: var(--space-xs); }
+.sambungan summary { cursor: pointer; }
+.sambungan .lampu .tombol { font-weight: 400; }
+.atur .minta { display: grid; justify-items: start; gap: var(--space-xs); }
+.atur .minta label { font-weight: 700; }
+.sambungan.atur .obrolan { list-style: none; padding: 0; gap: var(--space-md); }
+.atur .obrolan p { margin: 0 0 var(--space-2xs); }
+.atur .calon { width: 100%; }
+.atur .calon img { width: min(100%, 340px); height: auto; border-radius: var(--radius-card); }
+.atur .beda { margin-top: var(--space-xs); overflow-x: auto; font-size: var(--text-xs); line-height: 1.5; }
+.atur .beda > * { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+.atur .beda > span { color: var(--color-muted); }
+.atur .beda ins { font-weight: 700; text-decoration: none; }
 .sambungan .galat { color: var(--color-bad); font-size: var(--text-sm); }
 .jadwal-isian { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .jadwal-isian input { min-height: 38px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-sm); }

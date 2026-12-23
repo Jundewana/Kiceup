@@ -137,7 +137,7 @@ def tukar_token(root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client
     app, rahasia, pendek = nilai
     id_halaman = gatotkaca.akun_terdaftar(root, "facebook")
     if not id_halaman.isdigit():
-        raise FacebookGagal("akun_unggah.facebook di config/akun.yaml harus berisi ID Halaman (angka).")
+        raise FacebookGagal(f"akun_unggah.facebook di config/{gatotkaca.AKUN_SAYA} harus berisi ID Halaman (angka).")
     http, kunci_app = http or httpx.Client(timeout=30), f"{app}|{rahasia}"
     try:
         # POST, bukan GET: secret dan token tidak ikut tertulis di alamat permintaan
@@ -231,6 +231,8 @@ def unggah(t, root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client |
     """Terbitkan satu konten yang sudah disetujui ke Halaman. Isi yang sama tidak dikirim dua kali."""
     if t.status not in kiriman.DISETUJUI:
         raise FacebookGagal(f"{t.id} berstatus {t.status.value}; hanya konten yang sudah disetujui yang diunggah.")
+    if alasan := gatotkaca.tolak_jalur(root, "facebook"):
+        raise FacebookGagal(alasan)
     m = gatotkaca.kumpulkan(t, root)
     ciri = (probe or gatotkaca._ffprobe)(m.berkas[0]) if m.jenis in ("reels", "story") else {}
     gatotkaca.periksa_media(m, lambda _: ciri)
@@ -333,7 +335,8 @@ def _ikuti(minta, id_video: str, tunggu: Callable[[float], None]) -> dict:
 def otomatis(root: Path = ROOT, *, env: Mapping[str, str], kini: float | None = None, board: Board | None = None,
              jalankan: Callable[..., None] | None = None) -> tuple[str, str] | None:
     """Kirim SATU konten yang jam tayangnya tiba atau terlewat paling lama sehari. `FACEBOOK_OTOMATIS=0` mematikannya."""
-    if (env.get("FACEBOOK_OTOMATIS") or "1").strip() == "0" or not ada_token(env) or not gatotkaca.akun_terdaftar(root, "facebook"):
+    if (env.get("FACEBOOK_OTOMATIS") or "1").strip() == "0" or not ada_token(env) or not gatotkaca.akun_terdaftar(root, "facebook") \
+            or gatotkaca.jalur(root, "facebook") != "langsung":
         return None
     perlu = lambda t: ([("facebook", ("facebook-unggah", t.id, "--ya"))]
                        if kiriman.baca(root, t.id, "facebook").get("status") in (None, "error") else [])

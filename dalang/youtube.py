@@ -219,6 +219,10 @@ def unggah(t, root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client |
         raise YouTubeGagal(f"{t.id} berstatus {t.status.value}; hanya konten yang sudah disetujui yang diunggah.")
     if t.format.value not in FORMAT_VIDEO:
         raise YouTubeGagal(f"{t.id} berformat {t.format.value}; YouTube hanya untuk video.")
+    if alasan := gatotkaca.tolak_jalur(root, "youtube"):
+        raise YouTubeGagal(alasan)
+    if kiriman.baca(root, t.id, "youtube_buffer").get("status") not in (None, "error"):
+        raise YouTubeGagal(f"{t.id} sudah dikirim ke YouTube lewat Buffer.")
     video = root / "racik" / "output" / t.id / "reel.mp4"
     if not video.is_file():
         raise YouTubeGagal(f"Video {t.id} belum ada: {video}")
@@ -331,13 +335,15 @@ def otomatis(root: Path = ROOT, *, env: Mapping[str, str], kini: float | None = 
 
     None bila belum login, kanalnya belum terdaftar, atau dimatikan (`YOUTUBE_OTOMATIS=0`). Konten bersound tren tetap diunggah."""
     if ((env.get("YOUTUBE_OTOMATIS") or "1").strip() == "0" or not gatotkaca.akun_terdaftar(root, "youtube")
+            or gatotkaca.jalur(root, "youtube") != "langsung"
             or not all((env.get(n) or "").strip() for n in ("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CHANNEL_ID"))):
         return None
 
     def perlu(t) -> list:
         if t.format.value not in FORMAT_VIDEO or _baca(root, t.id).get("video_id"):
             return []
-        if kiriman.baca(root, t.id, "youtube_kirim").get("status") == "mengirim":
+        if (kiriman.baca(root, t.id, "youtube_kirim").get("status") == "mengirim"
+                or kiriman.baca(root, t.id, "youtube_buffer").get("status") not in (None, "error")):
             return []
         return [("youtube", ("youtube-unggah", t.id, "--ya"))]
 

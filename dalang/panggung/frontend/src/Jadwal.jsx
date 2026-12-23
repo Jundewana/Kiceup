@@ -61,7 +61,7 @@ export function Ubin({ t, kerja, kilat, buka, denganFormat }) {
   )
 }
 
-const teksSusun = (s) => (s.status === 'gagal' ? 'Penyusunan jadwal gagal. Coba lagi lewat bot.'
+const teksSusun = (s) => (s.status === 'gagal' ? 'Penyusunan jadwal gagal. Tekan Susun jadwal di bawah untuk mencoba lagi.'
   : 'Jadwal sedang disusun. Kontennya muncul di sini sesudah rencananya jadi.')
 
 export default function Jadwal({ minggu, tugas, kerja, kilat, buka, muat, susun }) {
@@ -73,7 +73,7 @@ export default function Jadwal({ minggu, tugas, kerja, kilat, buka, muat, susun 
         {minggu && <p className="meta">Minggu {minggu}, {tugas.length} konten</p>}
       </div>
       {urut.length ? <ol className="deret-ubin">{urut.map((t) => <Ubin key={t.id} t={t} kerja={kerja(t)} kilat={kilat[t.id]} buka={buka} />)}</ol>
-        : <p className="meta">{muat ? 'Memuat jadwal' : susun ? teksSusun(susun) :'Belum ada konten. Minta lewat bot, misalnya “susun jadwal minggu depan”, atau tambah konten sendiri.'}</p>}
+        : <p className="meta">{muat ? 'Memuat jadwal' : susun ? teksSusun(susun) :'Belum ada konten. Tekan Susun jadwal di bawah, atau tambah konten sendiri.'}</p>}
     </section>
   )
 }

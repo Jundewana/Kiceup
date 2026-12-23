@@ -62,7 +62,7 @@ def tugas(status=Status.terjadwal, fmt=Format.reels_broll, **x):
 @pytest.fixture
 def proyek(tmp_path):
     (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "akun.yaml").write_text("akun_unggah:\n  facebook: Gang Tes\n  instagram: gangtes.id\n", encoding="utf-8")
+    (tmp_path / "config" / "akun.yaml").write_text("akun_unggah:\n  facebook: Gang Tes\n  instagram: gangtes.id\njalur_unggah: {facebook: langsung, instagram: langsung}\n", encoding="utf-8")
     d = tmp_path / "data" / "tasks" / "T01-01"
     d.mkdir(parents=True)
     (d / "caption.json").write_text(json.dumps({"caption": "Hook.\n\nIsi.", "hashtags": ["#gang"]}), encoding="utf-8")
@@ -128,8 +128,8 @@ def test_ditolak_sebelum_mengirim(proyek):
     with pytest.raises(facebook.FacebookGagal, match="alamat unggah"):
         kirim(proyek, tiru=jahat)
     assert len(jahat.kirim) == 1                                         # token tidak pergi ke alamat itu
-    (proyek / "config" / "akun.yaml").write_text("akun_unggah: {facebook: ''}\n", encoding="utf-8")
-    with pytest.raises(facebook.FacebookGagal, match="masih kosong"):
+    (proyek / "config" / "akun.yaml").write_text("akun_unggah: {facebook: ''}\njalur_unggah: {facebook: langsung}\n", encoding="utf-8")
+    with pytest.raises(facebook.FacebookGagal, match="belum didaftarkan"):
         kirim(proyek)
 
 
@@ -230,7 +230,7 @@ def tukar(root, cek=SAH, halaman=None, env=BAHAN, tukar_jawab=None):
 
 @pytest.fixture
 def siap_tukar(proyek):
-    (proyek / "config" / "akun.yaml").write_text('akun_unggah: {facebook: "111"}\n', encoding="utf-8")
+    (proyek / "config" / "akun.yaml").write_text('akun_unggah: {facebook: "111"}\njalur_unggah: {facebook: langsung}\n', encoding="utf-8")
     (proyek / ".env").write_bytes(b"LAIN=1\r\nAccessToken_FP_FB=lama\r\nFB_USER_TOKEN=token-pendek-tes\r\nFB_APP_ID=42\r\n")
     return proyek
 

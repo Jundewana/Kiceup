@@ -96,3 +96,26 @@ def test_tts_beralih_ke_edge_bila_gemini_gagal(tmp_path, monkeypatch):
     pesan = []
     n = tts.sintesis("Liburan ke Bandung", tmp_path / "n.wav", mesin="gemini", log=pesan.append)
     assert n["suara"] == "edge" and "cadangan" in pesan[0]
+
+
+def test_edge_diulang_bila_sambungan_putus(monkeypatch):
+    import asyncio
+
+    n = []
+
+    async def sekali(*a, **k):
+        n.append(1)
+        if len(n) < 3:
+            raise ConnectionError("putus")
+        return b"mp3", []
+
+    monkeypatch.setattr(tts, "_sekali", sekali)
+    monkeypatch.setattr(tts, "JEDA_ULANG", (0, 0))
+    assert asyncio.run(tts._stream("halo", "x", "+0%")) == (b"mp3", []) and len(n) == 3
+    n.clear()
+    monkeypatch.setattr(tts, "JEDA_ULANG", (0,))
+    try:
+        asyncio.run(tts._stream("halo", "x", "+0%"))
+        raise AssertionError("harus gagal")
+    except ConnectionError:
+        assert len(n) == 2

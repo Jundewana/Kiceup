@@ -141,6 +141,8 @@ Dua persetujuan manusia tidak boleh dilewati. Papan tugas `data/board.csv` satu-
 - Tidak ada catatan lore yang bertambah dari video ke video.
 - Prompt baru belum pernah diuji dengan model sungguhan.
 - Gatotkaca mengunggah langsung ke Instagram, Facebook (`dalang/facebook.py`), dan YouTube; TikTok lewat Buffer (23 Desember 2026).
+- Untuk pemakai lain (23 Desember 2026): semua platform lewat Buffer secara bawaan, jalur langsung menjadi pilihan ahli. Pemasangnya `Pasang.bat`;
+  login Claude, kunci, dan akun diatur di halaman Mulai; tokoh dan gaya diubah di halaman Atur (Claude mengusulkan, orangnya menyetujui).
 
 ## 7. Batasan
 

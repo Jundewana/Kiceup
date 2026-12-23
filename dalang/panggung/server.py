@@ -15,6 +15,7 @@ import json
 import re
 import subprocess
 from contextlib import asynccontextmanager
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -29,7 +30,7 @@ from dalang import (antrean, arsip, asal, audio_tren, buffer, events, facebook, 
 from dalang import keputusan as keputusan_mod
 from dalang import konten as konten_mod
 from dalang.board import Board, BoardError
-from dalang.panggung import buffer_web, langkah, meta_web, tentang, youtube_web
+from dalang.panggung import atur_web, buffer_web, langkah, meta_web, mulai_web, tentang, youtube_web
 from dalang.panggung import tugas as tugas_mod
 from dalang.schemas import Status
 
@@ -106,13 +107,16 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
         gatotkaca.otomatis(root, env=env_proyek())
 
     def buffer_berkala() -> None:
-        """TikTok: status kanal disegarkan, lalu konten yang jamnya tiba dikirim (dalang/buffer.py)."""
+        """Platform yang lewat Buffer: status kanal, kiriman yang tadi masih diproses, lalu konten yang jamnya tiba (dalang/buffer.py)."""
         env = env_proyek()
         buffer.segarkan(root, env=env)
+        buffer.susul(root, env=env)
         buffer.otomatis(root, env=env)
 
     def facebook_berkala() -> None:
-        """Facebook langsung lewat Meta: sama seperti TikTok (dalang/facebook.py)."""
+        """Facebook jalur langsung lewat Meta (dalang/facebook.py)."""
+        if gatotkaca.jalur(root, "facebook") != "langsung":
+            return
         env = env_proyek()
         facebook.segarkan(root, env=env)
         facebook.otomatis(root, env=env)
@@ -123,7 +127,8 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
 
     def instagram_berkala() -> None:
         """Status akun Instagram untuk Panggung (hanya membaca)."""
-        meta_web.segarkan_instagram(root, env_proyek())
+        if gatotkaca.jalur(root, "instagram") == "langsung":
+            meta_web.segarkan_instagram(root, env_proyek())
 
     async def penjaga() -> None:
         while True:
@@ -256,14 +261,17 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
         try:
             b = await request.json()
             jenis = b["jenis"]
-            if jenis not in ("naskah", "rencana", "video", "gambar"):
+            if jenis not in ("naskah", "rencana", "minggu", "video", "gambar"):
                 raise ValueError
-            sasaran = str(b["minggu"] if jenis == "rencana" else b["id"])
+            sasaran = str(b["minggu"] if jenis in ("rencana", "minggu") else b["id"])
+            if jenis == "minggu":                            # "ini" atau "depan": dihitung di sini supaya sama dengan papan
+                y, w, _ = (date.today() + timedelta(days={"ini": 0, "depan": 7}[sasaran])).isocalendar()
+                sasaran = f"{y}-W{w:02d}"
         except (ValueError, KeyError, TypeError):
-            raise HTTPException(422, "Isi: jenis (naskah|video|gambar dengan id, atau rencana dengan minggu).")
+            raise HTTPException(422, "Isi: jenis (naskah|video|gambar dengan id, rencana dengan minggu, atau minggu dengan ini|depan).")
         try:
             # diminta dari web: hasilnya kembali dikirim ke semua bot
-            asal.hapus(root, *([sasaran] if jenis != "rencana" else
+            asal.hapus(root, *([sasaran] if jenis not in ("rencana", "minggu") else
                                [t.id for t in Board(root / "data" / "board.csv", root / "data" / "logs" / "board.log").list()
                                 if t.minggu == sasaran]))
             if jenis == "video":
@@ -643,6 +651,8 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
 
     youtube_web.pasang(app, root, jaga_tulis, host_boleh, lambda: httpx.Client(timeout=30))
     buffer_web.pasang(app, root, lambda: httpx.Client(timeout=30))
+    mulai_web.pasang(app, root, jaga_tulis, lambda: httpx.Client(timeout=30))
+    atur_web.pasang(app, root, jaga_tulis)
     meta_web.pasang(app, root, lambda: httpx.Client(timeout=30))
 
     @app.get("/api/tentang")

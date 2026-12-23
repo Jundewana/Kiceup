@@ -10,6 +10,11 @@ client_secret*.json
 *.key
 *.p12
 .claude/settings.local.json
+# akun unggah milik pengguna komputer ini
+config/akun_saya.yaml
+# usulan dan cadangan halaman Atur, pratinjau gambar tokoh
+data/atur/
+racik/remotion/src/_pratinjau/
 
 __pycache__/
 *.egg-info/

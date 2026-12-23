@@ -23,11 +23,13 @@ Nama agen (wayang) berbeda dari nama tokoh cerita (Ujang, Euis, Mang Galon, Pak 
 ## Aturan yang tidak boleh dilanggar
 
 1. Tidak ada yang tayang tanpa persetujuan manusia: sekali di rencana, sekali di hasil akhir.
-2. Unggah hanya ke akun yang tertulis di `akun_unggah` di `config/akun.yaml`. Kosong berarti semua ditolak. Jangan melonggarkannya.
+2. Unggah hanya ke akun di `akun_unggah` (`config/akun_saya.yaml`, tidak ikut git, menimpa `config/akun.yaml` yang sengaja kosong). Kosong
+   berarti semua ditolak. Jangan melonggarkannya; hanya halaman Mulai (`dalang/pendaftaran.py`) yang menulisnya.
 3. Status konten hanya ditulis lewat `dalang/board.py`.
-4. Kanon tokoh hanya di `config/tokoh.yaml`. Agen tidak mengubahnya; hanya tokoh `aktif` yang boleh muncul.
+4. Kanon tokoh hanya di `config/tokoh.yaml`. Agen tidak mengubahnya: di halaman Atur Claude hanya mengusulkan (`dalang/atur.py`), program menulis
+   sesudah admin menekan Terapkan. Hanya tokoh `aktif` yang boleh muncul.
 5. Seri `fakta` dan `selingan`: angka hanya dari `config/fakta.yaml` beserta sumbernya. Skit dan lore adalah fiksi.
-6. Rahasia hanya di `.env`. Jangan menulisnya ke berkas lain, log, atau obrolan.
+6. Rahasia hanya di `.env`. Login Claude hanya lewat `claude auth login` resmi; aplikasi tidak menyimpannya. Jangan menulisnya ke berkas lain, log, atau obrolan.
 7. Tanpa scraper. Video orang lain hanya untuk dipelajari polanya, tidak disalin atau diunggah ulang.
 8. Biaya Rp0: kuota Claude Pro, dan API gratis Gemini serta Groq.
 9. Semua teks untuk manusia memakai Bahasa Indonesia.
@@ -68,6 +70,9 @@ Beberapa nama kunci lama dipertahankan karena dibaca kode, misalnya `company_nam
 - Tokoh tetap dan kamar kos ada di `racik/remotion/src/kit/sakedap/`; video yang menggambarnya sendiri ditolak (`revisi.cek_tokoh`).
 - Dialog di `narasi.txt` (`Ujang: …`, `Euis (panik): …`) disuarakan per tokoh (`dalang/dialog.py`, `racik/racik/dialog.py`); resepnya di
   `config/suara.yaml`, rekaman kalimat khas di `racik/assets/suara_tokoh/`.
-- Unggahan dikirim penjaga Panggung saat jam tayangnya; yang terlewat paling lama 24 jam menyusul (`dalang/kiriman.py`). Instagram, Facebook
-  (`dalang/facebook.py`), dan YouTube langsung; hanya TikTok lewat Buffer. X tidak dipakai. Belum pernah menerbitkan sungguhan.
-- Font Clash Display dan Satoshi, model `.onnx`, dan musik tidak ikut git. Tanpa font itu render gagal. Lihat README.
+- Unggahan dikirim penjaga Panggung saat jam tayangnya; yang terlewat paling lama 24 jam menyusul (`dalang/kiriman.py`). Tiap platform satu jalur
+  (`gatotkaca.jalur`): `buffer` (bawaan, `dalang/buffer.py`) atau `langsung` (`gatotkaca.py`, `facebook.py`, `youtube.py`). Akun operator sendiri
+  langsung, kecuali TikTok. X tidak dipakai. Belum pernah menerbitkan sungguhan.
+- Buffer gratis: 1.000 permintaan per kanal per 30 hari. Jangan menambah pengecekan berkala tanpa menghitungnya.
+- Untuk orang awam: `Pasang.bat` (`pasang.ps1`), `Buka Panggung.bat`, halaman Mulai dan Atur; gambar tokoh baru `dalang/gambar_tokoh.py`.
+- Font Clash Display dan Satoshi, model `.onnx`, dan musik tidak ikut git. Tanpa font itu dipakai Plus Jakarta Sans (`racik/racik/prepare.py`).

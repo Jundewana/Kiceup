@@ -87,7 +87,7 @@ def hitung(root: Path = ROOT, minggu: str | None = None, board: Board | None = N
     # Papan tugas adalah sumber kebenaran: bila sudah ada tugas aktif, langkah 1–2 pasti sudah terjadi.
     steps = [
         dict(judul=f"Riset tren minggu {minggu} (Anoman)", pelaku="agen", selesai=brief_ok or bool(aktif), perintah=f"/riset {minggu}",
-             detail="Anoman menulis ringkasan tren minggu ini", arahan=f"Minta lewat bot: “susun jadwal {minggu}”."),
+             detail="Anoman menulis ringkasan tren minggu ini", arahan="Tekan Susun jadwal di Panggung, atau minta lewat bot."),
         dict(judul="Susun rencana 7 hari (Kresna)", pelaku="agen", selesai=plan_ok or bool(aktif), perintah=f"/perencana {minggu}",
              detail="Kresna menyusun jadwal dari hasil riset", arahan="Kresna menyusunnya sesudah riset selesai."),
         dict(judul="Masukkan rencana ke papan tugas", pelaku="agen", selesai=bool(aktif), perintah=f"dalang plan-ke-papan {minggu}",

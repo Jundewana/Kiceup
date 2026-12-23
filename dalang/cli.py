@@ -16,7 +16,7 @@ for _s in (sys.stdout, sys.stderr):  # konsol Windows (cp1252) tak bisa mencetak
         _s.reconfigure(encoding="utf-8", errors="replace")
 from dalang.schemas import Status
 
-app = typer.Typer(help="Dalang: orkestrator agen media sosial Kiceup.", no_args_is_help=True)
+app = typer.Typer(help="Dalang: orkestrator agen media sosial.", no_args_is_help=True)
 
 
 @app.command()
@@ -1022,7 +1022,7 @@ def _buffer():
 
 @app.command("buffer-cek")
 def buffer_cek_cmd() -> None:
-    """Kanal TikTok di Buffer, dan apakah unggahan ke sana sudah diizinkan (hanya membaca)."""
+    """Platform yang lewat Buffer, dan apakah unggahan ke sana sudah diizinkan (hanya membaca)."""
     import httpx
 
     buffer, env = _buffer()
@@ -1039,11 +1039,11 @@ def buffer_cek_cmd() -> None:
 @app.command("buffer-unggah")
 def buffer_unggah_cmd(
     task_id: str = typer.Argument(..., help="ID konten yang sudah disetujui"),
-    platform: str = typer.Argument("tiktok", help="tiktok"),
+    platform: str = typer.Argument("tiktok", help="instagram, tiktok, facebook, atau youtube (yang jalurnya Buffer)"),
     dry_run: bool = typer.Option(False, "--dry-run", help="tampilkan caption dan berkas saja; tidak ada yang dikirim"),
     ya: bool = typer.Option(False, "--ya", help="lewati pertanyaan konfirmasi"),
 ) -> None:
-    """Terbitkan satu konten ke TikTok lewat Buffer (langsung untuk umum)."""
+    """Terbitkan satu konten lewat Buffer (langsung untuk umum)."""
     from dalang import gatotkaca
 
     buffer, env = _buffer()

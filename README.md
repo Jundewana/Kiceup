@@ -30,28 +30,33 @@ Semuanya terlihat di **Panggung**, dasbor web yang memperlihatkan siapa sedang m
 
 ## Memasang
 
-Perlu Python 3.12, Node.js, FFmpeg, dan Claude Code (paket Pro cukup). Perintah di bawah untuk Windows.
+Untuk Windows 10 atau 11. Perlu akun Claude berbayar (paket Pro cukup).
 
-```
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-cd racik/remotion && npm install
-cd ../../dalang/panggung/frontend && npm install && cd ../../..
-```
+1. Unduh repo ini (tombol Code, lalu Download ZIP), ekstrak ke folder biasa, lalu klik dua kali **`Pasang.bat`**. Ia memasang yang belum ada
+   lewat winget (Python, Node.js, FFmpeg, Git, Claude Code), paket-paketnya, dan pintasan di layar utama.
+2. Buka **Panggung Dalang** dari layar utama. Jendela hitamnya jangan ditutup: unggahan terjadwal hanya terkirim selama ia menyala.
+3. Di halaman **Mulai**, tekan **Masuk ke Claude**, tempel kunci Buffer, lalu pilih akunnya.
 
-1. Salin `.env.example` menjadi `.env`, lalu isi kunci Gemini dan Groq. Keduanya punya paket gratis.
-2. Siapkan aset yang tidak ikut repo karena lisensi atau ukurannya:
-   - font Clash Display dan Satoshi di `racik/assets/fonts/` (wajib untuk render)
-   - model `.onnx` di `racik/assets/models/` (lihat README di sana)
-   - musik di `racik/assets/music/` (daftar di `LICENSES.csv`)
-3. Periksa dengan `python main.py periksa`, lalu jalankan `python main.py`. Panggung terbuka di http://localhost:8766.
+Setelah itu buka **Susun jadwal seminggu** di halaman Panggung, atau **Permintaan baru** untuk satu video.
 
-Buka **Permintaan baru** di Panggung untuk membuat satu video, atau tulis `/senin` di Claude Code untuk menyusun jadwal seminggu.
+Boleh dilewati, tetapi hasilnya lebih baik bila ada:
+- kunci gratis Gemini (suara tokoh) dan Groq (gerak mulut), diisi di halaman Mulai. Tanpa keduanya, suara memakai Edge TTS dan naskah
+  ditulis Claude;
+- font Clash Display dan Satoshi di `racik/assets/fonts/`. Lisensinya melarang font ini dibagikan di sini, jadi tanpa itu dua gaya visual memakai
+  Plus Jakarta Sans;
+- musik di `racik/assets/music/` dan model `.onnx` di `racik/assets/models/` (untuk video dari rekaman asli).
+
+Login Claude memakai jendela resmi Claude Code; Dalang hanya membaca sudah masuk atau belum, dan tidak menyimpan kata sandi atau token.
+Remotion, mesin videonya, gratis untuk perorangan dan perusahaan kecil; perusahaan yang lebih besar perlu
+[lisensi](https://www.remotion.dev/license).
 
 ## Membuat versimu sendiri
 
-Sebagian besar cukup mengubah berkas konfigurasi.
+Cara termudah: buka halaman **Atur**, lalu tulis maumu, misalnya "buat tokoh baru, ibu kantin yang hafal utang semua orang". Claude
+mengusulkan perubahannya, kamu melihat bedanya, lalu menekan **Terapkan** atau **Buang**. Perubahan terakhir bisa diurungkan. Tokoh baru
+digambar lewat tombol **Buat gambarnya**, dan baru aktif sesudah gambarnya kamu setujui.
+
+Yang ingin menyunting sendiri, ini berkasnya.
 
 | Yang diganti | Berkas |
 |---|---|
@@ -65,7 +70,7 @@ Sebagian besar cukup mengubah berkas konfigurasi.
 | Cara agen bercerita dan melucu | `prompts/kreatif.md`, `prompts/ideasi.md` |
 | Cara agen menganimasikan | `prompts/buat_video.md` |
 
-**Menambah tokoh**
+**Menambah tokoh sendiri tanpa halaman Atur**
 1. Tulis barisnya di `config/tokoh.yaml` dengan `status: aktif` dan nama `komponen`.
 2. Buat komponen React dengan nama itu di `racik/remotion/src/kit/sakedap/`, lalu ekspor dari `index.ts` di folder yang sama.
    `Ujang.tsx` contoh yang paling lengkap.
@@ -91,15 +96,20 @@ penjelasannya: isi benda yang dibesarkan, alur sebab-akibat, perbandingan, atau 
 
 ## Mengunggah
 
-Unggahan tertutup sampai kamu menulis nama akunnya di `akun_unggah` di `config/akun.yaml`. Akun lain selalu ditolak, walau kuncinya
-berlaku.
+Unggahan tertutup sampai kamu memilih akunnya di halaman **Mulai**. Akun lain selalu ditolak, walau kuncinya berlaku. Pilihannya disimpan di
+`config/akun_saya.yaml`, yang tidak ikut git. Tiap platform memakai satu dari dua jalur:
 
-| Tujuan | Yang disiapkan |
+- **Mudah (bawaan): [Buffer](https://buffer.com).** Sambungkan Instagram, TikTok, Facebook, dan YouTube di Buffer, lalu tempel satu kunci API-nya.
+  Instagram harus akun Kreator atau Bisnis. Paket gratis Buffer membatasi jumlah akun dan permintaan. Angka penonton tidak dibaca lewat jalur ini.
+- **Ahli: langsung ke platformnya**, tanpa Buffer dan lengkap dengan angka penonton Instagram dan YouTube. TikTok tetap lewat Buffer.
+
+| Jalur langsung | Yang disiapkan |
 |---|---|
 | Instagram | ID akun dan token API Meta di `.env`, serta `cloudflared` |
-| Facebook | ID Halaman di `akun_unggah`, lalu `FB_APP_ID`, `FB_APP_SECRET`, dan `FB_USER_TOKEN` di `.env` ditukar dengan `python main.py dalang tukar_token_fb` |
-| YouTube | klien OAuth di `.env`, lalu masuk lewat halaman Sambungan di Panggung |
-| TikTok | akunnya disambungkan di [Buffer](https://buffer.com), lalu kunci API-nya diisi di `TIKTOK_BUFFER` |
+| Facebook | `FB_APP_ID`, `FB_APP_SECRET`, dan `FB_USER_TOKEN` di `.env`, lalu `python main.py dalang tukar_token_fb` |
+| YouTube | klien OAuth di `.env`, lalu masuk lewat halaman Sambungan |
+
+Konten yang sudah dikirim lewat satu jalur tidak dikirim ulang saat jalurnya diganti.
 
 Selama Panggung menyala, konten yang kamu setujui terbit di semua tujuan itu saat jam tayangnya tiba. Yang terlewat
 paling lama sehari langsung menyusul begitu Panggung dinyalakan; lebih dari itu tidak dikirim. Status tiap akun ada di halaman Sambungan.

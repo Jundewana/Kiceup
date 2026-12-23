@@ -1,0 +1,8 @@
+@echo off
+chcp 65001 >nul
+title Pasang Panggung Dalang
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0pasang.ps1" %*
+set KODE=%ERRORLEVEL%
+echo.
+if not defined TANPA_JEDA pause
+exit /b %KODE%

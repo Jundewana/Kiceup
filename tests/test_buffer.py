@@ -7,12 +7,13 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from dalang import buffer
+from dalang import buffer, gatotkaca
 from dalang.panggung import tugas as panggung
-from dalang.schemas import Format, Status
+from dalang.board import Board
+from dalang.schemas import Format, Pilar, Plan, PlanItem, Status
 
 RAHASIA = "kunci-buffer-tes"
-ENV = {"TIKTOK_BUFFER": RAHASIA}
+ENV = {"BUFFER_API_KEY": RAHASIA}
 
 
 def ch(service, nama, **x):
@@ -70,6 +71,19 @@ def proyek(tmp_path):
     return tmp_path
 
 
+def atur(root, platform, akun, jalur="buffer"):
+    (root / "config" / "akun_saya.yaml").write_text(json.dumps({"akun_unggah": {platform: akun}, "jalur_unggah": {platform: jalur}}), encoding="utf-8")
+
+
+def papan(root, status=Status.terjadwal, fmt=Format.reels_broll):
+    b = Board(root / "data" / "board.csv", root / "data" / "logs" / "board.log")
+    b.add_plan(Plan(minggu="2027-W01", items=[PlanItem(pilar=Pilar.skit, format=fmt, judul_kerja="Ujang benerin galon",
+                    tanggal_tayang="2027-01-05", jam_tayang="19:00", alasan="Slot default, uji unggah")]))
+    for s in (Status.disetujui, Status.siap_diedit, Status.dianalisis, Status.dirender, Status.siap_disetujui, Status.terjadwal):
+        b.set_status("T01-01", s)
+    return b
+
+
 def kirim(root, t=None, tiru=None, platform="tiktok", **x):
     tiru = tiru or Tiruan()
     return buffer.unggah(t or tugas(), platform, root, env=ENV, http=tiru.http(), tunggu=lambda s: None, **x), tiru
@@ -97,9 +111,14 @@ def test_kanal_lain_tidak_pernah_dipakai(proyek, kanal, pesan):
 
 
 def test_belum_terdaftar_atau_belum_disetujui_ditolak(proyek):
-    tiru = Tiruan([ch("facebook", "Gang Tes")])
+    tiru = Tiruan([ch("facebook", "Gang Tes"), ch("twitter", "gangtes")])
     with pytest.raises(buffer.BufferGagal, match="Platform harus"):
-        kirim(proyek, tiru=tiru, platform="facebook")                   # Facebook tidak pernah lewat Buffer
+        kirim(proyek, tiru=tiru, platform="twitter")                    # X tidak pernah dipakai
+    with pytest.raises(buffer.BufferGagal, match="belum didaftarkan"):
+        kirim(proyek, tiru=tiru, platform="facebook")
+    atur(proyek, "facebook", "Gang Tes", "langsung")
+    with pytest.raises(buffer.BufferGagal, match="jalur langsung"):
+        kirim(proyek, tiru=tiru, platform="facebook")
     with pytest.raises(buffer.BufferGagal, match="sudah disetujui"):
         kirim(proyek, tugas(status=Status.siap_disetujui), tiru)
     with pytest.raises(buffer.BufferGagal, match="Dibatalkan"):
@@ -157,9 +176,97 @@ def test_panggung_menampilkan_kanal_dari_pemeriksaan_terakhir(proyek):
     assert panggung.tersambung(proyek) == []
     tiru = Tiruan([ch("tiktok", "gangtes"), ch("facebook", "Gang Tes")])
     buffer.segarkan(proyek, env=ENV, http=tiru.http(), kini=1000)
-    assert panggung.tersambung(proyek) == ["TikTok"] and panggung.belum_didaftarkan(proyek) == []
+    assert panggung.tersambung(proyek) == ["TikTok", "Facebook"] and panggung.belum_didaftarkan(proyek) == ["Facebook"]
     butir = panggung._unggahan(tugas(), proyek, ["TikTok"])
     assert butir[-1] == {"platform": "TikTok", "terunggah": False, "privat": False, "url": ""}
     kirim(proyek)
     assert panggung._unggahan(tugas(), proyek, ["TikTok"])[-1]["terunggah"] is True
     assert RAHASIA not in (proyek / "data" / "logs" / "buffer_kanal.json").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("platform,service_nama,meta", [
+    ("instagram", "gangtes.id", {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}),
+    ("facebook", "Gang Tes", {"type": "reel"}),
+    ("youtube", "Gang Tes", {"title": "Hook.", "categoryId": "24", "type": "short", "privacy": "public", "madeForKids": False, "isAiGenerated": True})])
+def test_empat_platform_lewat_buffer_secara_bawaan(proyek, platform, service_nama, meta):
+    (proyek / "config" / "akun_saya.yaml").write_text(json.dumps({"akun_unggah": {platform: service_nama}}), encoding="utf-8")
+    h, tiru = kirim(proyek, tiru=Tiruan([ch(platform, service_nama)]), platform=platform, probe=lambda p: {"detik": 30.0})
+    p, = tiru.posting
+    assert h["status"] == "sent" and p["metadata"] == {platform: meta}
+    assert ("metadata" in p["assets"][0]["video"]) == (platform == "instagram")      # sampul dari frame hanya di Instagram dan TikTok
+
+
+def test_facebook_lebih_dari_90_detik_bukan_reel(proyek):
+    atur(proyek, "facebook", "Gang Tes")
+    _, tiru = kirim(proyek, tiru=Tiruan([ch("facebook", "Gang Tes")]), platform="facebook", probe=lambda p: {"detik": 140.0})
+    assert tiru.posting[0]["metadata"] == {"facebook": {"type": "post"}}
+
+
+def test_instagram_pribadi_ditolak_dengan_petunjuk(proyek):
+    atur(proyek, "instagram", "gangtes")
+    tiru = Tiruan([ch("instagram", "gangtes", type="profile")])
+    with pytest.raises(buffer.BufferGagal, match="Kreator atau Bisnis"):
+        kirim(proyek, tiru=tiru, platform="instagram")
+    assert not tiru.berkas
+
+
+def test_ganti_jalur_tidak_membuat_unggahan_ganda(proyek):
+    d = proyek / "data" / "tasks" / "T01-01"
+    atur(proyek, "instagram", "gangtes")
+    (d / "unggah.json").write_text('{"menerbitkan": "1"}', encoding="utf-8")
+    with pytest.raises(buffer.BufferGagal, match="sudah pernah diunggah langsung"):
+        kirim(proyek, platform="instagram")
+    atur(proyek, "youtube", "gangtes")
+    (d / "youtube.json").write_text('{"video_id": "abc"}', encoding="utf-8")
+    with pytest.raises(buffer.BufferGagal, match="sudah pernah diunggah langsung"):
+        kirim(proyek, platform="youtube")
+    atur(proyek, "instagram", "gangtes", "langsung")                     # sebaliknya: sudah lewat Buffer, lalu jalurnya diganti
+    (d / "unggah.json").unlink()
+    (d / "instagram_buffer.json").write_text('{"status": "sending"}', encoding="utf-8")
+    with pytest.raises(gatotkaca.UnggahGagal, match="lewat Buffer"):
+        gatotkaca.unggah(tugas(), proyek, env={}, board=SimpleNamespace())
+    assert gatotkaca.jatuh_tempo(proyek, SimpleNamespace(list=lambda: [tugas()]), datetime(2027, 1, 5, 20).timestamp()) == []
+
+
+def test_pendaftaran_pribadi_menimpa_dan_berkas_rusak_menolak_semua(proyek):
+    assert (gatotkaca.akun_terdaftar(proyek, "tiktok"), gatotkaca.jalur(proyek, "tiktok")) == ("gangtes", "buffer")
+    f = proyek / "config" / "akun_saya.yaml"
+    f.write_text("akun_unggah: {tiktok: '@Lain'}\njalur_unggah: {youtube: langsung, tiktok: entah}\n", encoding="utf-8")
+    assert gatotkaca.akun_terdaftar(proyek, "tiktok") == "lain"
+    assert (gatotkaca.jalur(proyek, "youtube"), gatotkaca.jalur(proyek, "tiktok")) == ("langsung", "buffer")
+    for rusak in ("akun_unggah: [", "- satu", "akun_unggah: teks"):
+        f.write_text(rusak, encoding="utf-8")
+        assert gatotkaca.akun_terdaftar(proyek, "tiktok") == ""
+
+
+def test_papan_menjadi_tayang_sesudah_buffer_menyatakan_terbit(proyek):
+    b = papan(proyek)
+    atur(proyek, "tiktok", "gangtes")
+    kirim(proyek, b.get("T01-01"), Tiruan(status="sending"))
+    assert b.get("T01-01").status == Status.terjadwal
+    kini = datetime.now().timestamp()
+    susul = lambda nanti, tiru: buffer.susul(proyek, env=ENV, http=tiru.http(), kini=kini + nanti)
+    assert susul(60, Tiruan()) is None                                    # terlalu cepat: hemat permintaan
+    assert susul(31 * 60, Tiruan(status="sending")) == "T01-01" and susul(35 * 60, Tiruan()) is None
+    assert susul(62 * 60, Tiruan()) == "T01-01"
+    assert b.get("T01-01").status == Status.tayang and susul(200 * 60, Tiruan()) is None
+    butir = {u["platform"]: u["terunggah"] for u in panggung._unggahan(b.get("T01-01"), proyek, [])}
+    assert butir == {"Instagram": False, "TikTok": True}                  # Tayang di TikTok tidak berarti tayang di Instagram
+
+
+def test_papan_menunggu_instagram_bila_terdaftar(proyek):
+    b = papan(proyek)
+    (proyek / "config" / "akun_saya.yaml").write_text(json.dumps({"akun_unggah": {"instagram": "gangtes"}}), encoding="utf-8")
+    kirim(proyek, b.get("T01-01"))
+    assert b.get("T01-01").status == Status.terjadwal
+    kirim(proyek, b.get("T01-01"), Tiruan([ch("instagram", "gangtes")]), "instagram")
+    assert b.get("T01-01").status == Status.tayang
+
+
+def test_status_kanal_hemat_permintaan(proyek):
+    hitung = []
+    tiru = Tiruan()
+    http = httpx.Client(transport=httpx.MockTransport(lambda r: hitung.append(1) or tiru(r)))
+    for jam in range(24):
+        buffer.segarkan(proyek, env=ENV, http=http, kini=1_000_000 + jam * 3600)
+    assert len(hitung) * 30 <= 500                                       # jatah gratis 1.000 per kanal per 30 hari

@@ -92,14 +92,14 @@ def kanal_terakhir(root: Path, nama: str) -> dict:
 
 
 def segarkan(root: Path, nama: str, periksa: Callable[[], dict], *, rahasia: Mapping[str, str], daftar: Mapping[str, str],
-             umur: float = SEGAR_KANAL, kini: float | None = None) -> dict:
+             umur: float = SEGAR_KANAL, kini: float | None = None, ulang: float = ULANG_GALAT) -> dict:
     """Periksa kanal bila data terakhir lebih tua dari `umur` detik, atau kunci/akun terdaftarnya berganti. → {kanal, galat, waktu}.
 
     Kunci hanya dibandingkan lewat potongan sha256; nilainya tidak ditulis."""
     kini = kini or time.time()
     lama = _json(_berkas_kanal(root, nama))
     tanda = {**daftar, "sidik": hashlib.sha256(json.dumps(dict(rahasia), sort_keys=True).encode()).hexdigest()[:16]}
-    segar = min(umur, ULANG_GALAT) if lama.get("galat") else umur
+    segar = min(umur, ulang) if lama.get("galat") else umur
     sama = lama.get("daftar") == tanda
     if sama and kini - lama.get("waktu", 0) < segar:
         return lama
