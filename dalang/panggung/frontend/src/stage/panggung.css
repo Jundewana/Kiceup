@@ -73,6 +73,11 @@
 .jalur .dasar.ig.tayang { stroke: var(--color-ok); stroke-width: 2px; transition: stroke var(--dur-long) var(--ease-out); }
 .jalur .dasar.ig.tayang.privat { stroke-dasharray: 9 4; }              /* terunggah, tetapi belum bisa ditonton orang lain */
 .simpul .logo-yt { color: var(--color-youtube); }
+.simpul .logo-fb { color: var(--color-facebook); }
+/* kanal yang belum tersambung: tetap terlihat, redup, bergaris putus */
+.simpul.putus .muka { stroke-dasharray: 4 3; }
+.simpul.putus .logo { color: var(--color-muted); opacity: .75; }
+.simpul.putus image.logo { filter: grayscale(1); }
 .judul-tujuan { fill: var(--color-muted); font: 13px var(--font-body); text-anchor: middle; }
 .tujuan-kolom .alas { fill: transparent; pointer-events: none; }
 .tujuan-kolom.terbuka .alas { pointer-events: all; }

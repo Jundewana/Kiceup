@@ -91,7 +91,7 @@ def _pilih(cocok: list[Klip], durasi: float, label: str, teks: str = "") -> list
     cukup = lambda: len(dipilih) >= MAKS_KLIP or (len(dipilih) >= sasaran and total >= durasi * 1.2)
     for beragam in (True, False):                   # putaran 1: maksimal dua klip serupa; putaran 2: ambil sisanya bila masih kurang
         for k in urut:
-            jenis = ";".join(sorted(k.tag - {"skit", "fakta", "lore"})) or k.file
+            jenis = ";".join(sorted(k.tag - {"skit", "fakta", "lore", "selingan"})) or k.file
             if cukup() or k in dipilih or (beragam and per_jenis.get(jenis, 0) >= 2):
                 continue
             per_jenis[jenis] = per_jenis.get(jenis, 0) + 1

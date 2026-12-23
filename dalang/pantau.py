@@ -43,14 +43,15 @@ GTRENDS_RSS = "https://trends.google.com/trending/rss?geo=ID"
 YT_API = "https://www.googleapis.com/youtube/v3"
 NS = {"ht": "https://trends.google.com/trending/rss"}
 UA = {"User-Agent": "DalangPantau/1.0 (riset konten internal)"}
-# Kata yang membuat penelusuran Google relevan untuk skit, fakta aneh, dan lore.
+# Kata yang membuat penelusuran Google relevan untuk skit, fakta aneh, lore, dan selingan.
 RELEVAN_RE = re.compile(
     r"\b(?:kos|kosan|kost|mahasiswa|kuliah|sekolah|ujian|libur|liburan|mudik|hujan|banjir|mati lampu|listrik|wi-?fi|internet|kuota|"
     r"tiktok|instagram|whatsapp|meme|viral|game|film|horor|hantu|kucing|motor|bensin|bbm|gaji|umr|ump|thr|utang|pinjol|"
-    r"mie|warung|galon|harga|tahun baru|ramadan|sahur|fakta|unik|aneh)\b", re.I)
+    r"mie|warung|galon|harga|tahun baru|ramadan|sahur|fakta|unik|aneh|ai|hp|aplikasi|penipuan|mitos|tidur|uang)\b", re.I)
 MIN_INTERAKSI = 30                     # di bawah ini "menonjol" hanya derau akun kecil
 # Pilar → kata kunci YouTube (dua per pilar menjaga kuota: search = 100 unit, batas harian 10.000).
-YT_KUERI = {"skit": ["animasi lucu anak kos", "skit receh"], "fakta": ["fakta aneh", "fakta unik"], "lore": ["animasi misteri lucu", "brainrot indonesia"]}
+YT_KUERI = {"skit": ["animasi lucu anak kos", "skit receh"], "fakta": ["fakta aneh", "fakta unik"], "lore": ["animasi misteri lucu", "brainrot indonesia"],
+             "selingan": ["kenapa bisa begitu penjelasan", "tips hp anak kos"]}
 HASHTAG_RE = re.compile(r"#(\w{2,40})", re.U)
 AKUN_RE = re.compile(r"@[\w.]+")
 NOMOR_RE = re.compile(r"\+?\d(?:[\s\-.()]?\d){7,}")

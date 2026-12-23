@@ -1,6 +1,6 @@
 """Indeks footage stok yang disediakan operator: footage/INDEX.csv (file, deskripsi, tag, durasi_detik, orientasi).
 
-`tag` dipisah titik koma dan memuat nama pilar (skit/fakta/lore) dan/atau `bicara`. Perencana memilih
+`tag` dipisah titik koma dan memuat nama pilar (skit/fakta/lore/selingan) dan/atau `bicara`. Perencana memilih
 format berdasarkan indeks ini; kekurangan dilaporkan sebagai `daftar_footage_dicari` untuk operator (bukan jadwal rekaman).
 """
 
@@ -45,7 +45,7 @@ def _di_dalam_footage(file: str, root: Path) -> bool:
     return (root / "footage" / file).resolve().is_relative_to((root / "footage").resolve())
 
 
-FOLDER_TAG = {"skit": "skit", "fakta": "fakta", "lore": "lore", "podcast": "bicara;fakta", "bicara": "bicara;fakta"}
+FOLDER_TAG = {"skit": "skit", "fakta": "fakta", "lore": "lore", "selingan": "selingan", "podcast": "bicara;fakta", "bicara": "bicara;fakta"}
 LICENSE_COLS = ["file", "sumber", "url", "lisensi", "tanggal_unduh"]
 MAKS_DURASI_STOK = 300  # klip stok > 5 menit hampir pasti rekaman utuh (podcast/film), bukan stok bebas lisensi
 

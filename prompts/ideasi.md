@@ -50,8 +50,8 @@ wisatawan salah kostum · teh kasir baru gajian · panitia reuni · mertua menda
 4. **Bisa dibuat:** `adegan` (2–5) hanya berisi gambar yang bisa dipenuhi footage di `footage/INDEX.csv` (mode footage) atau
    animasi. Jangan menuntut aktor berdialog di depan kamera; dialog muncul sebagai teks layar atau narasi.
 5. **Setia kanon:** sifat tokoh tidak berubah, wajah Pak Dudung tidak terlihat, misteri di `config/tokoh.yaml`
-   (`misteri_jangan_dijawab`) tidak dijawab. Tidak ada orang, instansi, atau merek nyata. Seri `fakta`: angka hanya dari
-   `config/fakta.yaml`.
+   (`misteri_jangan_dijawab`) tidak dijawab. Tidak ada orang, instansi, atau merek nyata. Seri `fakta` dan `selingan`: angka hanya dari
+   `config/fakta.yaml`. Konsep `selingan` mengikuti `isi` dan `cara` rubriknya di `config/pillars.yaml`.
 
 6. **Pinjam pola tren (tahap 3).** Brief Anoman memuat `tren_format` dan `hook_naik`: pola yang sedang naik di Indonesia
    (rujukannya `hook_naik.0`, `tren_format.1`, dst.). Per slot, **minimal 2 dari 4 kandidat meminjam satu pola** lewat

@@ -28,16 +28,16 @@ import yaml
 
 from dalang import dimensi, edit, events, kuota, pelajaran, referensi, resep, ritme, sampul, skill_terpakai
 from dalang.board import Board, BoardError
-from dalang.schemas import Status
+from dalang.schemas import MAKS_DETIK_PENJELASAN, Status
 
 ROOT = Path(__file__).resolve().parent.parent
 MAKS_PANGGILAN = 5          # panggilan Claude per revisi (ubah, periksa frame, perbaikan)
 BASI_DETIK = 60             # pekerja dianggap mati bila detak kuncinya lebih tua dari ini
 DETAK_DETIK = 5
 TENGGANG_ANTRE = 30         # antre tanpa pekerja lebih lama dari ini = pekerja gagal menyala
-BATAS_CLAUDE = 900
+BATAS_CLAUDE = 1800          # detik; video penjelasan 3 menit punya banyak adegan
 MODEL_BAWAAN = "claude-opus-5-5"     # edit video (keputusan operator 14 Des 2026); REVISI_MODEL di .env menggantinya
-BATAS_PERINTAH = 900
+BATAS_PERINTAH = 2400        # render 3 menit = 5400 frame
 ID_RE = re.compile(r"^T\d{2}-\d{2}$")
 IMPOR_RE = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"]+)['"]""")
 # Paket Remotion murni visual yang terpasang (skill `.agents/skills/remotion-*`): transisi antaradegan, bentuk, jalur SVG, motion blur,
@@ -822,12 +822,12 @@ def tunda_kuota(task_id: str, root: Path, e: "kuota.KuotaHabis", catat: Callable
 
 
 def durasi_diminta(teks: str) -> float | None:
-    """Durasi (detik) yang diizinkan admin di catatan ("boleh semenit", "45 detik"); None bila tidak menyebut. Maks 90 (batas Reels)."""
+    """Durasi (detik) yang diizinkan admin di catatan ("boleh semenit", "45 detik"); None bila tidak menyebut. Maks 180."""
     t = (teks or "").lower()
     kandidat = [60.0] if re.search(r"\bsemenit\b", t) else []
     kandidat += [float(m.group(1).replace(",", ".")) * 60 for m in re.finditer(r"(\d+(?:[.,]\d+)?)\s*menit", t)]
     kandidat += [float(m.group(1).replace(",", ".")) for m in re.finditer(r"(\d+(?:[.,]\d+)?)\s*(?:detik|dtk)\b", t)]
-    kandidat = [min(d, 90.0) for d in kandidat if d >= 20]          # "tambah 3 detik" bukan durasi total
+    kandidat = [min(d, MAKS_DETIK_PENJELASAN) for d in kandidat if d >= 20]          # "tambah 3 detik" bukan durasi total
     return max(kandidat) if kandidat else None
 
 

@@ -1,4 +1,4 @@
-// Logo platform, digambar di pusat (0,0) dalam kotak s × s. Instagram dan YouTube vektor; Threads, X, dan TikTok PNG kecil
+// Logo platform, digambar di pusat (0,0) dalam kotak s × s. Instagram, YouTube, dan Facebook vektor; Threads, X, dan TikTok PNG kecil
 // yang diolah dari docs/aset/logo_sosmed (latar dibuang). Warna: Instagram bergradien (satu-satunya tujuan yang tersambung),
 // lainnya mengikuti `color` CSS induknya supaya bisa diredupkan.
 import React from 'react'
@@ -34,6 +34,14 @@ export function Logo({ id, s = 18, polos = false }) {
       <g className="logo logo-yt" aria-hidden="true">
         <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h * 0.3} fill="none" stroke="currentColor" strokeWidth={s * 0.1} />
         <path d={`M${-s * 0.12} ${-s * 0.2} L${s * 0.22} 0 L${-s * 0.12} ${s * 0.2} Z`} fill="currentColor" />
+      </g>
+    )
+  }
+  if (id === 'Facebook') {
+    return (
+      <g className="logo logo-fb" aria-hidden="true">
+        <circle r={s * 0.5} fill="none" stroke="currentColor" strokeWidth={s * 0.1} />
+        <path transform={`scale(${s / 30})`} d="M4.6 -7.6 H2.4 C0.2 -7.6 -1 -6.2 -1 -4 V13 M-4.6 0.6 H4" fill="none" stroke="currentColor" strokeWidth="3.6" />
       </g>
     )
   }

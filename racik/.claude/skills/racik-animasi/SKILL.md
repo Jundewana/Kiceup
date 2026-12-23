@@ -43,6 +43,14 @@ Waktu `useData`, `useDetik`, `waktuKata`, `waktuTiapKata`; panggung `Adegan`, `K
 `Subtitle`, `Cap`; objek `Stiker`, `Ikon`, `Motor`, `Pemandangan`, `PetaRute`, `Rumah`, `Ruang`, `Tokoh` (orang lewat), `KartuIkuti`; tema `WARNA`,
 `AMAN`, `FONT_JUDUL`, `FONT_ISI`; komponen resep di `src/kit/resep/` (lihat resep untuk yang dipakai).
 
+## Gambar penjelas (`../../kit`, sumber `src/kit/jelas/`)
+Untuk sebab, cara kerja, perbandingan, dan urutan. Semua waktu detik absolut (`waktuKata`); isi `gambar` SVG berpusat di (0,0), ±200 × 200.
+- `<Belah mulai sampai dari={[x, y]} label="…">isi SVG −100..100</Belah>`: kaca pembesar dari titik `dari`; isinya kamu gerakkan sendiri.
+  Pilih `x`, `y` supaya garis pembesarnya tidak melewati wajah tokoh.
+- `<Alur sampai langkah={[{teks: '…', mulai, gambar?, warna?}]} />`: maks 4 kotak, `teks` ≤ 3 kata.
+- `<Banding mulai sampai kiri={{label: '…', nilai, gambar?, teks?}} kanan={{…}} />`: `nilai` hanya perbandingan tinggi; `teks` (angka) dari naskah saja.
+- `<GarisWaktu sampai titik={[{label: '…', teks: '…', mulai, gambar?}]} />`: maks 4 titik.
+
 ## Tokoh tetap Gang Sakedap (`../../kit`, sumber `src/kit/sakedap/`)
 Bentuk dan warnanya kanon: jangan digambar ulang, diwarnai, atau ditutupi. `x` = tengah, `y` = telapak kaki, `ukuran` = tinggi px.
 - `Ujang`, `Euis`: `ekspresi` biasa | senang | kaget | marah | capek; `aksi` diam | gestur | lambai | tunjuk | jempol | pinggang |

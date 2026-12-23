@@ -15,12 +15,12 @@ import yaml
 
 from dalang import bahan
 from dalang import brief as brief_mod
-from dalang import carousel, events, fakta, kemiripan, keutuhan, pelajaran, permintaan, riwayat
+from dalang import carousel, events, fakta, kemiripan, keutuhan, pelajaran, permintaan, riwayat, rubrik
 from dalang import tema as tema_mod
 from dalang import footage as footage_mod
 from dalang import plan as plan_mod
 from dalang.llm import LLMClient, LLMError, extract_json
-from dalang.schemas import CatatanKreatif, KreatifOutput
+from dalang.schemas import PILAR_FAKTA, CatatanKreatif, KreatifOutput, maks_detik
 
 FORMAT_VIDEO = {f.value for f in plan_mod.FORMAT_VIDEO}
 
@@ -50,6 +50,7 @@ class Masukan:
     revisi: list[str] = field(default_factory=list)   # catatan penolakan QA yang harus diperbaiki (dari qa.json)
     konsep: dict | None = None                        # konsep terpilih Kresna (ideasi); Cepot menulis hanya dari ini
     konsep_cadangan: dict | None = None
+    rubrik: str | None = None                         # hanya pilar selingan (dalang/rubrik.py)
     format_carousel: str | None = None                # carousel: susunan halaman yang ditetapkan program (dalang/carousel.py)
 
 
@@ -60,7 +61,8 @@ def masukan_dari_papan(task_id: str, root: Path = ROOT, board=None) -> Masukan:
     board = board or Board(root / "data" / "board.csv", root / "data" / "logs" / "board.log")
     t = board.get(task_id)
     m = Masukan(id=t.id, minggu=t.minggu, pilar=t.pilar.value, format=t.format.value, judul_kerja=t.judul_kerja,
-                tanggal_tayang=t.tanggal_tayang, alasan=t.catatan)
+                tanggal_tayang=t.tanggal_tayang, alasan=t.catatan,
+                rubrik=rubrik.dari_catatan(t.catatan) if t.pilar.value == rubrik.PILAR else None)
     pf = plan_mod.plan_path(t.minggu, root)
     if pf.exists():
         plan = plan_mod.load(pf)
@@ -100,7 +102,7 @@ def _profil_akun(root: Path, pilar: str) -> str:
         lines.append(f"Dunia: {b['konsep']}")
     for t in _tokoh(root):
         lines.append(f"Tokoh {t.get('nama')}: {t.get('sifat')}. Tampilan: {t.get('visual')}. Kalimat khas: {t.get('kalimat_khas') or '-'}")
-    if pilar == "fakta":
+    if pilar in PILAR_FAKTA:
         sah = fakta.fakta_terverifikasi(root)
         lines.append("Fakta TERVERIFIKASI (satu-satunya fakta dan angka yang boleh ditulis): "
                      + ("; ".join(f"{f['teks']} [{f['sumber']}]" for f in sah) if sah else "BELUM ADA (jangan menulis angka)"))
@@ -140,6 +142,8 @@ def bangun_konteks(m: Masukan, root: Path = ROOT) -> str:
         "## PILAR", f"Tujuan: {p.get('goal', '-')}", f"Audiens: {', '.join(p.get('audience', []))}",
         f"Alur naratif bawaan: {' → '.join(p.get('narrative', []))}", f"HASHTAG PILAR: {' '.join(p.get('hashtags', []))}", "",
     ]
+    if m.pilar == rubrik.PILAR and (info := rubrik.info_prompt(m.rubrik, root)):
+        L += [info, ""]
     if m.konsep:                                        # menulis HANYA dari konsep terpilih: tanpa bank hook lama
         c = m.konsep
         L += ["## KONSEP TERPILIH (tulis HANYA dari konsep ini; jangan ganti premisnya)",
@@ -235,6 +239,11 @@ def validasi_bisnis(out: KreatifOutput, m: Masukan, root: Path = ROOT) -> list[s
         d = out.struktur[0].durasi_detik
         if d is None or d > 3.0:
             err.append(f"bagian pertama (hook) harus berdurasi ≤ 3,0 detik (sekarang {d})")
+        total, batas = sum(b.durasi_detik or 0 for b in out.struktur), maks_detik(m.pilar)
+        if total > batas:
+            err.append(f"total durasi {total:.0f} detik; pilar {m.pilar} paling panjang {batas:.0f} detik")
+    elif len(out.struktur) > 10:
+        err.append(f"{len(out.struktur)} bagian; gambar paling banyak 10 halaman")
     baris1 = out.caption.strip().splitlines()[0] if out.caption.strip() else ""
     if len(baris1) > 125:
         err.append(f"caption: baris pertama {len(baris1)} huruf; maks 125 (beri baris baru setelah hook)")
@@ -274,6 +283,9 @@ def tandai_konfirmasi(out: KreatifOutput, m: Masukan, root: Path = ROOT) -> None
     minta = [m.judul_kerja, m.alasan, permintaan.baca_teks(m.id, root)] + [str(c.get("teks", "")) for c in m.catatan_operator]
     minta += [str(v) for v in (m.rekomendasi or {}).values()]
     masalah = [x for teks in minta for x in fakta.cek_teks(teks, root, pilar=m.pilar)]
+    tanpa_fakta = m.rubrik and rubrik.semua(root).get(m.rubrik, {}).get("fakta") is False
+    if m.pilar == rubrik.PILAR and not tanpa_fakta and not fakta.fakta_terverifikasi(root):
+        masalah.append("belum ada fakta bersumber di config/fakta.yaml untuk seri selingan")
     if not masalah or any(c.jenis == "konfirmasi" for c in out.catatan_operator):
         return
     ringkas = "; ".join(dict.fromkeys(masalah))[:400]

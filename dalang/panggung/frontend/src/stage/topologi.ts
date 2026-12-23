@@ -12,7 +12,7 @@ export const R = 28                              // tokoh Ø56
 export const GERBANG = { w: 72, h: 44 }
 // Penanda jadwal: satu per konten, ringkas (nomor dan jam); rincian ada di jadwal bawah dan jendela pratinjau.
 export const SLOT = { w: 96, h: 32, x: 1330, atas: 111, jarak: 48, jumlah: 7 }
-// Ujung kanan: Instagram. Tujuan unggah lain (kotak 2×2) di pojok kanan bawah, di luar alur kerja.
+// Ujung kanan: Instagram. Tujuan unggah lain (kotak redup) di pojok kanan bawah, di luar alur kerja.
 export const KANAN = { x: 1590, instagram: 300 }
 
 const s = (id: string, bentuk: Bentuk, x: number, y: number, nama: string, peran: string, inisial: string): Simpul =>
@@ -32,37 +32,38 @@ export const NODES: Simpul[] = [
   s('Analis', 'tokoh', 690, 600, 'Sadewa', 'Pembaca Insights', 'S'),
 ]
 
-// Tujuan unggah selain Instagram: kotak seukuran kartu jadwal, dua kolom di pojok kanan bawah (kolom kanan segaris Instagram).
-// Belum tersambung ke pengunggah mana pun, jadi bukan bagian alur kerja agen (tidak ada di NODES/EDGES; tidak menerima kejadian).
-export const TUJUAN: Simpul[] = ['TikTok', 'YouTube', 'X', 'Threads'].map((nama, i) => ({
-  id: nama, bentuk: 'tujuan' as const, x: KANAN.x + GESER[0] - (1 - (i % 2)) * (SLOT.w + 10), y: 626 + GESER[1] + Math.floor(i / 2) * 42,
-  nama, peran: 'Tujuan unggah', inisial: nama[0],
+// Kanal milik akun ini selain Instagram: selalu tampak sebagai bulatan bernama di sekitar Instagram. Belum tersambung = redup
+// bergaris putus. `sudut` = rentang titik tiba garis konten di bulatannya; `tekuk` = seberapa cepat garis itu berbelok, supaya
+// tidak menabrak bulatan dan label tetangganya. Bukan bagian alur kerja agen (tidak ada di NODES/EDGES).
+const KANAL: Record<string, { p: Titik; sudut: [number, number]; tekuk: number }> = {
+  TikTok: { p: [KANAN.x, 130], sudut: [-40, 40], tekuk: 0.5 },
+  Facebook: { p: [KANAN.x + 116, 62], sudut: [-60, -30], tekuk: 0.1 },
+  YouTube: { p: [KANAN.x + 116, 215], sudut: [44, 62], tekuk: 0 },
+}
+export const SALURAN: Simpul[] = Object.entries(KANAL).map(([nama, k]) => s(nama, 'tokoh', k.p[0], k.p[1], nama, 'Tujuan unggah', nama[0]))
+
+// Tujuan lain yang pengunggahnya belum dibuat: kotak seukuran kartu jadwal di pojok kanan bawah, bertumpuk saat tidak disorot.
+export const TUJUAN: Simpul[] = ['X', 'Threads'].map((nama, i) => ({
+  id: nama, bentuk: 'tujuan' as const, x: KANAN.x + GESER[0] - (1 - i) * (SLOT.w + 10), y: 647 + GESER[1], nama, peran: 'Tujuan unggah', inisial: nama[0],
 }))
-// Saat tidak disorot, keempatnya bertumpuk di tengah petak itu; TUJUAN adalah letak sesudah menyebar.
 export const TUMPUK = {
-  x: (TUJUAN[0].x + TUJUAN[3].x) / 2, y: (TUJUAN[0].y + TUJUAN[3].y) / 2, geser: 20,
-  pusat: (i: number): Titik => [TUMPUK.x + (i - 1.5) * TUMPUK.geser, TUMPUK.y],
+  x: (TUJUAN[0].x + TUJUAN[1].x) / 2, y: TUJUAN[0].y, geser: 20,
+  pusat: (i: number): Titik => [TUMPUK.x + (i - 0.5) * TUMPUK.geser, TUMPUK.y],
 }
 
-// Tujuan yang sudah tersambung lewat API keluar dari tumpukan redup dan menjadi bulatan di dekat Instagram: tempat pertama
-// tepat di atasnya, kedua di kanan atasnya.
-const TEMPAT_SAMBUNG: Titik[] = [[KANAN.x, 130], [KANAN.x + 110, 215]]
-export const tataTujuan = (tersambung: string[] = []): { sambung: Simpul[]; redup: Simpul[] } => {
-  const sambung = TUJUAN.filter((t) => tersambung.includes(t.id)).slice(0, TEMPAT_SAMBUNG.length)
-    .map((t, i) => s(t.id, 'tokoh', TEMPAT_SAMBUNG[i][0], TEMPAT_SAMBUNG[i][1], t.nama, 'Kanal tes', t.inisial))
-  // yang tersisa merapat lagi, supaya tidak ada lubang bekas yang sudah pindah
-  const redup = TUJUAN.filter((t) => !sambung.some((x) => x.id === t.id)).map((t, i) => ({ ...t, x: TUJUAN[i].x, y: TUJUAN[i].y }))
-  return { sambung, redup }
-}
-/** Jalur kartu jadwal ke-i → tujuan tersambung `n` (hanya digambar untuk yang sudah terunggah). */
+export const tataSaluran = (tersambung: string[] = []): { sambung: Simpul[]; belum: Simpul[] } => ({
+  sambung: SALURAN.filter((n) => tersambung.includes(n.id)), belum: SALURAN.filter((n) => !tersambung.includes(n.id)),
+})
+/** Jalur kartu jadwal ke-i → kanal `n` (hanya digambar untuk yang sudah terunggah). */
 export const garisKe = (n: Simpul, i: number): [Titik, Titik, Titik, Titik] => {
-  const [cx, cy] = slotPusat(i), x = cx + SLOT.w / 2, a = ((-40 + (80 * i) / (SLOT.jumlah - 1)) * Math.PI) / 180
-  const qx = n.x - (R + 9) * Math.cos(a), qy = n.y + (R + 9) * Math.sin(a), mx = (x + qx) / 2
+  const { sudut: [a0, a1], tekuk } = KANAL[n.id]
+  const [cx, cy] = slotPusat(i), x = cx + SLOT.w / 2, a = ((a0 + ((a1 - a0) * i) / (SLOT.jumlah - 1)) * Math.PI) / 180
+  const qx = n.x - (R + 9) * Math.cos(a), qy = n.y + (R + 9) * Math.sin(a), mx = x + (qx - x) * tekuk
   return [[x, cy], [mx, cy], [mx, qy], [qx, qy]]
 }
 
 export const simpul = (id: string): Simpul => {
-  const n = NODES.find((x) => x.id === id) ?? TUJUAN.find((x) => x.id === id)
+  const n = [...NODES, ...SALURAN, ...TUJUAN].find((x) => x.id === id)
   if (!n) throw new Error(`simpul tidak dikenal: ${id}`)
   return n
 }
@@ -153,7 +154,7 @@ export const garisSadewa = (n: Simpul): { muara: [Titik, Titik, Titik, Titik]; d
   const p = EDGES.find((e) => e.id === 'Instagram>Analis')!.p, t = 0.26
   const campur = (a: Titik, b: Titik): Titik => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
   const a = campur(p[0], p[1]), b = campur(p[1], p[2]), c = campur(p[2], p[3]), e = campur(b, c), q = campur(campur(a, b), e)
-  const muara: [Titik, Titik, Titik, Titik] = [[n.x, n.y], [n.x + 140, n.y], [q[0] - (e[0] - q[0]) * 0.6, q[1] - (e[1] - q[1]) * 0.6], q]
+  const muara: [Titik, Titik, Titik, Titik] = [[n.x, n.y], [n.x + 185, n.y + 10], [q[0] - (e[0] - q[0]) * 0.6, q[1] - (e[1] - q[1]) * 0.6], q]
   return { muara, d: `${pathD(muara)} C${e.join(' ')} ${c.join(' ')} ${p[3].join(' ')}` }
 }
 
@@ -164,7 +165,7 @@ export const titikKubik =([a, b, c, d]: [Titik, Titik, Titik, Titik], t: number)
 }
 
 // Kotak isi (untuk "Lihat semua"), mencakup label di bawah simpul dan kolom slot.
-export const ISI = { x: GESER[0] + 100, y: GESER[1] + 40, w: KANAN.x + SLOT.w / 2 + 64 - 100, h: 660 }
+export const ISI = { x: GESER[0] + 100, y: GESER[1] + 25, w: KANAN.x + 116 + 84 - 100, h: 675 }
 
 const SISI_RENCANA = new Set(['Dalang', 'Riset', 'Perencana', 'Kreatif', 'Admin'])
 export interface Kejadian { ts: string; dari: string; ke: string; aksi: string; id_tugas?: string; minggu?: string; gambar?: boolean }

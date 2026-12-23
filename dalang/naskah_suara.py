@@ -13,13 +13,13 @@ from pathlib import Path
 
 from dalang import dialog, edit, fakta, footage_pakai
 from dalang.board import Board, BoardError
-from dalang.schemas import KreatifOutput
+from dalang.schemas import MAKS_DETIK_PENJELASAN, KreatifOutput
 
 ROOT = Path(__file__).resolve().parent.parent
-MIN_KATA, MAKS_KATA = 3, 120
+MIN_KATA, MAKS_KATA = 3, 360             # 360 kata ± 3 menit
 KATA_PER_DETIK = 2.0                      # perkiraan untuk admin; durasi sebenarnya dari suara yang dibuat
-MAKS_REKAMAN = 15 * 1024 * 1024
-DURASI_REKAMAN = (2.0, 90.0)
+MAKS_REKAMAN = 35 * 1024 * 1024
+DURASI_REKAMAN = (2.0, MAKS_DETIK_PENJELASAN)
 NAMA_REKAMAN = "00-suara.wav"             # "00-" supaya mendahului audio lain di folder itu
 
 

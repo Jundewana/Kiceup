@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 
 from dalang import brief as brief_mod
-from dalang import fakta, keutuhan, riwayat, tema
+from dalang import fakta, keutuhan, riwayat, rubrik, tema
 from dalang import footage as footage_mod
 from dalang.board import Board
 from dalang.schemas import FORMAT_VIDEO_ANIMASI, Format, Pilar, Plan, PlanItem, Status, Task
@@ -148,6 +148,27 @@ def cek_konsep(plan: Plan, root: Path = ROOT) -> list[str]:
     return errors
 
 
+def cek_rubrik(plan: Plan, root: Path = ROOT, *, wajib: bool = False) -> list[str]:
+    """Selingan: rubriknya dikenal, sedang aktif, dan tidak dipakai dua kali seminggu. Pilar lain tidak memakai rubrik."""
+    errors: list[str] = []
+    boleh, dipakai = rubrik.aktif(root), {}
+    for i, it in enumerate(plan.items):
+        if it.pilar.value != rubrik.PILAR:
+            if it.rubrik:
+                errors.append(f"item {i}: `rubrik` hanya untuk pilar {rubrik.PILAR}")
+            continue
+        if not it.rubrik:
+            if wajib:
+                errors.append(f"item {i}: pilar selingan wajib punya `rubrik` ({', '.join(boleh)})")
+            continue
+        if it.rubrik not in boleh:
+            errors.append(f"item {i}: rubrik '{it.rubrik}' tidak aktif; pilih {', '.join(boleh)} (config/pillars.yaml)")
+        if it.rubrik in dipakai:
+            errors.append(f"item {i}: rubrik '{it.rubrik}' sudah dipakai item {dipakai[it.rubrik]}; satu rubrik sekali seminggu")
+        dipakai[it.rubrik] = i
+    return errors
+
+
 FOOTAGE_CUKUP = 2 * MIN_KLIP_PER_ITEM      # klip belum terpakai per pilar agar Kresna wajib memakai footage untuk ≥ 1 video
 TAG_TERLARANG = {"dikecualikan", "tidak_aman"}
 
@@ -231,6 +252,7 @@ def check(plan: Plan, root: Path = ROOT, *, wajib_konsep: bool = False, wajib_re
         if it.format_cadangan is not None:
             warns.append(f"item {i}: format_cadangan diisi; mode prototipe tidak memakainya (kosongkan)")
 
+    errors += cek_rubrik(plan, root, wajib=wajib_konsep)
     for pilar, minimal in porsi_minimal(root).items():
         ada = sum(1 for it in plan.items if it.pilar.value == pilar)
         if ada / n < minimal:
@@ -334,7 +356,7 @@ def terapkan_revisi(minggu: str, root: Path | None = None, board: Board | None =
                                      "tanggal_tayang": it.tanggal_tayang, "jam_tayang": it.jam_tayang}) for it, t in ditandai]
     # Penanda cara produksi dan resep ikut ditulis ulang: tanpa ini konten yang berubah format (mis. carousel → video) kehilangan
     # resep rencananya dan program memilihkan yang lain (T05-01: diminta stickman, jadi huruf kinetik).
-    penanda = lambda it: (f" [produksi: {it.cara_produksi}]" if it.cara_produksi else "") + (f" [resep: {it.resep}]" if it.resep else "")
+    penanda = lambda it: (f" [produksi: {it.cara_produksi}]" if it.cara_produksi else "") + (f" [resep: {it.resep}]" if it.resep else "") + rubrik.penanda(it.rubrik)
     return [board.set_status(t.id, Status.direncanakan, note=f"rencana direvisi: {it.alasan}{penanda(it)}", actor="Perencana",
                              pilar=it.pilar.value, format=it.format.value, judul_kerja=it.judul_kerja,
                              tanggal_tayang=it.tanggal_tayang, jam_tayang=it.jam_tayang) for it, t in ditandai]

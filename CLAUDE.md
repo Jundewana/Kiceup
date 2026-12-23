@@ -15,7 +15,7 @@ Rancangan, dunia, tokoh, dan tahap kerja: `docs/superpowers/specs/2026-12-23-gan
 | Kreatif | Cepot | `prompts/kreatif.md` | `data/tasks/<ID>/kreatif.json` |
 | Video dan gambar | Nakula | `prompts/buat_video.md`, `prompts/buat_gambar.md` | `racik/output/<ID>/` |
 | QA | Yudistira | `prompts/qa.md` | `data/tasks/<ID>/qa.json` |
-| Pengunggah | Gatotkaca | (program) | unggahan |
+| Pengunggah | Gatotkaca | (program: Meta, YouTube, Buffer) | unggahan |
 | Analis | Sadewa | (program) | `data/insights/` |
 
 Nama agen (wayang) berbeda dari nama tokoh cerita (Ujang, Euis, Mang Galon, Pak Dudung). Jangan dicampur.
@@ -26,7 +26,7 @@ Nama agen (wayang) berbeda dari nama tokoh cerita (Ujang, Euis, Mang Galon, Pak 
 2. Unggah hanya ke akun yang tertulis di `akun_unggah` di `config/akun.yaml`. Kosong berarti semua ditolak. Jangan melonggarkannya.
 3. Status konten hanya ditulis lewat `dalang/board.py`.
 4. Kanon tokoh hanya di `config/tokoh.yaml`. Agen tidak mengubahnya; hanya tokoh `aktif` yang boleh muncul.
-5. Seri `fakta`: angka hanya dari `config/fakta.yaml` beserta sumbernya. Skit dan lore adalah fiksi.
+5. Seri `fakta` dan `selingan`: angka hanya dari `config/fakta.yaml` beserta sumbernya. Skit dan lore adalah fiksi.
 6. Rahasia hanya di `.env`. Jangan menulisnya ke berkas lain, log, atau obrolan.
 7. Tanpa scraper. Video orang lain hanya untuk dipelajari polanya, tidak disalin atau diunggah ulang.
 8. Biaya Rp0: kuota Claude Pro, dan API gratis Gemini serta Groq.
@@ -46,6 +46,13 @@ python main.py racik --help       # perintah editor video
 
 Alur mingguan: `/senin`, lalu `/edit <ID>`. Status dan perpindahannya ada di `TRANSITIONS` di `dalang/board.py`.
 
+## Seri dan durasi
+
+- Empat seri: `skit`, `fakta`, `lore`, `selingan`. Porsi dan sembilan rubrik Selingan ada di `config/pillars.yaml`; rubrik dirotasi lewat
+  `aktif` (`dalang/rubrik.py`).
+- Batas durasi 90 detik; `fakta` dan `selingan` sampai 180 detik (`maks_detik` di `dalang/schemas.py`).
+- Penjelasan digambar bergerak: `racik/remotion/src/kit/jelas/` dan resep `jelas-bergambar`.
+
 ## Folder
 
 - `config/` akun, tokoh, seri, fakta, tema, suara
@@ -61,5 +68,5 @@ Beberapa nama kunci lama dipertahankan karena dibaca kode, misalnya `company_nam
 - Tokoh tetap dan kamar kos ada di `racik/remotion/src/kit/sakedap/`; video yang menggambarnya sendiri ditolak (`revisi.cek_tokoh`).
 - Dialog di `narasi.txt` (`Ujang: …`, `Euis (panik): …`) disuarakan per tokoh (`dalang/dialog.py`, `racik/racik/dialog.py`); resepnya di
   `config/suara.yaml`, rekaman kalimat khas di `racik/assets/suara_tokoh/`.
-- Unggah ke akun utama dan TikTok belum dibangun.
+- TikTok dan Facebook lewat Buffer (`dalang/buffer.py`), dikirim penjaga Panggung saat jam tayangnya. Belum pernah menerbitkan sungguhan.
 - Font Clash Display dan Satoshi, model `.onnx`, dan musik tidak ikut git. Tanpa font itu render gagal. Lihat README.

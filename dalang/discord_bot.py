@@ -303,7 +303,7 @@ def _klien(root: Path, admin_id: str, channel_id: str, log: Callable[[str], None
             await interaction.response.send_message(*isi, **kw)
 
         @klien.tree.command(name="tambah", description=ket["tambah"])
-        @app_commands.describe(minggu="mis. 2027-W02", pilar="skit | fakta | lore", format_="reels_broll | story | carousel | poster | ...",
+        @app_commands.describe(minggu="mis. 2027-W02", pilar="skit | fakta | lore | selingan", format_="reels_broll | story | carousel | poster | ...",
                                tanggal="mis. 2027-01-17", jam="mis. 10:00", judul="judul kerja satu kalimat",
                                cara="video: animasi (bawaan) atau footage asli")
         @app_commands.rename(format_="format")

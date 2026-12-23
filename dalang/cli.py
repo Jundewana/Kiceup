@@ -360,7 +360,7 @@ def qa(
                 from dalang import hasil as hasil_mod
 
                 h, kurang = hasil_mod.kumpulkan(i)
-                cek = q.cek_naskah(out, m, hasil=h) + q.cek_render(i, out)
+                cek = q.cek_naskah(out, m, hasil=h) + q.cek_render(i, out, pilar=m.pilar)
                 typer.echo(f"[dry-run] {i}: " + ", ".join(f"{c.nama}={'ok' if c.lolos else 'GAGAL'}" for c in cek)
                            + (f" | bahan kurang: {'; '.join(kurang)}" if kurang else ""))
                 typer.echo(q.bangun_konteks(out, m, cek, hasil=h)[:1600])
@@ -1025,6 +1025,55 @@ def youtube_unggah_cmd(
     if hasil["privasi"] != hasil["diminta"]:
         typer.echo("Google menguncinya, bukan sesuai permintaan (proyek API belum diaudit). Ubah manual di YouTube Studio bila bisa.")
     typer.echo(f"Sampul tidak terpasang: {hasil['sampul']}" if hasil["sampul"] else "Sampul (frame hook) terpasang.")
+
+
+def _buffer():
+    from dalang import buffer
+
+    _, env = _youtube()
+    return buffer, env
+
+
+@app.command("buffer-cek")
+def buffer_cek_cmd() -> None:
+    """Kanal TikTok dan Facebook di Buffer, dan apakah unggahan ke sana sudah diizinkan (hanya membaca)."""
+    import httpx
+
+    buffer, env = _buffer()
+    try:
+        hasil = buffer.keadaan(env, httpx.Client(timeout=30), buffer.ROOT)
+    except buffer.BufferGagal as e:
+        typer.echo(f"Gagal: {e}", err=True)
+        raise typer.Exit(1)
+    for p, d in hasil.items():
+        akun = ", ".join(a["nama"] for a in d["akun"])
+        typer.echo(f"{buffer.PLATFORM[p]}: {'siap, ' + akun if d['siap'] else (akun + '. ' if akun else '') + d['masalah']}")
+
+
+@app.command("buffer-unggah")
+def buffer_unggah_cmd(
+    task_id: str = typer.Argument(..., help="ID konten yang sudah disetujui"),
+    platform: str = typer.Argument("tiktok", help="tiktok | facebook"),
+    dry_run: bool = typer.Option(False, "--dry-run", help="tampilkan caption dan berkas saja; tidak ada yang dikirim"),
+    ya: bool = typer.Option(False, "--ya", help="lewati pertanyaan konfirmasi"),
+) -> None:
+    """Terbitkan satu konten ke TikTok atau Facebook lewat Buffer (langsung untuk umum)."""
+    from dalang import gatotkaca
+
+    buffer, env = _buffer()
+    papan = Board(buffer.ROOT / "data" / "board.csv", buffer.ROOT / "data" / "logs" / "board.log")
+    try:
+        h = buffer.unggah(papan.get(task_id), platform.strip().lower(), buffer.ROOT, env=env, dry_run=dry_run,
+                          konfirmasi=lambda tanya: ya or typer.confirm(tanya))
+    except (gatotkaca.UnggahGagal, BoardError) as e:
+        typer.echo(f"{task_id} gagal: {e}", err=True)
+        raise typer.Exit(1)
+    if dry_run:
+        typer.echo(f"DRY-RUN (tidak ada yang dikirim): {h['id']} ke {h['platform']}, {', '.join(h['berkas'])}\n{h['teks']}")
+    elif h["status"] == "sent":
+        typer.echo(f"{task_id} terbit di {h['platform']} {h['akun']}: {h['url'] or '(tautan belum ada)'}")
+    else:
+        typer.echo(f"{task_id} diterima Buffer, status {h['status']}; Buffer melanjutkannya sendiri.")
 
 
 @app.command("youtube-sampul")

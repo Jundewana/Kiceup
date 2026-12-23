@@ -1,8 +1,9 @@
 // Menebak "Tentang" dan "Bentuk" dari kalimat permintaan. Hanya saran: yang dipilih admin sendiri tidak pernah ditimpa.
 const PILAR: Record<string, RegExp> = {
   skit: /\b(skit|lucu|receh|kos|kosan|ujang|euis|dudung|mie|kasbon|nongkrong)\b/g,
-  fakta: /\b(fakta|aneh|ternyata|sejarah|sains|hewan|mitos|rekor)\b/g,
-  lore: /\b(lore|misteri|asep|hantu|kunti|teori|asal-usul|kamar pojok)\b/g,
+  fakta: /\b(fakta|aneh|ternyata|hewan|rekor)\b/g,
+  lore: /\b(lore|misteri|asep|hantu|kunti|teori|kamar pojok)\b/g,
+  selingan: /\b(selingan|kenapa|mitos|sejarah|asal-usul|asal kata|sains|teknologi|ai|otp|aplikasi|kalau tiba-tiba|dompet|hemat|badan|tidur|tebakan|teka-teki)\b/g,
 }
 
 // urutan = prioritas: "tanpa diedit" menang atas "video"/"poster" yang ikut disebut

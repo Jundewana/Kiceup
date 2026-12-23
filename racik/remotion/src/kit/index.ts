@@ -17,3 +17,4 @@ export * from './Klip';
 export * from './TeksFootage';
 export * from './resep';
 export * from './sakedap';
+export * from './jelas';

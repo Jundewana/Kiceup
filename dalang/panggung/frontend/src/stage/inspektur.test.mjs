@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { nadaKonten, rincianSimpul, rapikanLabel, hariJadwal, insightsRingkas } from './inspektur.ts'
-import { NODES, TUJUAN } from './topologi.ts'
+import { NODES, SALURAN, TUJUAN } from './topologi.ts'
 
 const tahap = (o = {}) => ['rencana', 'naskah', 'suara', 'render', 'qa', 'tinjau']
   .map((kunci) => ({ kunci, label: kunci, state: 'todo', info: '', ...(o[kunci] || {}) }))
@@ -18,7 +18,7 @@ test('nada konten: giliran Anda, mesin jalan, gagal, beres, diam', () => {
 })
 
 test('setiap tokoh dan tujuan unggah punya penjelasan, walau belum ada data', () => {
-  for (const n of [...NODES, ...TUJUAN]) {
+  for (const n of [...NODES, ...SALURAN, ...TUJUAN]) {
     const r = rincianSimpul(n.id, [], [])
     assert.equal(r.nama, n.nama)
     assert.ok(r.tentang.length > 20, n.id)
@@ -33,6 +33,12 @@ test('YouTube tersambung: penjelasannya berganti dan video terunggah terdaftar',
   const r = rincianSimpul('YouTube', [t, konten('T52-05', 'Terjadwal')], [], ['YouTube'])
   assert.match(r.tentang, /Kanal tes/)
   assert.deepEqual(r.butir.map((b) => [b.id, b.teks]), [['T52-06', 'Terunggah, masih privat']])
+})
+
+test('TikTok lewat Buffer: hanya yang benar-benar terbit yang terdaftar', () => {
+  const t = konten('T52-06', 'Terjadwal', { unggahan: [{ platform: 'TikTok', terunggah: true, privat: false, url: 'x' }, { platform: 'Facebook', terunggah: false, url: '' }] })
+  assert.deepEqual(rincianSimpul('TikTok', [t], [], ['TikTok']).butir.map((b) => b.teks), ['Tayang'])
+  assert.deepEqual(rincianSimpul('Facebook', [t], [], []).butir, [])
 })
 
 test('Nakula: revisi didahulukan, lalu hasil render; konten gambar disebut gambar', () => {

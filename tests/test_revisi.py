@@ -169,7 +169,7 @@ def test_tautan_contoh_gagal_diunduh_tidak_menggagalkan_revisi(tmp_path, monkeyp
 
 
 @pytest.mark.parametrize("teks,detik", [("buat durasi boleh semenit", 60), ("sampai 1 menit ya", 60), ("maks 45 detik", 45),
-                                         ("2 menit", 90), ("tambah 3 detik", None), ("ganti warna", None), ("1,5 menit", 90)])
+                                         ("2 menit", 120), ("5 menit", 180), ("tambah 3 detik", None), ("ganti warna", None), ("1,5 menit", 90)])
 def test_durasi_diminta_dibaca_dari_catatan(teks, detik):
     assert revisi.durasi_diminta(teks) == detik
 

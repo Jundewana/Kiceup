@@ -18,15 +18,16 @@ from dalang.schemas import Status
 
 FOTO_MASUK = {".jpg", ".jpeg", ".png", ".webp"}       # semuanya disimpan ulang sebagai JPEG tegak tanpa EXIF
 BERLAKU = 3600                                         # detik; draf lebih tua dibuang
-TOMBOL_RE = re.compile(r"^b:([0-9a-f]{8}):(y|h|n|skit|fakta|lore)$")
+TOMBOL_RE = re.compile(r"^b:([0-9a-f]{8}):(y|h|n|skit|fakta|lore|selingan)$")
 HOOK_RE = re.compile(r"^b:(T\d{2}-\d{2}):k(\d)$")
 BUAT_RE = re.compile(r"^[/!]buat(?:@\w+)?(?:\s+|$)", re.I)
 
 # sama dengan panggung/frontend/src/tebak.ts: hanya tebakan, pilar yang tidak jelas ditanyakan lewat tombol
 _PILAR = {
     "skit": r"\b(skit|lucu|receh|kos|kosan|ujang|euis|dudung|mie|kasbon|nongkrong)\b",
-    "fakta": r"\b(fakta|aneh|ternyata|sejarah|sains|hewan|mitos|rekor)\b",
-    "lore": r"\b(lore|misteri|asep|hantu|kunti|teori|asal-usul|kamar pojok)\b",
+    "fakta": r"\b(fakta|aneh|ternyata|hewan|rekor)\b",
+    "lore": r"\b(lore|misteri|asep|hantu|kunti|teori|kamar pojok)\b",
+    "selingan": r"\b(selingan|kenapa|mitos|sejarah|asal-usul|asal kata|sains|teknologi|ai|otp|aplikasi|kalau tiba-tiba|dompet|hemat|badan|tidur|tebakan|teka-teki)\b",
 }
 _BENTUK = [
     ("foto", r"\b(foto|gambar)\w*\b[^.!?\n]{0,40}\bapa adanya|(tanpa|jangan|gak|ga|nggak|tidak|ngga)( usah)?( di)?[ -]?edit"),

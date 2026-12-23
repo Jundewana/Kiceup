@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { DETIK_16X, TOTAL_1X, ZOOM_IKUTI, awal, gabung, ikuti, istirahat, jadwal, kalimat, langkah, pada, seluruh, sudahLewat } from './engine.ts'
-import { EDGES, GESER, ISI, JARAK_LABEL, NODES, R, SLOT, TUJUAN, alurKejadian, berkasInstagram, kotakLabel,garisInstagram, garisJadwal, garisKe, garisSadewa, garisSlot, revisiKejadian, tataTujuan, simpul, simpulKejadian, slotPusat, titikKubik } from './topologi.ts'
+import { EDGES, GESER, ISI, JARAK_LABEL, NODES, R, SALURAN, SLOT, TUJUAN, alurKejadian, berkasInstagram, kotakLabel,garisInstagram, garisJadwal, garisKe, garisSadewa, garisSlot, revisiKejadian, tataSaluran, simpul, simpulKejadian, slotPusat, titikKubik } from './topologi.ts'
 
 // dua ruas garis berpotongan?
 const potong = ([a, b], [c, d]) => {
@@ -107,7 +107,7 @@ test('Instagram di ujung kanan: tiap konten punya garis sendiri dari kartu jadwa
 })
 
 test('tujuan unggah lain: kotak redup di kanan bawah, tidak ditabrak garis, bukan bagian alur kerja agen', () => {
-  assert.deepEqual(TUJUAN.map((t) => t.id), ['TikTok', 'YouTube', 'X', 'Threads'])
+  assert.deepEqual(TUJUAN.map((t) => t.id), ['X', 'Threads'])
   assert.ok(TUJUAN.every((t) => t.bentuk === 'tujuan' && simpul(t.id) === t))
   assert.ok(!NODES.some((n) => TUJUAN.some((t) => t.id === n.id)))
   const ig = simpul('Instagram'), kartu = Array.from({ length: SLOT.jumlah }, (_, i) => kotak(...slotPusat(i)))
@@ -124,31 +124,36 @@ test('tujuan unggah lain: kotak redup di kanan bawah, tidak ditabrak garis, buka
   assert.ok(GESER.length === 2 && simpul('Unggah').x < Math.min(...TUJUAN.map((t) => t.x)))
 })
 
-test('tujuan yang tersambung naik ke dekat Instagram; sisanya tetap redup', () => {
-  assert.deepEqual(tataTujuan([]).sambung, [])
-  assert.equal(tataTujuan().redup.length, 4)
-  const { sambung, redup } = tataTujuan(['YouTube'])
-  assert.deepEqual(sambung.map((n) => n.id), ['YouTube'])
-  assert.deepEqual(redup.map((n) => n.id), ['TikTok', 'X', 'Threads'])
-  const yt = sambung[0], ig = simpul('Instagram')
-  assert.equal(yt.x, ig.x)
-  assert.ok(kotakLabel(yt).y1 < ig.y - R - 5, 'label YouTube tidak menimpa bulatan Instagram')
-  assert.ok(yt.y - R - 7 >= ISI.y && yt.y < ig.y, 'di atas Instagram, masih di dalam isi panggung')
-  for (let i = 0; i < SLOT.jumlah; i++) {
-    const g = garisKe(yt, i)
-    assert.deepEqual(g[0], [slotPusat(i)[0] + SLOT.w / 2, slotPusat(i)[1]])
-    assert.ok(Math.abs(Math.hypot(g[3][0] - yt.x, g[3][1] - yt.y) - (R + 9)) < 0.01)
-    assert.ok(!kurva(g).some(([x, y]) => Math.hypot(x - ig.x, y - ig.y) < R + 5), `garis ${i} menembus Instagram`)
+test('TikTok, Facebook, dan YouTube selalu terlihat di dekat Instagram, tersambung atau belum', () => {
+  assert.deepEqual(SALURAN.map((n) => n.id), ['TikTok', 'Facebook', 'YouTube'])
+  assert.equal(tataSaluran().belum.length, 3)
+  const { sambung, belum } = tataSaluran(['TikTok'])
+  assert.deepEqual([sambung.map((n) => n.id), belum.map((n) => n.id)], [['TikTok'], ['Facebook', 'YouTube']])
+  const ig = simpul('Instagram'), semua = [...SALURAN, ig]
+  for (const n of SALURAN) {
+    const k = kotakLabel(n)
+    assert.ok(n.y - R - 7 >= ISI.y && k.x1 <= ISI.x + ISI.w, `${n.id} di luar isi panggung`)
+    for (const m of semua) if (m !== n) {
+      const l = kotakLabel(m)
+      assert.ok(k.x1 < l.x0 || l.x1 < k.x0 || k.y1 < l.y0 || l.y1 < k.y0, `label ${n.id} menimpa label ${m.id}`)
+      assert.ok(Math.hypot(Math.max(k.x0 - m.x, 0, m.x - k.x1), Math.max(k.y0 - m.y, 0, m.y - k.y1)) > R + 5, `label ${n.id} menimpa bulatan ${m.id}`)
+    }
+    for (let i = 0; i < SLOT.jumlah; i++) {
+      const g = garisKe(n, i)
+      assert.deepEqual(g[0], [slotPusat(i)[0] + SLOT.w / 2, slotPusat(i)[1]])
+      assert.ok(Math.abs(Math.hypot(g[3][0] - n.x, g[3][1] - n.y) - (R + 9)) < 0.01)
+      for (const m of semua) if (m !== n) assert.ok(!kurva(g).some(([x, y]) => Math.hypot(x - m.x, y - m.y) < R + 5), `garis ${i} ke ${n.id} menembus ${m.id}`)
+    }
   }
 })
 
 test('kanal tersambung bermuara ke garis Sadewa tanpa menimpa label', () => {
-  const [yt] = tataTujuan(['YouTube']).sambung, { muara, d } = garisSadewa(yt), g = kurva(muara)
+  const [yt] = tataSaluran(['YouTube']).sambung, { muara, d } = garisSadewa(yt), g = kurva(muara)
   const induk = kurva(EDGES.find((e) => e.id === 'Instagram>Analis').p, 2000)
   assert.deepEqual(muara[0], [yt.x, yt.y])
   assert.ok(induk.some(([x, y]) => Math.hypot(x - muara[3][0], y - muara[3][1]) < 2), 'bertemu di garis Instagram → Sadewa')
   assert.ok(d.endsWith(`${simpul('Analis').x} ${simpul('Analis').y}`), 'berakhir di Sadewa')
-  for (const n of [yt, simpul('Instagram')]) {
+  for (const n of [simpul('TikTok'), simpul('Facebook'), simpul('Instagram')]) {
     const k = kotakLabel(n)
     assert.ok(!g.some(([x, y]) => x > k.x0 && x < k.x1 && y > k.y0 && y < k.y1), `menimpa label ${n.id}`)
   }

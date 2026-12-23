@@ -1,8 +1,33 @@
-// Halaman Sambungan: akun tempat video diunggah. YouTube bisa login dari sini; kanal ditampilkan dulu, baru disimpan.
+// Halaman Sambungan: akun tempat konten diunggah. TikTok dan Facebook lewat Buffer (hanya status). YouTube bisa login dari sini; kanal ditampilkan dulu, baru disimpan.
 import React, { useCallback, useEffect, useState } from 'react'
 import { minta } from './Arsip.jsx'
 
 const PRIVASI = { public: 'Publik', unlisted: 'Tidak terdaftar', private: 'Privat' }
+
+function Buffer() {
+  const [b, setB] = useState(null)
+  const [galat, setGalat] = useState('')
+  useEffect(() => { minta('/api/buffer').then((r) => (r.galat ? setGalat(r.galat) : setB(r.data))) }, [])
+  const daftar = b?.platform || [{ id: 'tiktok', nama: 'TikTok' }, { id: 'facebook', nama: 'Facebook' }]
+  return daftar.map((p) => (
+    <section key={p.id} aria-labelledby={`j-${p.id}`}>
+      <h3 id={`j-${p.id}`}>{p.nama}</h3>
+      {!b ? <p className="meta" role="status">{galat || 'Memeriksa sambungan…'}</p> : <>
+        <p className={`lampu ${p.tersambung ? 'nyala' : ''}`} role="status">{p.tersambung ? `Tersambung lewat Buffer ke ${p.akun.map((a) => a.nama).join(', ')}` : 'Belum tersambung'}</p>
+        {p.tersambung && (
+          <dl>
+            <dt>Akun</dt><dd>{p.akun.map((a) => (/^https:\/\//.test(a.url) ? <a key={a.nama} href={a.url} target="_blank" rel="noreferrer">{a.nama}</a> : <span key={a.nama}>{a.nama}</span>))}</dd>
+            <dt>Izin unggah</dt><dd>{p.siap ? `Terdaftar: @${p.terdaftar}` : 'Belum didaftarkan'}</dd>
+            <dt>Unggah otomatis</dt><dd>{!p.siap ? 'Mati sampai akunnya didaftarkan' : b.otomatis ? 'Menyala: konten yang Anda setujui terbit saat jam tayangnya' : 'Mati'}</dd>
+          </dl>
+        )}
+        {b.kunci && p.masalah && <p className="meta">{p.masalah}</p>}
+        {!b.kunci && <p className="meta">Isi dulu TIKTOK_BUFFER di berkas .env (kunci API dari Buffer).</p>}
+        {b.galat && <p className="galat" role="alert">{b.galat}</p>}
+      </>}
+    </section>
+  ))
+}
 
 export default function Sambungan({ nonaktif }) {
   const [s, setS] = useState(null)
@@ -33,6 +58,7 @@ export default function Sambungan({ nonaktif }) {
   return (
     <main id="isi-utama" tabIndex={-1} className="sambungan container">
       <h2>Sambungan</h2>
+      <Buffer />
       <section aria-labelledby="j-youtube">
         <h3 id="j-youtube">YouTube</h3>
         {!s ? <p className="meta" role="status">{galat || 'Memeriksa sambungan…'}</p> : <>

@@ -13,6 +13,17 @@ class Pilar(str, Enum):
     skit = "skit"
     fakta = "fakta"
     lore = "lore"
+    selingan = "selingan"          # sembilan rubrik; daftarnya di config/pillars.yaml (dalang/rubrik.py)
+
+
+# Seri yang menyampaikan pengetahuan: angka wajib bersumber, dan videonya boleh panjang bila ilmunya banyak.
+PILAR_FAKTA = (Pilar.fakta.value, Pilar.selingan.value)
+MAKS_DETIK_BIASA = 90.0
+MAKS_DETIK_PENJELASAN = 180.0      # keputusan operator 23 Des 2026: penjelasan panjang boleh sampai 3 menit
+
+
+def maks_detik(pilar: str) -> float:
+    return MAKS_DETIK_PENJELASAN if pilar in PILAR_FAKTA else MAKS_DETIK_BIASA
 
 
 class Format(str, Enum):
@@ -168,6 +179,7 @@ class PlanItem(BaseModel):
     dari_rekomendasi: list[int] = []         # indeks rekomendasi di brief Riset (kosong = murni keseimbangan pilar)
     konsep: IdeSlot | None = None            # ideasi slot; Cepot menulis dari konsep terpilih
     resep: str | None = None                 # resep edit video (racik/resep/<nama>.yaml); Nakula mengikutinya
+    rubrik: str | None = None                # hanya pilar selingan: kunci di config/pillars.yaml `selingan.rubrik`
 
     @field_validator("format_cadangan")
     @classmethod
@@ -255,7 +267,7 @@ class KreatifOutput(BaseModel):
     format: Format
     judul: str = ""                                        # judul kerja dari isi naskah; dipasang ke papan untuk Permintaan baru
     hook: str
-    struktur: list[Bagian] = Field(min_length=1, max_length=10)
+    struktur: list[Bagian] = Field(min_length=1, max_length=40)     # penjelasan 3 menit butuh banyak adegan; carousel tetap ≤ 10
     naskah_bicara: str | None = None                        # hanya untuk reels_bicara
     caption: str = Field(min_length=40, max_length=2200)
     hashtag: list[str] = Field(min_length=5, max_length=15)

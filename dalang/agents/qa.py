@@ -21,13 +21,13 @@ from pathlib import Path
 
 import yaml
 
-from dalang import events, fakta, identitas, keutuhan, ritme
+from dalang import events, fakta, identitas, keutuhan, ritme, rubrik
 from dalang import footage as footage_mod
 from dalang import hasil as hasil_mod
 from dalang.agents.kreatif import FORMAT_VIDEO, Masukan, _profil_akun
 from dalang.hasil import HasilAkhir
 from dalang.llm import LLMClient, LLMError, extract_json
-from dalang.schemas import CekOtomatis, KreatifOutput, Penilaian, QAReport, Status
+from dalang.schemas import MAKS_DETIK_PENJELASAN, CekOtomatis, KreatifOutput, Penilaian, QAReport, Status, maks_detik
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 MAKS_PERCOBAAN = 2
@@ -121,7 +121,7 @@ def cek_naskah(out: KreatifOutput, m: Masukan, root: Path = ROOT, hasil: HasilAk
     return cek
 
 
-def cek_render(task_id: str, out: KreatifOutput, root: Path = ROOT) -> list[CekOtomatis]:
+def cek_render(task_id: str, out: KreatifOutput, root: Path = ROOT, pilar: str = "") -> list[CekOtomatis]:
     """Spesifikasi reel.mp4 hasil Racik (hanya bila berkasnya ada)."""
     reel = root / "racik" / "output" / task_id / "reel.mp4"
     if not reel.exists():
@@ -139,20 +139,22 @@ def cek_render(task_id: str, out: KreatifOutput, root: Path = ROOT) -> list[CekO
            CekOtomatis(nama="render_fps", lolos=abs(fps - 30) < 0.5, detail=f"{fps:.1f} fps (harus 30)")]
     total = sum(b.durasi_detik or 0 for b in out.struktur)
     # Durasi di struktur hanya perkiraan; video mengikuti panjang narasi (+ ekor), jadi toleransi lebar (keputusan operator 7 Des 2026).
-    # Yang dijaga: render rusak (terlalu pendek/panjang) dan batas Reels 90 dtk.
+    # Yang dijaga: render rusak (terlalu pendek/panjang) dan batas serinya (90 dtk; penjelasan 180 dtk). Admin boleh memintanya lebih panjang.
     try:                                                       # admin mengizinkan video lebih panjang di catatan revisi (revisi.durasi_diminta)
         boleh = float((root / "data" / "tasks" / task_id / "durasi_diminta.txt").read_text(encoding="utf-8").strip())
     except (OSError, ValueError):
         boleh = 0.0
     from dalang import dialog, naskah_suara                    # naskah_suara → edit → ... memakai modul ini
 
-    if naskah_suara.dikunci(task_id, root):                    # naskah ditulis admin: panjangnya dari naskah itu, bukan rencana Cepot (T52-09)
+    terkunci = naskah_suara.dikunci(task_id, root)
+    if terkunci:                    # naskah ditulis admin: panjangnya dari naskah itu, bukan rencana Cepot (T52-09)
         try:
             kata = len(dialog.ucapan((root / "data" / "tasks" / task_id / "narasi.txt").read_text(encoding="utf-8"), root).split())
             total = max(total, kata / naskah_suara.KATA_PER_DETIK)
         except OSError:
             pass
-    ok = (0.7 * total <= dur <= max(1.4 * total + 4, boleh + 4) and dur <= 90) if total else (5 <= dur <= 90)
+    batas = MAKS_DETIK_PENJELASAN if terkunci or boleh else maks_detik(pilar)
+    ok = (0.7 * total <= dur <= max(1.4 * total + 4, boleh + 4) and dur <= batas + 2) if total else (5 <= dur <= batas + 2)
     cek.append(CekOtomatis(nama="render_durasi", lolos=ok, detail=f"{dur:.1f} dtk, rencana {total:.1f} dtk"))
     return cek
 
@@ -177,6 +179,7 @@ def bangun_konteks(out: KreatifOutput, m: Masukan, cek: list[CekOtomatis], root:
         L += [f"Caption: {out.caption}", f"CTA: {out.cta}", f"Hashtag: {' '.join(out.hashtag)}"]
     L += ["", "## PROFIL AKUN", _profil_akun(root, m.pilar), "",
           "## PILAR", f"Tujuan: {pil.get('goal', '-')}; audiens: {', '.join(pil.get('audience', []))}", "",
+          *([rubrik.info_prompt(m.rubrik, root), ""] if m.pilar == rubrik.PILAR else []),
           "## HASIL CEK OTOMATIS (sudah dikerjakan program)"]
     L += [f"- {c.nama}: {'lolos' if c.lolos else ('GAGAL — ' if c.wajib else 'catatan — ') + c.detail}" for c in cek]
     L += ["", "Nilai konten dan tulis JSON keluaran sesuai aturan."]
@@ -251,7 +254,7 @@ def _jalankan_sekali(m: Masukan, out: KreatifOutput, client: LLMClient | None, r
     kurang: list[str] = []
     if hasil is None:
         hasil, kurang = hasil_mod.kumpulkan(m.id, root)
-    cek = cek_naskah(out, m, root, hasil) + cek_render(m.id, out, root)
+    cek = cek_naskah(out, m, root, hasil) + cek_render(m.id, out, root, m.pilar)
     if hasil is not None:
         cek.append(CekOtomatis(nama="bahan_akhir", lolos=not kurang, detail="; ".join(kurang)))
     tahap = "render" if hasil is not None or any(c.nama.startswith("render_") for c in cek) else "naskah"

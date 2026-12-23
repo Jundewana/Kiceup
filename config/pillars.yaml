@@ -1,11 +1,11 @@
 # Seri konten. `porsi_minimal` ditegakkan `dalang plan-cek`. Geser sesudah 20-30 video, berdasarkan retensi, share, dan follower
-# baru per seri. Porsi awal (50/30/20) adalah tebakan, bukan hasil data.
+# baru per seri. Porsi awal (40/20/15/25) adalah tebakan, bukan hasil data.
 
 skit:
   label: "Skit receh"
   priority: 1
-  porsi_target: 0.5
-  porsi_minimal: 0.4
+  porsi_target: 0.4
+  porsi_minimal: 0.28        # 2 dari 7; empat seri harus muat dalam 5-7 konten
   audience: ["anak kos", "mahasiswa dan pelajar", "pekerja muda"]
   goal: "ditonton sampai habis lalu dikirim ke teman"
   default_style: skit_receh
@@ -15,7 +15,7 @@ skit:
 fakta:
   label: "Fakta aneh"
   priority: 2
-  porsi_target: 0.3
+  porsi_target: 0.2
   audience: ["penonton yang suka hal aneh tapi nyata"]
   goal: "disimpan dan dikomentari"
   default_style: fakta_ramai
@@ -25,9 +25,68 @@ fakta:
 lore:
   label: "Lore Gang Sakedap"
   priority: 3
-  porsi_target: 0.2
+  porsi_target: 0.15
   audience: ["pengikut yang sudah kenal tokohnya"]
   goal: "penonton berteori di komentar dan follow untuk kelanjutannya"
   default_style: lore_misteri
   narrative: ["satu kejanggalan", "petunjuk", "petunjuk yang bertentangan", "berhenti sebelum terjawab"]
   hashtags: ["#gangsakedap", "#loregangsakedap", "#asepwifi", "#manggalon", "#brainrotindonesia"]
+
+selingan:
+  label: "Selingan"
+  priority: 4
+  porsi_target: 0.25
+  audience: ["anak kos yang penasaran", "pelajar dan mahasiswa", "pekerja muda"]
+  goal: "ditonton sampai paham lalu disimpan atau dikirim"
+  default_style: selingan_jelas
+  narrative: ["pertanyaan atau kejadian di gang", "Ujang menjawab ngawur", "Euis menjelaskan sambil digambarkan", "Ujang tetap salah menerapkannya"]
+  hashtags: ["#gangsakedap", "#selingansakedap", "#barutahu", "#ujangyakin", "#brainrotindonesia"]
+  # Sembilan rubrik. `aktif: true` = boleh dijadwalkan Kresna; ganti true/false untuk merotasi. Admin boleh meminta yang mana saja.
+  # `fakta: false` = jawabannya lelucon, jadi tidak perlu sumber. Yang lain hanya memakai config/fakta.yaml.
+  rubrik:
+    kenapa-sih:
+      nama: "Kenapa Sih?"
+      aktif: true
+      isi: "pengetahuan sehari-hari, mis. kenapa menguap menular"
+      cara: "hal kecil terjadi di kosan, Ujang punya teori, Euis membongkar sebabnya langkah demi langkah"
+    ujang-gaptek:
+      nama: "Ujang Gaptek"
+      aktif: true
+      isi: "teknologi, AI, HP, dan penipuan digital"
+      cara: "Ujang salah pakai teknologi; layar HP digambar besar supaya penonton melihat jebakannya sebelum Ujang"
+    tebakan-mang-galon:
+      nama: "Tebakan Mang Galon"
+      aktif: true
+      fakta: false
+      isi: "teka-teki; jawaban ngawurnya disimpan untuk komentar"
+      cara: "Mang Galon bertanya sok bijak, Ujang menebak makin jauh, penonton diajak menebak"
+    mitos-kosan:
+      nama: "Mitos Kosan"
+      aktif: false
+      isi: "mitos atau beneran, mis. HP dicas semalaman"
+      cara: "Ujang membela mitosnya, lalu diuji dengan gambar sebab-akibat; putusannya jelas di akhir"
+    kalau-tiba-tiba:
+      nama: "Kalau Tiba-tiba"
+      aktif: false
+      isi: "sains pengandaian, mis. bumi berhenti berputar sedetik"
+      cara: "akibatnya membesar dari kamar Ujang sampai satu gang, tiap akibat digambar"
+    dulu-tuh:
+      nama: "Dulu Tuh"
+      aktif: false
+      isi: "sejarah benda dan kebiasaan yang aneh, mis. sandal jepit"
+      cara: "garis waktu yang bergerak; Ujang nyelip di tiap zaman"
+    dompet-tipis:
+      nama: "Dompet Tipis"
+      aktif: false
+      isi: "uang anak kos; tanpa saran investasi, pinjaman, atau merek"
+      cara: "uang digambar bocor satu per satu, lalu kebocorannya ditutup"
+    bahasa-apa-itu:
+      nama: "Bahasa Apa Itu"
+      aktif: false
+      isi: "asal kata dan slang, mis. gabut"
+      cara: "Ujang salah memakai katanya, lalu katanya dibongkar jadi asal-usul"
+    badan-kita:
+      nama: "Badan Kita"
+      aktif: false
+      isi: "tubuh dan tidur, tanpa diagnosis atau saran medis"
+      cara: "potongan gambar bagian tubuh yang bekerja, mis. saraf kaki yang terjepit saat kesemutan"

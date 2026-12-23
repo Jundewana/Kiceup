@@ -14,7 +14,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
-from dalang import events
+from dalang import events, rubrik
 from dalang.schemas import COLUMNS, WEEK_RE, Plan, Status, Task
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -196,7 +196,7 @@ class Board:
                 id=self.next_id(plan.minggu), minggu=plan.minggu, pilar=it.pilar, format=it.format,
                 judul_kerja=it.judul_kerja, tanggal_tayang=it.tanggal_tayang, jam_tayang=it.jam_tayang,
                 status=status, catatan=it.alasan + (f" [produksi: {it.cara_produksi}]" if it.cara_produksi else "")
-                + (f" [resep: {it.resep}]" if it.resep else ""))))
+                + (f" [resep: {it.resep}]" if it.resep else "") + rubrik.penanda(it.rubrik))))
         return out
 
     def set_status(self, task_id: str, new: Status, note: str = "", actor: str = "sistem", **fields: str) -> Task:

@@ -51,8 +51,9 @@ const TENTANG: Record<string, [string, string, string]> = {     // [tentang, per
   QA: ['Memeriksa fakta, aturan brand, narasi, teks layar, dan caption sebelum sampai ke Anda.', 'python main.py dalang qa <ID>', 'Belum ada konten yang diperiksa.'],
   SetujuTayang: ['Gerbang Anda: tidak ada yang tayang tanpa persetujuan.', '', 'Tidak ada hasil yang menunggu keputusan.'],
   Unggah: ['Mengantar konten terjadwal ke akun Instagram tes lewat API resmi Meta. Selama Panggung menyala, yang jamnya tiba diunggah sendiri; yang terlewat paling lama sehari langsung menyusul. Tombol unggah belum dibuat.', 'python main.py dalang unggah <ID>', 'Belum ada konten terjadwal.'],
-  Instagram: ['Akun tes tempat konten tayang selama prototipe. Satu-satunya tujuan yang sudah tersambung.', 'python main.py dalang unggah-cek', 'Belum ada konten yang tayang.'],
-  TikTok: ['Tujuan unggah berikutnya. Belum tersambung: pengunggah ke TikTok belum dibuat, dan konten tidak dikirim ke sini.', '', 'Belum ada konten di sini.'],
+  Instagram: ['Akun tes tempat konten tayang selama prototipe. Dikirim langsung lewat Meta.', 'python main.py dalang unggah-cek', 'Belum ada konten yang tayang.'],
+  TikTok: ['Tujuan unggah lewat Buffer. Belum tersambung: isi TIKTOK_BUFFER di .env dan sambungkan akun TikTok di Buffer.', 'python main.py dalang buffer-cek', 'Belum ada konten di sini.'],
+  Facebook: ['Tujuan unggah lewat Buffer. Belum tersambung: sambungkan Halaman Facebook di Buffer; Panggung mengenalinya sendiri.', 'python main.py dalang buffer-cek', 'Belum ada konten di sini.'],
   YouTube: ['Tujuan unggah untuk video (Shorts). Belum tersambung: login dulu, baru video yang Anda setujui dikirim ke sini.', 'python main.py dalang youtube-masuk', 'Belum ada konten di sini.'],
   X: ['Tujuan unggah berikutnya. Belum tersambung: pengunggah ke X belum dibuat, dan konten tidak dikirim ke sini.', '', 'Belum ada konten di sini.'],
   Threads: ['Tujuan unggah berikutnya. Belum tersambung: pengunggah ke Threads belum dibuat, dan konten tidak dikirim ke sini.', '', 'Belum ada konten di sini.'],
@@ -91,8 +92,8 @@ function butirSimpul(id: string, t: Tugas): Butir | null {
   if (id === 'SetujuTayang') return t.status === 'Siap disetujui' ? b('Menunggu keputusan Anda', 'anda') : null
   if (id === 'Unggah') return t.status === 'Terjadwal' ? b(`Tayang ${tanggalPendek(t.tanggal)} ${t.jam.replace(':', '.')}`, 'beres') : null
   if (id === 'Instagram') return SUDAH_TAYANG.includes(t.status) ? b(t.status, 'beres') : null
-  if (id === 'YouTube') {
-    const u = t.unggahan?.find((x) => x.platform === 'YouTube' && x.terunggah)
+  if (id === 'YouTube' || id === 'TikTok' || id === 'Facebook') {
+    const u = t.unggahan?.find((x) => x.platform === id && x.terunggah)
     return u ? b(u.privat ? 'Terunggah, masih privat' : 'Tayang', 'beres') : null
   }
   if (id === 'Analis') {
@@ -117,6 +118,8 @@ export function insightsRingkas(i: InsightsKonten): { angka: [string, number][];
 
 const TERSAMBUNG: Record<string, [string, string, string]> = {
   YouTube: ['Kanal tes. Video yang Anda setujui diunggah otomatis; carousel dan poster tidak ikut.', 'python main.py dalang insights', 'Belum ada video yang terunggah.'],
+  TikTok: ['Tersambung lewat Buffer. Konten yang Anda setujui diterbitkan saat jam tayangnya tiba, asal akunnya terdaftar di akun_unggah.', 'python main.py dalang buffer-cek', 'Belum ada konten yang terbit di TikTok.'],
+  Facebook: ['Tersambung lewat Buffer. Konten yang Anda setujui diterbitkan ke Halaman saat jam tayangnya tiba, asal akunnya terdaftar di akun_unggah.', 'python main.py dalang buffer-cek', 'Belum ada konten yang terbit di Facebook.'],
 }
 
 export function rincianSimpul(id: string, tugas: Tugas[], kejadian: Kejadian[], tersambung: string[] = []): Rincian {

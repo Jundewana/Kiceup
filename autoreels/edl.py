@@ -16,6 +16,7 @@ class Pillar(str, Enum):
     skit = "skit"
     fakta = "fakta"
     lore = "lore"
+    selingan = "selingan"
     umum = "umum"            # konten di luar seri (klip, podcast, edukasi) — default tanpa CTA
 
 

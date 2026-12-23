@@ -13,7 +13,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-from dalang import antrean, audio_tren, edit, events, lagu_luar, persetujuan, revisi, skill_terpakai, youtube
+from dalang import antrean, audio_tren, buffer, edit, events, lagu_luar, persetujuan, revisi, skill_terpakai, youtube
 from dalang import gambar as gambar_mod
 from dalang import plan as plan_mod
 from dalang.board import Board
@@ -193,7 +193,14 @@ def tersambung(root: Path = ROOT) -> list[str]:
     """Platform di luar Instagram yang pengunggahnya ada DAN sudah login. Hanya namanya; nilai .env tidak pernah keluar."""
     env = dotenv_values(root / ".env")
     masuk = all((env.get(n) or "").strip() for n in ("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CHANNEL_ID"))
-    return ["YouTube"] if masuk else []
+    kanal = buffer.kanal_terakhir(root) if buffer.ada_kunci(env) else {}
+    return (["YouTube"] if masuk else []) + [nama for p, nama in buffer.PLATFORM.items() if (kanal.get(p) or {}).get("tersambung")]
+
+
+def belum_didaftarkan(root: Path = ROOT) -> list[str]:
+    """Tersambung di Buffer, tetapi handle-nya belum ditulis di akun_unggah: tidak ada yang dikirim ke sana."""
+    kanal = buffer.kanal_terakhir(root)
+    return [nama for p, nama in buffer.PLATFORM.items() if (kanal.get(p) or {}).get("tersambung") and not kanal[p].get("siap")]
 
 
 def _unggahan(t, root: Path, sambungan: list[str]) -> list[dict]:
@@ -211,6 +218,10 @@ def _unggahan(t, root: Path, sambungan: list[str]) -> list[dict]:
         out.append({"platform": "YouTube", "terunggah": bool(vid), "privat": bool(vid) and privasi != "public",
                     "dibaca": bool(c), "tayangan": c.get("views"),
                     "url": f"https://youtu.be/{vid}" if vid else ""})
+    for p, nama in buffer.PLATFORM.items():
+        b = buffer.baca(root, t.id, p)
+        if b.get("post_id") or nama in sambungan:
+            out.append({"platform": nama, "terunggah": b.get("status") == "sent", "privat": False, "url": str(b.get("url") or "")})
     return out
 
 
@@ -270,7 +281,7 @@ def hitung(root: Path = ROOT, minggu: str | None = None, board: Board | None = N
     tugas = [_konten(t, root, terakhir, rencana, sambungan) for t in sepekan if t.status != Status.dibatalkan]
     perlu = [x["id"] for x in tugas if x["status"] == Status.siap_disetujui.value]
     perlu_revisi = any(t.status == Status.revisi_rencana for t in sepekan)
-    return {"minggu": minggu, "tugas": tugas, "perlu_anda": perlu, "catatan_rencana": catatan_rencana, "tersambung": sambungan,
+    return {"minggu": minggu, "tugas": tugas, "perlu_anda": perlu, "catatan_rencana": catatan_rencana, "tersambung": sambungan, "belum_didaftarkan": belum_didaftarkan(root),
             "pekerjaan_rencana": _pekerjaan(f"rencana-{minggu}", root) if perlu_revisi else None,
             "pekerjaan_minggu": _pekerjaan(f"minggu-{minggu}", root) if minggu in minggu_disusun(root) else None}
 
@@ -285,5 +296,5 @@ def semua(root: Path = ROOT, board: Board | None = None, ev_path: Path | None = 
         sepekan = [t for t in papan if t.minggu == minggu]
         rencana, catatan[minggu] = bahan_rencana(root, minggu, sepekan)
         tugas += [_konten(t, root, terakhir, rencana, sambungan) for t in sepekan]
-    return {"tugas": tugas, "catatan_rencana": catatan, "tersambung": sambungan,
+    return {"tugas": tugas, "catatan_rencana": catatan, "tersambung": sambungan, "belum_didaftarkan": belum_didaftarkan(root),
             "disusun": sorted(minggu_disusun(root)), "bawaan": minggu_bawaan(root, papan)}

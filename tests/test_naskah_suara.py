@@ -59,7 +59,7 @@ def test_klaim_diperingatkan_tanpa_menyimpan(root):
     assert narasi(root) == SARAN
 
 
-@pytest.mark.parametrize("teks", ["", "Halo Bandung", "kata " * 130])
+@pytest.mark.parametrize("teks", ["", "Halo Bandung", "kata " * 370])
 def test_naskah_terlalu_pendek_atau_panjang_ditolak(root, teks):
     with pytest.raises(naskah_suara.NaskahGagal):
         naskah_suara.simpan("T49-01", teks, root)

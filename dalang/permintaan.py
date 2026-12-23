@@ -15,11 +15,11 @@ from pathlib import Path
 
 from dalang import fakta, footage, footage_pakai, konten, referensi, tambah_chat
 from dalang.board import Board, BoardError
-from dalang.schemas import Status, Task
+from dalang.schemas import Pilar, Status, Task
 
 ROOT = Path(__file__).resolve().parent.parent
 OLEH = "admin(panggung)"
-PILAR = ("skit", "fakta", "lore")
+PILAR = tuple(p.value for p in Pilar)
 BENTUK = ("video", "carousel", "poster", "foto")          # foto = foto operator ditayangkan apa adanya, tanpa desain
 FOTO = {".jpg", ".jpeg"}               # Panggung mengubah semua foto jadi JPEG tegak tanpa EXIF sebelum mengunggah
 DETIK_FOTO = 4                         # lama satu foto di dalam video

@@ -7,7 +7,7 @@ const jam = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 export const JEDA_SIMPAN = 1500
 const jumlahKata = (s) => s.trim().split(/\s+/).filter(Boolean).length
 // sama dengan batas naskah_suara.MIN_KATA/MAKS_KATA; di luar itu server menolak, jadi tidak disimpan sendiri
-export const bolehSimpan = (s) => { const n = jumlahKata(s); return n >= 3 && n <= 120 }
+export const bolehSimpan = (s) => { const n = jumlahKata(s); return n >= 3 && n <= 360 }
 
 const keBase64 =(blob) => new Promise((ok, gagal) => {
   const r = new FileReader()
@@ -112,7 +112,7 @@ export default function SuaraNaskah({ t, nonaktif, selesai }) {
         placeholder="Tulis kalimat yang akan diucapkan di video" onChange={(e) => setTeks(e.target.value)} />
       <p className="meta" aria-live="polite">
         Kira-kira {cek.detik} detik. {diubah
-          ? (bolehSimpan(teks) ? 'Menyimpan sendiri sesudah Anda berhenti mengetik.' : 'Belum disimpan: naskah harus 3 sampai 120 kata.')
+          ? (bolehSimpan(teks) ? 'Menyimpan sendiri sesudah Anda berhenti mengetik.' : 'Belum disimpan: naskah harus 3 sampai 360 kata.')
           : d.diubah ? 'Tersimpan. Naskah Anda, tidak akan diubah Nakula.' : 'Saran Cepot.'}
       </p>
       {cek.peringatan.length > 0 && (

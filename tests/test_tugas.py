@@ -110,7 +110,7 @@ def test_insights_terakhir_tampil_di_panggung(tmp_path):
 
 def test_semua_konten_pada_papan_kosong(tmp_path):
     c = TestClient(server.create_app(root=tmp_path, events_file=tmp_path / "e.jsonl"))
-    assert c.get("/api/konten").json() == {"tugas": [], "catatan_rencana": {}, "tersambung": [], "disusun": [], "bawaan": ""}
+    assert c.get("/api/konten").json() == {"tugas": [], "catatan_rencana": {}, "tersambung": [], "belum_didaftarkan": [], "disusun": [], "bawaan": ""}
 
 
 def test_minggu_yang_sedang_disusun_langsung_tampil_walau_papannya_kosong(tmp_path):

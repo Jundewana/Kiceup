@@ -20,7 +20,7 @@ from dalang.schemas import FORMAT_VIDEO_ANIMASI, KreatifOutput, Status
 
 ROOT = Path(__file__).resolve().parent.parent
 FORMAT_DIDUKUNG = {"reels_broll", "story"}          # Racik baru bisa montase video
-GAYA = {"skit": "skit_receh", "fakta": "fakta_ramai", "lore": "lore_misteri"}
+GAYA = {"skit": "skit_receh", "fakta": "fakta_ramai", "lore": "lore_misteri", "selingan": "selingan_jelas"}
 MAKS_KLIP = 6                                       # batas adegan layak yang terbaca Claude (lihat racik.prepare)
 
 

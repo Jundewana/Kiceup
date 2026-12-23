@@ -43,7 +43,7 @@ BULAN = {"jan": 1, "januari": 1, "feb": 2, "februari": 2, "mar": 3, "maret": 3, 
 _BULAN_POLA = "|".join(sorted(BULAN, key=len, reverse=True))
 TGL_BULAN_RE = re.compile(rf"\b(\d{{1,2}})\s*({_BULAN_POLA})\b", re.I)
 
-PILAR = [("skit", r"skit|receh|lucu"), ("fakta", r"fakta"), ("lore", r"lore|misteri")]
+PILAR = [("skit", r"skit|receh|lucu"), ("fakta", r"fakta"), ("lore", r"lore|misteri"), ("selingan", r"selingan")]
 FORMAT = [("before_after", r"before[ _-]?after|sebelum[- ]sesudah"), ("reels_bicara", r"reels? (?:bicara|ngomong)|talking"),
           ("carousel", r"carousel|karosel|slide\w*|geser"), ("poster", r"poster|gambar|foto|feed"), ("story", r"story|stori|sg"),
           ("reels_broll", r"reels?|video|vid")]
@@ -245,7 +245,7 @@ def ide_dari_brief(root, minggu: str, pilar: str, format_: str, cara: str, judul
 def yang_kurang(d: dict) -> list[str]:
     """Yang masih ditanyakan. Tanggal ikut ditanya (di depan) hanya bila ada yang lain yang kurang; pesan yang sudah lengkap
     tanpa tanggal tetap jatuh ke hari kosong pertama."""
-    kurang = [nama for kunci, nama in (("pilar", "pilar (skit, fakta, lore)"), ("format", "format (poster, carousel, reels, story)"),
+    kurang = [nama for kunci, nama in (("pilar", "pilar (skit, fakta, lore, selingan)"), ("format", "format (poster, carousel, reels, story)"),
                                        ("judul", "ide atau judulnya (atau tulis: idenya anda pilih)")) if not d.get(kunci)]
     if kurang and not (d.get("tanggal") or d.get("tanggal_bebas")):
         kurang.insert(0, "tanggal tayang (mis. 23 des atau kamis; atau tulis: tanggalnya bebas)")

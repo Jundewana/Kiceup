@@ -39,7 +39,7 @@ def muat(pilar: str, root: Path = ROOT) -> dict | None:
         return None
     b = _yaml(root / "config" / "akun.yaml")
     brand = b.get("colors") or {}
-    warna = {"hijau": brand.get("green"), "ungu": brand.get("purple"), "merah": brand.get("red"), **(a.get("warna") or {})}
+    warna = {"hijau": brand.get("green"), "ungu": brand.get("purple"), "merah": brand.get("red"), "biru": brand.get("blue"), **(a.get("warna") or {})}
     aksen = brand.get((a.get("aksen_pilar") or {}).get(pilar) or "purple")
     logo = ((b.get("logo") or {}).get("per_pillar") or {}).get(pilar) or (b.get("logo") or {}).get("file", "")
     ig = b.get("instagram") or {}

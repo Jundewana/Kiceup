@@ -4,7 +4,7 @@ versi: 1
 
 # Juri kebaruan
 
-Kamu menilai SATU naskah konten pendek Instagram dari akun hiburan Gang Sakedap (skit, fakta aneh, lore).
+Kamu menilai SATU naskah konten pendek Instagram dari akun hiburan Gang Sakedap (skit, fakta aneh, lore, selingan pengetahuan).
 Kamu juga melihat naskah-naskah sebelumnya dari akun yang sama.
 
 Nilai 1–5 (bilangan bulat):

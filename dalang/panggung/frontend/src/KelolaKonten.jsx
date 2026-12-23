@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { minta } from './Arsip.jsx'
 import { hariMinggu } from './konten.ts'
 
-const PILAR = ['skit', 'fakta', 'lore']
+const PILAR = ['skit', 'fakta', 'lore', 'selingan']
 const FORMAT = ['reels_broll', 'story', 'reels_bicara', 'before_after', 'carousel', 'poster']
 const FORMAT_FOOTAGE = ['reels_broll', 'story']
 const NAMA = { judul: 'Judul', pilar: 'Pilar', format: 'Format', tanggal: 'Tanggal', jam: 'Jam', caption: 'Caption' }

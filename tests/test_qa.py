@@ -274,3 +274,12 @@ def test_render_durasi_mengikuti_naskah_admin(tmp_path):
     assert _durasi_cek(tmp_path, out).lolos
 
 
+
+
+def test_render_panjang_hanya_untuk_seri_penjelasan(tmp_path):
+    out = konten()
+    for b in out.struktur:
+        b.durasi_detik = 100 / len(out.struktur)                    # penjelasan ±100 detik
+    _reel_uji(tmp_path, 100)
+    lolos = lambda pilar: next(c for c in qa.cek_render("T01-01", out, tmp_path, pilar) if c.nama == "render_durasi").lolos
+    assert lolos("selingan") and lolos("fakta") and not lolos("skit")

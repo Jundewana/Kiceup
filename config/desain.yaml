@@ -13,6 +13,7 @@ identitas:
     skit: green
     fakta: red
     lore: purple
+    selingan: blue
   nama_pilar: {}               # nama di pita per seri; kosong = nama akun
   pita:                       # pita kaki berisi logo + akun: posisi dan ukuran tidak pernah berubah (px pada lebar 1080)
     tinggi: 140

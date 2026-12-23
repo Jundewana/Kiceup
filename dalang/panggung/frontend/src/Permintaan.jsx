@@ -5,7 +5,7 @@ import { menungguPembuka, thumbUrl, urutPermintaan } from './konten.ts'
 import { tanggalPendek } from './stage/inspektur.ts'
 import { tebakBentuk, tebakPilar } from './tebak.ts'
 
-const PILAR = { skit: 'Skit receh', fakta: 'Fakta aneh', lore: 'Lore' }
+const PILAR = { skit: 'Skit receh', fakta: 'Fakta aneh', lore: 'Lore', selingan: 'Selingan' }
 const BENTUK = { video: 'Video tegak', carousel: 'Carousel', poster: 'Poster', foto: 'Foto apa adanya' }
 const BAHAN = {
   video: { jenis: 'image/*,video/*,audio/*', judul: 'Pilih foto, video, atau suara Anda', ket: 'Bisa diseret ke sini. Video minimal 12 detik (satu foto dihitung 4 detik); tanpa berkas, hasilnya animasi.' },
@@ -30,6 +30,7 @@ const CONTOH = [
   { judul: 'Sembunyi dari Pak Dudung', pilar: 'skit', bentuk: 'video', teks: 'Skit Ujang sembunyi dari Pak Dudung di balik Mang Galon' },
   { judul: 'Mie Euis hilang', pilar: 'skit', bentuk: 'video', teks: 'Skit mie Euis hilang di kosan, Ujang yakin pelakunya angin' },
   { judul: 'Hewan yang tidurnya aneh', pilar: 'fakta', bentuk: 'video', teks: 'Fakta aneh soal cara hewan tidur, Ujang salah paham' },
+  { judul: 'Kenapa menguap menular', pilar: 'selingan', bentuk: 'video', teks: 'Selingan Kenapa Sih: kenapa menguap menular, Ujang yakin itu sinyal Wi-Fi' },
   { judul: 'Kamar pojok', pilar: 'lore', bentuk: 'video', teks: 'Lore misteri kamar pojok: nama hotspotnya berubah lagi' },
 ]
 // Dipakai sebelum ada permintaan: urutan yang akan dilalui, dengan tokoh yang sama seperti di halaman Tentang

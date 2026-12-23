@@ -104,10 +104,19 @@ Fakta dan lore menyusul sesudah penonton kenal tokohnya, jadi porsi 50/30/20 bar
 | 9 | skit | Ujang menyiapkan alasan terbaik untuk telat bayar kos | Pak Dudung sudah menyebut alasannya lebih dulu |
 | 10 | lore | Mang Galon sudah dipakai seharian, airnya tetap penuh | nama hotspot berubah: "Jangan Ditanya" |
 
+### Tambahan 23 Desember 2026: seri Selingan (disetujui)
+
+Seri keempat untuk pengetahuan, teknologi, dan hal lain. Porsinya menjadi skit 40%, fakta 20%, lore 15%, selingan 25%, dan ini menggantikan
+porsi di atas. Sembilan rubrik: Kenapa Sih?, Ujang Gaptek, Mitos Kosan, Kalau Tiba-tiba, Dulu Tuh, Dompet Tipis, Bahasa Apa Itu, Badan Kita,
+dan Tebakan Mang Galon. Mulai dari tiga (Kenapa Sih?, Ujang Gaptek, Tebakan Mang Galon), sisanya dirotasi lewat `config/pillars.yaml`.
+Aturan faktanya sama dengan seri fakta, kecuali Tebakan Mang Galon yang jawabannya lelucon.
+
+Penjelasan digambarkan dengan gerak. Fakta dan selingan yang ilmunya banyak boleh lebih dari satu menit, paling panjang tiga menit.
+
 ## 5. Fakta dan keamanan konten
 
 - Skit dan lore adalah fiksi, jadi klaimnya bebas.
-- Di seri fakta, setiap angka harus ada di `config/fakta.yaml` bersama sumbernya; selain itu program menolak naskahnya. Berkas itu
+- Di seri fakta dan selingan, setiap angka harus ada di `config/fakta.yaml` bersama sumbernya; selain itu program menolak naskahnya. Berkas itu
   masih kosong, jadi perlu diisi sebelum video ke-4. Kesimpulan yang benar harus jelas di akhir.
 - Di semua seri dilarang: nomor telepon, lembaga atau pejabat nyata, SARA, politik, musibah nyata, pelecehan, konten seksual, hinaan
   fisik, dan ajakan berbahaya. Program menolak sebagian lewat kata kunci; sisanya dinilai agen QA dan kamu.
@@ -131,7 +140,7 @@ Dua persetujuan manusia tidak boleh dilewati. Papan tugas `data/board.csv` satu-
 **Yang masih kurang**
 - Tidak ada catatan lore yang bertambah dari video ke video.
 - Prompt baru belum pernah diuji dengan model sungguhan.
-- Gatotkaca hanya mengenal akun Instagram tes. Pengunggah TikTok belum ada.
+- Gatotkaca mengunggah ke Instagram dan YouTube; TikTok dan Facebook lewat Buffer (`dalang/buffer.py`, 23 Desember 2026).
 
 ## 7. Batasan
 
@@ -171,7 +180,8 @@ menolak yang bertentangan, dan tambahan baru menunggu persetujuanmu. Program jug
 *Selesai bila:* dua video lore berurutan nyambung tanpa kamu jelaskan ulang.
 
 **Tahap 6: angka dan unggah otomatis.** Sadewa membandingkan seri dan tokoh, lalu Kresna mengusulkan porsi baru. Unggah otomatis akun
-utama Instagram dibuka, YouTube dan TikTok menyusul setelah audit. TikTok terakhir karena pengunggahnya belum ada.
+utama Instagram dibuka, YouTube dan TikTok menyusul setelah audit. TikTok dan Facebook
+sudah punya pengunggah lewat Buffer; tinggal mendaftarkan akunnya.
 *Selesai bila:* usulan porsi menyebut angka dan jumlah videonya.
 
 Tiap tahap membawa tesnya sendiri, dan seluruh tes lama harus tetap lulus.

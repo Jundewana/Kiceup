@@ -64,7 +64,7 @@ def _data(task_id: str) -> dict:
 @app.command()
 def prepare(
     task_id: str = typer.Argument(..., help="ID tugas, mis. T48-03"),
-    pilar: str = typer.Option("skit", help="skit | fakta | lore"),
+    pilar: str = typer.Option("skit", help="skit | fakta | lore | selingan"),
     brief: str = typer.Option("", help="ringkasan konten (default: kreatif.json / judul kerja bila ada)"),
     style: str = typer.Option("skit_receh", help="nama file di config/styles/"),
     durasi: float = typer.Option(20.0, help="durasi target (detik)"),
@@ -89,7 +89,7 @@ def prepare(
 @app.command("animasi-prepare")
 def animasi_prepare(
     task_id: str = typer.Argument(..., help="ID tugas, mis. T49-01"),
-    pilar: str = typer.Option("skit", help="skit | fakta | lore"),
+    pilar: str = typer.Option("skit", help="skit | fakta | lore | selingan"),
     narasi_file: Path = typer.Option(None, "--narasi", help="default: data/tasks/<ID>/narasi.txt"),
     suara: str = typer.Option("id-ID-GadisNeural", help="suara Edge TTS (perempuan default; laki-laki: id-ID-ArdiNeural)"),
     rate: str = typer.Option("+10%", help="kecepatan bicara (default +10%: tempo Reels)"),

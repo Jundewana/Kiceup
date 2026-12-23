@@ -1,0 +1,22 @@
+nama: jelas-bergambar
+versi: 1
+basis: animasi
+format_cocok: [reels_broll, reels_bicara, story]
+deskripsi: "Penjelasan bergambar bersama tokoh: cara kerja, sebab-akibat, perbandingan, atau garis waktu digambar bergerak sementara Ujang salah paham dan Euis meluruskan. Untuk seri selingan dan fakta, dari 20 detik sampai 3 menit."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "judul bab Anton; label gambar Plus Jakarta Sans ExtraBold 60-72 px"}
+caption: {mode: kartu, maks_kata: 6, ukuran: 72, posisi: "di bawah gambar penjelas, dalam zona aman", sorot: "bagian yang sedang dijelaskan berwarna"}
+ritme: {potong_per_10_dtk: [2, 4], durasi_bidikan_dtk: [2.5, 5], catatan: "satu gagasan per adegan; reaksi tokoh memotong tiap satu atau dua penjelasan"}
+kamera: {pola: "dorong pelan ke bagian yang dijelaskan", zoom: "masuk ke dalam benda lewat Belah, keluar lagi ke tokoh"}
+transisi: [zoom-masuk, geser-lembut]
+popup: {kepadatan: sedang, jenis: "panah, label, dan bagian gambar yang muncul tepat saat disebut"}
+sfx: "pop tiap langkah; whoosh saat masuk ke dalam benda; bunyi lucu di salah paham Ujang"
+musik: {mood: santai, volume_db: -26, catatan: "tanpa vokal; lebih pelan daripada skit supaya penjelasan jelas"}
+hook: {gaya: "kejadian di kosan yang memancing pertanyaan, langsung di detik 0", contoh: "HP Ujang minta kode"}
+cta: {gaya: "Ujang menerapkan ilmunya dengan salah, lalu pertanyaan untuk komentar"}
+aturan_klip: "Tanpa footage."
+komponen_saran: [Belah, Alur, Banding, GarisWaktu, BalonDialog]
+contoh:
+  - {berkas: racik/remotion/src/kit/jelas/index.tsx, tiru: "cara memicu tiap bagian gambar dengan waktu kata"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/multi-scene-video.md, tiru: "pembagian bab untuk video panjang"}
+referensi: []
+bedah: "Orang paham karena melihat perubahannya, bukan membaca teksnya; tokoh memberi alasan untuk peduli dan jeda untuk bernapas."

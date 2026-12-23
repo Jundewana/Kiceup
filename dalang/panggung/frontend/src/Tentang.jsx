@@ -19,14 +19,14 @@ const ALUR = [
   { nama: 'Yudistira', peran: 'Penjaga kejujuran', tugas: 'Menolak fakta karangan, kontak salah, dan cerita yang putus; memberi catatan untuk hal ringan.',
     asal: 'Yang paling jujur di antara Pandawa.', teknis: 'Pemeriksaan program, Groq gpt-oss-120b; keutuhan cerita dinilai Claude Code.' },
   { gerbang: true, nama: 'Persetujuan tayang', peran: 'Admin', tugas: 'Melihat hasil jadi, lalu menyetujui atau meminta revisi. Tidak ada yang tayang tanpa langkah ini.' },
-  { nama: 'Gatotkaca', peran: 'Pengunggah', tugas: 'Mengantar konten yang disetujui ke akun Instagram tes, satu per satu atas perintah operator.',
-    asal: 'Bisa terbang, jadi ia yang mengantar.', teknis: 'API resmi Meta; tanpa model.' },
+  { nama: 'Gatotkaca', peran: 'Pengunggah', tugas: 'Mengantar konten yang disetujui ke Instagram, TikTok, Facebook, dan YouTube, hanya ke akun yang didaftarkan.',
+    asal: 'Bisa terbang, jadi ia yang mengantar.', teknis: 'API resmi Meta, Buffer, dan YouTube; tanpa model.' },
   { nama: 'Sadewa', peran: 'Pembaca Insights', tugas: 'Membaca angka konten yang sudah tayang dan meringkasnya untuk riset berikutnya.',
     asal: 'Berilmu dan pandai membaca tanda.', teknis: 'API resmi Meta, hanya membaca; tanpa model.' },
 ]
 
 const PENGAMAN = [
-  ['Fakta tidak dikarang', 'Angka di seri fakta hanya boleh bila ada sumbernya. Skit dan lore memang fiksi.'],
+  ['Fakta tidak dikarang', 'Angka di seri fakta dan selingan hanya boleh bila ada sumbernya. Skit dan lore memang fiksi.'],
   ['Manusia yang memutuskan', 'Dua persetujuan wajib: sebelum naskah ditulis dan sebelum konten tayang. Bila pemeriksa kualitas menolak karena penilaian (bukan soal hukum atau berkas rusak), admin boleh meloloskan satu konten, dan alasan penolakannya tetap tercatat.'],
   ['Cerita harus utuh', 'Pertanyaan tanpa jawaban, penutup yang tidak nyambung, dan ajakan yang lepas ditolak.'],
   ['Tidak itu-itu saja', 'Pembuka bergaya iklan ditolak; satu tema paling banyak sekali per dua minggu di tiap pilar.'],
@@ -35,9 +35,9 @@ const PENGAMAN = [
 
 const BELUM = [
   'Mengunggah sesuai jadwal saat Panggung mati (yang terlewat paling lama sehari menyusul saat dinyalakan)',
-  'Mengunggah ke TikTok; Instagram dan YouTube hanya ke akun yang didaftarkan',
   'Tim lapangan dan rekaman sendiri',
-  'TikTok, X, dan Threads',
+  'Mengunggah ke X dan Threads',
+  'Membaca angka TikTok dan Facebook; Sadewa baru membaca Instagram dan YouTube',
   'YouTube untuk umum: video yang disetujui baru terunggah ke kanal tes, bukan kanal resmi',
   'Bukti bahwa konten ini menaikkan jangkauan atau pesanan; datanya belum cukup',
 ]
@@ -55,7 +55,7 @@ export default function Tentang() {
     <main className="tentang container">
       <header>
         <h2>Satu dalang, banyak tokoh</h2>
-        <p>Sekumpulan agen AI yang meriset, menulis, membuat, dan memeriksa konten Gang Sakedap: skit receh, fakta aneh, dan lore.</p>
+        <p>Sekumpulan agen AI yang meriset, menulis, membuat, dan memeriksa konten Gang Sakedap: skit receh, fakta aneh, lore, dan selingan pengetahuan.</p>
       </header>
 
       <section aria-labelledby="t-alur">

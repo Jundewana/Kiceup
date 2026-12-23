@@ -14,7 +14,9 @@ instagram:
 # Isi sesudah akunnya benar-benar dibuat dan tokennya milik akun itu.
 akun_unggah:
   instagram: "gangsakedap.id"
-  youtube: ""
+  youtube: "gangsakedap"
+  tiktok: "gangsakedap"              # lewat Buffer (TIKTOK_BUFFER di .env)
+  facebook: ""            # lewat Buffer, sesudah Halaman Facebook disambungkan di sana
 
 logo:
   file: ""                # belum ada; pita gambar memakai nama akun saja
@@ -28,6 +30,7 @@ colors:
   green: "#12B76A"
   purple: "#5B2EFF"
   red: "#FF4D3D"
+  blue: "#1F7AE0"
   text_dark: "#0B0B0C"
 
 fonts:                    # path relatif terhadap racik/assets/fonts/
@@ -42,3 +45,4 @@ default_cta:
   skit: "Tag temen kamu yang kayak Ujang."
   fakta: "Kamu tim Ujang atau tim Euis?"
   lore: "Menurut kamu, siapa Asep Wi-Fi?"
+  selingan: "Kamu mau Ujang salah paham soal apa lagi?"

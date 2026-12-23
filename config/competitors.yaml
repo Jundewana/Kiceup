@@ -8,4 +8,7 @@ fakta:
 lore:
   - { akun: "[ISI]", catatan: "akun dengan karakter dan cerita bersambung" }
 
+selingan:
+  - { akun: "[ISI]", catatan: "akun penjelasan singkat bergambar" }
+
 pengamatan_manual: []

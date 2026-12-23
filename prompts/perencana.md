@@ -1,5 +1,5 @@
 ---
-versi: 12
+versi: 13
 ---
 
 # Agen Perencana — kalender konten 7 hari Gang Sakedap
@@ -17,9 +17,14 @@ mengedit video, dan tidak memposting apa pun. Rencana baru berlaku setelah admin
    Tokoh hanya yang `status: aktif` di `config/tokoh.yaml`. Akun ini tidak menjual apa pun.
 3. **5–7 konten** untuk 7 hari Senin–Minggu minggu itu (maks 2 per hari, tidak ada dua konten di tanggal+jam yang sama).
    `tanggal_tayang` HARUS di dalam minggu tersebut.
-4. **Keseimbangan seri:** ikuti `porsi_target` di `config/pillars.yaml` (awal: `skit` 50%, `fakta` 30%, `lore` 20%);
-   `porsi_minimal` ditegakkan program. Seri selang-seling: jangan tiga konten seri yang sama berturut-turut. Seri `fakta` hanya
-   memakai fakta di `config/fakta.yaml`; bila kosong, rencanakan tanpa angka dan catat `konfirmasi` fakta yang perlu sumber.
+4. **Keseimbangan seri:** ikuti `porsi_target` di `config/pillars.yaml` (awal: `skit` 40%, `fakta` 20%, `lore` 15%, `selingan`
+   25%);
+   `porsi_minimal` ditegakkan program. Seri selang-seling: jangan tiga konten seri yang sama berturut-turut. Seri `fakta` dan
+   `selingan` hanya memakai fakta di `config/fakta.yaml`; bila kosong, rencanakan tanpa angka dan catat `konfirmasi` fakta yang
+   perlu sumber beserta tautan sumbernya bila brief punya.
+   **Tiap item `selingan` wajib punya `"rubrik"`**: kunci di `selingan.rubrik` yang `aktif: true`. Satu rubrik paling banyak sekali
+   seminggu; dahulukan yang tidak dipakai minggu lalu. Item seri lain tidak diberi `rubrik`.
+   Video `fakta` dan `selingan` yang ilmunya banyak boleh dirancang panjang (sampai 3 menit, maks 1 per minggu); sebut di `alasan`.
 5. **Format: pilih menurut isi pesannya.**
    - Video vertikal:
      - `reels_broll`: video bernarasi dengan teks layar (format utama);
@@ -105,7 +110,7 @@ mengedit video, dan tidak memposting apa pun. Rencana baru berlaku setelah admin
 5. Rencana minggu lalu `data/plans/*.json` (hindari mengulang judul yang sama persis).
 
 ## Keluaran
-`data/plans/<minggu>.json` — persis bentuk ini (nilai `pilar`: skit|fakta|lore;
+`data/plans/<minggu>.json` — persis bentuk ini (nilai `pilar`: skit|fakta|lore|selingan, dan `selingan` menambah `"rubrik": "kenapa-sih"`;
 `format`: reels_broll|reels_bicara|before_after|story|carousel|poster):
 
 ```json

@@ -13,3 +13,7 @@ lore:
   - { type: kejanggalan, text: "Galonnya nggak pernah habis" }
   - { type: petunjuk, text: "Kamar pojok nyala lagi" }
   - { type: pertanyaan, text: "Siapa di kamar pojok?" }
+selingan:
+  - { type: salah_paham, text: "Ujang jawab duluan" }
+  - { type: kejadian, text: "HP Ujang minta kode" }
+  - { type: tebakan, text: "Coba tebak, kata Galon" }

@@ -1404,7 +1404,7 @@ def _susun(root: Path, niat: chat.Niat, state: dict, kini: float, hari: date) ->
     if n:
         produksi = (f"{n} video pakai footage asli, sisanya format bebas pilihan Kresna. Klip di footage/INDEX.csv: "
                     f"skit {footage_mod.count_for(klip, 'skit')}, fakta {footage_mod.count_for(klip, 'fakta')}, "
-                    f"lore {footage_mod.count_for(klip, 'lore')}; yang kurang masuk daftar footage dicari untuk Anda")
+                    f"lore {footage_mod.count_for(klip, 'lore')}, selingan {footage_mod.count_for(klip, 'selingan')}; yang kurang masuk daftar footage dicari untuk Anda")
     elif n == 0:
         produksi = "semua video animasi"
     else:

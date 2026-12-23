@@ -26,12 +26,12 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from dalang import (antrean, arsip, asal, audio_tren, events, footage_pakai, gambar, gatotkaca, kuota, lagu_luar, laporan, naskah_suara,
+from dalang import (antrean, arsip, asal, audio_tren, buffer, events, footage_pakai, gambar, gatotkaca, kuota, lagu_luar, laporan, naskah_suara,
                     pelajaran, permintaan, persetujuan, referensi, revisi, sadewa, sampul)
 from dalang import keputusan as keputusan_mod
 from dalang import konten as konten_mod
 from dalang.board import Board, BoardError
-from dalang.panggung import langkah, tentang, youtube_web
+from dalang.panggung import buffer_web, langkah, tentang, youtube_web
 from dalang.panggung import tugas as tugas_mod
 from dalang.schemas import Status
 
@@ -107,10 +107,16 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
         """Gatotkaca mengunggah konten Terjadwal yang jamnya tiba atau terlewat paling lama sehari (dalang/gatotkaca.py)."""
         gatotkaca.otomatis(root, env=env_proyek())
 
+    def buffer_berkala() -> None:
+        """TikTok dan Facebook: status kanal disegarkan, lalu konten yang jamnya tiba dikirim (dalang/buffer.py)."""
+        env = env_proyek()
+        buffer.segarkan(root, env=env)
+        buffer.otomatis(root, env=env)
+
     async def penjaga() -> None:
         while True:
             await asyncio.sleep(JEDA_PENJAGA)
-            for tugas_berkala in (lanjutkan_antrean, gatotkaca_berkala, sadewa_berkala):
+            for tugas_berkala in (lanjutkan_antrean, gatotkaca_berkala, buffer_berkala, sadewa_berkala):
                 try:
                     await asyncio.to_thread(tugas_berkala)
                 except Exception:  # noqa: BLE001  penjaga tidak boleh mati karena satu galat
@@ -623,6 +629,7 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
         return tugas_mod.semua(root, ev_path=ev_path)
 
     youtube_web.pasang(app, root, jaga_tulis, host_boleh, lambda: httpx.Client(timeout=30))
+    buffer_web.pasang(app, root, lambda: httpx.Client(timeout=30))
 
     @app.get("/api/tentang")
     def api_tentang():

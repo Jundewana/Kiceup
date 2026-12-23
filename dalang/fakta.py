@@ -3,7 +3,7 @@
 Skit dan lore adalah fiksi: harga, angka, dan klaim ngawur tokohnya bebas. Yang dijaga program:
 - placeholder yang belum diisi ([HARGA], [ISI], [NAMA ...]);
 - instansi atau pejabat nyata, supaya fiksi tidak terbaca sebagai tuduhan;
-- seri `fakta`: angka hanya boleh yang tercatat, beserta sumbernya, di config/fakta.yaml.
+- seri `fakta` dan `selingan`: angka hanya boleh yang tercatat, beserta sumbernya, di config/fakta.yaml.
 """
 
 from __future__ import annotations
@@ -12,6 +12,8 @@ import re
 from pathlib import Path
 
 import yaml
+
+from dalang.schemas import PILAR_FAKTA
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACEHOLDER_RE = re.compile(r"\[(?:HARGA|ISI|NAMA|N\])", re.I)
@@ -55,7 +57,7 @@ def cek_angka(teks: str, sah: str) -> list[str]:
 
 
 def cek_teks(teks: str, root: Path = ROOT, *, konteks: str = "", angka: bool = True, pilar: str = "") -> list[str]:
-    """Daftar pelanggaran di satu teks (kosong = aman). Angka hanya diperiksa untuk pilar `fakta`; `angka=False` untuk teks
+    """Daftar pelanggaran di satu teks (kosong = aman). Angka hanya diperiksa untuk PILAR_FAKTA (fakta, selingan); `angka=False` untuk teks
     internal yang tidak dibaca penonton (judul kerja, deskripsi gambar)."""
     pre = f"{konteks}: " if konteks else ""
     out = []
@@ -63,7 +65,7 @@ def cek_teks(teks: str, root: Path = ROOT, *, konteks: str = "", angka: bool = T
         out.append(f"{pre}memuat placeholder ({teks[:60]!r})")
     for m in INSTANSI_RE.finditer(teks):
         out.append(f"{pre}menyebut instansi/pejabat nyata '{m.group(1)}'; pakai tokoh rekaan")
-    if angka and pilar == "fakta":
+    if angka and pilar in PILAR_FAKTA:
         sah = " ".join(str(f["teks"]) for f in fakta_terverifikasi(root))
         if asing := cek_angka(teks, sah):
             out.append(f"{pre}angka tanpa sumber di config/fakta.yaml: {', '.join(asing[:3])}")

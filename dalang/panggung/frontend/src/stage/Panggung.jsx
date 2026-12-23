@@ -6,7 +6,7 @@ import TombolKerja from './TombolKerja.jsx'
 import { alasanGagal, keadaanNyata } from './nyata.ts'
 import Inspektur from './Inspektur.jsx'
 import { rapikanLabel, tanggalPendek as tglPendek } from './inspektur.ts'
-import { EDGES, GERBANG, ISI, NODES, R, SLOT, TUJUAN, TUMPUK, berkasInstagram, garisInstagram, garisJadwal, garisKe, garisSadewa, garisSlot, pathD, simpul, slotPusat, tataTujuan } from './topologi.ts'
+import { EDGES, GERBANG, ISI, NODES, R, SALURAN, SLOT, TUJUAN, TUMPUK, berkasInstagram, garisInstagram, garisJadwal, garisKe, garisSadewa, garisSlot, pathD, simpul, slotPusat, tataSaluran } from './topologi.ts'
 import { GradienInstagram, Logo } from './logo.jsx'
 import Keputusan from './Keputusan.jsx'
 import PanelRencana from './PanelRencana.jsx'
@@ -84,7 +84,7 @@ function useKamera(wadah, svg, lapis, hitung, kunci, diam, jeda) {
 }
 
 // ---------------------------------------------------------------- gambar dunia
-function Tokoh({ n, status, keterangan, nyala, jumlah, anda, dipilih, buka, sorot }) {
+function Tokoh({ n, status, keterangan, nyala, jumlah, anda, putus, dipilih, buka, sorot }) {
   const gerbang = n.bentuk === 'gerbang'
   const aktif = status === 'bekerja' || nyala
   const bawah = gerbang ? GERBANG.h / 2 : R
@@ -92,7 +92,7 @@ function Tokoh({ n, status, keterangan, nyala, jumlah, anda, dipilih, buka, soro
   const label = gerbang && jumlah ? `${n.nama}: ${jumlah} menunggu keputusan` : `${n.nama}, ${n.peran}, ${teksStatus}. Buka rincian`
   return (
     <g data-simpul={n.id} data-status={status} transform={`translate(${n.x} ${n.y})`}
-      className={`simpul ${n.bentuk} ${status} ${aktif ? 'aktif' : ''} ${anda ? 'anda' : ''} ${dipilih ? 'dipilih' : ''}`}
+      className={`simpul ${n.bentuk} ${status} ${aktif ? 'aktif' : ''} ${anda ? 'anda' : ''} ${putus ? 'putus' : ''} ${dipilih ? 'dipilih' : ''}`}
       role="button" tabIndex={0} aria-label={label} onClick={buka} onKeyDown={tekan(buka)}
       onPointerEnter={() => sorot(n.id)} onPointerLeave={() => sorot(null)} onFocus={() => sorot(n.id)} onBlur={() => sorot(null)}>
       {gerbang
@@ -108,7 +108,7 @@ function Tokoh({ n, status, keterangan, nyala, jumlah, anda, dipilih, buka, soro
           <>
             <circle className="lingkar" r={R + 5} />
             <circle className="muka" r={R} />
-            {n.id === 'Instagram' || TUJUAN.some((t) => t.id === n.id) ? <Logo id={n.id} s={30} /> : <text className="inisial" y="6" aria-hidden="true">{n.inisial}</text>}
+            {n.id === 'Instagram' || SALURAN.some((t) => t.id === n.id) ? <Logo id={n.id} s={30} /> : <text className="inisial" y="6" aria-hidden="true">{n.inisial}</text>}
           </>
         )}
         <text className="nama" y={bawah + 27}>{n.nama}</text>
@@ -157,7 +157,7 @@ function Garis({ keadaan, tugas, sambung, tampilRevisi, diam, sorot }) {
       {EDGES.filter((e) => e.jenis !== 'revisi').map((e) => <path key={e.id} data-edge={e.id} className={`dasar ${e.jenis} ${kena(e)}`} d={pathD(e.p)} />)}
       {/* kanal tersambung juga dibaca Sadewa: garisnya biru begitu ada angka yang terbaca. Digambar sesudah garis dasar,
           supaya bagian yang sejalur dengan Instagram tidak tertimpa abu */}
-      {sambung.map((n) => <path key={`sadewa-${n.id}`} data-sadewa={n.id} d={garisSadewa(n).d}
+      {sambung.filter((n) => n.id === 'YouTube').map((n) => <path key={`sadewa-${n.id}`} data-sadewa={n.id} d={garisSadewa(n).d}
         className={tugas.some((t) => terunggah(t, n.id)?.dibaca) ? 'jejak' : `dasar ${sorot === n.id || sorot === 'Analis' ? 'sorot' : ''}`} />)}
       {EDGES.filter((e) => e.jenis !== 'revisi' && keadaan.jejak[e.id]).map((e) => {
         const milikFokus = !keadaan.fokus?.tugas || keadaan.jejak[e.id].includes(keadaan.fokus.tugas)
@@ -208,7 +208,7 @@ function KartuSlot({ keadaan, tugas, lebihAwal = 0, buka }) {
   )
 }
 
-// Tujuan unggah selain Instagram: redup bergaris putus = belum tersambung. Bertumpuk sebagai ikon; menyebar jadi empat
+// Tujuan yang pengunggahnya belum dibuat: redup bergaris putus = belum tersambung. Bertumpuk sebagai ikon; menyebar jadi
 // kotak bernama saat disorot, difokus keyboard, atau diketuk (layar sentuh: ketukan pertama hanya menyebarkan).
 function KolomTujuan({ daftar, dipilih, buka, sorot }) {
   const [didekati, setDidekati] = useState(false)
@@ -216,25 +216,25 @@ function KolomTujuan({ daftar, dipilih, buka, sorot }) {
   const terbuka = didekati || daftar.some((t) => t.id === dipilih)
   if (!daftar.length) return null
   const kiri = TUJUAN[0].x - SLOT.w / 2, atas = TUJUAN[0].y - SLOT.h / 2 - 26
-  const lebar = TUJUAN[3].x + SLOT.w / 2 - kiri, tinggi = TUJUAN[3].y + SLOT.h / 2 - atas
+  const lebar = TUJUAN.at(-1).x + SLOT.w / 2 - kiri, tinggi = TUJUAN.at(-1).y + SLOT.h / 2 - atas
   return (
     <g className={`tujuan-kolom ${terbuka ? 'terbuka' : ''}`} onPointerEnter={() => setDidekati(true)} onPointerLeave={() => setDidekati(false)}
       onPointerDownCapture={() => { tertutupSaatDitekan.current = !terbuka }} onFocus={() => setDidekati(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDidekati(false) }}>
       {/* alas tembus pandang: kursor yang berpindah antar-kotak tidak menutup sebaran */}
       <rect className="alas" x={kiri - 8} y={atas - 4} width={lebar + 16} height={tinggi + 12} />
-      <text className="judul-tujuan" x={TUMPUK.x} y={atas + 12}>Belum tersambung</text>
+      <text className="judul-tujuan" x={TUMPUK.x} y={atas + 12}>Belum dibuat</text>
       {daftar.map((t, i) => {
         const [x, y] = terbuka ? [t.x, t.y] : TUMPUK.pusat(i)
         return (
           <g key={t.id} data-tujuan={t.id} style={{ transform: `translate(${x}px, ${y}px)` }} className={`tujuan ${dipilih === t.id ? 'dipilih' : ''}`}
-            role="button" tabIndex={0} aria-label={`${t.nama}, tujuan unggah, belum tersambung. Buka rincian`}
+            role="button" tabIndex={0} aria-label={`${t.nama}, tujuan unggah, belum dibuat. Buka rincian`}
             onClick={(e) => { if (e.nativeEvent.pointerType !== 'touch' || !tertutupSaatDitekan.current) buka(t.id) }} onKeyDown={tekan(() => buka(t.id))}
             onPointerEnter={() => sorot(t.id)} onPointerLeave={() => sorot(null)} onFocus={() => sorot(t.id)} onBlur={() => sorot(null)}>
             <rect className="muka" x={-SLOT.w / 2} y={-SLOT.h / 2} width={SLOT.w} height={SLOT.h} rx="6" />
             <g className="ikon"><Logo id={t.id} s={16} /></g>
             <text x={-SLOT.w / 2 + 36} y="5">{t.nama}</text>
-            <title>{t.nama}: belum tersambung</title>
+            <title>{t.nama}: belum dibuat</title>
           </g>
         )
       })}
@@ -428,11 +428,12 @@ export default function Panggung({ papan, param, daftarkan, sesudahPutusan, repl
     keadaan = { ...mesin, menunggu, rencana, slot, tokoh: nyata.tokoh, fokus: nyata.aktif || mesin.fokus }   // kamera tetap di yang bekerja
   }
   const kartuKerja = nyata?.kartu || []
-  const { sambung, redup } = tataTujuan(papan.tersambung)
+  const { sambung, belum } = tataSaluran(papan.tersambung)
+  const tanpaIzin = papan.belum_didaftarkan || []
   // Kolom jadwal hanya memuat SLOT.jumlah kartu: yang terbaru ditampilkan, sisanya ada di halaman Jadwal tayang.
   const slotTampil = useMemo(() => (papan.tugas.length > SLOT.jumlah ? papan.tugas.slice(-SLOT.jumlah) : papan.tugas), [papan.tugas])
   const jumlahUnggah = (platform) => papan.tugas.filter((t) => terunggah(t, platform)).length
-  const ketSambung = (platform) => (jumlahUnggah(platform) ? `${jumlahUnggah(platform)} video terunggah` : 'Belum ada unggahan')
+  const ketSambung = (platform) => (tanpaIzin.includes(platform) ? 'Belum didaftarkan' : jumlahUnggah(platform) ? `${jumlahUnggah(platform)} video terunggah` : 'Belum ada unggahan')
 
   // Live: begitu halaman dibuka dengan konten yang menunggu, kartu persetujuan langsung tampil sekali.
   const pernah = useRef(false)
@@ -500,7 +501,10 @@ export default function Panggung({ papan, param, daftarkan, sesudahPutusan, repl
         <Garis keadaan={keadaan} tugas={slotTampil} sambung={sambung} tampilRevisi={efek.revisi} diam={diam} sorot={sorot} />
         <Partikel ref={partikel} diam={diam} atas={lapisAtas} />
         <KartuSlot keadaan={keadaan} tugas={slotTampil} lebihAwal={papan.tugas.length - slotTampil.length} buka={buka} />
-        <KolomTujuan daftar={redup} dipilih={dipilih} buka={pilihTokoh} sorot={setSorot} />
+        <KolomTujuan daftar={TUJUAN} dipilih={dipilih} buka={pilihTokoh} sorot={setSorot} />
+        {belum.map((n) => (
+          <Tokoh key={n.id} n={n} status="belum" keterangan="Belum tersambung" putus nyala={false} dipilih={dipilih === n.id} sorot={setSorot} jumlah={0} buka={() => pilihTokoh(n.id)} />
+        ))}
         {sambung.map((n) => (
           <Tokoh key={n.id} n={n} status={jumlahUnggah(n.id) ? 'selesai' : 'belum'} keterangan={ketSambung(n.id)} nyala={false}
             dipilih={dipilih === n.id} sorot={setSorot} jumlah={0} buka={() => pilihTokoh(n.id)} />
@@ -531,7 +535,7 @@ export default function Panggung({ papan, param, daftarkan, sesudahPutusan, repl
         )}
         {dipilih && (
           <Inspektur key="rincian" id={dipilih} papan={papan} tugas={papan.tugas} minggu={minggu} sampai={mode === 'ulang' ? keadaan.ts || '0' : null}
-            status={sambung.some((t) => t.id === dipilih) ? ketSambung(dipilih) : redup.some((t) => t.id === dipilih) ? 'Belum tersambung' : nyata?.ket[dipilih] || STATUS[keadaan.tokoh[dipilih]]} tutup={tutupRincian} buka={buka} sesudah={sesudahPutusan} muncul={MASUK} />
+            status={sambung.some((t) => t.id === dipilih) ? ketSambung(dipilih) : belum.some((t) => t.id === dipilih) ? 'Belum tersambung' : TUJUAN.some((t) => t.id === dipilih) ? 'Belum dibuat' : nyata?.ket[dipilih] || STATUS[keadaan.tokoh[dipilih]]} tutup={tutupRincian} buka={buka} sesudah={sesudahPutusan} muncul={MASUK} />
         )}
       </AnimatePresence>
 

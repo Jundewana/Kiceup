@@ -6,6 +6,7 @@ test('tentang mengikuti isi teks; seri atau tanpa petunjuk dibiarkan', () => {
   assert.equal(tebakPilar('Skit Ujang ditagih uang kos'), 'skit')
   assert.equal(tebakPilar('Ternyata hewan ini aneh'), 'fakta')
   assert.equal(tebakPilar('Misteri kamar pojok'), 'lore')
+  assert.equal(tebakPilar('Kenapa menguap menular'), 'selingan')
   assert.equal(tebakPilar('Ucapan selamat tahun baru'), '')
   assert.equal(tebakPilar('fakta lore'), '')
 })
