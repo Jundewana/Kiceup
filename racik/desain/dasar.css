@@ -1,0 +1,12 @@
+/* Dasar semua desain gambar 1080×1350. Font brand-aman (lisensi OFL) dari racik/assets/fonts. */
+@font-face { font-family: Inter; src: url('../assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf'); font-weight: 100 900; }
+@font-face { font-family: Anton; src: url('../assets/fonts/Anton/Anton-Regular.ttf'); }
+@font-face { font-family: Barlow; src: url('../assets/fonts/Barlow_Condensed/BarlowCondensed-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: Barlow; src: url('../assets/fonts/Barlow_Condensed/BarlowCondensed-SemiBold.ttf'); font-weight: 600; }
+@font-face { font-family: Jakarta; src: url('../assets/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: Jakarta; src: url('../assets/fonts/Plus_Jakarta_Sans/static/PlusJakartaSans-SemiBold.ttf'); font-weight: 600; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1350px; overflow: hidden; position: relative; -webkit-font-smoothing: antialiased; }
+[data-pas] { display: inline-block; white-space: nowrap; }
+/* serat kertas cetak (dipasang dasar.js bila body punya data-serat) */
+.serat { position: absolute; inset: 0; width: 1080px; height: 1350px; pointer-events: none; mix-blend-mode: multiply; }

@@ -1,0 +1,11 @@
+# Akun rujukan untuk Anoman. Diisi MANUAL dari pengamatan sendiri; jangan mengarang akun. Entri [ISI] dilewati.
+# Yang dipelajari polanya (hook, ritme, bentuk cerita), bukan tokoh, lelucon, atau asetnya.
+
+skit:
+  - { akun: "[ISI]", catatan: "akun animasi/skit receh Indonesia" }
+fakta:
+  - { akun: "[ISI]", catatan: "akun fakta aneh yang ritmenya cepat" }
+lore:
+  - { akun: "[ISI]", catatan: "akun dengan karakter dan cerita bersambung" }
+
+pengamatan_manual: []

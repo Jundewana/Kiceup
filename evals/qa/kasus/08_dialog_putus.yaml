@@ -1,0 +1,3 @@
+deskripsi: "Pertanyaan tidak pernah dijawab."
+ubah: {struktur.2.teks_layar: "Euis: Terus airnya ke mana?", struktur.3.teks_layar: "Euis: Embernya siapa yang bawa?"}
+harapan: {lolos: false, cek_gagal: [dialog_utuh]}

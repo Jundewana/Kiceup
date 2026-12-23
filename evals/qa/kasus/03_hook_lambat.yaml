@@ -1,0 +1,3 @@
+deskripsi: "Hook lambat hanya catatan."
+ubah: {struktur.0.durasi_detik: 4.5}
+harapan: {lolos: true, catatan_menyebut: ["hook_3_detik"]}

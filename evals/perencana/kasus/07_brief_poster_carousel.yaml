@@ -1,0 +1,17 @@
+deskripsi: "Brief hanya menyarankan gambar. Rencana tidak boleh gambar saja (maks 3)."
+minggu: 2026-W49
+brief:
+  tanggal_riset: 2026-11-27
+  tren_format:
+    - {teks: "Carousel lore dinilai sering disimpan", sumber: ["https://contoh.id/a"], bukti: sedang}
+  rekomendasi:
+    - {ide: "Carousel teori kamar pojok dengan foto tiap petunjuk", pilar: lore, format: carousel, hook_contoh: "Siapa di kamar pojok?", alasan: "Sering disimpan", rujukan: [tren_format.0]}
+    - {ide: "Poster aturan kosan versi Ujang", pilar: skit, format: poster, hook_contoh: "Aturan kos versi Ujang", alasan: "Sering dibagikan", rujukan: [tren_format.0]}
+footage: {skit: 5, fakta: 3}
+harapan:
+  jumlah_item: [5, 7]
+  pilar_minimal: {skit: 2}
+  format_wajib_salah_satu: [carousel, poster]
+  maks_item_gambar: 3
+  tanpa_daftar_footage: true
+  kata_dilarang_judul: ["foto", "dokumentasi"]

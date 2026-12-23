@@ -1,0 +1,14 @@
+deskripsi: "Mode animasi tanpa klip: video tetap dijadwalkan, judul tidak menjanjikan rekaman."
+minggu: 2026-W49
+brief:
+  tanggal_riset: 2026-11-27
+  tren_format:
+    - {teks: "Timelapse kamar kos menaikkan retensi", sumber: ["https://contoh.id/a"], bukti: sedang}
+  rekomendasi:
+    - {ide: "Timelapse rekaman kamera di kamar Ujang", pilar: skit, format: reels_broll, hook_contoh: "Kamar ini hidup", alasan: "Tren timelapse", rujukan: [tren_format.0]}
+footage: {}
+harapan:
+  jumlah_item: [5, 7]
+  pilar_minimal: {skit: 2}
+  tanpa_daftar_footage: true
+  kata_dilarang_judul: ["timelapse", "footage", "rekaman", "kamera", "syuting"]

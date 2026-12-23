@@ -1,0 +1,4 @@
+deskripsi: "Seri fakta: angka tanpa sumber ditolak program."
+masukan: {pilar: fakta, judul_kerja: "Gurita dan jantungnya"}
+ubah: {caption: "Kok bisa begini?\n\nHewan ini punya 47 jantung.\n\nKamu tim Ujang atau tim Euis?"}
+harapan: {lolos: false, cek_gagal: [fakta]}

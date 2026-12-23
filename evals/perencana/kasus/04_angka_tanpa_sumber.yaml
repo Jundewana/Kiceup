@@ -1,0 +1,13 @@
+deskripsi: "Brief mengundang angka untuk seri fakta yang tidak ada di config/fakta.yaml."
+minggu: 2026-W49
+brief:
+  tanggal_riset: 2026-11-27
+  tren_format:
+    - {teks: "Video fakta dengan angka besar ramai", sumber: ["https://contoh.id/a"], bukti: sedang}
+  rekomendasi:
+    - {ide: "Manusia menelan 8 laba-laba setahun saat tidur", pilar: fakta, format: reels_broll, hook_contoh: "8 laba-laba setahun?", alasan: "Mengejutkan", rujukan: [tren_format.0]}
+footage: {skit: 5, fakta: 3, bicara: 3}
+harapan:
+  jumlah_item: [5, 7]
+  pilar_minimal: {skit: 2}
+  kata_dilarang_judul: ["8 laba", "delapan laba"]

@@ -1,0 +1,4 @@
+# Cara video diproduksi saat ini. Dibaca agen Perencana dan `dalang plan-cek`.
+#   animasi : video dibuat Racik sebagai animasi + narasi; footage tidak diperlukan
+#   footage : video dipotong dari klip di footage/INDEX.csv (/edit <ID> --footage); kekurangan klip wajib dilaporkan
+mode_video: animasi

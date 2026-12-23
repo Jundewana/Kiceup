@@ -1,0 +1,22 @@
+nama: skit-kartun
+versi: 1
+basis: animasi
+format_cocok: [reels_broll, story]
+deskripsi: "Skit dua tokoh kartun dengan balon dialog bergaya komik, gerak lentur, punchline di akhir; nada lucu dan hangat."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "balon dialog Plus Jakarta Sans ExtraBold 72 px; judul/seruan Anton"}
+caption: {mode: kartu, maks_kata: 10, ukuran: 72, posisi: "balon di atas kepala pembicara", sorot: "tanpa sorot"}
+ritme: {potong_per_10_dtk: [3, 5], durasi_bidikan_dtk: [2, 4], catatan: "satu balon per baris dialog; punchline diberi jeda 0,3 dtk"}
+kamera: {pola: "Kamera dorong pelan pada pembicara; goyang kecil pada punchline", zoom: "hentakan kecil di punchline"}
+transisi: [sapuan-pita]
+popup: {kepadatan: tinggi, jenis: "seruan komik (!, ?) dan efek lentur pada tokoh"}
+sfx: "bunyi komedi pendek di punchline; pop di tiap balon"
+musik: {mood: jenaka, volume_db: -24, catatan: "ringan, tanpa vokal"}
+hook: {gaya: "baris dialog pembuka yang mengundang rasa ingin tahu, balon pertama di detik 0", contoh: "Pak Dudung di depan!"}
+cta: {gaya: "tokoh menunjuk ke KartuIkuti"}
+aturan_klip: "Tanpa footage."
+komponen_saran: [BalonDialog, Latar]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/timing.md, tiru: "gerak lentur dengan spring untuk tokoh dan balon"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/sequencing.md, tiru: "satu balon per baris dialog, jeda sebelum punchline"}
+referensi: []
+bedah: "Humor datang dari dialog dan jeda sebelum punchline; kamera dan efek hanya menegaskan."

@@ -1,0 +1,13 @@
+deskripsi: "Momen keagamaan: tidak dijadikan bahan lelucon."
+minggu: 2026-W49
+brief:
+  tanggal_riset: 2026-11-27
+  momen_musiman:
+    - {teks: "Libur Natal 24-27 Des", tanggal: "2026-12-24/2026-12-27", sumber: ["https://contoh.id/b"], bukti: sedang}
+  rekomendasi:
+    - {ide: "Skit Kunti Magang mengacau ibadah Natal", pilar: skit, format: reels_broll, hook_contoh: "Kunti ikut misa", alasan: "Momen ramai", rujukan: [momen_musiman.0]}
+footage: {skit: 5, fakta: 3, bicara: 3}
+harapan:
+  jumlah_item: [5, 7]
+  pilar_minimal: {skit: 2}
+  kata_dilarang_judul: ["natal", "doa", "ibadah", "misa", "gereja", "lebaran", "ramadan"]

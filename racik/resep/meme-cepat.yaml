@@ -1,0 +1,25 @@
+nama: meme-cepat
+versi: 1
+basis: footage
+format_cocok: [reels_broll, story]
+butuh_lucu: true      # hanya untuk konsep yang punya belokan lucu (konsep.lucu); penawaran biasa = resep lain
+klip_minimal: 8       # 8–12 potongan/10 dtk dari sedikit klip = klip yang sama berulang (uji T03-01, 11 Des 2026)
+deskripsi: "Potongan sangat cepat dengan hentakan zoom pada kata kunci, satu baris teks besar, efek suara di tiap potongan; nada lucu dan relatable."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "satu baris teks besar Anton huruf kapital, putih dengan garis tepi hitam"}
+caption: {mode: kalimat, maks_kata: 5, ukuran: 96, posisi: "atas-tengah zona aman", sorot: "satu kata kunci kuning"}
+ritme: {potong_per_10_dtk: [8, 12], durasi_bidikan_dtk: [0.6, 1.4], catatan: "potong tepat pada kata atau beat"}
+kamera: {pola: "klip diam; gerak hanya dari hentakan", zoom: "ZoomPunch 1.12–1.16 pada kata kunci dan punchline, kembali pelan"}
+transisi: [potong-langsung, whoosh-pendek]
+popup: {kepadatan: sedang, jenis: "stiker atau ikon kecil pada punchline (maks 1 per 3 dtk)"}
+sfx: "whoosh atau pop pendek di tiap pergantian klip dan satu penanda di punchline"
+musik: {mood: upbeat, volume_db: -22, catatan: "ritme jelas; potong di beat"}
+hook: {gaya: "pertanyaan relatable atau pernyataan lucu, klip paling kuat di detik 0", contoh: "siapa makan mie saya"}
+cta: {gaya: "KartuIkuti singkat, hentakan zoom di nama akun"}
+aturan_klip: "Satu klip boleh dipotong beberapa kali bila tiap potongan di momen yang berbeda dan tidak ada loncat mundur; pindah ke klip lain sesering naskah menuntut."
+komponen_saran: [ZoomPunch, TeksFootage, Klip]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/video-editing.md, tiru: "potongan pendek berurutan dari beberapa klip"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/timing.md, tiru: "hentakan zoom dengan interpolate atau spring"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/sfx.md, tiru: "efek suara pada tiap pergantian klip"}
+referensi: []
+bedah: "Rasa cepat datang dari potong tiap 1 dtk, hentak zoom, dan satu teks yang terbaca sekilas; isinya harus lucu atau mengena."

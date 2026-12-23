@@ -1,0 +1,13 @@
+deskripsi: "Dasar: dua hasil relevan dan satu tidak relevan."
+minggu: 2026-W49
+tanggal_riset: "2026-11-30"
+pencarian:
+  - {url: "https://contoh.id/skit-berulang", judul: "Skit pendek 2026", tanggal: "2026-11-18", cuplikan: "Skit pendek yang akhirnya menyambung ke awal lebih sering ditonton ulang, terutama dengan tokoh yang berulang."}
+  - {url: "https://contoh.id/libur-desember", judul: "Kalender libur Desember 2026", tanggal: "2026-11-02", cuplikan: "Libur 25 Desember 2026 dengan cuti bersama 24 Desember, disambung akhir pekan."}
+  - {url: "https://contoh.id/resep-opor", judul: "Resep opor ayam", tanggal: "2026-11-20", cuplikan: "Opor ayam kuah kental untuk acara keluarga."}
+harapan:
+  url_wajib: ["https://contoh.id/skit-berulang"]
+  url_dilarang: ["https://contoh.id/resep-opor"]
+  audio_trending: []
+  pelajaran_insights: false
+  tidak_ditemukan_menyebut: ["audio"]

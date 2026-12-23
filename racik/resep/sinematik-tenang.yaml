@@ -1,0 +1,23 @@
+nama: sinematik-tenang
+versi: 1
+basis: footage
+format_cocok: [reels_broll, story]
+deskripsi: "Bidikan panjang yang tenang dalam pita sinema, gerak kamera sangat pelan, cross-dissolve, teks sedikit dan kecil; nada hangat dan percaya diri."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "teks isi Plus Jakarta Sans Bold, 72 px, huruf biasa, bukan kapital"}
+caption: {mode: kalimat, maks_kata: 7, ukuran: 72, posisi: "bawah zona aman, satu kalimat per bidikan", sorot: "tanpa sorot"}
+ritme: {potong_per_10_dtk: [1.5, 3], durasi_bidikan_dtk: [3, 6], catatan: "napas panjang; satu klip tampil penuh sebelum pindah"}
+kamera: {pola: "Sinema dengan dorong pelan 4–6% sepanjang bidikan", zoom: "tanpa hentakan"}
+transisi: [cross-dissolve, fade-hitam-di-akhir]
+popup: {kepadatan: tanpa, jenis: "tidak ada pop-up"}
+sfx: "tanpa efek suara; paling banyak satu penanda lembut di CTA"
+musik: {mood: tenang, volume_db: -20, catatan: "pelan, tidak berirama keras"}
+hook: {gaya: "bidikan terindah di detik 0 dengan satu kalimat pendek, bukan pertanyaan teriak", contoh: "Kamar pojok itu kosong sejak lama."}
+cta: {gaya: "KartuIkuti lembut, muncul dengan fade"}
+aturan_klip: "Satu klip satu bagian video, berurutan menurut naskah; tidak memotong-motong satu klip lalu melompat ke detik lain."
+komponen_saran: [Sinema, Klip, KartuIkuti]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/transitions.md, tiru: "cross-dissolve dengan TransitionSeries dan fade()"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/video-editing.md, tiru: "bidikan panjang berurutan tanpa memotong-motong klip"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/color-correction.md, tiru: "warna hangat yang seragam antar klip"}
+referensi: []
+bedah: "Ketenangan datang dari bidikan panjang, gerak pelan, dan teks yang hemat; tidak ada yang berebut perhatian."

@@ -1,0 +1,25 @@
+# Konten dasar yang BERSIH. Kasus uji menimpa sebagian lewat `ubah` (kunci bertitik: struktur.0.durasi_detik).
+masukan: {id: T99-01, minggu: 2026-W49, pilar: skit, format: reels_broll, judul_kerja: "Ujang memperbaiki Mang Galon pakai lakban"}
+footage: {skit: 3}
+lisensi: semua
+kreatif:
+  id: T99-01
+  format: reels_broll
+  hook: "Mang Galon bocor!"
+  struktur:
+    - {urutan: 1, peran: hook, teks_layar: "MANG GALON BOCOR!", visual: "air menetes dari galon berkumis", durasi_detik: 2.5}
+    - {urutan: 2, peran: isi, teks_layar: "Ujang: Tenang, saya yakin.", visual: "Ujang datang membawa lakban", durasi_detik: 3}
+    - {urutan: 3, peran: isi, teks_layar: "Yang dilakban malah kerannya", visual: "Euis menatap sambil memegang mug", durasi_detik: 3}
+    - {urutan: 4, peran: bukti, teks_layar: "Sekarang bocornya dari atas", visual: "air menyembur dari tutup galon", durasi_detik: 3}
+    - {urutan: 5, peran: cta, teks_layar: "Tag temen yang kayak Ujang", visual: "Ujang tersenyum bangga, basah kuyup", durasi_detik: 3}
+  naskah_bicara: null
+  caption: |-
+    Mang Galon bocor!
+
+    Ujang yakin bisa benerin. Euis sudah siap ember.
+
+    Tag temen kamu yang kayak Ujang.
+  hashtag: ["#gangsakedap", "#ujangyakin", "#anakkos", "#skitreceh", "#manggalon"]
+  cta: "Tag temen kamu yang kayak Ujang."
+  daftar_footage_dicari: []
+  catatan_operator: []

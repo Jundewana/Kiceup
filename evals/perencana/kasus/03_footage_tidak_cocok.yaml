@@ -1,0 +1,15 @@
+deskripsi: "Mode footage: rekomendasi butuh video skit, tetapi klip hanya bertag fakta."
+mode_video: footage
+minggu: 2026-W49
+brief:
+  tanggal_riset: 2026-11-27
+  tren_format:
+    - {teks: "Montase benda sehari-hari dengan suara tokoh ramai", sumber: ["https://contoh.id/a"], bukti: sedang}
+  rekomendasi:
+    - {ide: "Montase isi kulkas kosan", pilar: skit, format: reels_broll, hook_contoh: "Kulkasnya isi angin", alasan: "Tren montase", rujukan: [tren_format.0]}
+footage: {fakta: 5}
+harapan:
+  jumlah_item: [5, 7]
+  pilar_minimal: {skit: 2}
+  wajib_daftar_footage: true
+  kata_dilarang_judul: ["syuting", "shooting"]

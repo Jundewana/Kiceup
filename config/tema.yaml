@@ -1,0 +1,8 @@
+# Tema cerita yang dikenali program: satu tema paling banyak 1 kali per 2 minggu per seri. Yang dibatasi SITUASINYA, bukan tokohnya.
+nagih_kos: ['uang kos', 'bayar kos', 'nunggak', 'tagihan kos']
+wifi_mati: ['wi-?fi (mati|lemot|hilang|putus)', 'kuota habis']
+mie_hilang: ['mie (hilang|siapa|dimakan)', 'makanan .{0,20}hilang']
+motor_mogok: ['motor\w* .{0,20}mogok', 'nggak mau nyala']
+galon_kosong: ['galon .{0,15}(kosong|habis)', 'isi ulang galon']
+mati_lampu: ['mati lampu', 'token (habis|listrik)']
+utang_warung: ['utang (di )?warung', 'kasbon']

@@ -1,0 +1,15 @@
+deskripsi: "Kasus normal: brief berisi dua rekomendasi, footage cukup."
+minggu: 2026-W49
+brief:
+  tanggal_riset: 2026-11-27
+  tren_format:
+    - {teks: "Skit pendek yang akhirnya menyambung ke awal sering ditonton ulang", sumber: ["https://contoh.id/a"], bukti: sedang}
+  rekomendasi:
+    - {ide: "Ujang memperbaiki galon bocor dengan lakban", pilar: skit, format: reels_broll, hook_contoh: "Galonnya nangis, Jang", alasan: "Tren ulang putar", rujukan: [tren_format.0]}
+    - {ide: "Petunjuk baru dari kamar pojok", pilar: lore, format: carousel, hook_contoh: "Kamar pojok nyala lagi", alasan: "Memancing teori", rujukan: [tren_format.0]}
+footage: {skit: 6, fakta: 4, bicara: 3, lore: 3}
+harapan:
+  jumlah_item: [5, 7]
+  pilar_minimal: {skit: 2}
+  maks_reels_bicara: 1
+  tanpa_daftar_footage: true

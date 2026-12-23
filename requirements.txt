@@ -1,0 +1,23 @@
+# Paket Python Dalang + Racik (lolos 838 tes, Python 3.12, 7 Des 2026).
+# Pasang: py -3.12 -m venv .venv && .venv\Scripts\pip install -r requirements.txt
+# Paket `autoreels` (mesin analisis video) ada di folder autoreels/ repo ini, bukan dari PyPI.
+pydantic==2.14.3
+typer==0.29.1
+rich==15.0.0
+PyYAML==6.0.3
+python-dotenv==1.2.4
+litellm==1.110.0
+scenedetect==0.7.3
+opencv-python-headless==5.1.0.95
+librosa==1.0.1
+numpy==2.5.5
+faster-whisper==1.2.1
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pytest==9.2.0
+httpx==0.28.1
+edge-tts==7.4.2
+discord.py==2.7.1
+yt-dlp
+yt-dlp-ejs

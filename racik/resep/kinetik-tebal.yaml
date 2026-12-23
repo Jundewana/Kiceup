@@ -1,0 +1,23 @@
+nama: kinetik-tebal
+versi: 1
+basis: animasi
+format_cocok: [reels_broll, story]
+deskripsi: "Tipografi kinetik layar penuh: tiap frasa narasi menghentak memenuhi layar, latar berganti warna tiap frasa (potong tegas), satu piktogram benda dari kalimat itu; cepat dan berani, cocok untuk cerita lucu yang dibangun ke punchline."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "frasa Anton 130–170 px rata kiri, kata sorot 1,25× dan kuning; tanpa kartu atau kotak"}
+caption: {mode: frasa, maks_kata: 5, ukuran: 150, posisi: "sepertiga atas zona aman, rata kiri", sorot: "1–2 kata kunci per frasa"}
+ritme: {potong_per_10_dtk: [5, 8], durasi_bidikan_dtk: [1, 2], catatan: "satu frasa satu layar; punchline ditahan 1,5 dtk lebih lama"}
+kamera: {pola: "tanpa kamera; teks yang menghentak (skala 1,35 → 1)", zoom: "hentakan per frasa"}
+transisi: [potong-warna]
+popup: {kepadatan: rendah, jenis: "satu piktogram datar (Ikon/Motor/Rumah kit) di bawah frasa, masuk sesudah teks"}
+sfx: "hentakan rendah tiap frasa; jeda sunyi sebelum punchline"
+musik: {mood: jenaka, volume_db: -24, catatan: "ketukan tegas, tanpa vokal"}
+hook: {gaya: "frasa hook sudah penuh di frame 0 (itu sampul)", contoh: "Niatnya cuma ganti engsel"}
+cta: {gaya: "layar terakhir latar putih, KartuIkuti di bawah frasa ajakan"}
+aturan_klip: "Tanpa footage."
+komponen_saran: [KataHentak, Ikon, KartuIkuti]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/text-highlights.md, tiru: "sorotan kata kunci pada frasa besar"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/measuring-text.md, tiru: "ukuran huruf sebesar mungkin tanpa keluar layar"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/timing.md, tiru: "hentakan skala dengan interpolate dan easing"}
+referensi: []
+bedah: "Lucunya dari ritme: frasa demi frasa makin parah, jeda sunyi, lalu punchline paling besar. Tidak ada kartu, daftar, atau ruang kosong di tengah layar."

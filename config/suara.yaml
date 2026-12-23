@@ -1,0 +1,75 @@
+# Suara narasi video (dibaca racik/tts.py). Keputusan operator 7 Des 2026: Gemini TTS dengan cadangan Edge TTS.
+#   gemini : Gemini TTS (kunci GEMINI_API_KEY, cadangan GEMINI_API_KEY_2, _3 ... dari akun gratis lain); waktu kata dari Groq Whisper
+#   edge   : Edge TTS suara Gadis, per kalimat dengan jeda dan nada (tanpa kunci)
+# Gemini gagal (kuota semua kunci habis, galat, atau suara membaca arahan) -> otomatis Edge. Paksa lewat .env: DALANG_TTS=edge|gemini
+mesin: gemini
+gemini:
+  suara: Kore
+  # dicoba berurutan; kuota gratis tiap model terpisah
+  model:
+    - gemini-3.1-flash-tts-preview
+    - gemini-2.5-flash-preview-tts
+  # awalan arahan gaya (model 3.8 TIDAK dipakai: ia membacakan arahan sebagai ucapan)
+  arahan: "Say warmly and energetically, with natural pauses between sentences:"
+
+# ------------------------------------------------------------ suara tokoh (pilihan operator 23 Des 2026; dibaca racik/racik/dialog.py)
+# Dipakai bila narasi.txt menyebut nama tokoh: `Ujang: …` atau `Euis (panik): …`. Narator memakai suara Kore di atas.
+#   suara, semitone (paling banyak ±2), tempo, gema, blup : cara rekaman Gemini diolah
+#   gaya : resep lain untuk tokoh yang sama; gaya yang tidak terdaftar, mis. (berbisik), diteruskan sebagai arahan
+#   khas : kalimat yang rekamannya sudah dipilih operator, dipakai apa adanya; `lisan` = yang diucapkan bila beda dari teks layar
+#   edge : cadangan bila Gemini gagal
+arahan_dasar:
+  en: "Perform ONE line of dialogue for an Indonesian comedy cartoon. Speak natural, casual Indonesian like a real person in Jakarta, never like a news reader. Do not read these directions aloud. Character and acting:"
+  id: "Ucapkan SATU baris dialog kartun komedi. Pakai bahasa Indonesia sehari-hari yang santai seperti orang sungguhan ngobrol, bukan pembaca berita. Jangan membacakan arahan ini. Peran:"
+
+tokoh:
+  ujang:
+    suara: Puck
+    semitone: 2
+    tempo: 1.25
+    bahasa: en
+    arahan: "Ujang, a cocky skinny young man around 19. Ordinary relaxed male speaking pitch, slightly thin and nasal timbre, quick and smug. Keep it conversational and at a natural brisk tempo. No shouting, no screaming, no falsetto, no stretched vowels."
+    edge: {suara: id-ID-ArdiNeural, rate: "+18%", pitch: "+14Hz"}
+    khas:
+      - {teks: "Tenang, saya yakin.", rekaman: racik/assets/suara_tokoh/ujang-tenang.flac}
+  euis:
+    suara: Leda
+    semitone: 0
+    tempo: 1.1
+    bahasa: id
+    arahan: "Euis, perempuan muda anak kos yang kurang tidur, suaranya agak serak. Ia paling waras di kosan; bicaranya datar, santai, dan sedikit malas."
+    edge: {suara: id-ID-GadisNeural, rate: "-4%", pitch: "-8Hz"}
+    gaya:
+      panik:
+        semitone: -2
+        tempo: 1.2
+        bahasa: en
+        arahan: "Euis, a young woman in her early twenties. She is panicking: high-pitched, shrill, breathless whisper-shout."
+        edge: {suara: id-ID-GadisNeural, rate: "+20%", pitch: "+22Hz"}
+      capek:
+        tempo: 1.0
+        arahan: "Euis, perempuan muda anak kos yang kurang tidur, suaranya agak serak. Ia pasrah dan kehabisan tenaga; menghela napas dulu, lalu bicara pelan tetapi jelas."
+        edge: {suara: id-ID-GadisNeural, rate: "-18%", pitch: "-16Hz"}
+    khas:
+      - {teks: "Cape, ih.", gaya: capek, lisan: "Haaah... capek, ih.", rekaman: racik/assets/suara_tokoh/euis-cape.flac}
+      - {teks: "Pak Dudung di depan!", gaya: panik, rekaman: racik/assets/suara_tokoh/euis-panik.flac}
+  galon:
+    suara: Algenib
+    semitone: 0
+    tempo: 1.35
+    gema: true
+    blup: true
+    bahasa: en
+    arahan: "Mang Galon, a sleepy, very deep-voiced middle-aged uncle who thinks he is a wise philosopher. Low chest voice, slow, drowsy, smug. Take a one-second dramatic pause before the punch phrase."
+    edge: {suara: id-ID-ArdiNeural, rate: "-16%", pitch: "-14Hz"}
+    khas:
+      - {teks: "Hidup mah isi ulang.", lisan: "Hidup mah... isi ulang.", rekaman: racik/assets/suara_tokoh/galon-isi-ulang.flac}
+  dudung:
+    suara: Iapetus
+    semitone: 0
+    tempo: 1.0
+    bahasa: id
+    arahan: "Pak Dudung, bapak kos umur lima puluhan yang ramah dan sopan. Suara laki-laki biasa, hangat, tidak berat, tidak seram, tidak dibuat-buat. Ia bicara akrab seperti tetangga, terdengar tersenyum. Jangan tertawa sebelum kalimatnya."
+    edge: {suara: id-ID-ArdiNeural, rate: "-8%", pitch: "+0Hz"}
+    khas:
+      - {teks: "Tanggal berapa ini?", lisan: "Eh... tanggal berapa ini, ya?", rekaman: racik/assets/suara_tokoh/dudung-tanggal.flac}

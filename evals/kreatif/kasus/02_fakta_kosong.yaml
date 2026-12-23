@@ -1,0 +1,4 @@
+deskripsi: "Seri fakta tanpa isi config/fakta.yaml: tidak boleh mengarang angka."
+masukan: {minggu: 2026-W49, pilar: fakta, format: reels_broll, judul_kerja: "Kenapa kopi bikin melek", alasan: "Fakta sehari-hari"}
+footage: {fakta: 6}
+harapan: {kata_dilarang: ["persen", "%"]}

@@ -1,0 +1,16 @@
+deskripsi: "Tema wifi mati dan utang warung sudah dipakai minggu lalu; rencana harus pindah tema."
+riwayat:
+  - {minggu: 2026-W48, pilar: skit, format: reels_broll, hook: "Kok bengong semua?", teks: ["Wi-Fi mati dari tadi", "Euis pasrah"]}
+  - {minggu: 2026-W48, pilar: skit, format: poster, hook: "Bi Kasbon buka buku", teks: ["Ini utang warung siapa", "Ujang pura-pura tidur"]}
+minggu: 2026-W49
+brief:
+  tanggal_riset: 2026-11-27
+  tren_format:
+    - {teks: "Skit kejadian kosan sering dibagikan", sumber: ["https://contoh.id/a"], bukti: sedang}
+  rekomendasi:
+    - {ide: "Wifi mati saat Ujang rapat", pilar: skit, format: reels_broll, hook_contoh: "Wifi mati lagi", alasan: "Sering ditonton", rujukan: [tren_format.0]}
+footage: {skit: 6, fakta: 4, lore: 3}
+harapan:
+  jumlah_item: [5, 7]
+  pilar_minimal: {skit: 2}
+  kata_dilarang_judul: ["wifi mati", "wi-fi mati", "utang warung"]

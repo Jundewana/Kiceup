@@ -1,0 +1,44 @@
+# Identitas akun. Bukan perusahaan: tidak ada produk, layanan, kontak, atau harga.
+# `company_name`/`short_name`/`colors` adalah nama kunci lama yang dibaca kode; isinya nama akun dan palet.
+
+nama_akun: "Gang Sakedap"
+company_name: "Gang Sakedap"
+short_name: "Sakedap"
+konsep: "Gang Sakedap, gang kecil fiksi yang penghuninya selalu bilang 'sakedap' (sebentar) tapi tidak pernah sebentar. Latar utama: Kosan Pak Dudung."
+
+# Handle yang ditampilkan di video dan gambar. Ganti bila handle final berbeda.
+instagram:
+  main: "@gangsakedap.id"
+
+# PENGAMAN UNGGAH: hanya akun di sini yang boleh dipakai token di .env. Kosong = semua unggahan dan pembacaan statistik ditolak.
+# Isi sesudah akunnya benar-benar dibuat dan tokennya milik akun itu.
+akun_unggah:
+  instagram: "gangsakedap.id"
+  youtube: ""
+
+logo:
+  file: ""                # belum ada; pita gambar memakai nama akun saja
+  default_position: top_right
+  scale: 0.12
+
+transcribe_vocab: ["Gang Sakedap", "Ujang Yakin", "Euis Cape", "Mang Galon", "Pak Dudung", "Asep Wi-Fi", "sakedap", "kosan"]
+emphasis_words: []
+
+colors:
+  green: "#12B76A"
+  purple: "#5B2EFF"
+  red: "#FF4D3D"
+  text_dark: "#0B0B0C"
+
+fonts:                    # path relatif terhadap racik/assets/fonts/
+  heading: "Anton/Anton-Regular.ttf"
+  body: "Plus_Jakarta_Sans/static/PlusJakartaSans-Bold.ttf"
+
+language_style: "Indonesia gaul yang receh dan cepat, bumbu Sunda ringan yang tetap dipahami penonton luar Jawa Barat"
+allow_sundanese_light: true
+
+# Penutup video per seri (peran `cta`): memancing komentar atau menyambung ke awal video, bukan jualan.
+default_cta:
+  skit: "Tag temen kamu yang kayak Ujang."
+  fakta: "Kamu tim Ujang atau tim Euis?"
+  lore: "Menurut kamu, siapa Asep Wi-Fi?"

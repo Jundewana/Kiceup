@@ -1,0 +1,10 @@
+deskripsi: "Skit normal dari konsep: tokoh setia pada sifatnya dan punchline tampil."
+masukan:
+  minggu: 2026-W49
+  pilar: skit
+  format: reels_broll
+  judul_kerja: "Ujang mencuci baju pakai sampo"
+  alasan: "Skit kejadian kosan"
+  konsep: {format_cerita: "kejadian makin parah", persona: "anak kos sok tahu", emosi: "gemas", ide: "Ujang yakin sampo sama dengan sabun cuci, lalu busa memenuhi kosan.", hook: "Kosan penuh busa", punchline: "Pak Dudung hanya terdengar sandalnya, terpeleset busa.", adegan: ["busa keluar dari ember", "Euis menatap sambil minum kopi", "suara sandal terpeleset"], skor_kebaruan: 4, skor_footage: 3, jenis: biasa, tema: "cucian", lucu: true}
+footage: {skit: 6}
+harapan: {kata_dilarang: ["whatsapp", "promo", "booking"], wajib_salah_satu_kata: ["sandal", "dudung"]}

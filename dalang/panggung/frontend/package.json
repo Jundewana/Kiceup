@@ -1,0 +1,24 @@
+{
+  "name": "panggung-dalang",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test src/stage/engine.test.mjs src/stage/inspektur.test.mjs src/stage/rencana.test.mjs src/stage/nyata.test.mjs src/konten.test.mjs src/minggu.test.mjs src/impor.test.mjs src/pesan.test.mjs src/tebak.test.mjs",
+    "rekam": "node scripts/rekam.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.0",
+    "motion": "^14.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "playwright": "^1.65.1",
+    "vite": "^5.4.0"
+  }
+}

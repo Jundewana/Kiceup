@@ -1,0 +1,105 @@
+# rahasia: jangan pernah di-commit
+.env
+.env.*
+!.env.example
+secrets/
+client_secret*.json
+*credentials*.json
+*token*.json
+*.pem
+*.key
+*.p12
+.claude/settings.local.json
+
+__pycache__/
+*.egg-info/
+racik/work/*
+racik/output/*
+racik/remotion/node_modules
+/node_modules/
+racik/remotion/public/*
+# kode per klip dari `dalang klip` (komponen bersama src/klip/komponen.tsx tetap di-commit)
+racik/remotion/src/klip/*/
+inbox/*
+footage/stock/*
+*.mp4
+*.mov
+*.wav
+dalang/panggung/frontend/node_modules
+# arsip konten yang dihapus (bisa dipulihkan di komputer ini; salinan lama tetap ada di riwayat git)
+data/arsip/
+.venv
+
+# cache, log pribadi, hasil sementara
+.pytest_cache/
+data/cache/
+data/logs/telegram.log
+data/telegram_state.json
+data/logs/revisi.log
+data/*.lock
+data/logs/*.lock
+data/tasks/*/revisi.json
+data/jobs/
+data/logs/antrean.log
+data/logs/youtube.log
+data/logs/sadewa.log
+data/logs/sadewa.json
+data/logs/unggah.log
+data/logs/unggah_otomatis.json
+data/logs/kuota.json
+data/bot/
+evals/*/_sandbox/
+# Hallmark: hasil kerja alat desain, lokal saja
+.hallmark/
+
+# rekaman suara sendiri dan paket logo sumber (yang dipakai aplikasi: PNG olahan di frontend/src/assets/logo/)
+footage/voice_arjun.m4a
+docs/aset/logo_sosmed/
+
+# frame video demo milik pihak lain (acuan desain Panggung) & hasil rekaman uji
+docs/ui-ref/demo_*.png
+docs/ui-ref/hasil/
+
+# referensi & skill pihak ketiga (dipulihkan lewat skills-lock.json / git clone sendiri)
+.agents/
+racik/vendor_refrence/
+
+# aset yang tidak boleh diredistribusi atau terlalu besar (musik: yang di-commit hanya LICENSES.csv)
+racik/assets/music/**/*.mp3
+racik/assets/fonts/ClashDisplay/
+racik/assets/fonts/Satoshi/
+racik/assets/fonts/_arsip_zip/
+racik/assets/models/*.onnx
+# paket efek suara mentah (6,6 GB; lisensi melarang membagikan bunyinya apa adanya)
+racik/assets/sfx/paket/
+# skill desain pihak ketiga (dipasang sendiri)
+.claude/skills/designskills/
+.claude/skills/poster-generator/
+
+.vscode/
+racik/remotion/uji_banding/public/
+
+# Video referensi orang lain (analisis pola saja): jangan pernah di-commit
+referensi/
+evals/kreativitas/**/*.mp4
+
+# Uji coba Hypit (lokal)
+hypit/
+
+# Data pantau tren: caption/hook/tautan akun orang lain (akun.yaml dan CONTOH tetap di-commit)
+data/pantau/*-W*.json
+data/pantau/*-W*.md
+data/pantau/gtrends/
+
+# Foto/video/suara unggahan operator (bisa memuat wajah dan pelat nomor): jangan di-commit
+footage/masuk/
+
+# semua log, biaya, dan ID chat: pribadi, dibuat ulang program
+data/logs/
+*.log
+
+# sampel suara untuk memilih; yang terpilih ada di racik/assets/suara_tokoh/
+logo/tokoh/suara/
+
+# skill pihak ketiga (tetap ada di komputer ini)
+.claude/skills/

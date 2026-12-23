@@ -1,0 +1,22 @@
+nama: stickman
+versi: 1
+basis: animasi
+format_cocok: [reels_broll, story]
+deskripsi: "Cerita diperankan orang lidi (garis tebal, kepala bulat) di kertas terang: ekspektasi lawan kenyataan, antrean, kejadian sehari-hari."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "judul kiri atas di zona aman, satu kata sorot; tanpa huruf tulisan tangan"}
+caption: {mode: kartu, maks_kata: 8, ukuran: 72, posisi: "judul atas atau balon di atas kepala stickman", sorot: "satu kata berwarna aksen"}
+ritme: {potong_per_10_dtk: [3, 5], durasi_bidikan_dtk: [2, 4], catatan: "satu kejadian per bidikan; jeda 0,3 dtk sebelum punchline"}
+kamera: {pola: "Diam saat tokoh bergerak; tarik mundur untuk memperlihatkan antrean atau keramaian", zoom: "dorong pelan ke wajah di punchline"}
+transisi: [geser-lembut]
+popup: {kepadatan: sedang, jenis: "tanda seru, tanda tanya, garis gerak, penanda di peta"}
+sfx: "pop saat tokoh muncul, klik di tiap langkah, satu bunyi komedi di punchline"
+musik: {mood: jenaka, volume_db: -24, catatan: "ringan, tanpa vokal"}
+hook: {gaya: "stickman sudah berada di layar di detik 0 dengan judul satu baris", contoh: "Katanya sudah dekat, Pak?"}
+cta: {gaya: "stickman menunjuk ke KartuIkuti"}
+aturan_klip: "Tanpa footage. SEMUA tokoh, orang, dan kendaraan digambar dengan komponen Stickman (kendaraan 'mobil' atau 'motor'), bukan tokoh kartun, piktogram, atau layar berisi teks saja. Tiap bidikan memuat minimal satu Stickman."
+komponen_saran: [Stickman, Latar, KartuIkuti]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/timing.md, tiru: "antisipasi dan lentingan pada gerak stickman"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/multi-scene-video.md, tiru: "satu kejadian per adegan"}
+referensi: []
+bedah: "Lucu karena tubuh sederhana memperagakan situasi yang dikenal; pose dan jeda membawa punchline."

@@ -1,0 +1,23 @@
+nama: berita-lokal
+versi: 1
+basis: footage
+format_cocok: [reels_broll, story]
+deskripsi: "Gaya liputan berita: bilah judul bawah dengan label LIPUTAN dan teks berjalan, narasi tegas, potongan sedang; cocok untuk informasi atau pengumuman."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "judul bilah Anton kapital 76 px; teks berjalan Plus Jakarta Sans Bold 48 px (tambahan, bukan teks utama)"}
+caption: {mode: kartu, maks_kata: 8, ukuran: 76, posisi: "bilah bawah zona aman (BilahBerita)", sorot: "tanpa sorot; label merah LIPUTAN"}
+ritme: {potong_per_10_dtk: [3, 5], durasi_bidikan_dtk: [2, 3.5], catatan: "tegas dan stabil"}
+kamera: {pola: "klip diam atau dorong sangat pelan", zoom: "tanpa hentakan"}
+transisi: [potong-langsung, wipe-tegas]
+popup: {kepadatan: rendah, jenis: "hanya bilah berita; tanpa stiker"}
+sfx: "satu stinger pendek di hook; selebihnya tanpa efek"
+musik: {mood: tegas, volume_db: -24, catatan: "denyut stabil seperti jingle berita, pelan"}
+hook: {gaya: "judul berita (informatif, bukan sensasi) di bilah pada detik 0", contoh: "LIPUTAN: galon kos tidak pernah habis"}
+cta: {gaya: "bilah berubah jadi KartuIkuti di 2 detik terakhir"}
+aturan_klip: "Tiap klip tampil penuh untuk satu butir informasi; boleh dua potongan per klip bila menyambung waktu, tidak melompat mundur."
+komponen_saran: [BilahBerita, TeksFootage, Klip]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/video-editing.md, tiru: "menyusun klip dengan Sequence dan memotong di titik yang tepat"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/sequencing.md, tiru: "bilah dan label muncul berurutan per butir"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/text-highlights.md, tiru: "sorotan kata pada label berita"}
+referensi: []
+bedah: "Rasa liputan datang dari bilah tetap, nada tegas, dan potongan stabil; isinya informasi, bukan hiburan."

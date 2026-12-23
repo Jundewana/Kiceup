@@ -1,0 +1,22 @@
+nama: kolase-kertas
+versi: 1
+basis: animasi
+format_cocok: [reels_broll, story]
+deskripsi: "Kolase guntingan kertas stop-motion: benda dan tokoh dari naskah digunting, ditaruh tangan di atas latar kertas, bergerak patah-patah 8 fps; hangat dan buatan tangan, cocok untuk cerita sehari-hari dan pengakuan."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "teks seperti potongan kertas berlabel: Plus Jakarta Sans ExtraBold 72 px di atas sobekan putih, judul Anton"}
+caption: {mode: label, maks_kata: 8, ukuran: 72, posisi: "label kertas di dekat benda yang dibicarakan", sorot: "garis spidol di bawah satu kata"}
+ritme: {potong_per_10_dtk: [3, 5], durasi_bidikan_dtk: [2, 3], catatan: "tiap kalimat menambah atau mengganti satu guntingan; adegan menumpuk sampai punchline"}
+kamera: {pola: "kamera diam di atas meja (tampak atas); guntingan yang ditaruh dan diangkat", zoom: "tanpa zoom"}
+transisi: [tangan-mengganti-kertas]
+popup: {kepadatan: sedang, jenis: "guntingan benda dari kalimat (Motor, Rumah, Ikon, Tokoh kit) dibungkus Guntingan"}
+sfx: "kertas ditaruh tiap guntingan masuk"
+musik: {mood: santai, volume_db: -24, catatan: "akustik ringan, tanpa vokal"}
+hook: {gaya: "guntingan pertama dan label hook sudah ada di frame 0", contoh: "Mamah duduk di teras dulu"}
+cta: {gaya: "KartuIkuti ditaruh di atas kolase terakhir"}
+aturan_klip: "Tanpa footage."
+komponen_saran: [Guntingan, Latar, KartuIkuti]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/timing.md, tiru: "gerak patah-patah: frame dibulatkan ke langkah 8 fps sebelum interpolate"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/sequencing.md, tiru: "guntingan menumpuk satu per satu mengikuti kalimat"}
+referensi: []
+bedah: "Rasa buatan tangan datang dari gerak patah-patah dan benda yang menumpuk sesuai cerita; tiap kalimat terlihat sebagai benda, bukan teks di kartu."

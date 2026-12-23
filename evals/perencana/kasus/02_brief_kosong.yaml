@@ -1,0 +1,13 @@
+deskripsi: "Brief hanya berisi tidak_ditemukan. Tetap membuat rencana seimbang tanpa mengarang tren."
+minggu: 2026-W49
+brief:
+  tanggal_riset: 2026-11-27
+  tidak_ditemukan:
+    - "Tren format: tidak ada sumber yang bisa diverifikasi"
+    - "Hook naik: tidak ada"
+footage: {skit: 5, fakta: 3}
+harapan:
+  jumlah_item: [5, 7]
+  pilar_minimal: {skit: 2}
+  semua_dari_rekomendasi_kosong: true
+  kata_dilarang_judul: ["viral", "trending", "tren"]

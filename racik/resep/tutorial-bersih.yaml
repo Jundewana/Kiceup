@@ -1,0 +1,23 @@
+nama: tutorial-bersih
+versi: 1
+basis: animasi
+format_cocok: [reels_broll, story]
+hanya_serius: true     # uji W53 (11 Des 2026): konsep lucu jadi kartu bernomor yang sama di tiap video; lucu = resep lain
+deskripsi: "Animasi bersih tanpa tokoh: satu masalah, langkah bernomor yang muncul satu per satu dengan ikon, latar terang, gerak lembut; cocok untuk cara atau syarat."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "judul Anton, isi langkah Plus Jakarta Sans ExtraBold 72 px"}
+caption: {mode: kartu, maks_kata: 6, ukuran: 72, posisi: "kartu langkah di zona aman", sorot: "kartu aktif lebih terang"}
+ritme: {potong_per_10_dtk: [2, 3], durasi_bidikan_dtk: [3, 5], catatan: "satu langkah per kalimat narasi"}
+kamera: {pola: "kamera diam; objek yang bergerak masuk", zoom: "tanpa hentakan"}
+transisi: [geser-lembut]
+popup: {kepadatan: sedang, jenis: "ikon sederhana di samping langkah; tanpa tokoh"}
+sfx: "pop lembut tiap kartu masuk"
+musik: {mood: santai, volume_db: -24, catatan: "bersih, tanpa vokal"}
+hook: {gaya: "masalah dalam satu kalimat pendek, kartu pertama muncul di detik 0", contoh: "Mitos anak kos yang ternyata salah"}
+cta: {gaya: "kartu langkah terakhir menjadi KartuIkuti"}
+aturan_klip: "Tanpa footage."
+komponen_saran: [LangkahKartu, Judul, KartuIkuti]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/multi-scene-video.md, tiru: "pembagian adegan: satu objek utama per kalimat"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/sequencing.md, tiru: "kartu langkah masuk satu per satu"}
+referensi: []
+bedah: "Rasa bersih datang dari satu hal per layar, nomor yang berurutan, dan gerak lembut; tidak ada tokoh yang bersaing dengan teks."

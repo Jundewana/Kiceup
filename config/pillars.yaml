@@ -1,0 +1,33 @@
+# Seri konten. `porsi_minimal` ditegakkan `dalang plan-cek`. Geser sesudah 20-30 video, berdasarkan retensi, share, dan follower
+# baru per seri. Porsi awal (50/30/20) adalah tebakan, bukan hasil data.
+
+skit:
+  label: "Skit receh"
+  priority: 1
+  porsi_target: 0.5
+  porsi_minimal: 0.4
+  audience: ["anak kos", "mahasiswa dan pelajar", "pekerja muda"]
+  goal: "ditonton sampai habis lalu dikirim ke teman"
+  default_style: skit_receh
+  narrative: ["kejadian langsung di detik 0", "keadaan makin parah", "belokan", "penutup yang menyambung ke awal"]
+  hashtags: ["#gangsakedap", "#ujangyakin", "#anakkos", "#skitreceh", "#brainrotindonesia"]
+
+fakta:
+  label: "Fakta aneh"
+  priority: 2
+  porsi_target: 0.3
+  audience: ["penonton yang suka hal aneh tapi nyata"]
+  goal: "disimpan dan dikomentari"
+  default_style: fakta_ramai
+  narrative: ["klaim paling aneh dulu", "penjelasan singkat", "Ujang salah paham", "kesimpulan yang benar"]
+  hashtags: ["#gangsakedap", "#faktaaneh", "#barutahu", "#manggalon", "#brainrotindonesia"]
+
+lore:
+  label: "Lore Gang Sakedap"
+  priority: 3
+  porsi_target: 0.2
+  audience: ["pengikut yang sudah kenal tokohnya"]
+  goal: "penonton berteori di komentar dan follow untuk kelanjutannya"
+  default_style: lore_misteri
+  narrative: ["satu kejanggalan", "petunjuk", "petunjuk yang bertentangan", "berhenti sebelum terjawab"]
+  hashtags: ["#gangsakedap", "#loregangsakedap", "#asepwifi", "#manggalon", "#brainrotindonesia"]

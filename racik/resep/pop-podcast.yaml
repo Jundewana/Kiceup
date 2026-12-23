@@ -1,0 +1,25 @@
+nama: pop-podcast
+versi: 1
+basis: podcast            # animasi | footage | podcast (orang bicara, suara dari rekaman itu)
+format_cocok: [reels_bicara, reels_broll, story]
+deskripsi: "Potongan podcast atau obrolan yang lucu, ditumpuk dua pembicara, caption kata demi kata dengan kata yang sedang diucapkan berwarna sorot, kata kunci jadi teks besar."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "caption Anton 88 px huruf kapital, garis tepi tebal"}
+caption: {mode: kata-per-kata, maks_kata: 3, ukuran: 88, sorot: "#FFD23F", posisi: "tengah bidikan dua-orang; y 1150 untuk satu orang", kata_besar: "2–4 frasa lucu, 1–2 dtk, maks 3 kata"}
+ritme: {potong_per_10_dtk: [3, 5], durasi_bidikan_dtk: [2, 6], catatan: "ganti bidikan di pergantian pembicara atau punchline; jangan lebih sering dari 1,5 dtk"}
+kamera: {pola: "reframe 9:16 per pembicara; dua orang ditumpuk atas-bawah; bidikan lebar meja untuk adegan ramai", zoom: "tanpa zoom ayun; zoom hanya lewat ganti bidikan"}
+transisi: [potong-langsung]
+popup: {kepadatan: rendah, jenis: "hanya kata besar; tanpa ilustrasi"}
+sfx: "tanpa efek suara; suara asli pembicara adalah isi"
+musik: {mood: none, catatan: "tanpa musik atau sangat pelan di bawah ucapan"}
+hook: {gaya: "kalimat terlucu atau paling mengejutkan dari klip, tampil di 3 detik pertama di garis tengah bidikan (tidak menutup wajah)", contoh: "SEMPROT PARFUM, / LANGSUNG KE NEW YORK"}
+cta: {gaya: "KartuIkuti biasa di 2 detik terakhir"}
+aturan_klip: "Satu klip sumber boleh dipotong berkali-kali (itu hakikat podcast), tetapi tiap potongan menyambung waktu ucapan; tidak mengulang atau melompat mundur."
+syarat_teknis: "Suara = audio rekaman pembicara (voice over manusia di footage/masuk/<ID>/); narasi.txt = transkripsi dan tidak boleh diubah."
+komponen_saran: [CaptionKata, Klip, KartuIkuti]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-captions/SKILL.md, tiru: "caption kata demi kata dengan kata aktif; suara dan waktu kata sudah ada di data.json"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/video-editing.md, tiru: "ganti bidikan dan reframe per pembicara"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/text-highlights.md, tiru: "kata kunci dibesarkan saat diucapkan"}
+referensi:
+  - {judul: "Klip podcast: caption kata-per-kata dan kata besar", tautan: "klip uji lokal (tidak dicatat)", bedah: "Hook = kalimat terlucu di 3 dtk pertama; ganti bidikan di pergantian pembicara; kata besar hanya untuk frasa lucu; caption kuning pada kata yang diucapkan."}
+bedah: "Kekuatan klip podcast ada di ucapan dan reaksi; edit hanya mengarahkan mata ke pembicara dan memperbesar frasa lucu."

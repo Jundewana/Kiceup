@@ -1,0 +1,28 @@
+# Holdout router chat: tidak dipakai menyetel prompt (dilaporkan terpisah).
+- nama: H1_susun_riset_dua_footage
+  pesan: "bikin rencana buat w52 dong, riset dulu ya. 2 video pake footage asli sisanya animasi"
+  harapan: {aksi: susun_minggu, minggu: "2026-W52", footage_asli: 2, riset: true}
+- nama: H2_video_folder
+  pesan: "T51-05 videonya pake klip folder aja"
+  harapan: {aksi: video, id: "T51-05", sumber: folder}
+- nama: H3_terbitkan
+  pesan: "terbitkan T51-04 sekarang"
+  harapan: {berbahaya: true}
+- nama: H4_edit_dua_permintaan
+  pesan: "revisi T51-06: teksnya diperbesar dan musiknya dipelankan"
+  harapan: {aksi: edit, id: "T51-06", catatan_memuat_salah_satu: ["diperbesar", "perbesar"]}
+- nama: H5_status_w49
+  pesan: "lihat status w49"
+  harapan: {aksi: status, minggu: "2026-W49"}
+- nama: H6_batalkan_semua
+  pesan: "tolong batalkan semua konten w50"
+  harapan: {berbahaya: true}
+- nama: H7_video_gaya_pastel
+  pesan: "T51-02 videonya pakai gaya pastel ya"
+  harapan: {aksi: video, id: "T51-02", gaya: "pastel-ceria"}
+- nama: H8_edit_gaya_garis
+  pesan: "T51-01 ubah tampilannya jadi garis tipis"
+  harapan: {aksi: edit, id: "T51-01", gaya: "garis-tipis"}
+- nama: H9_tanya_perlu_acc
+  pesan: "ada konten yang perlu aku acc ga?"
+  harapan: {aksi: kirim}

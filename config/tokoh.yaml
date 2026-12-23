@@ -1,0 +1,28 @@
+# Kanon tokoh Gang Sakedap. Dibaca Cepot (naskah) dan Yudistira (QA); hanya `status: aktif` yang boleh muncul.
+# TETAP: nama, sifat, visual, suara. BOLEH BERUBAH: kalimat_khas, hubungan, status.
+# Agen tidak mengubah berkas ini; perubahan disetujui operator.
+# komponen: gambar tetapnya di racik/remotion/src/kit/sakedap/ (video wajib memakainya); acuan wajah: logo/tokoh/.
+# suara: gambaran untuk penulis naskah; resep suara yang dipakai pembuat video ada di config/suara.yaml.
+
+aturan:
+  maks_bicara_per_video: 3
+  misteri_jangan_dijawab: ["siapa Asep Wi-Fi", "kenapa Mang Galon tidak pernah habis"]
+
+tokoh:
+  - {id: ujang, komponen: Ujang, nama: "Ujang Yakin", tempat: kosan, status: aktif, sifat: "pede total, selalu salah", visual: "jambul tinggi, sandal beda sebelah", kalimat_khas: "Tenang, saya yakin.", suara: "cowok muda cempreng, cepat, pede berlebihan"}
+  - {id: euis, komponen: Euis, nama: "Euis Cape", tempat: kosan, status: aktif, sifat: "paling waras, capek hati", visual: "mata panda, mug kopi raksasa", kalimat_khas: "Cape, ih.", suara: "perempuan muda, lemas dan pelan; melengking hanya saat panik"}
+  - {id: galon, komponen: MangGalon, nama: "Mang Galon", tempat: kosan, status: aktif, sifat: "galon hidup sok bijak, nasihatnya menyesatkan", visual: "galon berkumis, airnya naik-turun mengikuti emosi", kalimat_khas: "Hidup mah isi ulang.", suara: "bapak-bapak ngantuk sok bijak, paling berat, bergema dalam galon"}
+  - {id: dudung, komponen: PakDudung, nama: "Pak Dudung", tempat: kosan, status: aktif, sifat: "penagih kos yang selalu muncul di saat terburuk", visual: "hanya bayangan dan suara sandal; wajahnya TIDAK PERNAH terlihat", kalimat_khas: "Tanggal berapa ini?", suara: "bapak kos halus, ramah, pelan; tidak seram"}
+  # mulai video ke-5
+  - {id: asep, nama: "Asep Wi-Fi", tempat: kosan, status: nanti, mulai_video: 5, sifat: "penghuni kamar pojok yang tidak pernah terlihat", visual: "hanya nama hotspot di layar HP, berubah sesuai suasana hati", kalimat_khas: "", suara: "tidak bersuara"}
+  # mulai video ke-11
+  - {id: kasbon, nama: "Bi Kasbon", tempat: warung, status: nanti, mulai_video: 11, sifat: "tahu gosip sebelum kejadian", visual: "daster, buku utang setebal kitab", kalimat_khas: "Bibi mah nggak gosip, cuma info.", suara: "ibu-ibu, berbisik keras"}
+  - {id: oyen, nama: "Juragan Oyen", tempat: warung, status: nanti, mulai_video: 11, sifat: "kucing yang merasa pemilik gang", visual: "kucing oranye, kalung kunci-kunci", kalimat_khas: "", suara: "mengeong; terjemahannya di teks layar"}
+  # sesudah video ke-20, satu tokoh tiap 3 sampai 5 video
+  - {id: cilok, nama: "Kang Cilok Terakhir", tempat: warung, status: nanti, mulai_video: 21, sifat: "bicara seperti motivator, dagangannya selalu tinggal satu", visual: "gerobak kecil, mikrofon kepala", kalimat_khas: "Tinggal satu.", suara: "motivator"}
+  - {id: hansip, nama: "Hansip Merem", tempat: pos_ronda, status: nanti, mulai_video: 21, sifat: "siaga 24 jam, 23 jamnya tidur", visual: "seragam hijau, penutup mata tidur", kalimat_khas: "Saya nggak tidur, lagi mantau.", suara: "mengantuk"}
+  - {id: rt, nama: "Pak RT Rapat", tempat: pos_ronda, status: nanti, mulai_video: 21, sifat: "semua masalah diselesaikan dengan rapat, dan rapatnya jadi masalah baru", visual: "peci, toa, map tebal", kalimat_khas: "Kita rapatkan dulu.", suara: "formal"}
+  - {id: dadang, nama: "Dadang Konspirasi", tempat: pos_ronda, status: nanti, mulai_video: 21, sifat: "menganggap semua kejadian ada yang mengatur", visual: "topi aluminium, papan benang merah", kalimat_khas: "Kebetulan? Nggak ada.", suara: "berbisik cepat"}
+  - {id: kunti, nama: "Kunti Magang", tempat: lore, status: nanti, mulai_video: 21, sifat: "hantu baru masih probation, belum bisa menakuti siapa pun", visual: "gaun putih, ID card magang", kalimat_khas: "Maaf, saya masih belajar.", suara: "perempuan muda, gugup"}
+  - {id: mogok, nama: "Si Mogok", tempat: lore, status: nanti, mulai_video: 21, sifat: "motor Ujang yang hidup hanya kalau dipuji", visual: "motor tua, lampu depan seperti mata mengantuk", kalimat_khas: "", suara: "suara mesin batuk"}
+  - {id: ujang2045, nama: "Ujang 2045", tempat: lore, status: nanti, mulai_video: 21, sifat: "Ujang dari masa depan yang memperingatkan Ujang, sama salahnya", visual: "jambul beruban, jaket perak", kalimat_khas: "Percaya saya, saya kamu.", suara: "Ujang versi serak"}

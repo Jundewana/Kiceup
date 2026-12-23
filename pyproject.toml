@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dalang"
+version = "0.1.0"
+description = "Dalang + Racik — orkestrator agen media sosial Kiceup"
+requires-python = ">=3.11"
+authors = [{ name = "Muhamad Arjun Dewana" }]
+# Dependensi berat (opencv, librosa, scenedetect, faster-whisper, litellm) tidak dideklarasikan di sini;
+# lihat requirements.txt. Paket `autoreels` ada di folder autoreels/ repo ini.
+dependencies = ["typer>=0.12", "pyyaml>=6.0", "python-dotenv>=1.0", "pydantic>=2.6", "yt-dlp"]
+
+[project.scripts]
+racik = "racik.cli:app"
+
+[tool.setuptools]
+packages = ["racik", "dalang"]
+
+[tool.setuptools.package-dir]
+racik = "racik/racik"

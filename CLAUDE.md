@@ -1,0 +1,65 @@
+# CLAUDE.md: Gang Sakedap
+
+Sistem multi-agen yang membuat video pendek untuk akun hiburan **Gang Sakedap**: riset → rencana → naskah → video → QA → persetujuan →
+unggah → baca angka. Tidak terikat merek dan tidak menjual apa pun. Ukurannya follower dan view.
+
+Rancangan, dunia, tokoh, dan tahap kerja: `docs/superpowers/specs/2026-12-23-gang-sakedap-design.md`. Baca sebelum menambah fitur.
+
+## Agen
+
+| Peran | Tokoh | Prompt | Hasil |
+|---|---|---|---|
+| Orkestrator | Dalang | `prompts/dalang_chat.md` | papan tugas |
+| Riset | Anoman | `prompts/riset.md` | `data/briefs/<minggu>.md` |
+| Perencana | Kresna | `prompts/perencana.md` | `data/plans/<minggu>.json` |
+| Kreatif | Cepot | `prompts/kreatif.md` | `data/tasks/<ID>/kreatif.json` |
+| Video dan gambar | Nakula | `prompts/buat_video.md`, `prompts/buat_gambar.md` | `racik/output/<ID>/` |
+| QA | Yudistira | `prompts/qa.md` | `data/tasks/<ID>/qa.json` |
+| Pengunggah | Gatotkaca | (program) | unggahan |
+| Analis | Sadewa | (program) | `data/insights/` |
+
+Nama agen (wayang) berbeda dari nama tokoh cerita (Ujang, Euis, Mang Galon, Pak Dudung). Jangan dicampur.
+
+## Aturan yang tidak boleh dilanggar
+
+1. Tidak ada yang tayang tanpa persetujuan manusia: sekali di rencana, sekali di hasil akhir.
+2. Unggah hanya ke akun yang tertulis di `akun_unggah` di `config/akun.yaml`. Kosong berarti semua ditolak. Jangan melonggarkannya.
+3. Status konten hanya ditulis lewat `dalang/board.py`.
+4. Kanon tokoh hanya di `config/tokoh.yaml`. Agen tidak mengubahnya; hanya tokoh `aktif` yang boleh muncul.
+5. Seri `fakta`: angka hanya dari `config/fakta.yaml` beserta sumbernya. Skit dan lore adalah fiksi.
+6. Rahasia hanya di `.env`. Jangan menulisnya ke berkas lain, log, atau obrolan.
+7. Tanpa scraper. Video orang lain hanya untuk dipelajari polanya, tidak disalin atau diunggah ulang.
+8. Biaya Rp0: kuota Claude Pro, dan API gratis Gemini serta Groq.
+9. Semua teks untuk manusia memakai Bahasa Indonesia.
+
+## Perintah
+
+```
+python main.py                    # Panggung (dasbor web); bot ikut menyala bila tokennya ada
+python main.py web --tanpa-bot    # dasbor saja
+python main.py periksa            # cek perlengkapan dan kunci
+python main.py tes                # semua tes
+python main.py bangun-web         # sesudah mengubah dalang/panggung/frontend
+python main.py dalang --help      # perintah agen
+python main.py racik --help       # perintah editor video
+```
+
+Alur mingguan: `/senin`, lalu `/edit <ID>`. Status dan perpindahannya ada di `TRANSITIONS` di `dalang/board.py`.
+
+## Folder
+
+- `config/` akun, tokoh, seri, fakta, tema, suara
+- `prompts/` prompt agen; naikkan `versi` dan catat di `prompts/CHANGELOG.md`
+- `evals/` kasus uji agen; `dalang/` agen dan Panggung; `racik/` mesin video Remotion
+- `tests/` tes Python; tes Panggung di `dalang/panggung/frontend`
+
+Beberapa nama kunci lama dipertahankan karena dibaca kode, misalnya `company_name` di `config/akun.yaml`. Isinya nama akun.
+
+## Keadaan sekarang
+
+- Prompt versi baru **belum dieval** dengan model sungguhan.
+- Tokoh tetap dan kamar kos ada di `racik/remotion/src/kit/sakedap/`; video yang menggambarnya sendiri ditolak (`revisi.cek_tokoh`).
+- Dialog di `narasi.txt` (`Ujang: …`, `Euis (panik): …`) disuarakan per tokoh (`dalang/dialog.py`, `racik/racik/dialog.py`); resepnya di
+  `config/suara.yaml`, rekaman kalimat khas di `racik/assets/suara_tokoh/`.
+- Unggah ke akun utama dan TikTok belum dibangun.
+- Font Clash Display dan Satoshi, model `.onnx`, dan musik tidak ikut git. Tanpa font itu render gagal. Lihat README.

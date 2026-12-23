@@ -1,0 +1,42 @@
+# Desain konten: identitas yang TETAP (satu akun, satu rupa) dan selera gaya yang boleh BERVARIASI.
+
+# Sistem identitas (8 Des 2026). Dibaca dalang/identitas.py: pita logo pada gambar, sampul Reels, catatan Yudistira, giliran gaya video.
+identitas:
+  font:                       # hanya dua; path relatif terhadap racik/assets/fonts/
+    judul: "Anton/Anton-Regular.ttf"
+    isi: "Plus_Jakarta_Sans/static/PlusJakartaSans-Bold.ttf"
+  warna:                      # warna logo (hijau, ungu, merah) diambil dari config/akun.yaml; ini tambahannya
+    putih: "#FFFFFF"
+    tinta: "#0B0B0C"
+    sorot: "#FFC93C"
+  aksen_pilar:                # warna latar utama tiap pilar: nama di akun.yaml `colors`
+    skit: green
+    fakta: red
+    lore: purple
+  nama_pilar: {}               # nama di pita per seri; kosong = nama akun
+  pita:                       # pita kaki berisi logo + akun: posisi dan ukuran tidak pernah berubah (px pada lebar 1080)
+    tinggi: 140
+    logo: 100
+    margin: 72                # jarak aman kiri-kanan; juga aman dari potongan grid profil Instagram
+    garis: 14                 # garis warna pilar di atas pita
+  ilustrasi: "Kartun datar bergaris tebal, bentuk sederhana, ekspresi berlebihan; tokoh mengikuti config/tokoh.yaml."
+  gaya_video:                 # gaya kit yang ikut giliran otomatis; gaya lain hanya bila diminta (dicatat Yudistira)
+    - kiceup-flat
+    - garis-tipis
+    - kertas
+    - tipografi-tebal
+
+# Selera tata letak konten gambar. Nama gaya = berkas di .claude/skills/poster-generator/references/styles/.
+# Dibaca agen Nakula saat membuat poster dan carousel; hanya TATA LETAK yang mengikuti gaya, font dan warna tetap identitas.
+
+# Gaya yang disukai operator (2026-12-01); dipakai bila isinya cocok.
+gaya_utama:
+  - bauhaus-modular          # contoh: racik/desain/contoh/bauhaus-modular.html (info, daftar)
+  - constructivist-impact    # contoh: racik/desain/contoh/constructivist-impact.html (ajakan, tips, peringatan)
+
+# Dipakai bila jenis kontennya menuntut nada lain.
+gaya_lain:
+  - swiss-editorial
+  - monochrome-typographic
+  - neo-brutalist
+  - art-deco-luxe
