@@ -21,7 +21,7 @@ function susun(d, tugas, susunJadwal) {
     { judul: 'Buat videonya, lalu tonton', selesai: ada((s) => DISETUJUI.includes(s)), ke: '#konten', tombol: 'Buka Semua konten',
       isi: 'Buka kontennya, tekan Buat video, dan tunggu sampai jadi. Tonton sampai habis sebelum menyetujui. Kalau ada yang kurang, tulis catatannya dan videonya diperbaiki.' },
     { judul: 'Biarkan Panggung menyala', selesai: ada((s) => ['Tayang', 'Dievaluasi'].includes(s)), ke: '#sambungan', tombol: 'Lihat status akun',
-      isi: 'Video terbit pada jam tayangnya selama jendela hitam Panggung tidak ditutup. Yang terlewat paling lama sehari menyusul saat Panggung dibuka lagi.' },
+      isi: 'Video terbit pada jam tayangnya selama logo Mang Galon ada di dekat jam komputer; jendelanya sendiri boleh ditutup. Yang terlewat paling lama sehari menyusul saat Panggung dibuka lagi.' },
   ]
 }
 
@@ -29,7 +29,7 @@ const MACET = [
   ['Pengerjaannya berhenti atau gagal', 'Buka kontennya, baca pesannya, lalu tekan Coba lagi.'],
   ['Ada tulisan menunggu kuota Claude', 'Jatah pemakaian Claude Anda sedang habis. Biarkan Panggung menyala; pekerjaannya lanjut sendiri sesudah kuotanya pulih.'],
   ['Videonya tidak terbit', 'Pastikan kontennya sudah Anda setujui, Panggung menyala saat jam tayang, dan akunnya siap di halaman Sambungan.'],
-  ['Halamannya tidak bisa dibuka', 'Klik dua kali Panggung Dalang di layar utama dan jangan tutup jendela hitamnya.'],
+  ['Halamannya tidak bisa dibuka', 'Klik dua kali Panggung Dalang di layar utama, lalu tunggu beberapa detik.'],
   ['Terlanjur mengubah tokoh atau gaya', 'Di halaman Atur, perubahan terakhir bisa diurungkan.'],
 ]
 

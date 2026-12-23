@@ -53,7 +53,7 @@ if ($kurang.Count) {
         Write-Host "  Memasang $($p.Nama) dari winget ($($p.Id))..."
         & winget install --id $p.Id --exact --source winget --accept-source-agreements --accept-package-agreements
         Update-Jalur
-        if (-not (& $p.Ada)) { Stop-Pasang "$($p.Nama) belum terbaca. Tutup jendela ini, lalu jalankan Pasang.bat sekali lagi." }
+        if (-not (& $p.Ada)) { Stop-Pasang "$($p.Nama) belum terbaca. Tutup jendela ini, lalu ulangi pemasangannya." }
     }
 }
 
@@ -77,7 +77,9 @@ if (-not (Test-Path (Join-Path $akar '.env'))) { Copy-Item (Join-Path $akar '.en
 if (-not $TanpaPintasan) {
     $sh = New-Object -ComObject WScript.Shell
     $lnk = $sh.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Panggung Dalang.lnk'))
-    $lnk.TargetPath = Join-Path $akar 'Buka Panggung.bat'; $lnk.WorkingDirectory = $akar; $lnk.Save()
+    $exe = Join-Path $akar 'Panggung Dalang.exe'                    # tanpa exe (dihapus antivirus, misalnya) pintasannya tetap jalan lewat .bat
+    $lnk.TargetPath = if (Test-Path $exe) { $exe } else { Join-Path $akar 'Buka Panggung.bat' }
+    $lnk.IconLocation = Join-Path $akar 'peluncur\panggung.ico'; $lnk.WorkingDirectory = $akar; $lnk.Save()
 }
-Write-Host "`nSelesai. Buka lewat pintasan `"Panggung Dalang`" di layar utama, atau klik dua kali `"Buka Panggung.bat`"." -ForegroundColor Green
+Write-Host "`nSelesai. Buka lewat pintasan `"Panggung Dalang`" di layar utama, atau klik dua kali `"Panggung Dalang.exe`"." -ForegroundColor Green
 exit 0

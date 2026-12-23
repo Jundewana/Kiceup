@@ -32,13 +32,18 @@ Semuanya terlihat di **Panggung**, dasbor web yang memperlihatkan siapa sedang m
 
 Untuk Windows 10 atau 11. Perlu akun Claude berbayar (paket Pro cukup).
 
-1. Unduh repo ini (tombol Code, lalu Download ZIP), ekstrak ke folder biasa, lalu klik dua kali **`Pasang.bat`**. Ia memasang yang belum ada
+1. Unduh repo ini (tombol Code, lalu Download ZIP), ekstrak ke folder biasa, lalu klik dua kali **`Panggung Dalang.exe`**. Kali pertama ia memasang yang belum ada
    lewat winget (Python, Node.js, FFmpeg, Git, Claude Code), paket-paketnya, dan pintasan di layar utama.
-2. Buka **Panggung Dalang** dari layar utama. Jendela hitamnya jangan ditutup: unggahan terjadwal hanya terkirim selama ia menyala.
+2. Panggung terbuka di jendelanya sendiri; berikutnya cukup dari pintasan **Panggung Dalang** di layar utama. Jendelanya boleh ditutup. Selama
+   logo Mang Galon ada di dekat jam, unggahan terjadwal tetap terkirim. Mematikannya: klik kanan logo itu, lalu **Keluar**.
 3. Di halaman **Mulai**, tekan **Masuk ke Claude**, tempel kunci Buffer, lalu pilih akunnya.
 
 Halaman **Panduan** di aplikasi menuntun tujuh langkahnya sampai video pertama tayang, dan mencentang yang sudah selesai. **Mulai**, **Atur**,
 **Pelajaran**, dan **Sambungan** ada di menu **Setelan**.
+
+Exe ini belum ditandatangani, jadi Windows bisa menampilkan "Windows protected your PC" pada unduhan pertama. Kodenya terbuka di
+[`peluncur/Panggung.cs`](peluncur/Panggung.cs); bangun sendiri dengan `peluncur/bangun.ps1` bila ragu. Tanpa exe pun bisa: `Pasang.bat`, lalu
+`Buka Panggung.bat`.
 
 Setelah itu buka **Susun jadwal seminggu** di halaman Panggung, atau **Permintaan baru** untuk satu video.
 

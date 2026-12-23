@@ -74,5 +74,6 @@ Beberapa nama kunci lama dipertahankan karena dibaca kode, misalnya `company_nam
   (`gatotkaca.jalur`): `buffer` (bawaan, `dalang/buffer.py`) atau `langsung` (`gatotkaca.py`, `facebook.py`, `youtube.py`). Akun operator sendiri
   langsung, kecuali TikTok. X tidak dipakai. Belum pernah menerbitkan sungguhan.
 - Buffer gratis: 1.000 permintaan per kanal per 30 hari. Jangan menambah pengecekan berkala tanpa menghitungnya.
-- Untuk orang awam: `Pasang.bat` (`pasang.ps1`), `Buka Panggung.bat`, halaman Panduan, Mulai, dan Atur; menu halaman di `Kepala.jsx`; gambar tokoh baru `dalang/gambar_tokoh.py`.
+- Untuk orang awam: `Panggung Dalang.exe` (`peluncur/Panggung.cs`, bangun ulang dengan `peluncur/bangun.ps1`; di belakangnya `Pasang.bat` dan
+  `pasang.ps1`), `Buka Panggung.bat` sebagai cadangan, halaman Panduan, Mulai, dan Atur; menu halaman di `Kepala.jsx`; gambar tokoh baru `dalang/gambar_tokoh.py`.
 - Font Clash Display dan Satoshi, model `.onnx`, dan musik tidak ikut git. Tanpa font itu dipakai Plus Jakarta Sans (`racik/racik/prepare.py`).
