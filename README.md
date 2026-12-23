@@ -37,6 +37,9 @@ Untuk Windows 10 atau 11. Perlu akun Claude berbayar (paket Pro cukup).
 2. Buka **Panggung Dalang** dari layar utama. Jendela hitamnya jangan ditutup: unggahan terjadwal hanya terkirim selama ia menyala.
 3. Di halaman **Mulai**, tekan **Masuk ke Claude**, tempel kunci Buffer, lalu pilih akunnya.
 
+Halaman **Panduan** di aplikasi menuntun tujuh langkahnya sampai video pertama tayang, dan mencentang yang sudah selesai. **Mulai**, **Atur**,
+**Pelajaran**, dan **Sambungan** ada di menu **Setelan**.
+
 Setelah itu buka **Susun jadwal seminggu** di halaman Panggung, atau **Permintaan baru** untuk satu video.
 
 Boleh dilewati, tetapi hasilnya lebih baik bila ada:

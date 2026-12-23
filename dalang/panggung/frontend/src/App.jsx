@@ -6,7 +6,8 @@ import TombolKerja from './stage/TombolKerja.jsx'
 import UbahPermintaan from './stage/UbahPermintaan.jsx'
 import Jadwal, { IkonUnggah, kalimatRevisi, keadaanUnggah, namaFormat } from './Jadwal.jsx'
 import SemuaKonten, { SARINGAN_AWAL } from './SemuaKonten.jsx'
-import PilihMinggu from './PilihMinggu.jsx'
+import Kepala, { HALAMAN } from './Kepala.jsx'
+import Panduan from './Panduan.jsx'
 import { DaftarArsip, Hapus, minta } from './Arsip.jsx'
 import { TambahKonten, UbahKonten } from './KelolaKonten.jsx'
 import Pelajaran from './Pelajaran.jsx'
@@ -44,7 +45,7 @@ const PARAM = (() => {
     otomatis: q.get('otomatis') === '1', minggu: q.get('minggu'), tanpaKartu: q.get('kartu') === '0' }
 })()
 
-const halamanDariAlamat = () => (['#mulai', '#atur', '#permintaan', '#sambungan', '#konten', '#pelajaran', '#laporan', '#tentang'].includes(window.location.hash) ? window.location.hash.slice(1) : 'panggung')
+const halamanDariAlamat = () => (HALAMAN.includes(window.location.hash.slice(1)) ? window.location.hash.slice(1) : 'panggung')
 // Minggu yang dipilih ikut tersimpan di alamat (?minggu=2026-W49), jadi muat ulang tidak membuangnya. Kosong = minggu terbaru.
 const simpanMinggu = (m) => {
   const u = new URL(window.location.href)
@@ -93,7 +94,7 @@ function LoloskanQA({ id, selesai }) {
   )
 }
 
-function GiliranAnda({ menunggu, lain, sekarang, semua, buka }) {
+function GiliranAnda({ menunggu, lain, sekarang, semua, buka, kosong, susunJadwal }) {
   const antre = [...menunggu, ...lain]
   const ada = antre.length > 0
   return (
@@ -110,6 +111,11 @@ function GiliranAnda({ menunggu, lain, sekarang, semua, buka }) {
                 </li>
               ))}
             </ul>
+          </>
+        ) : kosong ? (
+          <>
+            <p><b>Belum ada konten.</b> Claude bisa menyusunkan jadwal seminggu untuk Anda setujui.</p>
+            <button type="button" className="tombol utama" onClick={susunJadwal}>Susun jadwal</button>
           </>
         ) : sekarang ? <p title={`${sekarang.judul}. ${sekarang.arahan}`}><b>{sekarang.judul}.</b> {sekarang.arahan}</p> : <p className="meta">Tidak ada yang menunggu Anda di minggu ini.</p>}
       </div>
@@ -236,6 +242,7 @@ export default function App() {
   const [now, setNow] = useState(Date.now())
   const [terputus, setTerputus] = useState(false)
   const [kilat, setKilat] = useState({})
+  const [bukaSusun, setBukaSusun] = useState(0)                                // naik = buka formulir Susun jadwal dan gulir ke sana
   const [pilih, setPilih] = useState(null)
   const [halaman, setHalaman] = useState(halamanDariAlamat)
   const [konten, setKonten] = useState(null)
@@ -328,7 +335,8 @@ export default function App() {
   const diMulai = halaman === 'mulai' && !PARAM.penuh
   const diAtur = halaman === 'atur' && !PARAM.penuh
   const diLaporan = halaman === 'laporan' && !PARAM.penuh
-  const diLain = diKonten || diPelajaran || diTentang || diPermintaan || diSambungan || diLaporan || diMulai || diAtur              // bukan halaman Panggung
+  const diPanduan = halaman === 'panduan' && !PARAM.penuh
+  const diLain = diKonten || diPelajaran || diTentang || diPermintaan || diSambungan || diLaporan || diMulai || diAtur || diPanduan              // bukan halaman Panggung
   const semuaTugas = konten?.tugas || papan.tugas
   const daftar = konten ? daftarMinggu(konten.tugas, konten.disusun) : []
   const aktif = pilihMinggu(daftar, mingguPilih || konten?.bawaan)
@@ -344,6 +352,7 @@ export default function App() {
       : menyusun ? `${papan.minggu.slice(5)} disusun` : 'Tersambung'
   tampil.current = { minggu: papan.minggu, terbaru: !daftar.length || papan.minggu === daftar[0].minggu, replay: replayServer }
 
+  const susunJadwal = () => { window.location.hash = '#panggung'; setBukaSusun((n) => n + 1) }
   const gantiMinggu = (m) => {
     const baru = m === (konten?.bawaan || daftar[0]?.minggu) ? '' : m               // minggu bawaan = ikuti terus, tanpa menyimpan nama
     setMingguPilih(baru); simpanMinggu(baru); setPilih(null); pilihan.current = baru; muat()
@@ -367,31 +376,14 @@ export default function App() {
   return (
     <div className="app">
       <a className="lewati" href="#isi-utama">Lewati ke isi halaman</a>
-      <header className="kepala">
-        <h1>Panggung Dalang</h1>
-        <nav className="halaman" aria-label="Halaman">
-          <a href="#panggung" aria-current={diLain ? undefined : 'page'}>Panggung</a>
-          <a href="#permintaan" aria-current={diPermintaan ? 'page' : undefined}>Permintaan baru</a>
-          <a href="#konten" aria-current={diKonten ? 'page' : undefined}>
-            Semua konten
-            {menungguSemua > 0 && <span className="lencana angka" title={`${menungguSemua} menunggu keputusan Anda`}>{menungguSemua}<span className="visually-hidden"> menunggu keputusan Anda</span></span>}
-          </a>
-          <a href="#pelajaran" aria-current={diPelajaran ? 'page' : undefined}>Pelajaran</a>
-          <a href="#laporan" aria-current={diLaporan ? 'page' : undefined}>Laporan</a>
-          <a href="#atur" aria-current={diAtur ? 'page' : undefined}>Atur</a>
-          <a href="#mulai" aria-current={diMulai ? 'page' : undefined}>Mulai</a>
-          <a href="#sambungan" aria-current={diSambungan ? 'page' : undefined}>Sambungan</a>
-          <a href="#tentang" aria-current={diTentang ? 'page' : undefined}>Tentang</a>
-        </nav>
-        <p className={`keadaan ${terputus ? 'putus' : bekerja || menyusun ? 'jalan' : ''}`} role="status">{keadaan}</p>
-        {!diLain && <PilihMinggu daftar={daftar.length ? daftar : papan.minggu ? [{ minggu: papan.minggu, rentang: '', jumlah: 0, menunggu: 0, terbaru: true }] : []} aktif={aktif || papan.minggu} pilih={gantiMinggu} />}
-      </header>
+      <Kepala halaman={halaman} menunggu={menungguSemua} keadaan={keadaan} nada={terputus ? 'putus' : replayServer || bekerja || menyusun ? 'jalan' : ''}
+        minggu={!diLain && { daftar: daftar.length ? daftar : papan.minggu ? [{ minggu: papan.minggu, rentang: '', jumlah: 0, menunggu: 0, terbaru: true }] : [], aktif: aktif || papan.minggu, pilih: gantiMinggu }} />
 
-      {diLaporan ? <Laporan /> : diMulai ? <Mulai nonaktif={replayServer} /> : diAtur ? <Atur nonaktif={replayServer} /> : diSambungan ? <Sambungan nonaktif={replayServer} /> :diPermintaan ? <Permintaan nonaktif={replayServer} tugas={konten?.tugas} sesudah={segarkan} buka={setPilih} /> : diTentang ? <Tentang /> : diPelajaran ? <Pelajaran nonaktif={replayServer} /> : diKonten ? <>
+      {diLaporan ? <Laporan /> : diPanduan ? <Panduan tugas={konten?.tugas} susunJadwal={susunJadwal} /> : diMulai ? <Mulai nonaktif={replayServer} /> : diAtur ? <Atur nonaktif={replayServer} /> : diSambungan ? <Sambungan nonaktif={replayServer} /> :diPermintaan ? <Permintaan nonaktif={replayServer} tugas={konten?.tugas} sesudah={segarkan} buka={setPilih} /> : diTentang ? <Tentang /> : diPelajaran ? <Pelajaran nonaktif={replayServer} /> : diKonten ? <>
         <SemuaKonten data={konten} galat={galatKonten} saringan={saringan} setSaringan={setSaringan} kilat={kilat} buka={setPilih} kerja={tahapJalan} />
         {!replayServer && <div className="container"><DaftarArsip selesai={segarkan} /></div>}
       </> : <>
-      <GiliranAnda menunggu={menunggu} lain={menungguLain} sekarang={sekarang} semua={semua} buka={setPilih} />
+      <GiliranAnda menunggu={menunggu} lain={menungguLain} sekarang={sekarang} semua={semua} buka={setPilih} kosong={!papan.awal && !replayServer && !papan.tugas.length && !menyusun} susunJadwal={susunJadwal} />
       <button type="button" className="tombol-diagram" aria-expanded={diagramBuka} onClick={() => setDiagramBuka(!diagramBuka)}>
         {diagramBuka ? 'Sembunyikan diagram tokoh' : 'Lihat diagram tokoh (siapa mengerjakan apa)'}
       </button>
@@ -400,7 +392,7 @@ export default function App() {
 
       <main id="isi-utama" tabIndex={-1} className="bawah container">
         <Jadwal minggu={papan.minggu} tugas={papan.tugas} muat={papan.awal && !terputus} susun={papan.pekerjaan_minggu} kilat={kilat} buka={setPilih} kerja={tahapJalan} />
-        {!replayServer && <SusunMinggu selesai={segarkan} />}
+        {!replayServer && <SusunMinggu selesai={segarkan} buka={bukaSusun} />}
         {!replayServer && papan.minggu && (
           <TambahKonten key={`tambah-${papan.minggu}`} minggu={papan.minggu} selesai={segarkan} />
         )}
@@ -417,7 +409,7 @@ export default function App() {
                 </li>
               ))}
             </ul>
-            {kejadian.length === 0 && <p className="meta">Belum ada kejadian di minggu ini. Jalankan perintah dalang, hasilnya muncul di sini.</p>}
+            {kejadian.length === 0 && <p className="meta">Belum ada kejadian di minggu ini. Setiap pekerjaan para tokoh tercatat di sini.</p>}
           </section>
         </div>
 

@@ -1,8 +1,15 @@
 // Tombol menyusun jadwal seminggu: riset tren, lalu rencana yang menunggu persetujuan.
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { minta } from './Arsip.jsx'
 
-export default function SusunMinggu({ selesai }) {
+export default function SusunMinggu({ selesai, buka }) {
+  const ref = useRef(null)
+  useEffect(() => {                                   // diminta dari Giliran Anda atau Panduan
+    if (!buka || !ref.current) return
+    ref.current.open = true
+    ref.current.scrollIntoView({ block: 'center' })
+    ref.current.querySelector('select')?.focus({ preventScroll: true })
+  }, [buka])
   const [kapan, setKapan] = useState('depan')
   const [galat, setGalat] = useState('')
   const [pesan, setPesan] = useState('')
@@ -17,7 +24,7 @@ export default function SusunMinggu({ selesai }) {
     selesai?.()
   }
   return (
-    <details className="kelola">
+    <details className="kelola" ref={ref}>
       <summary>Susun jadwal seminggu</summary>
       <form className="susun-minggu" onSubmit={kirim}>
         <label>Untuk <select value={kapan} onChange={(e) => setKapan(e.target.value)}><option value="depan">minggu depan</option><option value="ini">minggu ini</option></select></label>
