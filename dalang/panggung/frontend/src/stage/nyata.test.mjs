@@ -1,7 +1,7 @@
 // Status tokoh di mode live (nyata.ts): dari pekerja yang hidup dan hasil yang ada, bukan dari tebakan log. node --test.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { aksiTersedia, alasanGagal, keadaanNyata, sedangBekerja } from './nyata.ts'
+import { aksiTersedia, alasanGagal, keadaanNyata, sedangBekerja, keteranganInstagram } from './nyata.ts'
 
 const t = (id, status, lain = {}) => ({
   id, status, video: true, reel: null, tahap: [], revisi: null, pekerjaan: null, naskah_beres: false, perlu_naskah: status === 'Disetujui',
@@ -272,4 +272,13 @@ test('minggu yang sedang disusun: Anoman langsung bekerja walau belum ada konten
   assert.deepEqual([riset.kartu[0].judul, riset.kartu[0].teks, riset.aktif.simpul], ['Jadwal 2026-W50', 'Mencari tren', 'Riset'])
   assert.deepEqual([susun('Perencana').tokoh.Riset, susun('Perencana').tokoh.Perencana], ['selesai', 'bekerja'])
   assert.equal(susun('Riset', 'gagal').tokoh.Riset, 'gagal')
+})
+
+test('Instagram yang tersambung disebut tersambung walau belum ada yang tayang', () => {
+  const ig = { tersambung: true, siap: true, akun: '@x' }
+  assert.equal(keteranganInstagram(ig), 'Tersambung, belum ada yang tayang')
+  assert.equal(keteranganInstagram(ig, 'Belum ada yang tayang'), 'Tersambung, belum ada yang tayang')
+  assert.equal(keteranganInstagram(ig, '2 dari 4 tayang'), '2 dari 4 tayang')
+  assert.equal(keteranganInstagram({ ...ig, siap: false }), 'Belum siap mengunggah')
+  assert.equal(keteranganInstagram({ ...ig, tersambung: false }, '2 dari 4 tayang'), 'Belum tersambung')
 })

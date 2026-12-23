@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { AnimatePresence, animate, motion, useReducedMotion } from 'motion/react'
 import { ZOOM_IKUTI, ikuti, seluruh } from './engine.ts'
 import TombolKerja from './TombolKerja.jsx'
-import { alasanGagal, keadaanNyata } from './nyata.ts'
+import { alasanGagal, keadaanNyata, keteranganInstagram } from './nyata.ts'
 import Inspektur from './Inspektur.jsx'
 import { rapikanLabel, tanggalPendek as tglPendek } from './inspektur.ts'
 import { EDGES, GERBANG, ISI, NODES, R, SALURAN, SLOT, TUJUAN, TUMPUK, berkasInstagram, garisInstagram, garisJadwal, garisKe, garisSadewa, garisSlot, pathD, simpul, slotPusat, tataSaluran } from './topologi.ts'
@@ -433,7 +433,8 @@ export default function Panggung({ papan, param, daftarkan, sesudahPutusan, repl
   // Kolom jadwal hanya memuat SLOT.jumlah kartu: yang terbaru ditampilkan, sisanya ada di halaman Jadwal tayang.
   const slotTampil = useMemo(() => (papan.tugas.length > SLOT.jumlah ? papan.tugas.slice(-SLOT.jumlah) : papan.tugas), [papan.tugas])
   const jumlahUnggah = (platform) => papan.tugas.filter((t) => terunggah(t, platform)).length
-  const ketSambung = (platform) => (tanpaIzin.includes(platform) ? 'Belum didaftarkan' : jumlahUnggah(platform) ? `${jumlahUnggah(platform)} video terunggah` : 'Belum ada unggahan')
+  const ketNode = (id) => (id === 'Instagram' && papan.instagram ? keteranganInstagram(papan.instagram, nyata?.ket.Instagram) : nyata?.ket[id])
+  const ketSambung = (platform) => (tanpaIzin.includes(platform) ? 'Belum siap mengunggah' : jumlahUnggah(platform) ? `${jumlahUnggah(platform)} video terunggah` : 'Belum ada unggahan')
 
   // Live: begitu halaman dibuka dengan konten yang menunggu, kartu persetujuan langsung tampil sekali.
   const pernah = useRef(false)
@@ -510,7 +511,7 @@ export default function Panggung({ papan, param, daftarkan, sesudahPutusan, repl
             dipilih={dipilih === n.id} sorot={setSorot} jumlah={0} buka={() => pilihTokoh(n.id)} />
         ))}
         {NODES.map((n) => (
-          <Tokoh key={n.id} n={n} status={keadaan.tokoh[n.id]} keterangan={nyata?.ket[n.id]} nyala={efek.nyala.includes(n.id)} dipilih={dipilih === n.id} sorot={setSorot}
+          <Tokoh key={n.id} n={n} status={keadaan.tokoh[n.id]} keterangan={ketNode(n.id)} nyala={efek.nyala.includes(n.id)} dipilih={dipilih === n.id} sorot={setSorot}
             jumlah={n.id === 'SetujuTayang' ? keadaan.menunggu.length : n.id === 'SetujuRencana' ? keadaan.rencana.length : 0}
             anda={n.id === 'Kreatif' && keadaan.tokoh.Kreatif === 'menunggu' && Boolean(nyata) && papan.tugas.some(menungguPembuka)}
             buka={() => pilihTokoh(n.id)} />
@@ -535,7 +536,7 @@ export default function Panggung({ papan, param, daftarkan, sesudahPutusan, repl
         )}
         {dipilih && (
           <Inspektur key="rincian" id={dipilih} papan={papan} tugas={papan.tugas} minggu={minggu} sampai={mode === 'ulang' ? keadaan.ts || '0' : null}
-            status={sambung.some((t) => t.id === dipilih) ? ketSambung(dipilih) : belum.some((t) => t.id === dipilih) ? 'Belum tersambung' : TUJUAN.some((t) => t.id === dipilih) ? 'Belum dibuat' : nyata?.ket[dipilih] || STATUS[keadaan.tokoh[dipilih]]} tutup={tutupRincian} buka={buka} sesudah={sesudahPutusan} muncul={MASUK} />
+            status={sambung.some((t) => t.id === dipilih) ? ketSambung(dipilih) : belum.some((t) => t.id === dipilih) ? 'Belum tersambung' : TUJUAN.some((t) => t.id === dipilih) ? 'Belum dibuat' : ketNode(dipilih) || STATUS[keadaan.tokoh[dipilih]]} tutup={tutupRincian} buka={buka} sesudah={sesudahPutusan} muncul={MASUK} />
         )}
       </AnimatePresence>
 

@@ -1,33 +1,42 @@
-// Halaman Sambungan: akun tempat konten diunggah. TikTok dan Facebook lewat Buffer (hanya status). YouTube bisa login dari sini; kanal ditampilkan dulu, baru disimpan.
+// Halaman Sambungan: akun tempat konten diunggah. Instagram dan Facebook langsung lewat Meta, TikTok lewat Buffer (hanya status). YouTube bisa
+// login dari sini; kanal ditampilkan dulu, baru disimpan.
 import React, { useCallback, useEffect, useState } from 'react'
 import { minta } from './Arsip.jsx'
 
 const PRIVASI = { public: 'Publik', unlisted: 'Tidak terdaftar', private: 'Privat' }
 
-function Buffer() {
-  const [b, setB] = useState(null)
-  const [galat, setGalat] = useState('')
-  useEffect(() => { minta('/api/buffer').then((r) => (r.galat ? setGalat(r.galat) : setB(r.data))) }, [])
-  const daftar = b?.platform || [{ id: 'tiktok', nama: 'TikTok' }, { id: 'facebook', nama: 'Facebook' }]
-  return daftar.map((p) => (
-    <section key={p.id} aria-labelledby={`j-${p.id}`}>
-      <h3 id={`j-${p.id}`}>{p.nama}</h3>
-      {!b ? <p className="meta" role="status">{galat || 'Memeriksa sambungan…'}</p> : <>
-        <p className={`lampu ${p.tersambung ? 'nyala' : ''}`} role="status">{p.tersambung ? `Tersambung lewat Buffer ke ${p.akun.map((a) => a.nama).join(', ')}` : 'Belum tersambung'}</p>
+// Status baca-saja satu platform. `lewat` = jalurnya, mis. "lewat Buffer".
+function Kanal({ p, lewat, galat }) {
+  const j = `j-${p.id}`
+  return (
+    <section aria-labelledby={j}>
+      <h3 id={j}>{p.nama}</h3>
+      {!p.periksa ? <p className="meta" role="status">{galat || 'Memeriksa sambungan…'}</p> : <>
+        <p className={`lampu ${p.tersambung ? 'nyala' : ''}`} role="status">{p.tersambung ? `Tersambung ${lewat} ke ${p.akun.map((a) => a.nama).join(', ')}` : 'Belum tersambung'}</p>
         {p.tersambung && (
           <dl>
-            <dt>Akun</dt><dd>{p.akun.map((a) => (/^https:\/\//.test(a.url) ? <a key={a.nama} href={a.url} target="_blank" rel="noreferrer">{a.nama}</a> : <span key={a.nama}>{a.nama}</span>))}</dd>
-            <dt>Izin unggah</dt><dd>{p.siap ? `Terdaftar: @${p.terdaftar}` : 'Belum didaftarkan'}</dd>
-            <dt>Unggah otomatis</dt><dd>{!p.siap ? 'Mati sampai akunnya didaftarkan' : b.otomatis ? 'Menyala: konten yang Anda setujui terbit saat jam tayangnya' : 'Mati'}</dd>
+            <dt>Akun</dt><dd>{p.akun.map((a) => (/^https:\/\//.test(a.url) ? <a key={a.url} href={a.url} target="_blank" rel="noreferrer">{a.nama}</a> : <span key={a.nama}>{a.nama}</span>))}</dd>
+            <dt>Siap mengunggah</dt><dd>{p.siap ? 'Ya, akunnya terdaftar' : 'Belum'}</dd>
+            <dt>Unggah otomatis</dt><dd>{!p.siap ? 'Mati sampai masalah di bawah beres' : p.otomatis ? OTOMATIS : 'Mati'}</dd>
           </dl>
         )}
-        {b.kunci && p.masalah && <p className="meta">{p.masalah}</p>}
-        {!b.kunci && <p className="meta">Isi dulu TIKTOK_BUFFER di berkas .env (kunci API dari Buffer).</p>}
-        {b.galat && <p className="galat" role="alert">{b.galat}</p>}
+        {p.masalah && <p className="meta">{p.masalah}</p>}
+        {p.galat && <p className="galat" role="alert">{p.galat}</p>}
       </>}
     </section>
-  ))
+  )
 }
+
+const OTOMATIS = 'Menyala: terbit saat jam tayangnya. Yang terlewat paling lama sehari langsung menyusul.'
+
+function Status({ alamat, bawaan, lewat }) {
+  const [b, setB] = useState(null)
+  const [galat, setGalat] = useState('')
+  useEffect(() => { minta(alamat).then((r) => (r.galat ? setGalat(r.galat) : setB(r.data))) }, [alamat])
+  return (b ? b.platform.map((p) => ({ ...p, periksa: true })) : bawaan).map((p) => <Kanal key={p.id} p={p} lewat={lewat} galat={galat} />)
+}
+const META = [{ id: 'instagram', nama: 'Instagram' }, { id: 'facebook', nama: 'Facebook' }]
+const BUFFER = [{ id: 'tiktok', nama: 'TikTok' }]
 
 export default function Sambungan({ nonaktif }) {
   const [s, setS] = useState(null)
@@ -58,7 +67,8 @@ export default function Sambungan({ nonaktif }) {
   return (
     <main id="isi-utama" tabIndex={-1} className="sambungan container">
       <h2>Sambungan</h2>
-      <Buffer />
+      <Status alamat="/api/meta" bawaan={META} lewat="langsung lewat Meta" />
+      <Status alamat="/api/buffer" bawaan={BUFFER} lewat="lewat Buffer" />
       <section aria-labelledby="j-youtube">
         <h3 id="j-youtube">YouTube</h3>
         {!s ? <p className="meta" role="status">{galat || 'Memeriksa sambungan…'}</p> : <>
@@ -67,16 +77,16 @@ export default function Sambungan({ nonaktif }) {
             <dl>
               <dt>Kanal</dt><dd><a href={`https://www.youtube.com/channel/${s.kanal}`} target="_blank" rel="noreferrer">{s.handle || s.nama}</a></dd>
               <dt>Unggahan baru</dt><dd>{PRIVASI[s.privasi] || s.privasi}</dd>
-              <dt>Unggah otomatis</dt><dd>{s.otomatis ? 'Menyala: video yang Anda setujui diunggah' : 'Mati'}</dd>
+              <dt>Unggah otomatis</dt><dd>{s.otomatis ? OTOMATIS : 'Mati'}</dd>
             </dl>
           )}
           {s.masalah && <p className="galat">{s.masalah.replace(/; jalankan .*/, '. Login ulang di bawah.')}</p>}
           {s.galat && <p className="galat" role="alert">{s.galat}</p>}
           {s.calon ? (
             <div className="calon">
-              <p>Anda masuk sebagai kanal <b>{s.calon.nama}</b> {s.calon.handle}. Pakai kanal ini? Pastikan ini kanal tes, bukan kanal resmi.</p>
+              <p>Anda masuk sebagai kanal <b>{s.calon.nama}</b> {s.calon.handle}. Pakai kanal ini?</p>
               <div className="pilihan">
-                <button type="button" className="tombol utama" disabled={sibuk} onClick={() => putuskan(true)}>Ya, ini kanal tes</button>
+                <button type="button" className="tombol utama" disabled={sibuk} onClick={() => putuskan(true)}>Ya, pakai kanal ini</button>
                 <button type="button" className="tombol" disabled={sibuk} onClick={() => putuskan(false)}>Batal</button>
               </div>
             </div>
@@ -87,10 +97,6 @@ export default function Sambungan({ nonaktif }) {
           ) : <p className="meta">Isi dulu client_id_yt dan client_secret_yt di berkas .env (dari Google Cloud Console).</p>}
           {galat && <p className="galat" role="alert">{galat}</p>}
         </>}
-      </section>
-      <section aria-labelledby="j-ig">
-        <h3 id="j-ig">Instagram</h3>
-        <p className="meta">Masih diatur lewat berkas .env, hanya untuk akun tes.</p>
       </section>
     </main>
   )

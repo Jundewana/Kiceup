@@ -38,7 +38,6 @@ const BELUM = [
   'Tim lapangan dan rekaman sendiri',
   'Mengunggah ke X dan Threads',
   'Membaca angka TikTok dan Facebook; Sadewa baru membaca Instagram dan YouTube',
-  'YouTube untuk umum: video yang disetujui baru terunggah ke kanal tes, bukan kanal resmi',
   'Bukti bahwa konten ini menaikkan jangkauan atau pesanan; datanya belum cukup',
 ]
 
@@ -98,7 +97,7 @@ export default function Tentang() {
         {data && (
           <>
             <p><b className="angka">{data.konten}</b> konten dari <b className="angka">{data.minggu}</b> minggu uji;{' '}
-              <b className="angka">{data.terjadwal}</b> menunggu jadwal dan <b className="angka">{data.tayang}</b> sudah diunggah ke akun tes.</p>
+              <b className="angka">{data.terjadwal}</b> menunggu jadwal dan <b className="angka">{data.tayang}</b> sudah diunggah.</p>
             <table className="tentang-eval">
               <caption>Hasil uji tiap agen, dari uji penuh terakhir</caption>
               <thead><tr><th scope="col">Tokoh</th><th scope="col">Skor</th><th scope="col">Kasus</th><th scope="col">Tanggal</th></tr></thead>

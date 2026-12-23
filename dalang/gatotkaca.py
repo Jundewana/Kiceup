@@ -415,6 +415,26 @@ def cek_akun(root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | 
     return akun_tes(Graph(http or httpx.Client(timeout=30), k), root)
 
 
+def keadaan(env: Mapping[str, str], http: httpx.Client, root: Path = ROOT) -> dict:
+    """Status Instagram untuk Panggung (hanya membaca). `siap` = tersambung, terdaftar, izinnya cukup, dan tunnel terpasang."""
+    d = {"tersambung": False, "akun": [], "siap": False, "masalah": ""}
+    try:
+        g = Graph(http, konfigurasi(env))
+        nama = str(g.get(g.k.user_id, fields="username").get("username") or "")
+        izin = izin_token(env, http)
+    except httpx.HTTPError as e:
+        raise UnggahGagal(f"Meta tidak bisa dihubungi ({type(e).__name__}).") from None
+    except UnggahGagal as e:
+        return {**d, "masalah": str(e)}
+    if not nama:
+        return {**d, "masalah": "Nama akun tidak terbaca dari Meta."}
+    kurang = izin_kurang(izin) if izin is not None else {}
+    masalah = (tolak_akun_lain(nama, root, "instagram")
+               or ("Token belum punya izin instagram_content_publish." if "instagram_content_publish" in kurang else "")
+               or ("" if shutil.which("cloudflared") else "cloudflared belum terpasang; tanpa itu Meta tidak bisa mengambil videonya."))
+    return {"tersambung": True, "akun": [{"nama": f"@{nama}", "url": f"https://www.instagram.com/{nama}/"}], "siap": not masalah, "masalah": masalah}
+
+
 # ---------------------------------------------------------------- jadwal otomatis
 JENDELA_JAM = 24                    # jadwal yang terlewat sejauh ini masih diunggah; lebih lama dari itu dibiarkan
 MAKS_COBA, SELANG_COBA = 3, 30 * 60

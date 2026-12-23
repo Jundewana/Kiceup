@@ -96,12 +96,13 @@ berlaku.
 
 | Tujuan | Yang disiapkan |
 |---|---|
-| Instagram | token API Meta di `.env` |
+| Instagram | ID akun dan token API Meta di `.env`, serta `cloudflared` |
+| Facebook | ID Halaman di `akun_unggah`, lalu `FB_APP_ID`, `FB_APP_SECRET`, dan `FB_USER_TOKEN` di `.env` ditukar dengan `python main.py dalang tukar_token_fb` |
 | YouTube | klien OAuth di `.env`, lalu masuk lewat halaman Sambungan di Panggung |
-| TikTok dan Facebook | akunnya disambungkan di [Buffer](https://buffer.com), lalu kunci API-nya diisi di `TIKTOK_BUFFER` |
+| TikTok | akunnya disambungkan di [Buffer](https://buffer.com), lalu kunci API-nya diisi di `TIKTOK_BUFFER` |
 
-Selama Panggung menyala, konten yang kamu setujui terbit di Instagram, TikTok, dan Facebook saat jam tayangnya tiba. YouTube diunggah
-begitu kamu setujui. Periksa sambungan Buffer dengan `python main.py dalang buffer-cek`.
+Selama Panggung menyala, konten yang kamu setujui terbit di semua tujuan itu saat jam tayangnya tiba. Yang terlewat
+paling lama sehari langsung menyusul begitu Panggung dinyalakan; lebih dari itu tidak dikirim. Status tiap akun ada di halaman Sambungan.
 
 ## Yang dijaga
 

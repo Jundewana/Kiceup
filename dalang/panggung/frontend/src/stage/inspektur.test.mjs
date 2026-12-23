@@ -31,7 +31,7 @@ test('YouTube tersambung: penjelasannya berganti dan video terunggah terdaftar',
   const t = konten('T52-06', 'Terjadwal', { unggahan: [{ platform: 'YouTube', terunggah: true, privat: true, url: 'x' }] })
   assert.match(rincianSimpul('YouTube', [t], []).tentang, /Belum tersambung/)
   const r = rincianSimpul('YouTube', [t, konten('T52-05', 'Terjadwal')], [], ['YouTube'])
-  assert.match(r.tentang, /Kanal tes/)
+  assert.match(r.tentang, /saat jam tayangnya/)
   assert.deepEqual(r.butir.map((b) => [b.id, b.teks]), [['T52-06', 'Terunggah, masih privat']])
 })
 

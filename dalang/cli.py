@@ -860,17 +860,13 @@ def unggah_cmd(
     ya: bool = typer.Option(False, "--ya", help="lewati pertanyaan konfirmasi"),
 ) -> None:
     """Gatotkaca: unggah konten yang sudah disetujui ke akun Instagram TES (bukan @gangsakedap.id)."""
-    import os
+    from dalang import gatotkaca, kiriman
 
-    from dotenv import load_dotenv
-
-    from dalang import gatotkaca
-
-    load_dotenv(gatotkaca.ROOT / ".env")
+    env = kiriman.env_segar(gatotkaca.ROOT)
     papan = Board(gatotkaca.ROOT / "data" / "board.csv", gatotkaca.ROOT / "data" / "logs" / "board.log")
     try:
         t = papan.get(task_id)
-        hasil = gatotkaca.unggah(t, gatotkaca.ROOT, env=os.environ, board=papan, dry_run=dry_run, log=typer.echo,
+        hasil = gatotkaca.unggah(t, gatotkaca.ROOT, env=env, board=papan, dry_run=dry_run, log=typer.echo,
                                  konfirmasi=lambda tanya: ya or typer.confirm(tanya))
     except (gatotkaca.UnggahGagal, BoardError) as e:
         typer.echo(f"Gagal: {e}", err=True)
@@ -946,23 +942,18 @@ def insights_cmd(
     dry_run: bool = typer.Option(False, "--dry-run", help="tampilkan konten dan metrik yang akan dibaca; tidak ada permintaan ke Instagram"),
 ) -> None:
     """Sadewa: baca angka konten tayang di akun Instagram TES, lalu video di kanal YouTube tes (hanya membaca)."""
-    import os
-
-    from dotenv import load_dotenv
-
     from dalang import gatotkaca, sadewa
 
-    load_dotenv(sadewa.ROOT / ".env")
     # YouTube dulu: kegagalan atau kosongnya Instagram tidak boleh membuatnya terlewat
-    youtube, _ = _youtube()
+    youtube, env = _youtube()
     ids = [i for i in youtube.tertaut(youtube.ROOT) if task_id in (None, i)]
-    if ids and os.environ.get("YOUTUBE_REFRESH_TOKEN"):
+    if ids and env.get("YOUTUBE_REFRESH_TOKEN"):
         if dry_run:
             typer.echo(f"DRY-RUN (tidak ada yang dikirim): statistik YouTube akan dibaca untuk {', '.join(ids)}")
         else:
-            _baca_youtube(youtube, os.environ, ids)
+            _baca_youtube(youtube, env, ids)
     try:
-        hasil = sadewa.semua(sadewa.ROOT, env=os.environ, hanya=task_id, dry_run=dry_run, log=typer.echo)
+        hasil = sadewa.semua(sadewa.ROOT, env=env, hanya=task_id, dry_run=dry_run, log=typer.echo)
     except (sadewa.SadewaGagal, gatotkaca.UnggahGagal) as e:
         typer.echo(f"Gagal: {e}", err=True)
         raise typer.Exit(1)
@@ -981,14 +972,9 @@ def insights_cmd(
 
 
 def _youtube():
-    import os
+    from dalang import kiriman, youtube
 
-    from dotenv import load_dotenv
-
-    from dalang import youtube
-
-    load_dotenv(youtube.ROOT / ".env")
-    return youtube, os.environ
+    return youtube, kiriman.env_segar(youtube.ROOT)
 
 
 @app.command("youtube-masuk")
@@ -1000,7 +986,7 @@ def youtube_masuk_cmd() -> None:
     except youtube.YouTubeGagal as e:
         typer.echo(f"Gagal: {e}", err=True)
         raise typer.Exit(1)
-    typer.echo(f"Tersambung ke kanal {nama}. Video yang Anda setujui mulai sekarang diunggah otomatis (privasi: YOUTUBE_PRIVASI di .env).")
+    typer.echo(f"Tersambung ke kanal {nama}. Video yang Anda setujui diunggah saat jam tayangnya selama Panggung menyala (privasi: YOUTUBE_PRIVASI di .env).")
 
 
 @app.command("youtube-unggah")
@@ -1036,7 +1022,7 @@ def _buffer():
 
 @app.command("buffer-cek")
 def buffer_cek_cmd() -> None:
-    """Kanal TikTok dan Facebook di Buffer, dan apakah unggahan ke sana sudah diizinkan (hanya membaca)."""
+    """Kanal TikTok di Buffer, dan apakah unggahan ke sana sudah diizinkan (hanya membaca)."""
     import httpx
 
     buffer, env = _buffer()
@@ -1053,11 +1039,11 @@ def buffer_cek_cmd() -> None:
 @app.command("buffer-unggah")
 def buffer_unggah_cmd(
     task_id: str = typer.Argument(..., help="ID konten yang sudah disetujui"),
-    platform: str = typer.Argument("tiktok", help="tiktok | facebook"),
+    platform: str = typer.Argument("tiktok", help="tiktok"),
     dry_run: bool = typer.Option(False, "--dry-run", help="tampilkan caption dan berkas saja; tidak ada yang dikirim"),
     ya: bool = typer.Option(False, "--ya", help="lewati pertanyaan konfirmasi"),
 ) -> None:
-    """Terbitkan satu konten ke TikTok atau Facebook lewat Buffer (langsung untuk umum)."""
+    """Terbitkan satu konten ke TikTok lewat Buffer (langsung untuk umum)."""
     from dalang import gatotkaca
 
     buffer, env = _buffer()
@@ -1074,6 +1060,64 @@ def buffer_unggah_cmd(
         typer.echo(f"{task_id} terbit di {h['platform']} {h['akun']}: {h['url'] or '(tautan belum ada)'}")
     else:
         typer.echo(f"{task_id} diterima Buffer, status {h['status']}; Buffer melanjutkannya sendiri.")
+
+
+@app.command("facebook-cek")
+def facebook_cek_cmd() -> None:
+    """Halaman Facebook yang dipegang token Meta, dan apakah unggahan ke sana sudah siap (hanya membaca)."""
+    import httpx
+
+    from dalang import facebook, kiriman
+
+    try:
+        d = facebook.keadaan(kiriman.env_segar(facebook.ROOT), httpx.Client(timeout=30), facebook.ROOT)
+    except facebook.FacebookGagal as e:
+        typer.echo(f"Gagal: {e}", err=True)
+        raise typer.Exit(1)
+    if d["akun"]:
+        typer.echo("Halaman: " + ", ".join(f"{a['nama']} ({a['url']})" for a in d["akun"]))
+    typer.echo("Siap mengunggah." if d["siap"] else f"Belum siap: {d['masalah']}")
+
+
+@app.command("tukar_token_fb")
+def tukar_token_fb_cmd() -> None:
+    """Tukar FB_USER_TOKEN menjadi token Halaman tanpa masa berlaku dan simpan ke .env (tidak mencetak token, tidak mengunggah)."""
+    from datetime import datetime
+
+    from dalang import facebook, kiriman
+
+    try:
+        h = facebook.tukar_token(facebook.ROOT, env=kiriman.env_segar(facebook.ROOT))
+    except facebook.FacebookGagal as e:
+        typer.echo(f"Gagal: {e}", err=True)
+        raise typer.Exit(1)
+    typer.echo(f"Token Halaman {h['nama']} ({h['id']}) tersimpan di AccessToken_FP_FB, tanpa masa berlaku. FB_USER_TOKEN sudah dikosongkan.")
+    if h["akses_data_sampai"]:
+        typer.echo(f"Akses data menurut Meta sampai {datetime.fromtimestamp(h['akses_data_sampai']):%Y-%m-%d}.")
+
+
+@app.command("facebook-unggah")
+def facebook_unggah_cmd(
+    task_id: str = typer.Argument(..., help="ID konten yang sudah disetujui"),
+    dry_run: bool = typer.Option(False, "--dry-run", help="tampilkan caption dan berkas saja; tidak ada yang dikirim"),
+    ya: bool = typer.Option(False, "--ya", help="lewati pertanyaan konfirmasi"),
+) -> None:
+    """Terbitkan satu konten ke Halaman Facebook langsung lewat Meta (langsung untuk umum)."""
+    from dalang import facebook, gatotkaca, kiriman
+
+    papan = Board(facebook.ROOT / "data" / "board.csv", facebook.ROOT / "data" / "logs" / "board.log")
+    try:
+        h = facebook.unggah(papan.get(task_id), facebook.ROOT, env=kiriman.env_segar(facebook.ROOT), dry_run=dry_run,
+                            konfirmasi=lambda tanya: ya or typer.confirm(tanya))
+    except (gatotkaca.UnggahGagal, BoardError) as e:
+        typer.echo(f"{task_id} gagal: {e}", err=True)
+        raise typer.Exit(1)
+    if dry_run:
+        typer.echo(f"DRY-RUN (tidak ada yang dikirim): {h['id']} sebagai {h['jenis']}, {', '.join(h['berkas'])}\n{h['teks']}")
+    elif h["status"] == "sent":
+        typer.echo(f"{task_id} terbit di Halaman {h['akun']}: {h['url'] or '(tautan belum ada)'}")
+    else:
+        typer.echo(f"{task_id} diterima Meta dan masih diproses; terbit sendiri sesudah selesai.")
 
 
 @app.command("youtube-sampul")
@@ -1130,16 +1174,12 @@ def _baca_youtube(youtube, env, ids: list[str]) -> bool:
 @app.command("unggah-cek")
 def unggah_cek_cmd() -> None:
     """Periksa akun Instagram tes yang tersambung (hanya membaca nama akun; tidak mengunggah)."""
-    import os
+    from dalang import gatotkaca, kiriman
 
-    from dotenv import load_dotenv
-
-    from dalang import gatotkaca
-
-    load_dotenv(gatotkaca.ROOT / ".env")
+    env = kiriman.env_segar(gatotkaca.ROOT)
     try:
-        typer.echo(f"Tersambung ke akun tes: @{gatotkaca.cek_akun(gatotkaca.ROOT, env=os.environ)}")
-        izin = gatotkaca.izin_token(os.environ)
+        typer.echo(f"Tersambung ke akun tes: @{gatotkaca.cek_akun(gatotkaca.ROOT, env=env)}")
+        izin = gatotkaca.izin_token(env)
     except gatotkaca.UnggahGagal as e:
         typer.echo(f"Gagal: {e}", err=True)
         raise typer.Exit(1)

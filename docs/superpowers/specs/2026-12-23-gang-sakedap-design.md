@@ -140,7 +140,7 @@ Dua persetujuan manusia tidak boleh dilewati. Papan tugas `data/board.csv` satu-
 **Yang masih kurang**
 - Tidak ada catatan lore yang bertambah dari video ke video.
 - Prompt baru belum pernah diuji dengan model sungguhan.
-- Gatotkaca mengunggah ke Instagram dan YouTube; TikTok dan Facebook lewat Buffer (`dalang/buffer.py`, 23 Desember 2026).
+- Gatotkaca mengunggah langsung ke Instagram, Facebook (`dalang/facebook.py`), dan YouTube; TikTok lewat Buffer (23 Desember 2026).
 
 ## 7. Batasan
 
@@ -180,8 +180,8 @@ menolak yang bertentangan, dan tambahan baru menunggu persetujuanmu. Program jug
 *Selesai bila:* dua video lore berurutan nyambung tanpa kamu jelaskan ulang.
 
 **Tahap 6: angka dan unggah otomatis.** Sadewa membandingkan seri dan tokoh, lalu Kresna mengusulkan porsi baru. Unggah otomatis akun
-utama Instagram dibuka, YouTube dan TikTok menyusul setelah audit. TikTok dan Facebook
-sudah punya pengunggah lewat Buffer; tinggal mendaftarkan akunnya.
+utama Instagram dibuka, YouTube dan TikTok menyusul setelah audit. TikTok sudah
+punya pengunggah lewat Buffer, Facebook langsung lewat Meta; Facebook tinggal menunggu token Halaman (`dalang tukar_token_fb`).
 *Selesai bila:* usulan porsi menyebut angka dan jumlah videonya.
 
 Tiap tahap membawa tesnya sendiri, dan seluruh tes lama harus tetap lulus.

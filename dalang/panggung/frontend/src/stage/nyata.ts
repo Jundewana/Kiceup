@@ -237,3 +237,10 @@ export function keadaanNyata(papan: Papan, dasar: Record<string, string>) {
   }
   return { tokoh, ket, kartu, aktif: aktif as { simpul: string; dari: null; tugas: string } | null }
 }
+
+/** Teks di bawah Instagram: masalah sambungan didahulukan; akun yang tersambung disebut walau belum ada yang tayang. */
+export function keteranganInstagram(ig: { tersambung: boolean; siap: boolean; akun: string }, ket?: string): string {
+  if (!ig.tersambung) return 'Belum tersambung'
+  if (!ig.siap) return 'Belum siap mengunggah'
+  return ket && ket !== 'Belum ada yang tayang' ? ket : 'Tersambung, belum ada yang tayang'
+}

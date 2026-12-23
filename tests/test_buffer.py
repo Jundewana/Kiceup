@@ -1,4 +1,4 @@
-"""Buffer: TikTok dan Facebook. Semua lewat transport tiruan; tidak ada yang dikirim sungguhan."""
+"""Buffer: TikTok (Facebook langsung lewat Meta, lihat test_facebook.py). Semua lewat transport tiruan; tidak ada yang dikirim sungguhan."""
 
 import json
 from datetime import datetime
@@ -60,7 +60,7 @@ def tugas(status=Status.terjadwal, fmt=Format.reels_broll, **x):
 @pytest.fixture
 def proyek(tmp_path):
     (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "akun.yaml").write_text("akun_unggah:\n  tiktok: '@gangtes'\n  facebook: ''\n", encoding="utf-8")
+    (tmp_path / "config" / "akun.yaml").write_text("akun_unggah:\n  tiktok: '@gangtes'\n", encoding="utf-8")
     d = tmp_path / "data" / "tasks" / "T01-01"
     d.mkdir(parents=True)
     (d / "caption.json").write_text(json.dumps({"caption": "Hook.\n\nIsi.", "hashtags": ["#gang"]}), encoding="utf-8")
@@ -98,8 +98,8 @@ def test_kanal_lain_tidak_pernah_dipakai(proyek, kanal, pesan):
 
 def test_belum_terdaftar_atau_belum_disetujui_ditolak(proyek):
     tiru = Tiruan([ch("facebook", "Gang Tes")])
-    with pytest.raises(buffer.BufferGagal, match="masih kosong"):
-        kirim(proyek, tiru=tiru, platform="facebook")
+    with pytest.raises(buffer.BufferGagal, match="Platform harus"):
+        kirim(proyek, tiru=tiru, platform="facebook")                   # Facebook tidak pernah lewat Buffer
     with pytest.raises(buffer.BufferGagal, match="sudah disetujui"):
         kirim(proyek, tugas(status=Status.siap_disetujui), tiru)
     with pytest.raises(buffer.BufferGagal, match="Dibatalkan"):
@@ -130,12 +130,10 @@ def test_berkas_besar_dikirim_bertahap(proyek, monkeypatch):
     assert b"".join(r.content for r in tiru.berkas[1:]) == b"video-satu"
 
 
-def test_facebook_dan_carousel(proyek):
-    (proyek / "config" / "akun.yaml").write_text("akun_unggah: {facebook: 'Gang Tes'}\n", encoding="utf-8")
+def test_carousel(proyek):
     for i in (1, 2):
         (proyek / "racik" / "output" / "T01-01" / f"gambar_0{i}.jpg").write_bytes(bytes([i]))
-    _, tiru = kirim(proyek, tugas(fmt=Format.carousel), Tiruan([ch("facebook", "Gang Tes")]), "facebook")
-    assert tiru.posting[0]["metadata"] == {"facebook": {"type": "post"}}
+    _, tiru = kirim(proyek, tugas(fmt=Format.carousel), Tiruan())
     assert tiru.posting[0]["assets"] == [{"image": {"id": "aset-1"}}, {"image": {"id": "aset-2"}}]
 
 
@@ -147,7 +145,7 @@ def test_otomatis_hanya_saat_jamnya_dan_akunnya_terdaftar(proyek):
     assert pakai(jam - 60) is None and pakai(jam + 25 * 3600) is None
     assert pakai(jam + 60, env={}) is None and pakai(jam + 60, env={**ENV, "BUFFER_OTOMATIS": "0"}) is None
     assert pakai(jam + 60, tugas(status=Status.dibatalkan)) is None
-    assert pakai(jam + 60) == ("T01-01", "tiktok")                       # facebook belum terdaftar: tidak ikut
+    assert pakai(jam + 60) == ("T01-01", "tiktok")
     assert pakai(jam + 90) is None                                      # tidak menyalakan proses kedua
     assert jalan == [("buffer-unggah", "T01-01", "tiktok", "--ya")]
     (proyek / "config" / "akun.yaml").write_text("akun_unggah: {tiktok: ''}\n", encoding="utf-8")
@@ -159,7 +157,7 @@ def test_panggung_menampilkan_kanal_dari_pemeriksaan_terakhir(proyek):
     assert panggung.tersambung(proyek) == []
     tiru = Tiruan([ch("tiktok", "gangtes"), ch("facebook", "Gang Tes")])
     buffer.segarkan(proyek, env=ENV, http=tiru.http(), kini=1000)
-    assert panggung.tersambung(proyek) == ["TikTok", "Facebook"] and panggung.belum_didaftarkan(proyek) == ["Facebook"]
+    assert panggung.tersambung(proyek) == ["TikTok"] and panggung.belum_didaftarkan(proyek) == []
     butir = panggung._unggahan(tugas(), proyek, ["TikTok"])
     assert butir[-1] == {"platform": "TikTok", "terunggah": False, "privat": False, "url": ""}
     kirim(proyek)

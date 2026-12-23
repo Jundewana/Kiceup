@@ -16,7 +16,7 @@ akun_unggah:
   instagram: "gangsakedap.id"
   youtube: "gangsakedap"
   tiktok: "gangsakedap"              # lewat Buffer (TIKTOK_BUFFER di .env)
-  facebook: ""            # lewat Buffer, sesudah Halaman Facebook disambungkan di sana
+  facebook: "1517696331432115"       # ID Halaman "Gang Sakedap" (langsung lewat Meta)
 
 logo:
   file: ""                # belum ada; pita gambar memakai nama akun saja

@@ -1,7 +1,7 @@
 """YouTube: login sekali, unggah privat ke kanal yang ditetapkan, dan baca statistik. Semua lewat transport tiruan."""
 
 import json
-from datetime import date
+from datetime import date, datetime
 from types import SimpleNamespace
 
 import httpx
@@ -127,22 +127,72 @@ def test_tautkan_dan_insights_menyimpan_cuplikan_dan_ringkasan(proyek):
     assert "| T01-01 | vid999 | private | 7 | 2 | 0 | 41.5 |" in ringkasan and "kanal tes" in ringkasan
 
 
-def test_otomatis_hanya_untuk_video_di_proyek_asli_dan_sesudah_login(proyek, monkeypatch):
-    dipanggil = []
-    jalan = lambda root, log, *p: dipanggil.append(p)
-    assert youtube.otomatis(tugas(), proyek, env=ENV, jalankan=jalan) is True
-    assert dipanggil == [("youtube-unggah", "T01-01", "--ya")]
-    assert youtube.otomatis(tugas(fmt=Format.poster), proyek, env=ENV, jalankan=jalan) is False
-    assert youtube.otomatis(tugas(), proyek, env={**ENV, "YOUTUBE_REFRESH_TOKEN": ""}, jalankan=jalan) is False
-    assert youtube.otomatis(tugas(), proyek, env={**ENV, "YOUTUBE_OTOMATIS": "0"}, jalankan=jalan) is False
-    assert len(dipanggil) == 1
+def test_otomatis_saat_jam_tayang_dan_menyusul_paling_lama_sehari(proyek):
+    jam, jalan = datetime(2027, 1, 5, 19).timestamp(), []
+
+    def pakai(kini, t=None, env=ENV):
+        papan = SimpleNamespace(list=lambda: [t or jadwal()])
+        return youtube.otomatis(proyek, env=env, kini=kini, board=papan, jalankan=lambda *a: jalan.append(a[2:]))
+
+    def jadwal(**x):
+        return SimpleNamespace(**{**vars(tugas(**x)), "tanggal_tayang": "2027-01-05", "jam_tayang": "19:00"})
+
+    assert pakai(jam - 60) is None                                        # sudah disetujui, tetapi jamnya belum tiba
+    assert pakai(jam + 24 * 3600 + 60) is None                            # terlewat lebih dari sehari
+    for t in (jadwal(fmt=Format.poster), jadwal(status=Status.siap_disetujui), jadwal(status=Status.dibatalkan)):
+        assert pakai(jam + 60, t) is None
+    assert pakai(jam + 60, env={**ENV, "YOUTUBE_REFRESH_TOKEN": ""}) is None and pakai(jam + 60, env={**ENV, "YOUTUBE_OTOMATIS": "0"}) is None
+    assert pakai(jam + 23 * 3600) == ("T01-01", "youtube")                # terlewat 23 jam: langsung menyusul
+    assert pakai(jam + 23 * 3600 + 60) is None                            # tidak menyalakan proses kedua
+    assert pakai(jam + 23.6 * 3600, jadwal(status=Status.tayang)) == ("T01-01", "youtube")     # gagal = dicoba lagi, walau IG sudah tayang
+    assert jalan == [("youtube-unggah", "T01-01", "--ya")] * 2
+    (proyek / "data" / "logs" / "youtube_otomatis.json").unlink()
+    (proyek / "data" / "tasks" / "T01-01" / "youtube.json").write_text('{"video_id": "vid123"}', encoding="utf-8")
+    assert pakai(jam + 60) is None                                        # sudah terunggah
+    (proyek / "data" / "tasks" / "T01-01" / "youtube.json").unlink()
+    (proyek / "config" / "akun.yaml").write_text("akun_unggah: {youtube: ''}\n", encoding="utf-8")
+    assert pakai(jam + 60) is None                                        # kanal tidak terdaftar
 
 
-def test_persetujuan_di_papan_tes_tidak_pernah_mengunggah(tmp_path, monkeypatch):
-    from dalang import persetujuan
+@pytest.mark.parametrize("galat, sesudah, hasil", [
+    (httpx.ReadTimeout("putus"), 200, "vid123"),                          # jawaban hilang, tetapi videonya sudah utuh di Google
+    (httpx.ReadTimeout("putus"), 308, youtube.YouTubeGagal),              # belum utuh: boleh diulang
+    (httpx.WriteError("putus"), None, youtube.YouTubeGagal),
+    (httpx.ReadTimeout("putus"), None, youtube.HasilTakPasti),            # tidak diketahui: jangan diulang
+])
+def test_jawaban_unggah_yang_hilang_tidak_membuat_video_ganda(proyek, galat, sesudah, hasil):
+    class Putus(Tiruan):
+        def __call__(self, r):
+            if r.method != "PUT":
+                return super().__call__(r)
+            self.kirim.append(r)
+            if "Content-Range" not in r.headers:
+                raise galat
+            if sesudah is None:
+                raise httpx.ConnectError("mati")
+            return httpx.Response(sesudah, json={"id": "vid123"})
 
-    monkeypatch.setattr(youtube, "otomatis", lambda *a, **k: pytest.fail("papan tes tidak boleh memicu unggahan"))
-    papan = SimpleNamespace(path=tmp_path / "data" / "board.csv", get=lambda i: tugas(Status.siap_disetujui),
+    tiru = Putus()
+    if hasil == "vid123":
+        assert youtube.unggah(tugas(), proyek, env=ENV, http=tiru.http())["video_id"] == "vid123"
+        return
+    with pytest.raises(youtube.YouTubeGagal) as e:
+        youtube.unggah(tugas(), proyek, env=ENV, http=tiru.http())
+    assert type(e.value) is hasil
+    lagi = Tiruan()
+    if hasil is youtube.HasilTakPasti:
+        with pytest.raises(youtube.HasilTakPasti, match="mungkin sudah terunggah"):
+            youtube.unggah(tugas(), proyek, env=ENV, http=lagi.http())
+        assert lagi.kirim == []
+    else:
+        assert youtube.unggah(tugas(), proyek, env=ENV, http=lagi.http())["video_id"] == "vid123"
+
+
+def test_menyetujui_tidak_langsung_mengunggah(tmp_path, monkeypatch):
+    from dalang import persetujuan, revisi
+
+    monkeypatch.setattr(revisi, "jalankan_terpisah", lambda *a, **k: pytest.fail("persetujuan tidak boleh memicu unggahan"))
+    papan = SimpleNamespace(path=youtube.ROOT / "data" / "board.csv", get=lambda i: tugas(Status.siap_disetujui),
                             set_status=lambda *a, **k: tugas())
     persetujuan.putuskan_tayang(papan, "T01-01", True, "Panggung")
 

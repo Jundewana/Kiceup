@@ -12,7 +12,6 @@ from __future__ import annotations
 import asyncio
 import base64
 import json
-import os
 import re
 import subprocess
 from contextlib import asynccontextmanager
@@ -20,18 +19,17 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
-from dotenv import dotenv_values
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from dalang import (antrean, arsip, asal, audio_tren, buffer, events, footage_pakai, gambar, gatotkaca, kuota, lagu_luar, laporan, naskah_suara,
-                    pelajaran, permintaan, persetujuan, referensi, revisi, sadewa, sampul)
+from dalang import (antrean, arsip, asal, audio_tren, buffer, events, facebook, footage_pakai, gambar, gatotkaca, kiriman, kuota, lagu_luar,
+                    laporan, naskah_suara, pelajaran, permintaan, persetujuan, referensi, revisi, sadewa, sampul, youtube)
 from dalang import keputusan as keputusan_mod
 from dalang import konten as konten_mod
 from dalang.board import Board, BoardError
-from dalang.panggung import buffer_web, langkah, tentang, youtube_web
+from dalang.panggung import buffer_web, langkah, meta_web, tentang, youtube_web
 from dalang.panggung import tugas as tugas_mod
 from dalang.schemas import Status
 
@@ -97,7 +95,7 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
         kuota.lanjutkan(root, lambda r: revisi._antre_tertua(r) and pekerja(r), lambda r: antrean._tertua(r) and pekerja_cepat(r))
 
     def env_proyek() -> dict:
-        return {**{k: v for k, v in dotenv_values(root / ".env").items() if v}, **os.environ}
+        return kiriman.env_segar(root)
 
     def sadewa_berkala() -> None:
         """Sadewa membaca Insights sendiri bila sudah waktunya (dalang/sadewa.py)."""
@@ -108,15 +106,30 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
         gatotkaca.otomatis(root, env=env_proyek())
 
     def buffer_berkala() -> None:
-        """TikTok dan Facebook: status kanal disegarkan, lalu konten yang jamnya tiba dikirim (dalang/buffer.py)."""
+        """TikTok: status kanal disegarkan, lalu konten yang jamnya tiba dikirim (dalang/buffer.py)."""
         env = env_proyek()
         buffer.segarkan(root, env=env)
         buffer.otomatis(root, env=env)
 
+    def facebook_berkala() -> None:
+        """Facebook langsung lewat Meta: sama seperti TikTok (dalang/facebook.py)."""
+        env = env_proyek()
+        facebook.segarkan(root, env=env)
+        facebook.otomatis(root, env=env)
+
+    def youtube_berkala() -> None:
+        """Video yang jam tayangnya tiba atau terlewat paling lama sehari diunggah ke YouTube (dalang/youtube.py)."""
+        youtube.otomatis(root, env=env_proyek())
+
+    def instagram_berkala() -> None:
+        """Status akun Instagram untuk Panggung (hanya membaca)."""
+        meta_web.segarkan_instagram(root, env_proyek())
+
     async def penjaga() -> None:
         while True:
             await asyncio.sleep(JEDA_PENJAGA)
-            for tugas_berkala in (lanjutkan_antrean, gatotkaca_berkala, buffer_berkala, sadewa_berkala):
+            for tugas_berkala in (lanjutkan_antrean, gatotkaca_berkala, youtube_berkala, facebook_berkala, buffer_berkala,
+                                  instagram_berkala, sadewa_berkala):
                 try:
                     await asyncio.to_thread(tugas_berkala)
                 except Exception:  # noqa: BLE001  penjaga tidak boleh mati karena satu galat
@@ -630,6 +643,7 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
 
     youtube_web.pasang(app, root, jaga_tulis, host_boleh, lambda: httpx.Client(timeout=30))
     buffer_web.pasang(app, root, lambda: httpx.Client(timeout=30))
+    meta_web.pasang(app, root, lambda: httpx.Client(timeout=30))
 
     @app.get("/api/tentang")
     def api_tentang():

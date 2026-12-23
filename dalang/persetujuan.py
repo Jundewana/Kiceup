@@ -6,11 +6,9 @@ Gerbang tayang:  Siap disetujui → Terjadwal / Revisi edit (per konten). Revisi
 
 from __future__ import annotations
 
-import os
 import json
 from pathlib import Path
 
-from dotenv import dotenv_values
 
 from dalang.board import Board
 from dalang.schemas import Status, Task
@@ -72,22 +70,8 @@ def putuskan_tayang(board: Board, task_id: str, setuju: bool, via: str, catatan:
     if t.status != Status.siap_disetujui:
         raise PutusanGagal(f"{task_id} berstatus {t.status.value}, bukan Siap disetujui; mungkin sudah diputuskan.")
     if setuju:
-        hasil = board.set_status(task_id, Status.terjadwal, note=f"disetujui tayang oleh admin via {via}", actor=f"admin({via.lower()})")
-        _unggah_youtube(board, hasil)
-        return hasil
+        return board.set_status(task_id, Status.terjadwal, note=f"disetujui tayang oleh admin via {via}", actor=f"admin({via.lower()})")
     return board.set_status(task_id, Status.revisi_edit, note=f"revisi admin: {_catatan(catatan)}", actor=f"admin({via.lower()})")
-
-
-def _unggah_youtube(board: Board, t: Task) -> None:
-    """Unggah otomatis (privat, kanal tes). Hanya papan proyek asli; kegagalan tidak membatalkan persetujuan."""
-    from dalang import youtube
-
-    if Path(board.path) != youtube.ROOT / "data" / "board.csv":
-        return
-    try:
-        youtube.otomatis(t, youtube.ROOT, env={**dotenv_values(youtube.ROOT / ".env"), **os.environ})
-    except Exception as e:  # noqa: BLE001
-        print(f"Unggah YouTube {t.id} tidak dimulai: {type(e).__name__}")
 
 
 # Pengecualian admin (keputusan operator 17 Des 2026): penolakan QA yang bersifat penilaian (fakta, cerita) boleh diloloskan

@@ -28,7 +28,7 @@ export const NODES: Simpul[] = [
   s('QA', 'tokoh', 962, 196, 'Yudistira', 'Penjaga kejujuran', 'Y'),
   s('SetujuTayang', 'gerbang', 1076, 380, 'Setuju tayang', 'Admin (Anda)', '✓'),
   s('Unggah', 'tokoh', 1196, 230, 'Gatotkaca', 'Pengunggah', 'G'),
-  s('Instagram', 'tokoh', KANAN.x, KANAN.instagram, 'Instagram', 'Akun tes', 'IG'),
+  s('Instagram', 'tokoh', KANAN.x, KANAN.instagram, 'Instagram', 'Tujuan unggah', 'IG'),
   s('Analis', 'tokoh', 690, 600, 'Sadewa', 'Pembaca Insights', 'S'),
 ]
 

@@ -5,6 +5,7 @@ Aman secara rancangan:
 - hanya kanal YOUTUBE_CHANNEL_ID; kanal di luar akun_unggah.youtube di config/akun.yaml ditolak;
 - privasi mengikuti YOUTUBE_PRIVASI (bawaan `private`; operator 22 Des 2026: `public` untuk kanal tes). Proyek API yang belum
   diaudit Google bisa tetap dikunci privat, jadi yang dilaporkan adalah privasi menurut jawaban Google;
+- terbit saat jam tayangnya (terlewat paling lama sehari); unggahan yang hasilnya tidak diketahui tidak diulang otomatis;
 - token tidak pernah masuk pesan galat, papan, atau berkas hasil; `dry_run` tidak menyentuh jaringan.
 
 Status papan dan kolom Instagram tidak diubah. Catatan per konten: data/tasks/<ID>/youtube.json.
@@ -27,10 +28,10 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 import httpx
 
-from dalang import events, gatotkaca, revisi
+from dalang import events, gatotkaca, kiriman, revisi
 from dalang import sampul as sampul_mod
 from dalang.board import Board, BoardError
-from dalang.schemas import Format, Status
+from dalang.schemas import Format
 
 ROOT = Path(__file__).resolve().parent.parent
 IZIN = ("https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly",
@@ -43,7 +44,6 @@ API_ANALITIK = "https://youtubeanalytics.googleapis.com/v2/reports"
 API_SAMPUL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set"
 CEK_PROSES, JEDA_PROSES = 20, 6                    # menunggu pemrosesan paling lama ±2 menit
 FORMAT_VIDEO = gatotkaca.FORMAT_REELS | {Format.story.value}
-DISETUJUI = (Status.terjadwal, Status.tayang, Status.dievaluasi)
 METRIK_ANALITIK = "averageViewDuration,averageViewPercentage"
 MAKS_CUPLIKAN = 50
 PRIVASI = {"private": "privat", "unlisted": "tidak terdaftar", "public": "publik"}     # YOUTUBE_PRIVASI; bawaan private
@@ -51,6 +51,10 @@ PRIVASI = {"private": "privat", "unlisted": "tidak terdaftar", "public": "publik
 
 class YouTubeGagal(Exception):
     pass
+
+
+class HasilTakPasti(YouTubeGagal):
+    """Video sudah dikirim, tetapi jawaban Google hilang: jangan diulang otomatis supaya tidak terunggah dua kali."""
 
 
 # ---------------------------------------------------------------- permintaan
@@ -211,7 +215,7 @@ def _judul_dan_uraian(t, root: Path) -> tuple[str, str]:
 def unggah(t, root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | None = None, dry_run: bool = False,
            konfirmasi: Callable[[str], bool] | None = None, tunggu: Callable[[float], None] = time.sleep) -> dict:
     """Unggah video satu konten yang sudah disetujui. Video yang sama tidak diunggah dua kali."""
-    if t.status not in DISETUJUI:
+    if t.status not in kiriman.DISETUJUI:
         raise YouTubeGagal(f"{t.id} berstatus {t.status.value}; hanya konten yang sudah disetujui yang diunggah.")
     if t.format.value not in FORMAT_VIDEO:
         raise YouTubeGagal(f"{t.id} berformat {t.format.value}; YouTube hanya untuk video.")
@@ -225,12 +229,25 @@ def unggah(t, root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client |
     if dry_run:
         return {"id": t.id, "judul": judul, "uraian": uraian, "berkas": video.name}
 
+    try:
+        with gatotkaca._satu_saja(root, f"{t.id}-youtube"):
+            return _unggah(t, root, video, judul, uraian, env=env, http=http or httpx.Client(timeout=600), konfirmasi=konfirmasi, tunggu=tunggu)
+    except gatotkaca.UnggahGagal as e:
+        raise YouTubeGagal(str(e)) from None
+    except httpx.HTTPError as e:
+        raise YouTubeGagal(f"Google tidak bisa dihubungi ({type(e).__name__}).") from None
+
+
+def _unggah(t, root: Path, video: Path, judul: str, uraian: str, *, env, http: httpx.Client, konfirmasi, tunggu) -> dict:
     isi = video.read_bytes()
     sidik = hashlib.sha256(isi).hexdigest()
     catatan = _baca(root, t.id)
     if catatan.get("sidik") == sidik:
         raise YouTubeGagal(f"{t.id} sudah diunggah: https://youtu.be/{catatan.get('video_id')}")
-    http = http or httpx.Client(timeout=600)
+    kirim = kiriman.berkas(root, t.id, "youtube_kirim")
+    if (lama := kiriman.baca(root, t.id, "youtube_kirim")).get("sidik") == sidik and lama.get("status") == "mengirim":
+        raise HasilTakPasti(f"{t.id} mungkin sudah terunggah; periksa YouTube Studio. Bila ada: `dalang youtube-tautkan {t.id} <ID video>`. "
+                            f"Bila tidak ada: hapus data/tasks/{t.id}/youtube_kirim.json, lalu unggah lagi.")
     kepala = _sesi(http, env, root)
     privasi = (env.get("YOUTUBE_PRIVASI") or "private").strip().lower()
     if privasi not in PRIVASI:
@@ -245,15 +262,44 @@ def unggah(t, root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client |
     sesi = r.headers.get("Location")
     if not sesi:
         raise YouTubeGagal("Google tidak memberi alamat unggah.")
-    jawab = _hasil(http.put(sesi, content=isi, headers={**kepala, "Content-Type": "video/mp4"}))
+    revisi.tulis_atomik(kirim, {"sidik": sidik, "status": "mengirim"})
+    try:
+        jawab = _kirim_video(http, sesi, isi, kepala, t.id)
+    except HasilTakPasti:
+        raise
+    except YouTubeGagal:
+        revisi.tulis_atomik(kirim, {"sidik": sidik, "status": "error"})
+        raise
     video_id = str(jawab["id"])
     # privasi menurut Google, bukan yang diminta: proyek API yang belum diaudit bisa tetap dikunci privat
     jadi = (jawab.get("status") or {}).get("privacyStatus") or privasi
     revisi.tulis_atomik(_berkas(root, t.id), {"video_id": video_id, "sidik": sidik, "privasi": jadi,
                                               "diunggah": datetime.now().isoformat(timespec="seconds"),
                                               "cuplikan": []})
+    kirim.unlink(missing_ok=True)
     return {"id": t.id, "video_id": video_id, "judul": judul, "alamat": f"https://youtu.be/{video_id}", "privasi": jadi,
             "diminta": privasi, "sampul": pasang_sampul(t.id, root, http=http, kepala=kepala, tunggu=tunggu)}
+
+
+def _kirim_video(http: httpx.Client, sesi: str, isi: bytes, kepala: dict, task_id: str) -> dict:
+    """Kirim isi video. Bila jawabannya hilang, tanyakan ke sesi unggahnya: sudah utuh, belum lengkap, atau tidak diketahui."""
+    terputus = False
+    try:
+        r = http.put(sesi, content=isi, headers={**kepala, "Content-Type": "video/mp4"})
+        if r.status_code < 500:
+            return _hasil(r)
+    except httpx.HTTPError as e:
+        terputus = isinstance(e, (httpx.ConnectError, httpx.ConnectTimeout, httpx.WriteError, httpx.WriteTimeout))   # isinya belum utuh
+    try:
+        r = http.put(sesi, headers={**kepala, "Content-Range": f"bytes */{len(isi)}"})
+        if r.status_code in (200, 201):
+            return _hasil(r)
+        terputus = terputus or r.status_code == 308             # Google belum menerima semuanya, jadi videonya belum ada
+    except httpx.HTTPError:
+        pass
+    if terputus:
+        raise YouTubeGagal(f"Sambungan terputus sebelum video {task_id} utuh terkirim; aman dicoba lagi.")
+    raise HasilTakPasti(f"Jawaban Google untuk {task_id} tidak diterima. Periksa YouTube Studio dulu; tidak diulang otomatis.")
 
 
 def pasang_sampul(task_id: str, root: Path = ROOT, *, env: Mapping[str, str] | None = None, http: httpx.Client | None = None,
@@ -279,15 +325,23 @@ def pasang_sampul(task_id: str, root: Path = ROOT, *, env: Mapping[str, str] | N
     return ""
 
 
-def otomatis(t, root: Path = ROOT, *, env: Mapping[str, str],
-             jalankan: Callable[..., None] = revisi.jalankan_terpisah) -> bool:
-    """Dipanggil sesudah admin menyetujui: unggah di proses terpisah. False bila belum login, dimatikan, atau bukan video."""
-    if (env.get("YOUTUBE_OTOMATIS") or "1").strip() == "0" or t.format.value not in FORMAT_VIDEO:
-        return False
-    if not all((env.get(n) or "").strip() for n in ("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CHANNEL_ID")):
-        return False
-    jalankan(root, root / "data" / "logs" / "youtube.log", "youtube-unggah", t.id, "--ya")
-    return True
+def otomatis(root: Path = ROOT, *, env: Mapping[str, str], kini: float | None = None, board: Board | None = None,
+             jalankan: Callable[..., None] | None = None) -> tuple[str, str] | None:
+    """Unggah SATU video yang jam tayangnya tiba atau terlewat paling lama sehari, di proses terpisah. Dipanggil penjaga Panggung.
+
+    None bila belum login, kanalnya belum terdaftar, atau dimatikan (`YOUTUBE_OTOMATIS=0`). Konten bersound tren tetap diunggah."""
+    if ((env.get("YOUTUBE_OTOMATIS") or "1").strip() == "0" or not gatotkaca.akun_terdaftar(root, "youtube")
+            or not all((env.get(n) or "").strip() for n in ("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_CHANNEL_ID"))):
+        return None
+
+    def perlu(t) -> list:
+        if t.format.value not in FORMAT_VIDEO or _baca(root, t.id).get("video_id"):
+            return []
+        if kiriman.baca(root, t.id, "youtube_kirim").get("status") == "mengirim":
+            return []
+        return [("youtube", ("youtube-unggah", t.id, "--ya"))]
+
+    return kiriman.jadwalkan(root, "youtube", perlu, kini=kini, board=board, jalankan=jalankan, sound_tren=True)
 
 
 # ---------------------------------------------------------------- insights

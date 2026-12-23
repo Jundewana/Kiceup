@@ -68,5 +68,6 @@ Beberapa nama kunci lama dipertahankan karena dibaca kode, misalnya `company_nam
 - Tokoh tetap dan kamar kos ada di `racik/remotion/src/kit/sakedap/`; video yang menggambarnya sendiri ditolak (`revisi.cek_tokoh`).
 - Dialog di `narasi.txt` (`Ujang: …`, `Euis (panik): …`) disuarakan per tokoh (`dalang/dialog.py`, `racik/racik/dialog.py`); resepnya di
   `config/suara.yaml`, rekaman kalimat khas di `racik/assets/suara_tokoh/`.
-- TikTok dan Facebook lewat Buffer (`dalang/buffer.py`), dikirim penjaga Panggung saat jam tayangnya. Belum pernah menerbitkan sungguhan.
+- Unggahan dikirim penjaga Panggung saat jam tayangnya; yang terlewat paling lama 24 jam menyusul (`dalang/kiriman.py`). Instagram, Facebook
+  (`dalang/facebook.py`), dan YouTube langsung; hanya TikTok lewat Buffer. X tidak dipakai. Belum pernah menerbitkan sungguhan.
 - Font Clash Display dan Satoshi, model `.onnx`, dan musik tidak ikut git. Tanpa font itu render gagal. Lihat README.

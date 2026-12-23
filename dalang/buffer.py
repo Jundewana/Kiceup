@@ -1,4 +1,4 @@
-"""Buffer: unggah konten yang sudah disetujui ke TikTok dan Facebook lewat API resmi Buffer (kunci TIKTOK_BUFFER di .env).
+"""Buffer: unggah konten yang sudah disetujui ke TikTok lewat API resmi Buffer (kunci TIKTOK_BUFFER di .env).
 
 Aman secara rancangan:
 - hanya kanal yang jenisnya cocok DAN namanya terdaftar di akun_unggah (config/akun.yaml); kanal lain di akun Buffer yang sama
@@ -7,14 +7,12 @@ Aman secara rancangan:
 - berkas dikirim langsung ke Buffer; tidak ada tunnel dan tidak ada tautan publik dari komputer ini;
 - kunci tidak pernah masuk pesan galat atau berkas hasil; `dry_run` tidak menyentuh jaringan.
 
-Catatan per konten: data/tasks/<ID>/tiktok.json dan facebook.json. Status papan tidak diubah.
+Catatan per konten: data/tasks/<ID>/tiktok.json. Status papan tidak diubah. Facebook tidak lewat sini (dalang/facebook.py).
 """
 
 from __future__ import annotations
 
 import base64
-import hashlib
-import json
 import time
 from datetime import datetime
 from pathlib import Path
@@ -22,21 +20,19 @@ from typing import Callable, Mapping
 
 import httpx
 
-from dalang import audio_tren, gambar, gatotkaca, revisi
+from dalang import gambar, gatotkaca, kiriman, revisi
 from dalang.board import Board
-from dalang.schemas import FORMAT_VIDEO_ANIMASI, Format, Status
+from dalang.schemas import FORMAT_VIDEO_ANIMASI
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.buffer.com"
 API_BERKAS = "https://uploads.buffer.com/uploads"
 KUNCI = "TIKTOK_BUFFER"
-PLATFORM = {"tiktok": "TikTok", "facebook": "Facebook"}
-DISETUJUI = (Status.terjadwal, Status.tayang, Status.dievaluasi)
-BATAS_TEKS = {"tiktok": 2200, "facebook": 5000}
+PLATFORM = {"tiktok": "TikTok"}
+BATAS_TEKS = {"tiktok": 2200}
 SEPOTONG = 64 * 1024 * 1024              # Buffer menerima paling besar 100 MB per permintaan
 SAMPUL_MS = 1600                         # hook sudah terbaca (sama dengan WAKTU tengah di dalang/sampul.py)
 CEK_KIRIM, JEDA_KIRIM = 20, 6            # menunggu TikTok menerima paling lama ±2 menit
-SEGAR_GAGAL, MAKS_COBA = 30 * 60, 3
 
 Q_AKUN = "query{account{organizations{id name}}}"
 Q_KANAL = ("query($i:ChannelsInput!){channels(input:$i){id name displayName service isDisconnected isLocked isQueuePaused externalLink}}")
@@ -84,7 +80,7 @@ def _tanya(http: httpx.Client, env: Mapping[str, str], q: str, isi: dict | None 
 
 
 def kanal(env: Mapping[str, str], http: httpx.Client) -> list[dict]:
-    """Semua kanal TikTok dan Facebook di akun Buffer ini (hanya membaca)."""
+    """Semua kanal TikTok di akun Buffer ini (hanya membaca)."""
     hasil = []
     for o in ((_tanya(http, env, Q_AKUN).get("account") or {}).get("organizations")) or []:
         for k in _tanya(http, env, Q_KANAL, {"i": {"organizationId": o["id"]}}).get("channels") or []:
@@ -132,42 +128,17 @@ def keadaan(env: Mapping[str, str], http: httpx.Client, root: Path = ROOT) -> di
     return out
 
 
-# Panggung menggambar kanal tanpa menunggu jaringan: status terakhir disimpan dan disegarkan penjaga Panggung.
-SEGAR_KANAL, ULANG_GALAT = 30 * 60, 5 * 60
-
-
-def _berkas_kanal(root: Path) -> Path:
-    return root / "data" / "logs" / "buffer_kanal.json"
-
-
 def kanal_terakhir(root: Path = ROOT) -> dict:
     """{platform: {tersambung, akun, siap, masalah}} dari pemeriksaan terakhir; kosong bila belum pernah berhasil."""
-    try:
-        d = json.loads(_berkas_kanal(root).read_text(encoding="utf-8")).get("kanal")
-        return d if isinstance(d, dict) else {}
-    except (OSError, ValueError, AttributeError):
-        return {}
+    return kiriman.kanal_terakhir(root, "buffer")
 
 
-def segarkan(root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | None = None, umur: float = SEGAR_KANAL,
+def segarkan(root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | None = None, umur: float = kiriman.SEGAR_KANAL,
              kini: float | None = None) -> dict:
-    """Periksa kanal bila data terakhir lebih tua dari `umur` detik. Mengembalikan {kanal, galat, waktu}."""
-    kini = kini or time.time()
-    try:
-        lama = json.loads(_berkas_kanal(root).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        lama = {}
     if not ada_kunci(env):
         return {"kanal": {}, "galat": "", "waktu": 0}
-    daftar = {p: gatotkaca.akun_terdaftar(root, p) for p in PLATFORM}
-    segar = min(umur, ULANG_GALAT) if lama.get("galat") else umur
-    if lama.get("daftar") == daftar and kini - lama.get("waktu", 0) < segar:
-        return lama
-    try:
-        baru = {"kanal": keadaan(env, http or httpx.Client(timeout=30), root), "galat": ""}
-    except BufferGagal as e:
-        baru = {"kanal": lama.get("kanal") or {}, "galat": str(e)}
-    return revisi.tulis_atomik(_berkas_kanal(root), {**baru, "waktu": kini, "daftar": daftar})
+    return kiriman.segarkan(root, "buffer", lambda: keadaan(env, http or httpx.Client(timeout=30), root), umur=umur, kini=kini,
+                            rahasia={KUNCI: env[KUNCI]}, daftar={p: gatotkaca.akun_terdaftar(root, p) for p in PLATFORM})
 
 
 # ---------------------------------------------------------------- berkas
@@ -220,31 +191,13 @@ def _media(t, root: Path) -> tuple[bool, list[Path]]:
     return False, daftar
 
 
-def _berkas(root: Path, task_id: str, platform: str) -> Path:
-    return root / "data" / "tasks" / task_id / f"{platform}.json"
-
-
-def baca(root: Path, task_id: str, platform: str) -> dict:
-    try:
-        d = json.loads(_berkas(root, task_id, platform).read_text(encoding="utf-8"))
-        return d if isinstance(d, dict) else {}
-    except (OSError, ValueError):
-        return {}
-
-
-def _metadata(platform: str, t, video: bool) -> dict:
-    if platform == "tiktok":
-        return {"tiktok": {"isAiGenerated": True}}
-    return {"facebook": {"type": ("story" if t.format == Format.story else "reel") if video else "post"}}
-
-
 # ---------------------------------------------------------------- unggah
 def unggah(t, platform: str, root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | None = None, dry_run: bool = False,
            konfirmasi: Callable[[str], bool] | None = None, tunggu: Callable[[float], None] = time.sleep) -> dict:
     """Terbitkan satu konten yang sudah disetujui. Isi yang sama tidak dikirim dua kali."""
     if platform not in PLATFORM:
         raise BufferGagal(f"Platform harus salah satu: {', '.join(PLATFORM)}.")
-    if t.status not in DISETUJUI:
+    if t.status not in kiriman.DISETUJUI:
         raise BufferGagal(f"{t.id} berstatus {t.status.value}; hanya konten yang sudah disetujui yang diunggah.")
     video, berkas = _media(t, root)
     try:
@@ -257,8 +210,8 @@ def unggah(t, platform: str, root: Path = ROOT, *, env: Mapping[str, str], http:
         return {"id": t.id, "platform": PLATFORM[platform], "teks": teks, "berkas": [p.name for p in berkas]}
 
     with gatotkaca._satu_saja(root, f"{t.id}-{platform}"):
-        sidik = hashlib.sha256(b"".join(hashlib.sha256(p.read_bytes()).digest() for p in berkas)).hexdigest()
-        lama = baca(root, t.id, platform)
+        sidik = kiriman.sidik(berkas)
+        lama = kiriman.baca(root, t.id, platform)
         if lama.get("sidik") == sidik and lama.get("status") != "error":
             raise BufferGagal(f"{t.id} sudah dikirim ke {PLATFORM[platform]}" + (f": {lama['url']}" if lama.get("url") else
                               "; periksa di Buffer sebelum mengulang."))
@@ -271,8 +224,8 @@ def unggah(t, platform: str, root: Path = ROOT, *, env: Mapping[str, str], http:
         isi = {"channelId": k["id"], "text": teks, "schedulingType": "automatic", "mode": "shareNow", "aiAssisted": True,
                "assets": [{"video": {"id": a, "metadata": {"thumbnailOffset": SAMPUL_MS}}} if video and platform == "tiktok"
                           else {"video" if video else "image": {"id": a}} for a in aset],
-               "metadata": _metadata(platform, t, video)}
-        catat = lambda **x: revisi.tulis_atomik(_berkas(root, t.id, platform), {
+               "metadata": {"tiktok": {"isAiGenerated": True}}}
+        catat = lambda **x: revisi.tulis_atomik(kiriman.berkas(root, t.id, platform), {
             "sidik": sidik, "akun": akun, "dikirim": datetime.now().isoformat(timespec="seconds"), **x})
         catat(status="menerbitkan")                   # sebelum perintah terbit: jawaban yang hilang tidak membuat posting ganda
         try:
@@ -315,41 +268,13 @@ def _ikuti(http, env, post_id: str, catat: Callable[..., None], tunggu: Callable
 
 # ---------------------------------------------------------------- otomatis (penjaga Panggung)
 def otomatis(root: Path = ROOT, *, env: Mapping[str, str], kini: float | None = None, board: Board | None = None,
-             jalankan: Callable[..., None] = revisi.jalankan_terpisah) -> tuple[str, str] | None:
+             jalankan: Callable[..., None] | None = None) -> tuple[str, str] | None:
     """Kirim SATU konten yang jam tayangnya tiba (terlewat paling lama sehari) di proses terpisah. `BUFFER_OTOMATIS=0` mematikannya.
 
     Dikirim saat jamnya, bukan dititipkan sebagai jadwal di Buffer: konten yang dibatalkan sesudah disetujui tidak ikut terbit."""
     if (env.get("BUFFER_OTOMATIS") or "1").strip() == "0" or not ada_kunci(env):
         return None
     tujuan = [p for p in PLATFORM if gatotkaca.akun_terdaftar(root, p)]
-    if not tujuan:
-        return None
-    kini = kini or time.time()
-    board = board or Board(root / "data" / "board.csv", root / "data" / "logs" / "board.log")
-    f = root / "data" / "logs" / "buffer_otomatis.json"
-    try:
-        percobaan = json.loads(f.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        percobaan = {}
-    for t in board.list():
-        if t.status not in DISETUJUI or audio_tren.dipakai(t.id, root):
-            continue
-        try:
-            jadwal = datetime.fromisoformat(f"{t.tanggal_tayang}T{t.jam_tayang}").timestamp()
-        except ValueError:
-            continue
-        if not 0 <= kini - jadwal <= gatotkaca.JENDELA_JAM * 3600:
-            continue
-        for p in tujuan:
-            if baca(root, t.id, p).get("status") not in (None, "error"):
-                continue
-            kunci = f"{t.id}:{p}:{t.tanggal_tayang}T{t.jam_tayang}"
-            c = percobaan.get(kunci) or {}
-            if c.get("kali", 0) >= MAKS_COBA or kini - c.get("terakhir", 0) < SEGAR_GAGAL:
-                continue
-            percobaan[kunci] = {"kali": c.get("kali", 0) + 1, "terakhir": kini}
-            f.parent.mkdir(parents=True, exist_ok=True)
-            revisi.tulis_atomik(f, percobaan)
-            jalankan(root, root / "data" / "logs" / "buffer.log", "buffer-unggah", t.id, p, "--ya")
-            return t.id, p
-    return None
+    perlu = lambda t: [(p, ("buffer-unggah", t.id, p, "--ya")) for p in tujuan
+                       if kiriman.baca(root, t.id, p).get("status") in (None, "error")]
+    return kiriman.jadwalkan(root, "buffer", perlu, kini=kini, board=board, jalankan=jalankan) if tujuan else None
