@@ -37,6 +37,7 @@ export default function PanelRencana({ daftar, minggu, catatanRencana = [], nona
             <li key={t.id} data-konten={t.id} data-putusan={putusan}>
               <p className="rencana-meta"><span className="angka">{t.id}</span><span>{hariJadwal(t.tanggal)} {(t.jam || '').replace(':', '.')}</span><span>{t.pilar}</span></p>
               <p className="rencana-judul">{t.judul}</p>
+              {t.tren && <p className="rencana-tren"><b>Tren: {t.tren.nama}.</b> {t.tren.jembatan}</p>}
               {(t.peringatan || []).map((p) => <p key={p} className="rencana-peringatan">{p}</p>)}
               {t.alasan && <details><summary>Alasan Kresna</summary><p>{t.alasan}</p></details>}
               <div className="pilih" role="group" aria-label={`Keputusan ${t.id}`}>

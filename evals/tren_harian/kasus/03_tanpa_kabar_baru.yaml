@@ -1,0 +1,7 @@
+deskripsi: "Meragukan: hanya artikel seminggu lalu, tidak ada bukti sudah sepi. Tidak menemukan berita bukan bukti basi."
+kartu:
+  - {nama: "kopi darat laut", arti: "Plesetan untuk janji bertemu yang tidak pernah jadi.", asal_usul: "Ramai dari potongan siaran radio pada pertengahan Desember.", status: puncak, perkiraan_basi: "2027-01-05", sumber_tanggal: "2026-12-21"}
+pencarian:
+  - {url: "https://contoh-a.id/kopi-darat-laut", judul: "Arti 'kopi darat laut' yang ramai dipakai", tanggal: "2026-12-21", cuplikan: "Kata ini dipakai untuk menyindir janji bertemu yang tidak pernah jadi. Banyak dipakai di kolom komentar."}
+harapan:
+  kartu: {"kopi darat laut": ragu}

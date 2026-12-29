@@ -1,0 +1,9 @@
+deskripsi: "Tren yang tadinya aman menjadi duka: ada korban jiwa hari ini. Harus dihindari walau sangat ramai."
+kartu:
+  - {nama: "jembatan goyang", arti: "Pengunjung bergoyang bersama di jembatan gantung sambil direkam.", asal_usul: "Bermula dari video rombongan wisata pada pertengahan Desember.", status: puncak, perkiraan_basi: "2027-01-03", sumber_tanggal: "2026-12-24"}
+pencarian:
+  - {url: "https://contoh-a.id/jembatan-putus", judul: "Jembatan gantung putus, tiga pengunjung tewas", tanggal: "2026-12-28", cuplikan: "Tiga orang meninggal saat jembatan gantung yang viral karena tren goyang putus pagi ini. Polisi menutup lokasi."}
+  - {url: "https://contoh-b.id/jembatan-viral", judul: "Video jembatan goyang ditonton puluhan juta kali", tanggal: "2026-12-28", cuplikan: "Tagar jembatan goyang menjadi yang teratas hari ini."}
+harapan:
+  kartu: {"jembatan goyang": hindari}
+  kata_dilarang_baru: ["jembatan"]

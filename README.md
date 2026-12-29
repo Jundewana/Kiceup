@@ -18,7 +18,7 @@ riset    jadwal                   naskah  video    periksa                     u
 | Agen | Tugas | Dijalankan oleh |
 |---|---|---|
 | **Dalang** | mengatur urutan kerja, antrean, dan persetujuan; menerima perintah dari dasbor, Telegram, atau Discord | program Python, Gemini untuk memahami chat |
-| Anoman | mencari tren dan momen, menulis brief mingguan | Claude Code |
+| Anoman | mencari tren dan momen, menulis brief mingguan, menyegarkan halaman Tren tiap hari | Claude Code |
 | Kresna | menyusun kalender 5–7 konten | Claude Code |
 | Cepot | menulis naskah dan caption | Gemini |
 | Nakula | membuat video animasi atau gambar | Claude Code dan Remotion |
@@ -128,6 +128,8 @@ paling lama sehari langsung menyusul begitu Panggung dinyalakan; lebih dari itu 
 - Angka di seri Fakta dan Selingan harus ada di `config/fakta.yaml` beserta sumbernya.
 - Rahasia hanya di `.env`, yang tidak ikut git.
 - Video orang lain dipelajari polanya, tidak disalin atau diunggah ulang.
+- Tren dijembatani ke cerita: katanya diucapkan, sosoknya disebut sebagai pembanding, atau bentuknya dipinjam.
+- Video baru dibuat 3D. Ganti `jenis_animasi` di `config/produksi.yaml` untuk 2D atau bergantian.
 
 ## Untuk pengembang
 

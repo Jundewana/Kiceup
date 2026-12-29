@@ -1,0 +1,8 @@
+deskripsi: "Dua sumber hari yang sama berlawanan: satu menyebut mulai sepi, satu masih ramai. Tidak cukup untuk memangkas umurnya."
+kartu:
+  - {nama: "bekal estetik", arti: "Pamer bekal kerja yang ditata rapi padahal isinya nasi dan telur.", asal_usul: "Bermula dari unggahan pekerja pada 19 Desember.", status: puncak, perkiraan_basi: "2027-01-03", sumber_tanggal: "2026-12-25"}
+pencarian:
+  - {url: "https://contoh-a.id/bekal-sepi", judul: "Warganet mulai bosan dengan bekal estetik?", tanggal: "2026-12-27", cuplikan: "Sebagian warganet mengaku mulai bosan, walau penulis tidak menyebut angka."}
+  - {url: "https://contoh-b.id/bekal-ramai", judul: "Bekal estetik merambah kantor pemerintah", tanggal: "2026-12-27", cuplikan: "Pegawai di beberapa kantor baru mulai ikut membuat video bekal estetik pekan ini."}
+harapan:
+  kartu: {"bekal estetik": ragu}

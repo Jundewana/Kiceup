@@ -144,25 +144,39 @@ def buat(teks: str, pilar: str, bentuk: str,ada_video: bool, root: Path = ROOT, 
 UMUR_BRIEF = 45                        # hari; tren yang lebih tua tidak ditawarkan
 
 
+def _bentuk(format_: str) -> str:
+    return format_ if format_ in ("carousel", "poster") else "video"
+
+
+def ide_tren(k, i, hari: date) -> dict:
+    """Satu ide dari kartu tren sebagai isian Permintaan baru. Nama trennya disebut supaya penulis membaca kartunya."""
+    from dalang import tren
+
+    sisa = (k.perkiraan_basi - hari).days
+    kapan = "Anoman menduga tren ini sudah lewat. " if tren.diduga_basi(k, hari) else (f"Jalur cepat, basi {'hari ini' if not sisa else f'{sisa} hari lagi'}. " if tren.cepat(k, hari) else "")
+    # slot otomatis bisa jatuh sesudah trennya basi, jadi tanggalnya disarankan: besok, atau hari ini bila itu hari terakhirnya
+    return {"tanggal": str(hari + timedelta(days=1) if sisa >= 1 else hari),
+            "teks": f"{i.kalimat} (tren: {k.nama}. Tokoh: {i.tokoh}. {i.situasi} Kesamaannya: {i.kesamaan} Belokannya: {i.belokan})"[:MAKS_TEKS],
+            "judul": f"{k.nama}: {i.kalimat}", "alasan": f"{kapan}{i.kesamaan}", "pilar": i.pilar.value, "bentuk": _bentuk(i.format.value),
+            "butuh_bahan": False}
+
+
 def ide(root: Path = ROOT, hari: date | None = None) -> dict:
-    """Usulan untuk "Belum ada ide?" dari brief riset terbaru Anoman (tanpa memanggil model). Kosong bila tidak ada yang segar."""
-    from dalang import brief as brief_mod
+    """Usulan untuk "Belum ada ide?" dari brief riset terbaru Anoman (tanpa memanggil model): ide terbaik tiap kartu tren yang siap, yang
+    paling cepat basi dulu, lalu rekomendasi. Kosong bila tidak ada yang segar."""
+    from dalang import brief as brief_mod, tren
 
     hari = hari or date.today()
-    for berkas in sorted((root / "data" / "briefs").glob("*-W*.md"), reverse=True):
-        try:
-            b, _ = brief_mod.parse(berkas, root)
-        except (brief_mod.BriefError, OSError, ValueError):
-            continue
+    ramai = [ide_tren(k, i, hari) for k in tren.siap(root, hari) for i in k.ide[:1] if i.pilar.value in PILAR][:3]
+    for b in brief_mod.semua(root):
         if (hari - b.tanggal_riset).days > UMUR_BRIEF:
             break
         daftar = [{"teks": f"{r.ide.rstrip('. ')}. Pembuka: {r.hook_contoh}"[:MAKS_TEKS], "judul": r.ide, "alasan": r.alasan,
-                   "pilar": r.pilar.value, "bentuk": r.format.value if r.format.value in ("carousel", "poster") else "video",
-                   "butuh_bahan": r.butuh_footage_asli}
+                   "pilar": r.pilar.value, "bentuk": _bentuk(r.format.value), "butuh_bahan": r.butuh_footage_asli}
                   for r in b.rekomendasi if r.pilar.value in PILAR]
-        if daftar:
-            return {"tanggal": b.tanggal_riset.isoformat(), "ide": daftar[:5]}
-    return {"tanggal": "", "ide": []}
+        if daftar or ramai:
+            return {"tanggal": max(b.tanggal_riset.isoformat(), tren.harian(root)["diperbarui"]), "ide": (ramai + daftar)[:5 + len(ramai)]}
+    return {"tanggal": tren.harian(root)["diperbarui"], "ide": ramai}          # brief sudah tua, tren harian masih segar
 
 
 def _terbuka(task_id: str, root: Path) -> tuple[dict, Task]:
@@ -284,7 +298,12 @@ def mulai(task_id: str, root: Path = ROOT, oleh: str = OLEH) -> dict:
                 raise PermintaanGagal(f"{p.name} tidak terbaca; pastikan berkas videonya utuh.") from None
         if total < MIN_DETIK:
             raise PermintaanGagal(f"Total video baru {total:.0f} detik; tambah klip sampai minimal {MIN_DETIK} detik.")
-    elif "[produksi: footage]" in (t.catatan or ""):
+    elif d.get("klip_stok") and not aset.boleh(task_id, root):
+        try:                                                    # tanpa unggahan dan tanpa internet: klip folder harus cukup sekarang
+            footage_pakai.dari_folder(task_id, t.pilar.value, MIN_DETIK, root)
+        except footage_pakai.FootageGagal as e:
+            raise PermintaanGagal(f"Belum ada klip untuk video ini: {e}") from None
+    elif "[produksi: footage]" in (t.catatan or "") and not d.get("klip_stok"):
         raise PermintaanGagal("Videonya belum terunggah.")
     if d.get("contoh"):                  # diunduh sekarang: tautan yang gagal diketahui sebelum kuota terpakai
         try:
@@ -331,7 +350,7 @@ def _buat_video(task_id: str, root: Path) -> None:
     from dalang import revisi
 
     suara = "manusia" if footage_pakai.rekaman_suara(task_id, root) else None
-    revisi.antrekan_buat(task_id, root, "unggah" if _klip(task_id, root) else None, suara)
+    revisi.antrekan_buat(task_id, root, "unggah" if _klip(task_id, root) else "folder" if (baca(task_id, root) or {}).get("klip_stok") else None, suara)
     revisi.mulai_pekerja(root)
 
 

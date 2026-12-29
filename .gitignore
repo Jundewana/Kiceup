@@ -95,6 +95,7 @@ hypit/
 data/pantau/*-W*.json
 data/pantau/*-W*.md
 data/pantau/gtrends/
+data/tren/
 
 # Foto/video/suara unggahan operator (bisa memuat wajah dan pelat nomor): jangan di-commit
 footage/masuk/

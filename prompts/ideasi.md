@@ -1,5 +1,5 @@
 ---
-versi: 6
+versi: 7
 ---
 
 # Ideasi konsep (tahap 2) — dipakai agen Perencana
@@ -50,7 +50,8 @@ wisatawan salah kostum · teh kasir baru gajian · panitia reuni · mertua menda
 4. **Bisa dibuat:** `adegan` (2–5) hanya berisi gambar yang bisa dipenuhi footage di `footage/INDEX.csv` (mode footage) atau
    animasi. Jangan menuntut aktor berdialog di depan kamera; dialog muncul sebagai teks layar atau narasi.
 5. **Setia kanon:** sifat tokoh tidak berubah, wajah Pak Dudung tidak terlihat, misteri di `config/tokoh.yaml`
-   (`misteri_jangan_dijawab`) tidak dijawab. Tidak ada orang, instansi, atau merek nyata. Seri `fakta` dan `selingan`: angka hanya dari
+   (`misteri_jangan_dijawab`) tidak dijawab. Tidak ada orang, instansi, atau merek nyata; tokoh fiksi yang punya kartu tren
+   boleh disebut sebagai pembanding, tidak digambar ulang. Seri `fakta` dan `selingan`: angka hanya dari
    `config/fakta.yaml`. Konsep `selingan` mengikuti `isi` dan `cara` rubriknya di `config/pillars.yaml`.
 
 6. **Pinjam pola tren (tahap 3).** Brief Anoman memuat `tren_format` dan `hook_naik`: pola yang sedang naik di Indonesia
@@ -58,7 +59,9 @@ wisatawan salah kostum · teh kasir baru gajian · panitia reuni · mertua menda
    `"pola": ["hook_naik.0"]` dan `"pola_cara"`: apa MEKANISMENYA (mis. pembuka yang menyebut kejadian kecil, ekspektasi vs
    kenyataan, hitungan, "suasana ..." tanpa penjelasan) dan bagaimana dibelokkan ke ide kandidat itu. Yang dipinjam hanya cara,
    bukan kalimat hook aslinya, bukan tokoh/lelucon/merek, dan bukan klaim atau hadiah (giveaway, uang, diskon). Dua kandidat
-   lain boleh tanpa pola (`"pola": []`) agar tetap ada yang murni orisinal. Brief tanpa `tren_format` dan `hook_naik` → semua
+   lain boleh tanpa pola (`"pola": []`) agar tetap ada yang murni orisinal. Tren berkartu dirujuk
+   `kartu_tren.0`; jatahnya sekitar separuh konten seminggu (aturan 19 Perencana). Pada slot tren, `terpilih` wajib kandidat yang merujuk
+   kartunya, dan `pola_cara` memuat `cara` serta kesamaan nyata dari kartu itu. Brief tanpa `tren_format` dan `hook_naik` → semua
    kandidat `"pola": []`; jangan mengarang rujukan. Pola bertanggal lebih dari 45 hari tidak dipakai.
 
 ## Skor (1–5)

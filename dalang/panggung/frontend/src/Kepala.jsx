@@ -1,4 +1,4 @@
-// Kepala semua halaman: enam menu. Halaman yang jarang dibuka dikelompokkan di Setelan dan Panduan, tampil sebagai tab di baris kedua.
+// Kepala semua halaman: tujuh menu. Halaman yang jarang dibuka dikelompokkan di Setelan dan Panduan, tampil sebagai tab di baris kedua.
 import React from 'react'
 import PilihMinggu from './PilihMinggu.jsx'
 import galon from './assets/galon.svg'
@@ -6,7 +6,7 @@ import galon from './assets/galon.svg'
 const SETELAN = [['mulai', 'Mulai'], ['atur', 'Atur'], ['pelajaran', 'Pelajaran'], ['sambungan', 'Sambungan']]
 const PANDUAN = [['panduan', 'Cara memakai'], ['tentang', 'Tentang']]
 const MENU = [
-  { ke: 'panggung', nama: 'Panggung' }, { ke: 'permintaan', nama: 'Permintaan baru' }, { ke: 'konten', nama: 'Semua konten' },
+  { ke: 'panggung', nama: 'Panggung' }, { ke: 'permintaan', nama: 'Permintaan baru' }, { ke: 'tren', nama: 'Tren' }, { ke: 'konten', nama: 'Semua konten' },
   { ke: 'laporan', nama: 'Laporan' }, { ke: 'mulai', nama: 'Setelan', tab: SETELAN }, { ke: 'panduan', nama: 'Panduan', tab: PANDUAN },
 ]
 export const HALAMAN = [...new Set(MENU.flatMap((m) => [m.ke, ...(m.tab || []).map(([ke]) => ke)]))]

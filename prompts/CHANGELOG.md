@@ -1,5 +1,7 @@
 # Perubahan prompt
 
+- 2026-12-29: kartu tren dan jembatannya ke cerita (dipindahkan dari proyek asal, jembatan jualannya diganti cerita tokoh): `riset` v10, `tren_harian` v5 (baru di sini), `perencana` v14, `ideasi` v7, `susun_riset` v3, `kreatif` v4, `qa` v3. **Belum dieval.**
+- 2026-12-29: semua video baru 3D: `buat_video` v15, skill racik-animasi bagian 3D, resep `aturan-gang`. **Belum dieval.**
 - 2026-12-23: `atur` v1 (halaman Atur mengusulkan perubahan pengaturan) dan `gambar_tokoh` v1 (gambar tokoh baru). **Belum dieval.**
 - 2026-12-23: seri `selingan` dan penjelasan bergambar: `kreatif` v3, `perencana` v13, `qa` v2, `buat_video` v14, `riset`, `ideasi`, dan `juri_kebaruan` disesuaikan. Video `fakta` dan `selingan` boleh sampai 180 detik. **Belum dieval.**
 - 2026-12-23: `kreatif` v2, bagian "Harus nyambung" (sebab-akibat antarbaris, tanam lalu panen) sesudah operator menilai lelucon demo tidak nyambung. **Belum dieval.**

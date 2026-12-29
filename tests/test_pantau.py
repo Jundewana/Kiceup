@@ -17,6 +17,7 @@ RSS = b"""<?xml version="1.0" encoding="UTF-8"?>
 <item><title>idx</title><pubDate>Wed, 13 Jan 2027 00:00:00 -0800</pubDate></item>
 <item><title>stol bandara</title><pubDate>Wed, 13 Jan 2027 00:00:00 -0800</pubDate></item>
 </channel></rss>"""
+IG = "https://www.instagram.com/reel/uji/"      # pola dari postingan nyata: tidak butuh kartu tren
 ENV = {"IG_TARGET": "test", "IG_TEST_USER_ID": "1", "IG_TEST_ACCESS_TOKEN": "rahasia"}
 
 
@@ -111,14 +112,14 @@ def test_tanggal_dari_data_pantau_dan_tidak_cocok(tmp_path):
 
 
 def test_sumber_lama_bukan_temuan_baru(tmp_path):
-    cek(tmp_path, [tren(tanggal_sumber="2027-01-10")], minggu="2027-W02")
+    cek(tmp_path, [tren(url=IG, tanggal_sumber="2027-01-10")], minggu="2027-W02")
     with pytest.raises(brief.BriefError, match="sudah dipakai di brief 2027-W02"):
-        cek(tmp_path, [tren(tanggal_sumber="2027-01-10")])
-    cek(tmp_path, [tren(tanggal_sumber="2027-01-10", status="masih_berlaku")])
+        cek(tmp_path, [tren(url=IG, tanggal_sumber="2027-01-10")])
+    cek(tmp_path, [tren(url=IG, tanggal_sumber="2027-01-10", status="masih_berlaku")])
 
 
 def test_momen_lewat_butuh_preseden(tmp_path):
-    t = [tren(tanggal_sumber="2027-01-10")]
+    t = [tren(url=IG, tanggal_sumber="2027-01-10")]
     momen = {"teks": "Nataru lalu ramai", "tanggal": "2026-12-24/2027-01-04", "sumber": ["https://berita.id/n"]}
     with pytest.raises(brief.BriefError, match="sudah lewat"):
         cek(tmp_path, t, [momen])

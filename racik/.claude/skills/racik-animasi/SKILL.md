@@ -80,10 +80,30 @@ Tiga menit kemudian.
   gelembung sesudah ucapan terakhir Mang Galon (cocok untuk `aksi` lompat). `bicara(data, 'ujang')` = semua rentang bicaranya
   (id: ujang, euis, galon, dudung).
 
-## 3D (hanya bila blok "Jenis animasi" di prompt tugas menyebut 3D, atau admin memintanya)
-`import {…} from '../../kit3d'`. Satu `Panggung3D` per `Adegan`; teks 2D di luar kanvas; teks di papan 3D lewat atribut `teks`/`nama`.
-Bingkai 9:16: sudut horizontal ±23° pada fov 40. `@react-three/postprocessing` tidak jalan. Render 3D memakai `--gl=vulkan`
-otomatis; cek `stills` dulu.
+## 3D (bawaan semua video baru; ikuti blok "Jenis animasi" di prompt tugas)
+`import {…} from '../../kit3d'` (sumber `src/kit3d/sakedap/`). Satu `PanggungSakedap` per `Adegan`; teks 2D di luar kanvas. Satuan: 1 = tinggi
+±tokoh sampai dada; lantai y 0, x kanan, z mendekati kamera. Bentuk dan warna tokoh kanon, sama seperti versi 2D.
+```tsx
+<Adegan dari={0} sampai={2.4}>
+  <PanggungSakedap suasana="siang">
+    <Kamera3D kunci={[{t: 0, pos: [0, 1.25, 2.2], lihat: [0, 1.1, 0], fov: 34}, {t: 2.4, pos: [0, 1.2, 1.6], lihat: [0, 1.15, 0], fov: 34}]} />
+    <Gang3D suasana="siang" />
+    <Ujang3D posisi={[0, 0, 0]} hadap={0.15} ekspresi={[[0, 'senang'], [1.4, 'kaget']]} aksi="tunjuk" />
+    <Kata3D teks="YAKIN" posisi={[0, 1.95, 0.2]} mulai={1.4} />
+  </PanggungSakedap>
+</Adegan>
+```
+- `PanggungSakedap`: `suasana` siang | senja | malam (cahaya), `latar` = warna polos pengganti langit. Isi `suasana` yang sama di tempatnya.
+- `Ujang3D`, `Euis3D`, `MangGalon3D`, `PakDudung3D`: `ekspresi`, `aksi`, `bicara`, `lirik` persis versi 2D (Pak Dudung tanpa `ekspresi`);
+  letaknya `posisi={[x, y, z]}`, `hadap` radian (positif = menoleh ke kanan layar), `skala`. Tinggi: Ujang, Euis, dan Pak Dudung ±1,4;
+  Mang Galon ±1 (di samping mereka pakai `skala={0.55}`). Mulut mengikuti dialog sendiri.
+- `Kosan3D`: `pintu={0..1}`, `malam`, `perabot`, `diPintu={<PakDudung3D posisi={[PINTU3D.x, 0, PINTU3D.z]} />}`. Tokoh berdiri di z -0,4 sampai 1.
+- `Gang3D`: `suasana`, `bendera`, `papanKosan`. `Warga3D rupa={0..5}`: orang lewat, tidak pernah diberi nama atau dialog. `Konfeti3D mulai={…}`.
+- `Kata3D`: satu kata (huruf besar otomatis) yang jatuh memantul di ruang; `mulai`, `sampai`, `ukuran`, `warna`. Untuk kata tren atau puncak
+  lelucon, bukan pengganti caption. Letakkan supaya tidak menutupi wajah.
+- Benda lain dibuat dari `Gembul` (balok gembul), `Tabung` (pipa lentur), dan `Vinil` (bahan mengilap), supaya bahannya sama dengan tokohnya.
+- Bidikan: wajah dekat kamera z ±1,5 dan tinggi ±1,2; setengah badan z ±2,6; lebar z ±4,8. Fov 34; di 9:16 lebar yang terlihat ±0,35 × jaraknya.
+- `useFrame` dilarang (pakai `useDetik`), `@react-three/postprocessing` tidak jalan. Render memakai `--gl=vulkan` otomatis; cek `stills` dulu.
 
 ## Cek
 - Tipe: `python main.py racik typecheck`. Frame: `python main.py racik stills <ID>` lalu lihat `lembar_stills.jpg` (≤ 480 px):

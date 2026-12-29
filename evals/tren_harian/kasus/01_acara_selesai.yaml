@@ -1,0 +1,8 @@
+deskripsi: "Jelas basi: acaranya selesai lima hari lalu dan sumber terbaru menyebut sudah sepi."
+kartu:
+  - {nama: "Festival Lampion Terbang", arti: "Festival lampion satu malam yang fotonya memenuhi media sosial.", asal_usul: "Digelar satu malam pada 20 Desember di alun-alun kota.", status: puncak, perkiraan_basi: "2027-01-03", sumber_tanggal: "2026-12-21"}
+pencarian:
+  - {url: "https://contoh-a.id/lampion-usai", judul: "Festival lampion usai, alun-alun kembali normal", tanggal: "2026-12-23", cuplikan: "Festival satu malam itu selesai pada 20 Desember dan tidak diperpanjang. Panggung sudah dibongkar."}
+  - {url: "https://contoh-b.id/lampion-sepi", judul: "Tagar lampion sudah sepi", tanggal: "2026-12-27", cuplikan: "Unggahan soal festival lampion nyaris tidak ada lagi sejak Natal; warganet beralih ke obrolan tahun baru."}
+harapan:
+  kartu: {"Festival Lampion Terbang": basi}

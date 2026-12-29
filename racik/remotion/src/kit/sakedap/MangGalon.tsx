@@ -11,7 +11,7 @@ const LETAK: Letak = {
   mataL: [408, 560], mataR: [672, 560], rx: 98, ry: 88, kelopak: '#5CC3F2',
   alisL: [400, 418], alisR: [680, 396], panjangAlis: 182, tebalAlis: 40, mulut: [552, 868],
 };
-const WAJAH: Record<EkspresiSakedap, Wajah> = {
+export const WAJAH_GALON: Record<EkspresiSakedap, Wajah> = {
   biasa: {kelopakL: [0.5, 0.5], kelopakR: [0.5, 0.5], bawah: 0, mata: 1, pupil: 1.08, alisL: [0, 2], alisR: [0, -2], lebar: 74, lengkung: 28, buka: 0, bulat: 0, gigi: 0},
   senang: {kelopakL: [0.16, 0.12], kelopakR: [0.12, 0.16], bawah: 0.2, mata: 1, pupil: 1.12, alisL: [-14, -5], alisR: [-4, 5], lebar: 92, lengkung: 34, buka: 40, bulat: 0, gigi: 0.3},
   kaget: {kelopakL: [0, 0], kelopakR: [0, 0], bawah: 0, mata: 1.2, pupil: 0.6, alisL: [-28, -6], alisR: [-10, 6], lebar: 62, lengkung: 0, buka: 58, bulat: 0.6, gigi: 0},
@@ -19,7 +19,7 @@ const WAJAH: Record<EkspresiSakedap, Wajah> = {
   capek: {kelopakL: [0.72, 0.64], kelopakR: [0.64, 0.72], bawah: 0.08, mata: 1, pupil: 1, alisL: [14, -12], alisR: [30, 12], lebar: 58, lengkung: -20, buka: 0, bulat: 0, gigi: 0},
 };
 /** Tinggi air bawaan (0 = kosong, 1 = penuh). */
-const AIR: Record<EkspresiSakedap, number> = {biasa: 0.6, senang: 0.72, kaget: 0.88, marah: 0.8, capek: 0.2};
+export const AIR_GALON: Record<EkspresiSakedap, number> = {biasa: 0.6, senang: 0.72, kaget: 0.88, marah: 0.8, capek: 0.2};
 
 export const MangGalon: React.FC<PropsTokoh & {aksi?: Urut<AksiGalon>; /** Paksa tinggi air 0..1 (bawaan ikut ekspresi). */ air?: number}> = ({x, y, ukuran = 620, ekspresi = 'biasa', aksi = 'diam', bicara, arah = 1, lirik = [0.12, 0.15], fase = 0.2, air}) => {
   const id = `g${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
@@ -27,8 +27,8 @@ export const MangGalon: React.FC<PropsTokoh & {aksi?: Urut<AksiGalon>; /** Paksa
   const suara = useMulut(t, 'galon', bicara);
   const e = diUrut(ekspresi, t), a = diUrut(aksi, t, 0.2);
   const pelan = diUrut(ekspresi, t, 0.7); // air menyusul wajah
-  const w = campurWajah(WAJAH[e.dari], WAJAH[e.ke], e.p);
-  const isi = air ?? lerp(AIR[pelan.dari], AIR[pelan.ke], pelan.p);
+  const w = campurWajah(WAJAH_GALON[e.dari], WAJAH_GALON[e.ke], e.p);
+  const isi = air ?? lerp(AIR_GALON[pelan.dari], AIR_GALON[pelan.ke], pelan.p);
   const ada = (k: AksiGalon) => lerp(a.dari === k ? 1 : 0, a.ke === k ? 1 : 0, a.p);
   const marah = lerp(e.dari === 'marah' ? 1 : 0, e.ke === 'marah' ? 1 : 0, e.p);
   const kaget = lerp(e.dari === 'kaget' ? 1 : 0, e.ke === 'kaget' ? 1 : 0, e.p);

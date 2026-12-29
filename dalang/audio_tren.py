@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from dalang import brief, resep
+from dalang import brief, resep, tren
 
 ROOT = Path(__file__).resolve().parent.parent
 MAKS_SARAN = 3
@@ -46,7 +46,7 @@ def _audio_brief(berkas: Path, versi: tuple[int, int]) -> tuple:
 
 
 def terbaru(root: Path = ROOT, hari: date | None = None) -> list[dict]:
-    """`audio_global` dari semua brief yang sumbernya belum lewat MAKS_UMUR_AUDIO, yang terbaru dulu, judul tidak ganda."""
+    """`audio_global` dari semua brief dan pembaruan harian (dalang/tren_harian.py) yang sumbernya belum lewat MAKS_UMUR_AUDIO, yang terbaru dulu, judul tidak ganda."""
     hari = hari or date.today()
     folder = root / "data" / "briefs"
     ada: list[tuple[date, dict]] = []
@@ -55,6 +55,9 @@ def terbaru(root: Path = ROOT, hari: date | None = None) -> list[dict]:
         for audio in _audio_brief(f, (s.st_mtime_ns, s.st_size)):
             if 0 <= (hari - audio.tanggal_sumber).days <= brief.MAKS_UMUR_AUDIO:
                 ada.append((audio.tanggal_sumber, audio.model_dump(include={"judul", "platform", "sumber", "mood", "suasana", "asal"})))
+    for a in tren.harian(root)["audio"]:
+        if 0 <= (hari - (tgl := date.fromisoformat(a["tanggal_sumber"]))).days <= brief.MAKS_UMUR_AUDIO:
+            ada.append((tgl, {k: a[k] for k in ("judul", "platform", "sumber", "mood", "suasana", "asal")}))
     hasil: dict[str, dict] = {}
     for _, a in sorted(ada, key=lambda x: (x[1]["asal"] == "indonesia", x[0]), reverse=True):       # Indonesia dulu, lalu yang terbaru
         hasil.setdefault(a["judul"].lower(), a)

@@ -1,0 +1,23 @@
+nama: aturan-gang
+versi: 1
+basis: animasi
+format_cocok: [reels_broll, story]
+butuh_lucu: true
+deskripsi: "Satu aturan aneh diucapkan di detik nol (\"Di gang ini, dilarang …\"), warga mengakalinya makin parah, lalu aturannya ternyata berbalik ke tokohnya. Potongan cepat, wajah dekat, cahaya berganti. Untuk skit, lore, dan jembatan tren."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "satu kata besar Anton di tengah layar; kata tren memakai Kata3D di dalam ruang"}
+caption: {mode: kata, maks_kata: 1, ukuran: 110, posisi: "tengah layar, sedikit di bawah wajah", sorot: "kata kunci kuning, lainnya putih, garis tepi hitam"}
+ritme: {potong_per_10_dtk: [5, 9], durasi_bidikan_dtk: [0.8, 2.2], catatan: "aturan 2 dtk; tiga sampai lima cara mengakali, makin pendek dan makin parah; jeda 0,4 dtk sebelum belokan"}
+kamera: {pola: "wajah sedekat mungkin setinggi mata, lalu bidikan lebar yang ramai; selang-seling", zoom: "dorong cepat ke wajah saat ketahuan"}
+transisi: [potong-langsung]
+popup: {kepadatan: sedang, jenis: "satu Kata3D di puncak lelucon; Konfeti3D paling banyak sekali"}
+sfx: "whoosh di tiap pindah tempat; thump saat aturan muncul; bunyi lucu di belokan"
+musik: {mood: jenaka, volume_db: -24, catatan: "berhenti sekejap tepat sebelum belokan"}
+hook: {gaya: "aturannya sendiri, kurang dari sepuluh kata, dan akibatnya sudah terlihat di gambar pertama", contoh: "Di gang ini, dilarang yakin"}
+cta: {gaya: "kembali ke bidikan pembuka supaya videonya berulang mulus, lalu tanya aturan berikutnya"}
+aturan_klip: "Tanpa footage. Terang ke gelap: gang siang yang ramai lawan gang malam yang sepi (`suasana`)."
+komponen_saran: [CaptionKata]
+contoh:
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/timing.md, tiru: "hentakan spring untuk kata besar dan wajah yang kaget"}
+  - {berkas: racik/remotion/.claude/skills/remotion-markup/sequencing.md, tiru: "potongan pendek berurutan dan jeda sebelum belokan"}
+referensi: []
+bedah: "Orang berhenti karena ingin tahu akibat aturannya, bertahan karena tiap cara mengakali lebih parah, dan menonton lagi karena akhirnya menyambung ke awal. Yang dipinjam hanya bentuk 'di kota ini, …' yang sedang ramai; tokoh, dunia, dan leluconnya milik Gang Sakedap."

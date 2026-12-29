@@ -2,6 +2,7 @@
 
 - `rencana`: konten berstatus Revisi rencana ditulis ulang (Kresna, Claude Code tanpa layar, hanya berkas rencana minggu itu),
   diperiksa program, lalu kembali ke Direncanakan.
+- `tren`: pembaruan tren harian (Anoman, dalang/tren_harian.py), sekali sehari.
 - `naskah`: konten Disetujui ditulis (Cepot, `dalang kreatif`) dan diperiksa (Yudistira, `dalang qa`); sekali perbaikan.
 
 Video dikerjakan pekerja terpisah (dalang/revisi.py) supaya naskah tidak menunggu render. Satu pekerja per jalur
@@ -11,19 +12,23 @@ Video dikerjakan pekerja terpisah (dalang/revisi.py) supaya naskah tidak menungg
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
+from datetime import date
 from pathlib import Path
 
-from dalang import events, kuota, revisi, senin
+from dalang import events, kuota, revisi, senin, tren_harian
 from dalang import plan as plan_mod
 from dalang.board import Board, BoardError
 from dalang.schemas import WEEK_RE, Status
 
 ROOT = Path(__file__).resolve().parent.parent
-SIMPUL = {"naskah": "Kreatif", "rencana": "Perencana", "minggu": "Riset"}
+SIMPUL = {"naskah": "Kreatif", "rencana": "Perencana", "minggu": "Riset", "tren": "Riset"}
+KUNCI_TREN = "tren-harian"
 MAKS_PANGGILAN = 3
-JENIS_CLAUDE = ("rencana", "minggu")               # jenis pekerjaan yang memakai kuota Claude
+MODEL_TREN = "sonnet"
+JENIS_CLAUDE = ("rencana", "minggu", "tren")               # jenis pekerjaan yang memakai kuota Claude
 
 
 class AntreanGagal(Exception):
@@ -110,6 +115,8 @@ def antrekan(jenis: str, sasaran: str, root: Path = ROOT, isi: dict | None = Non
         if any(t.status != Status.dibatalkan for t in board.list(minggu=sasaran)):
             raise AntreanGagal(f"Minggu {sasaran} sudah punya konten aktif di papan; rencana baru tidak menimpanya.")
         minggu = sasaran
+    elif jenis == "tren" and sasaran == "harian":
+        minggu = tren_harian.minggu_ini(date.today())
     else:
         raise AntreanGagal(f"jenis pekerjaan tidak dikenal: {jenis!r}")
     kunci = f"{jenis}-{sasaran}"
@@ -156,7 +163,7 @@ def kerjakan_antrean(root: Path = ROOT, claude: revisi.Claude | None = None, per
 def kerjakan(job: dict, root: Path, claude: revisi.Claude, perintah: revisi.Perintah) -> dict:
     """Satu pekerjaan. Pemanggil harus memegang Kunci jalur ini."""
     id_tugas = job["sasaran"] if job["jenis"] == "naskah" else ""
-    label = id_tugas or f"{'minggu' if job['jenis'] == 'minggu' else 'rencana'} {job['minggu']}"
+    label = id_tugas or "tren hari ini" * (job["jenis"] == "tren") or f"{'minggu' if job['jenis'] == 'minggu' else 'rencana'} {job['minggu']}"
 
     def catat(**isi) -> None:
         job.update(isi)
@@ -182,6 +189,8 @@ def kerjakan(job: dict, root: Path, claude: revisi.Claude, perintah: revisi.Peri
             _sambung(job["sasaran"], root, perintah, kejadian)
         elif job["jenis"] == "minggu":
             _minggu(job, root, claude, perintah, tahap)
+        elif job["jenis"] == "tren":
+            tren_harian.jalankan(root, claude, perintah, tahap)
         else:
             _rencana(job["minggu"], root, claude, tahap)
         periksa_batal()
@@ -274,17 +283,28 @@ def perintah_riset(exe: str, minggu: str, sesi: str | None, model: str) -> list[
     return cmd + (["--resume", sesi] if sesi else [])
 
 
+def perintah_tren(exe: str, minggu: str, sesi: str | None, model: str) -> list[str]:
+    """Tren harian (Anoman): seperti Riset tetapi tanpa izin menulis berkas apa pun; jawabannya JSON yang disimpan program. Modelnya
+    Sonnet (hemat kuota: jalan tiap hari), kecuali TREN_MODEL diisi."""
+    cmd = [exe, "-p", "--output-format", "json", "--restricted", "--safe-mode", "--strict-mcp-config",
+           "--permission-mode", "dontAsk", "--permission-prompts", "none", "--model", os.getenv("TREN_MODEL") or MODEL_TREN,
+           "--tools", "Read,Glob,Grep,WebSearch,WebFetch",
+           "--allowedTools", "Read", "Glob", "Grep", "WebSearch", "WebFetch",
+           "--disallowedTools", *_TAK_DIBACA]
+    return cmd + (["--resume", sesi] if sesi else [])
+
+
 def perintah_rencana(exe: str, minggu: str, sesi: str | None, model: str) -> list[str]:
     """Perencana (Kresna) menyusun rencana baru: tanpa Bash dan jaringan, hanya boleh menulis rencana minggu itu."""
     return perintah_kresna(exe, minggu, sesi, model)
 
 
 def perintah_agen(exe: str, label: str, sesi: str | None, model: str) -> list[str]:
-    """Izin Claude menurut label pemanggilan: "riset:<minggu>" → Riset; "rencana:<minggu>" atau "<minggu>" → Perencana."""
+    """Izin Claude menurut label pemanggilan: "riset:<minggu>" → Riset; "tren:<minggu>" → tren harian; "rencana:<minggu>" atau "<minggu>" → Perencana."""
     jalur, _, minggu = label.rpartition(":")
     if not WEEK_RE.match(minggu):
         raise AntreanGagal(f"label pemanggilan Claude tidak sah: {label!r}")
-    return (perintah_riset if jalur == "riset" else perintah_rencana)(exe, minggu, sesi, model)
+    return {"riset": perintah_riset, "tren": perintah_tren}.get(jalur, perintah_rencana)(exe, minggu, sesi, model)
 
 
 def _utama_dan_perbaiki(nama: str, root: Path) -> tuple[str, str]:
@@ -340,7 +360,7 @@ def _permintaan(minggu: str, root: Path) -> str:
 def _galat_rencana(minggu: str, root: Path, footage_asli: int | None) -> str:
     try:
         p = plan_mod.load(plan_mod.plan_path(minggu, root))
-        galat = [f"isi minggu={p.minggu}, bukan {minggu}"] if p.minggu != minggu else plan_mod.check(p, root)[0]
+        galat = [f"isi minggu={p.minggu}, bukan {minggu}"] if p.minggu != minggu else plan_mod.check(p, root, wajib_tren=True)[0]
     except plan_mod.PlanError as e:
         return str(e)
     if footage_asli is not None:

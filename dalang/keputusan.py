@@ -220,7 +220,7 @@ def kegagalan(root: Path) -> list[tuple[str, str]]:
     """(kunci unik, kalimat) untuk pekerjaan agen yang gagal dan masih perlu perhatian."""
     out = []
     for j in antrean.semua(root):
-        if j["status"] == "gagal":
+        if j["status"] == "gagal" and j.get("jenis") != "tren":        # dicoba lagi sendiri; keadaannya di halaman Tren
             out.append((f"gagal:{j['kunci']}:{j.get('selesai')}", f"GAGAL {j['sasaran']}: {j.get('pesan', '')}"))
     for t in _papan(root).list():
         j = tugas_mod._revisi(t, root)

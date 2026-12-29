@@ -207,7 +207,7 @@ def test_ide_dari_brief_terbaru_yang_masih_segar(root, monkeypatch):
     (root / "data" / "briefs" / "2027-W01.md").write_text("-", encoding="utf-8")
     rek = [SimpleNamespace(ide=f"Ide {p}.", hook_contoh="Halo", alasan="sedang ramai", butuh_footage_asli=False,
                            pilar=SimpleNamespace(value=p), format=SimpleNamespace(value="before_after")) for p in ("lowongan", "skit")]
-    monkeypatch.setattr(brief_mod, "parse", lambda p, r: (SimpleNamespace(tanggal_riset=date(2027, 1, 1), rekomendasi=rek), ""))
+    monkeypatch.setattr(brief_mod, "parse", lambda p, r: (SimpleNamespace(minggu="2027-W01", tanggal_riset=date(2027, 1, 1), rekomendasi=rek, kartu_tren=[]), ""))
     d = permintaan.ide(root, HARI)
     assert d["tanggal"] == "2027-01-01" and [i["pilar"] for i in d["ide"]] == ["skit"]
     assert d["ide"][0]["teks"] == "Ide skit. Pembuka: Halo" and d["ide"][0]["bentuk"] == "video"

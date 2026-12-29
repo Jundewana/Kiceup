@@ -4,6 +4,8 @@ Sumber (semuanya hanya membaca, tanpa login atau scraping):
 - Instagram Business Discovery (Graph API resmi, token akun tes): postingan publik akun bisnis/kreator di `data/pantau/akun.yaml`
   dan `config/competitors.yaml` → postingan yang menonjol dibanding biasanya akun itu, format yang berhasil, hashtag yang
   dipakai banyak akun, kalimat pembuka (hook).
+  Termasuk merek besar lintas bidang (peran `lintas_bidang`), yang dianalisis terpisah: cara mainnya, kapan video dan kapan
+  carousel (`video_atau_carousel`), dan pola pembuka (`pola_hook`).
 - Google Trends "Trending now" RSS Indonesia (feed publik resmi): penelusuran harian; cuplikan disimpan per hari karena feed
   hanya memuat hari ini.
 - YouTube Data API v3 (opsional, `YOUTUBE_API_KEY`, kuota gratis): Shorts Indonesia terpopuler 30 hari terakhir per pilar.
@@ -56,6 +58,23 @@ HASHTAG_RE = re.compile(r"#(\w{2,40})", re.U)
 AKUN_RE = re.compile(r"@[\w.]+")
 NOMOR_RE = re.compile(r"\+?\d(?:[\s\-.()]?\d){7,}")
 LABEL_JENIS = {"REELS": "reels", "CAROUSEL_ALBUM": "carousel", "IMAGE": "foto", "VIDEO": "video", "STORY": "story"}
+
+
+# Akun besar di luar bidang hiburan (peran `lintas_bidang` di akun.yaml): dipelajari cara mainnya, bukan pesaing.
+LINTAS = "lintas_bidang"
+MIN_BANDING = 5                        # postingan per format sebelum video dan carousel boleh dibandingkan
+MENANG = 1.25                          # selisih sekecil ini masih dianggap imbang
+# Perkiraan isi postingan dari caption-nya (urut: yang pertama cocok dipakai).
+ISI = (("hadiah", re.compile(r"giveaway|bagi-bagi|berhadiah|hadiah|menangkan|pemenang|kuis\b|quiz|undian", re.I)),
+       ("info", re.compile(r"\btips\b|\bcara\b|langkah|panduan|jadwal|\brute\b|syarat|simak|tahukah|catat\b|\bitinerary\b|rekomendasi|penyebab", re.I)),
+       ("jualan", re.compile(r"promo|diskon|voucher|cashback|\brp\.?\s?\d|\d+\s?(?:rb|ribu)\b|order|\bbeli\b|pesan sekarang|booking|gratis|hemat|\bcuma\b|download", re.I)))
+# Pola kalimat pembuka (baris pertama caption). Satu hook boleh cocok dengan lebih dari satu pola.
+POLA_HOOK = (("pertanyaan", re.compile(r"\?")), ("POV", re.compile(r"\bpov\b", re.I)), ("angka atau daftar", re.compile(r"^\W*\d{1,2}\s+[a-z]", re.I)),
+             ("menyapa orang tertentu", re.compile(r"\b(?:buat (?:kamu|yang|kalian)|(?:kamu|kalian) yang|siapa (?:yang|di sini)|yang (?:suka|lagi|masih|udah)|tim \w+)\b", re.I)),
+             ("ajak kirim atau tandai", re.compile(r"\b(?:tag|mention|kirim|share|tandai)\b", re.I)),
+             ("membalik dugaan", re.compile(r"\b(?:padahal|kirain|katanya|ternyata|bukan|jangan|malah)\b", re.I)),
+             ("cerita orang pertama", re.compile(r"\b(?:aku|gue|gua|saya|kita|mimin)\b", re.I)),
+             ("kabar baru", re.compile(r"\b(?:akhirnya|baru|hadir|coming soon|kembali|resmi)\b", re.I)))
 
 
 class PantauGagal(Exception):
@@ -151,11 +170,48 @@ def baca_instagram(akun: list[dict], env: Mapping[str, str], http: httpx.Client)
                                                      else m.get("media_type"), str(m.get("media_type") or "").lower()),
                             "suka": suka, "komentar": komen,
                             "interaksi": (suka or 0) + (komen or 0) if suka is not None or komen is not None else None,
-                            "hook": hook_dari_caption(m.get("caption")), "hashtag": hashtag(m.get("caption"))})
+                            "hook": hook_dari_caption(m.get("caption")), "isi": isi_dari_caption(m.get("caption")), "hashtag": hashtag(m.get("caption"))})
     status = f"ok: {len(profil)}/{len(akun)} akun terbaca"
     if gagal:
         status += f"; tidak terbaca: {'; '.join(gagal[:6])}"
     return profil, posting, status
+
+
+def isi_dari_caption(caption: str | None) -> str:
+    return next((nama for nama, pola in ISI if pola.search(caption or "")), "hiburan")
+
+
+def video_atau_carousel(posting: list[dict], hari: date) -> list[dict]:
+    """Per isi: reels lawan carousel, dari rasio terhadap median akunnya sendiri. `saran` kosong bila datanya belum cukup."""
+    hasil = []
+    for isi in ("hiburan", "info", "jualan"):
+        rasio, akun = defaultdict(list), defaultdict(set)
+        for p in posting:
+            if p.get("isi") == isi and "rasio" in p and 0 <= (hari - date.fromisoformat(p["tanggal"])).days <= PEMBANDING_HARI:
+                rasio[p["jenis"]].append(p["rasio"])
+                akun[p["jenis"]].add(p["akun"])
+        r, c = rasio["reels"], rasio["carousel"]
+        b = {"isi": isi, "reels": [len(r), round(statistics.median(r), 2) if r else 0], "carousel": [len(c), round(statistics.median(c), 2) if c else 0], "saran": ""}
+        if min(len(r), len(c)) >= MIN_BANDING and min(len(akun["reels"]), len(akun["carousel"])) >= 2:
+            a, z = b["reels"][1], b["carousel"][1]
+            b["saran"] = "video" if a >= z * MENANG else "carousel" if z >= a * MENANG else "imbang"
+        hasil.append(b)
+    return hasil
+
+
+def pola_hook(posting: list[dict], hari: date) -> list[dict]:
+    """Pola pembuka yang hasilnya di atas biasanya, dari minimal 2 akun (postingan berhadiah tidak dihitung)."""
+    kini = [p for p in posting if p.get("isi") != "hadiah" and p.get("hook") and "rasio" in p
+            and 0 <= (hari - date.fromisoformat(p["tanggal"])).days <= PEMBANDING_HARI]
+    hasil = []
+    for nama, re_pola in POLA_HOOK:
+        cocok = [p for p in kini if re_pola.search(p["hook"])]
+        if len(cocok) < MIN_BANDING or len({p["akun"] for p in cocok}) < 2:
+            continue
+        top = max(cocok, key=lambda p: p["rasio"])
+        hasil.append({"pola": nama, "n": len(cocok), "akun": len({p["akun"] for p in cocok}), "median_rasio": round(statistics.median(p["rasio"] for p in cocok), 2),
+                      "contoh": top["hook"], "contoh_rasio": top["rasio"], "contoh_akun": top["akun"], "permalink": top["permalink"], "tanggal": top["tanggal"]})
+    return sorted(hasil, key=lambda h: -h["median_rasio"])
 
 
 def analisis_instagram(posting: list[dict], hari: date) -> dict:
@@ -297,7 +353,17 @@ def jalankan(minggu: str, root: Path = ROOT, *, env: Mapping[str, str], http: ht
         profil, posting, status = baca_instagram(akun, env, http)
         data["sumber"]["instagram"] = status
         data["akun"], data["posting"] = profil, posting
-        data["instagram"] = analisis_instagram(posting, hari)
+        kita, lintas = [p for p in posting if p["peran"] != LINTAS], [p for p in posting if p["peran"] == LINTAS]
+        data["instagram"] = {**analisis_instagram(kita, hari), "banding": video_atau_carousel(kita, hari), "pola_hook": pola_hook(kita, hari)}
+        if lintas:
+            besar, per_akun = analisis_instagram(lintas, hari), Counter()
+            pilih = []
+            for p in besar["menonjol"]:                          # maksimal 2 per merek supaya satu merek tidak memenuhi daftar
+                if p["isi"] != "hadiah" and per_akun[p["akun"]] < 2:
+                    per_akun[p["akun"]] += 1
+                    pilih.append(p)
+            data["lintas"] = {"postingan_30_hari": besar["postingan_30_hari"], "menonjol": pilih,
+                              "banding": video_atau_carousel(lintas, hari), "pola_hook": pola_hook(lintas, hari)}
     else:
         data["sumber"]["instagram"] = "dilewati: data/pantau/akun.yaml kosong"
     log(f"Instagram: {data['sumber']['instagram']}")
@@ -336,6 +402,16 @@ def tulis(data: dict, root: Path = ROOT) -> None:
     berkas(data["minggu"], root, "md").write_text(ringkasan(data), encoding="utf-8")
 
 
+def _baris_banding(b: list[dict]) -> list[str]:
+    kata = {"video": "VIDEO lebih baik", "carousel": "CAROUSEL lebih baik", "imbang": "imbang, pilih menurut isi", "": "data belum cukup, pilih menurut isi"}
+    return [f"- {x['isi']}: video {x['reels'][1]} (n={x['reels'][0]}), carousel {x['carousel'][1]} (n={x['carousel'][0]}) -> {kata[x['saran']]}" for x in b]
+
+
+def _baris_pola(p: list[dict]) -> list[str]:
+    return [f"- {x['pola']}: {x['median_rasio']} (n={x['n']}, {x['akun']} akun). Terbaik {x['contoh_rasio']}×, {x['tanggal']} @{x['contoh_akun']}: "
+            f"\"{x['contoh']}\" {x['permalink']}" for x in p] or ["- (belum ada pola yang muncul di ≥ 2 akun)"]
+
+
 def ringkasan(d: dict) -> str:
     """Bacaan Anoman: ringkas, bertanggal, dengan URL yang boleh dikutip sebagai `sumber`."""
     out = [f"# Data pantau {d['minggu']} (diambil {d['diambil']}, jendela {d['jendela_hari']} hari)", "",
@@ -346,7 +422,7 @@ def ringkasan(d: dict) -> str:
     ig = d.get("instagram") or {}
     if ig:
         out += ["", f"## Instagram: postingan yang menonjol ({ig['postingan_30_hari']} postingan 30 hari dari "
-                    f"{len(d.get('akun', []))} akun; menonjol = interaksi ≥ {RASIO_MENONJOL}× median akunnya)"]
+                    f"{sum(a['peran'] != LINTAS for a in d.get('akun', []))} akun; menonjol = interaksi ≥ {RASIO_MENONJOL}× median akunnya)"]
         if not ig["menonjol"]:
             out.append("- (tidak ada yang menonjol)")
         for p in ig["menonjol"][:10]:
@@ -356,6 +432,15 @@ def ringkasan(d: dict) -> str:
         out += ["", "## Format per pilar (median rasio interaksi terhadap median akun; > 1 = lebih baik dari biasanya)"]
         for pilar, f in ig["format"].items():
             out.append(f"- {pilar}: " + ", ".join(f"{j} {v['median_rasio']} (n={v['n']})" for j, v in f.items()))
+        if ig.get("banding"):
+            out += ["", f"## Video atau carousel, akun bidang kita ({PEMBANDING_HARI} hari; isi diperkirakan dari caption; hanya suka+komentar, bukan jangkauan)"]
+            out += _baris_banding(ig["banding"])
+            out += ["", "## Pola pembuka, akun bidang kita (median rasio; > 1 = lebih baik dari biasanya)", *_baris_pola(ig["pola_hook"])]
+        if lt := d.get("lintas"):
+            out += ["", f"## Lintas bidang: merek besar ({lt['postingan_30_hari']} postingan 30 hari). BUKAN pesaing; pinjam cara mainnya, bukan kalimat, "
+                        "tokoh, atau promonya"]
+            out += [f"- {p['tanggal']} @{p['akun']} {p['jenis']} [{p['isi']}] {p['rasio']}× hook: \"{p['hook']}\" {p['permalink']}" for p in lt["menonjol"][:10]]
+            out += ["", "### Video atau carousel, lintas bidang", *_baris_banding(lt["banding"]), "", "### Pola pembuka, lintas bidang", *_baris_pola(lt["pola_hook"])]
         out += ["", "## Hashtag yang dipakai ≥ 2 akun berbeda (30 hari; angka 30–60 hari lalu sebagai pembanding)"]
         out += [f"- {t['tag']}: {t['postingan']} postingan, {t['akun']} akun (sebelumnya {t['30_60_hari_lalu']})"
                 for t in ig["hashtag"][:12]] or ["- (tidak ada)"]

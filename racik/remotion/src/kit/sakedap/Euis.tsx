@@ -10,7 +10,7 @@ const LETAK: Letak = {
   alisL: [410, 488], alisR: [670, 488], panjangAlis: 142, tebalAlis: 30, mulut: [540, 775],
 };
 // Datar secara bawaan; senangnya pun setengah.
-const WAJAH: Record<EkspresiSakedap, Wajah> = {
+export const WAJAH_EUIS: Record<EkspresiSakedap, Wajah> = {
   biasa: {kelopakL: [0.52, 0.57], kelopakR: [0.57, 0.52], bawah: 0, mata: 1, pupil: 0.92, alisL: [0, 2], alisR: [0, -2], lebar: 62, lengkung: -14, buka: 0, bulat: 0, gigi: 0},
   senang: {kelopakL: [0.38, 0.36], kelopakR: [0.36, 0.38], bawah: 0.2, mata: 1, pupil: 1, alisL: [-10, -5], alisR: [-10, 5], lebar: 80, lengkung: 30, buka: 0, bulat: 0, gigi: 0},
   kaget: {kelopakL: [0.02, 0.02], kelopakR: [0.02, 0.02], bawah: 0, mata: 1.12, pupil: 0.5, alisL: [-24, -6], alisR: [-24, 6], lebar: 52, lengkung: 0, buka: 44, bulat: 0.9, gigi: 0},
@@ -19,13 +19,13 @@ const WAJAH: Record<EkspresiSakedap, Wajah> = {
 };
 
 /** Tengah mug; tangan kanan layar selalu memegangnya. */
-const mugDi = (aksi: AksiSakedap, t: number, fase: number): Titik => (aksi === 'minum' ? [545, 905] : aksi === 'angkat' ? [810, 1010 + goyang(t, 14, 3, fase)] : [640, 1185 + goyang(t, 5, 0.4, fase + 0.1)]);
+export const mugDi = (aksi: AksiSakedap, t: number, fase: number): Titik => (aksi === 'minum' ? [545, 905] : aksi === 'angkat' ? [810, 1010 + goyang(t, 14, 3, fase)] : [640, 1185 + goyang(t, 5, 0.4, fase + 0.1)]);
 
 export const Euis: React.FC<PropsTokoh & {aksi?: Urut<AksiSakedap>}> = ({x, y, ukuran = 860, ekspresi = 'biasa', aksi = 'diam', bicara, arah = 1, lirik = [0, 0.1], fase = 0.4}) => {
   const t = useDetik();
   const suara = useMulut(t, 'euis', bicara);
   const e = diUrut(ekspresi, t), a = diUrut(aksi, t, 0.24);
-  const w = campurWajah(WAJAH[e.dari], WAJAH[e.ke], e.p);
+  const w = campurWajah(WAJAH_EUIS[e.dari], WAJAH_EUIS[e.ke], e.p);
   // tangan kanan sibuk dengan mug, jadi semua isyarat dikerjakan tangan kiri layar (dicerminkan)
   const kiri = (k: AksiSakedap): Titik => {
     const [l, r] = tangan(k, t, fase, suara);

@@ -2,3 +2,6 @@
 #   animasi : video dibuat Racik sebagai animasi + narasi; footage tidak diperlukan
 #   footage : video dipotong dari klip di footage/INDEX.csv (/edit <ID> --footage); kekurangan klip wajib dilaporkan
 mode_video: animasi
+
+# Tampilan video animasi: 3d (bawaan) | 2d | selang (bergantian). Permintaan "2D" atau "3D" di judul atau catatan konten selalu menang.
+jenis_animasi: 3d

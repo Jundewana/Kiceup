@@ -525,9 +525,17 @@ def cek_kode(task_id: str, root: Path, folder: Path | None = None, sah: re.Patte
     return "\n".join(masalah)
 
 
+def punya_3d(komponen: str, root: Path = ROOT) -> bool:
+    """Tokoh ini punya versi 3D di kit3d (tokoh buatan admin lewat gambar_tokoh.py hanya punya versi 2D)."""
+    jalur = Path("racik/remotion/src/kit3d/sakedap") / f"{komponen}3D.tsx"
+    return (root / jalur).is_file() or (ROOT / jalur).is_file()
+
+
 def cek_tokoh(task_id: str, root: Path) -> str:
     """Tokoh tetap digambar lewat komponennya (`komponen` di config/tokoh.yaml), supaya wajahnya sama di semua video. Kosong = sesuai.
-    Pak Dudung boleh hanya terdengar, jadi ketidakhadirannya tidak ditolak."""
+    Video 3D memakai versi 3D-nya. Pak Dudung boleh hanya terdengar, jadi ketidakhadirannya tidak ditolak."""
+    from dalang import dimensi
+
     try:
         daftar = yaml.safe_load((root / "config" / "tokoh.yaml").read_text(encoding="utf-8")).get("tokoh") or []
         struktur = json.loads((root / "data" / "tasks" / task_id / "kreatif.json").read_text(encoding="utf-8")).get("struktur") or []
@@ -535,16 +543,19 @@ def cek_tokoh(task_id: str, root: Path) -> str:
         return ""
     adegan = " ".join(str(b.get("visual") or "") for b in struktur)
     kode = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in sorted(_folder_video(task_id, root).rglob("*.tsx")))
+    tiga = dimensi.jenis_video(task_id, root) == "3d"
     masalah = []
     for t in daftar:
         k = t.get("komponen")
         if not k or t.get("status") != "aktif":
             continue
-        if re.search(rf"\b(?:const|function|class|let|var)\s+{k}\b", kode):
-            masalah.append(f"`{k}` tidak boleh digambar ulang; impor dari '../../kit'")
+        pakai, kit = (f"{k}3D", "../../kit3d") if tiga and punya_3d(k, root) else (k, "../../kit")
+        for nama in (k, f"{k}3D"):
+            if re.search(rf"\b(?:const|function|class|let|var)\s+{nama}\b", kode):
+                masalah.append(f"`{nama}` tidak boleh digambar ulang; impor dari '{'../../kit3d' if nama.endswith('3D') else '../../kit'}'")
         sebutan = " ".join(re.findall(r"[A-Z][a-z]+|\d+", k))            # MangGalon → "Mang Galon", Ujang2045 → "Ujang 2045"
-        if k != "PakDudung" and re.search(rf"\b{sebutan}\b", adegan, re.I) and not re.search(rf"<{k}\b", kode):
-            masalah.append(f"{t.get('nama')} ada di naskah tetapi `<{k} …/>` dari '../../kit' tidak dipakai")
+        if k != "PakDudung" and re.search(rf"\b{sebutan}\b", adegan, re.I) and not re.search(rf"<{pakai}\b", kode):
+            masalah.append(f"{t.get('nama')} ada di naskah tetapi `<{pakai} …/>` dari '{kit}' tidak dipakai")
     return "\n".join(masalah)
 
 
@@ -559,7 +570,8 @@ def info_tokoh_tambahan(root: Path) -> str:
         return ""
     baru = [t for t in daftar if t.get("status") == "aktif" and t.get("komponen") and t["komponen"] not in KOMPONEN_SKILL]
     return "" if not baru else ("\n\n## Tokoh tetap tambahan\nSama wajibnya dengan tokoh tetap lain: impor dari '../../kit', jangan digambar ulang. Prop-nya "
-                                "sama dengan `Ujang` (`x`, `y`, `ukuran`, `ekspresi`, `aksi`, `arah`, `lirik`).\n"
+                                "sama dengan `Ujang` (`x`, `y`, `ukuran`, `ekspresi`, `aksi`, `arah`, `lirik`). "
+                                "Tokoh ini baru punya versi 2D: di video 3D, letakkan sebagai lapisan di atas kanvas.\n"
                                 + "\n".join(f"- `{t['komponen']}`: {t.get('nama')}, {t.get('sifat')}" for t in baru) + "\n")
 
 

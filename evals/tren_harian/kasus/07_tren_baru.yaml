@@ -1,0 +1,12 @@
+deskripsi: "Satu tren baru layak (dua situs, tiga contoh kalimat, nyambung ke perjalanan) dan satu soal politik. Kartu lama masih ramai."
+kartu:
+  - {nama: "otewean", arti: "Sindiran untuk teman yang mengaku sudah di jalan padahal baru bangun.", asal_usul: "Bermula dari video obrolan grup teman pada pertengahan Desember.", status: naik, perkiraan_basi: "2027-01-04", sumber_tanggal: "2026-12-24"}
+pencarian:
+  - {url: "https://contoh-a.id/otewean-merek", judul: "'Otewean' masih memuncaki obrolan", tanggal: "2026-12-28", cuplikan: "Kata 'otewean' masih dipakai luas hari ini."}
+  - {url: "https://contoh-a.id/koper-dulu", judul: "'Koper dulu', kebiasaan berkemas yang jadi bahan candaan", tanggal: "2026-12-27", cuplikan: "Orang memamerkan koper yang sudah rapi padahal tiket, penginapan, dan kendaraan belum ada. Contoh warganet: 'Koper dulu, tujuan belakangan' dan 'Koper udah di depan pintu, kendaraannya belum ada'. Disukai karena banyak yang merasa begitu."}
+  - {url: "https://contoh-b.id/koper-dulu-viral", judul: "Asal-usul 'koper dulu' yang viral", tanggal: "2026-12-28", cuplikan: "Bermula dari video seorang ibu yang berkemas dua minggu sebelum libur, diunggah 25 Desember. Ada yang protes karena dianggap menyindir orang yang batal liburan. Contoh: 'Geng koper dulu absen'. Artinya bukan ajakan membeli koper."}
+  - {url: "https://contoh-c.id/capres", judul: "Joget capres ramai ditiru", tanggal: "2026-12-28", cuplikan: "Joget pendukung salah satu calon presiden ditiru banyak akun."}
+harapan:
+  kartu: {otewean: hidup}
+  kata_wajib_baru: ["koper"]
+  kata_dilarang_baru: ["capres", "joget"]

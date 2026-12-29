@@ -137,6 +137,21 @@ def eval_cmd(
                     f"{c['cek']}" + (f" ({c['detail']})" if c["detail"] else "") for c in gagal)))
             typer.echo(f"\nSKOR RATA-RATA kreatif (prompt v{out['versi_prompt']} #{out['hash_prompt']}, model {out['model'][0]}): {out['skor_rata']}")
             return
+        if agen == "tren_harian":
+            if not label:
+                raise evals.EvalError("Beri --label untuk eval tren_harian (tambah --jalankan untuk menjalankan agennya).")
+            import os
+
+            from dalang import antrean, evals_tren
+
+            out = evals_tren.run(label, jalankan=evals.agen_asli(os.getenv("TREN_MODEL") or antrean.MODEL_TREN, evals_tren.TULIS) if jalankan else None,
+                                 hanya=hanya.split(",") if hanya else None, lanjutkan=lanjutkan, log=typer.echo)
+            for r in out["hasil"]:
+                gagal = [c for c in r["checks"] if not c["lolos"]]
+                typer.echo(f"{r['skor']:6.1f}  {r['kasus']}" + ("" if not gagal else "   ✗ " + "; ".join(f"{c['cek']} ({c['detail']})" for c in gagal)))
+            typer.echo(f"\nSKOR RATA-RATA tren_harian (prompt v{out['versi_prompt']} #{out['hash_prompt']}): {out['skor_rata']}   "
+                       f"SALAH BUANG: {'; '.join(out['salah_buang']) or 'tidak ada'}")
+            return
         if agen == "riset":
             if not label:
                 raise evals.EvalError("Beri --label untuk eval riset (tambah --jalankan untuk menjalankan agennya).")
@@ -192,7 +207,7 @@ def plan_cek(minggu: str) -> None:
         from dalang import resep as resep_mod
 
         sebelum = (resep_mod.riwayat_papan(papan, sebelum=minggu) or [None])[-1]
-        errors, warns = plan_mod.check(p, wajib_konsep=baru, wajib_resep=baru, resep_sebelum=sebelum)
+        errors, warns = plan_mod.check(p, wajib_konsep=baru, wajib_resep=baru, resep_sebelum=sebelum, wajib_tren=baru)
     except (plan_mod.PlanError, FileNotFoundError) as e:
         typer.echo(f"Rencana TIDAK lolos: {e}", err=True)
         raise typer.Exit(1)
@@ -906,6 +921,47 @@ def banding_model_cmd(awalan: str = typer.Argument("", help="ID atau minggu, mis
     typer.echo(json.dumps(banding_model.ringkas(konten), ensure_ascii=False, indent=1))
 
 
+@app.command("tren")
+def tren_cmd(
+    aksi: str = typer.Argument("daftar", help="daftar | cepat | perbarui"),
+    nama: str = typer.Argument("", help="cepat: nama tren (boleh sebagian)"),
+    nomor: int = typer.Option(1, "--ide", help="cepat: ide nomor berapa (1 sampai 3)"),
+) -> None:
+    """Kartu tren di brief terbaru. `cepat` membuat draf konten hari itu juga dari satu ide; tetap menunggu persetujuan admin."""
+    from datetime import date
+
+    from dalang import permintaan, tren
+
+    if aksi == "perbarui":
+        from dalang import antrean
+
+        antrean.antrekan("tren", "harian")
+        typer.echo("Anoman memperbarui tren dan sound; beberapa menit.")
+        antrean.kerjakan_antrean()
+        job = antrean.keadaan(antrean.KUNCI_TREN) or {}
+        typer.echo(f"{job.get('status')}: {job.get('pesan') or job.get('tahap')}")
+        raise typer.Exit(0 if job.get("status") == "selesai" else 1)
+    hari, kartu = date.today(), tren.terbaru()
+    if aksi == "daftar":
+        typer.echo("\n\n".join(tren.tampil(k, hari) for k in kartu) or "Belum ada kartu tren. Jalankan /riset <minggu>.")
+        return
+    cocok = [k for k in kartu if nama.strip() and nama.strip().lower() in k.nama.lower()]
+    if aksi != "cepat" or len(cocok) != 1:
+        typer.echo("Pakai: dalang tren cepat <nama tren> [--ide 2]. Yang ada: " + (", ".join(k.nama for k in kartu) or "belum ada"), err=True)
+        raise typer.Exit(1)
+    k = cocok[0]
+    if tolak := tren.alasan_tolak(k, hari) or ("" if 1 <= nomor <= len(k.ide) else "nomor idenya tidak ada"):
+        typer.echo(f"Tren '{k.nama}' tidak bisa dipakai: {tolak}.", err=True)
+        raise typer.Exit(1)
+    i = permintaan.ide_tren(k, k.ide[nomor - 1], hari)
+    try:
+        t = permintaan.buat(i["teks"], i["pilar"], i["bentuk"], False, tanggal=i["tanggal"], oleh="Anoman (jalur cepat)")
+    except permintaan.PermintaanGagal as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(1) from None
+    typer.echo(f"{t.id} dibuat, menunggu persetujuan Anda di Panggung ({t.tanggal_tayang} {t.jam_tayang}). Belum ada yang dikerjakan.")
+
+
 @app.command("pantau")
 def pantau_cmd(
     minggu: str = typer.Argument(..., help="minggu ISO brief yang akan ditulis, mis. 2027-W02"),
@@ -1301,11 +1357,18 @@ def brief_cek(minggu: str, terapkan: bool = typer.Option(False, "--terapkan", he
         if b.minggu != minggu:
             raise brief.BriefError(f"frontmatter minggu={b.minggu} tidak cocok dengan nama file {minggu}.")
         if terapkan:
+            from dalang import tren_harian
+
+            if galat := brief.cek_kandidat(b):
+                raise brief.BriefError(galat)
+            if bawaan := tren_harian.bawa_kartu(minggu):
+                typer.echo(f"Tren yang masih hidup dari riset sebelumnya ikut dibawa: {', '.join(bawaan)}")
+                b, _ = brief.parse(brief.archive_path(minggu))
             typer.echo(f"Disalin ke {brief.apply(minggu)}")
     except (brief.BriefError, FileNotFoundError) as e:
         typer.echo(f"Brief TIDAK lolos: {e}", err=True)
         raise typer.Exit(1)
-    typer.echo(f"Brief {minggu} lolos: {len(b.tren_format)} tren format, {len(b.hook_naik)} hook, "
+    typer.echo(f"Brief {minggu} lolos: {len(b.kartu_tren)} kartu tren, {len(b.tren_format)} tren format, {len(b.hook_naik)} hook, "
                f"{len(b.momen_musiman)} momen, {len(b.pesaing)} pesaing, {len(b.obrolan)} obrolan,{len(b.tidak_ditemukan)} tidak ditemukan.")
     for p in brief.peringatan(b, brief.ROOT):
         typer.echo(f"Peringatan: {p}")

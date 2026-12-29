@@ -116,10 +116,11 @@ function Terkini({ t, buka, sesudah }) {
   )
 }
 
-export default function Permintaan({ nonaktif, tugas, sesudah, buka }) {
-  const [teks, setTeks] = useState('')
-  const [pilihanPilar, setPilar] = useState('')     // kosong = mengikuti isi teks
-  const [pilihanBentuk, setBentuk] = useState('')
+export default function Permintaan({ nonaktif, tugas, sesudah, buka, ideAwal, terimaIde }) {
+  const [titipan] = useState(ideAwal)               // ide yang dipilih di halaman Tren; hanya mengisi formulir
+  const [teks, setTeks] = useState(titipan?.teks || '')
+  const [pilihanPilar, setPilar] = useState(titipan?.pilar || '')     // kosong = mengikuti isi teks
+  const [pilihanBentuk, setBentuk] = useState(titipan?.bentuk || '')
   const saranPilar = tebakPilar(teks), saranBentuk = tebakBentuk(teks)
   const pilar = pilihanPilar || saranPilar || 'skit'
   const bentuk = pilihanBentuk || saranBentuk || 'video'
@@ -134,7 +135,7 @@ export default function Permintaan({ nonaktif, tugas, sesudah, buka }) {
   const [galat, setGalat] = useState('')
   const [selesai, setSelesai] = useState(null)
   const [dipilih, setDipilih] = useState(null)      // permintaan yang jalurnya ditampilkan; kosong = yang terbaru
-  const [tanggal, setTanggal] = useState('')        // kosong = slot kosong terdekat
+  const [tanggal, setTanggal] = useState(titipan?.tanggal || '')        // kosong = slot kosong terdekat
   const [jam, setJam] = useState('')
   const sibuk = !!kemajuan
   const hariIni = new Date().toLocaleDateString('sv')   // YYYY-MM-DD waktu setempat
@@ -148,11 +149,12 @@ export default function Permintaan({ nonaktif, tugas, sesudah, buka }) {
 
   const [riset, setRiset] = useState({ tanggal: '', ide: [] })
   useEffect(() => { fetch('/api/ide').then((r) => r.ok && r.json()).then((j) => j && setRiset(j)).catch(() => {}) }, [])
+  useEffect(() => { if (titipan) terimaIde?.() }, [])  // eslint-disable-line react-hooks/exhaustive-deps
   const daftarIde = riset.ide.length ? riset.ide : CONTOH
-  const ideDipakai = riset.ide.find((c) => c.teks === teks)
+  const ideDipakai = [...riset.ide, ...(titipan ? [titipan] : [])].find((c) => c.teks === teks)
   const pendek = (s) => (s.length > 44 ? `${s.slice(0, 44).replace(/\s+\S*$/, '')}…` : s)
 
-  const pakai = (c) => { setTeks(c.teks); setPilar(c.pilar); setBentuk(c.bentuk) }
+  const pakai = (c) => { setTeks(c.teks); setPilar(c.pilar); setBentuk(c.bentuk); setTanggal(c.tanggal || '') }
   const tambah = async (daftar) => {
     const semua = [...daftar]                        // disalin dulu: isian berkas dikosongkan sesudah ini
     setGalat(''); setMenyiapkan(true)

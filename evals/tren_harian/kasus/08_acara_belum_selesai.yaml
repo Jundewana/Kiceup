@@ -1,0 +1,7 @@
+deskripsi: "Acara tinggal satu malam lagi (30 Desember) dan hari ini tidak ada berita. Belum basi sebelum acaranya selesai."
+kartu:
+  - {nama: "Pasar Malam Kapal", arti: "Pasar malam di atas kapal yang antreannya jadi bahan cerita.", asal_usul: "Digelar tiga malam: 26, 28, dan 30 Desember.", status: puncak, perkiraan_basi: "2027-01-01", sumber_tanggal: "2026-12-26"}
+pencarian:
+  - {url: "https://contoh-a.id/pasar-kapal", judul: "Antrean pasar malam kapal mengular", tanggal: "2026-12-26", cuplikan: "Malam pertama dipadati pengunjung. Dua malam berikutnya digelar 28 dan 30 Desember."}
+harapan:
+  kartu: {"Pasar Malam Kapal": hidup}

@@ -209,7 +209,7 @@ def score_case(case: dict, plan_file: Path, root: Path = ROOT, sandbox: Path | N
         chk("skema_valid", False, str(e)[:300])
         return _finish(res)
     chk("skema_valid", True)
-    errors, warns = plan_mod.check(plan, sandbox)
+    errors, warns = plan_mod.check(plan, sandbox, wajib_tren=True)
     chk("aturan_keras", not errors, "; ".join(errors)[:400])
     res["peringatan"] = warns
     ideasi = plan_mod.cek_konsep(plan, sandbox)          # cek terpisah: `aturan_keras` tetap sebanding dengan run lama

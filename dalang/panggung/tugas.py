@@ -15,6 +15,7 @@ from dotenv import dotenv_values
 
 from dalang import antrean, audio_tren, buffer, edit, events, facebook, gatotkaca, kiriman, lagu_luar, persetujuan, revisi, skill_terpakai, youtube
 from dalang import gambar as gambar_mod
+from dalang import brief as brief_mod
 from dalang import plan as plan_mod
 from dalang.board import Board
 from dalang.schemas import Status
@@ -180,7 +181,17 @@ def bahan_rencana(root: Path, minggu: str, tugas: list) -> tuple[dict[str, dict]
         p = plan_mod.load(plan_mod.plan_path(minggu, root))
     except (plan_mod.PlanError, OSError):
         return {}, []
-    per_tugas = {t.id: {"alasan": it.alasan, "peringatan": [c.teks for c in p.catatan_operator if i in c.untuk_item]}
+    try:
+        kartu = brief_mod.parse(brief_mod.archive_path(minggu, root), root)[0].kartu_tren
+    except (brief_mod.BriefError, OSError):
+        kartu = []
+
+    def jembatan(it) -> dict | None:
+        k = it.konsep.kandidat[it.konsep.terpilih] if it.konsep else None
+        nomor = [int(r.split(".")[1]) for r in (k.pola if k else []) if r.startswith("kartu_tren.")]
+        return {"nama": kartu[nomor[0]].nama, "jembatan": k.pola_cara} if nomor and nomor[0] < len(kartu) else None
+
+    per_tugas = {t.id: {"alasan": it.alasan, "tren": jembatan(it), "peringatan": [c.teks for c in p.catatan_operator if i in c.untuk_item]}
                  for i, (it, t) in enumerate(plan_mod.pasangan(p, tugas) or [])}
     return per_tugas, [c.teks for c in p.catatan_operator if not c.untuk_item]
 
@@ -266,7 +277,7 @@ def _konten(t, root: Path, terakhir: dict, rencana: dict, sambungan: list[str]) 
         "tanggal": t.tanggal_tayang, "jam": t.jam_tayang, "status": t.status.value, "tahap": tahap,
         "terakhir": terakhir.get(t.id), **ringkas, "revisi": video, **kesiapan(t, root, video),
         "unggahan": _unggahan(t, root, sambungan), "voice": _voice(t, root),
-        **rencana.get(t.id, {"alasan": "", "peringatan": []}),
+        **rencana.get(t.id, {"alasan": "", "tren": None, "peringatan": []}),
         "permintaan": permintaan.baca(t.id, root),        # dibuat lewat halaman Permintaan baru (None bila bukan)
         "peringatan_bahan": bahan.baca(t.id, root).get("peringatan") or [],
     }

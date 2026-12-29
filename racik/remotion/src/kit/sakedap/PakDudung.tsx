@@ -5,7 +5,7 @@ import {goyang, lerp} from '../gerak';
 import {AksiDudung, K, Lengan, Sandal, Titik, Urut, Wadah, campurTitik, diUrut, garis, langkah, lentur, tangan, tekuk, useMulut} from './rangka';
 
 const GELAP = '#1B1030';
-const tanganDudung = (k: AksiDudung, t: number, fase: number): [Titik, Titik] => {
+export const tanganDudung = (k: AksiDudung, t: number, fase: number): [Titik, Titik] => {
   if (k === 'sandal') return [[300, 1340], [838 + goyang(t, 8, 1.1, fase), 730 + goyang(t, 16, 1.6, fase)]];
   if (k === 'buku') return [[430, 1120], [690, 1130 + goyang(t, 5, 1)]];
   const [l, r] = tangan(k, t, fase, 0);

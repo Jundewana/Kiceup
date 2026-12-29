@@ -9,12 +9,14 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field, replace
+from datetime import date
 from pathlib import Path
 
 import yaml
 
 from dalang import bahan
 from dalang import brief as brief_mod
+from dalang import tren as tren_mod
 from dalang import carousel, events, fakta, kemiripan, keutuhan, pelajaran, permintaan, riwayat, rubrik
 from dalang import tema as tema_mod
 from dalang import footage as footage_mod
@@ -85,6 +87,24 @@ def masukan_dari_papan(task_id: str, root: Path = ROOT, board=None) -> Masukan:
     return m
 
 
+def kartu_dasar(m: Masukan, root: Path) -> list[tren_mod.KartuTren]:
+    """Kartu tren yang menjadi dasar konten ini, dengan keadaan hari ini (bisa saja sudah basi)."""
+    rujukan = {*((m.rekomendasi or {}).get("rujukan") or []), *((m.konsep or {}).get("pola") or [])}
+    teks = f"{m.judul_kerja} {m.alasan} {permintaan.baca_teks(m.id, root)}".lower()
+    try:
+        b = brief_mod.parse(brief_mod.archive_path(m.minggu, root), root)[0].kartu_tren
+    except (brief_mod.BriefError, OSError):
+        b = []
+    dirujuk = [k for i, k in enumerate(tren_mod.versi_kini(b, root)) if f"kartu_tren.{i}" in rujukan]
+    semua = {k.nama.lower(): k for k in [*b, *tren_mod.terbaru(root)]}        # yang disebut namanya, termasuk tren baru hari ini
+    return list({k.nama: k for k in [*dirujuk, *(k for nama, k in semua.items() if nama in teks)]}.values())
+
+
+def _kartu_diminta(m: Masukan, root: Path) -> list[tren_mod.KartuTren]:
+    """Yang masih boleh dipakai; tren lain tidak ditawarkan ke Cepot."""
+    return [k for k in kartu_dasar(m, root) if not tren_mod.alasan_tolak(k, date.today())]
+
+
 def _tokoh(root: Path) -> list[dict]:
     """Tokoh berstatus `aktif` di config/tokoh.yaml; yang `nanti` tidak diperlihatkan supaya tidak muncul sebelum waktunya."""
     try:
@@ -136,7 +156,8 @@ def bangun_konteks(m: Masukan, root: Path = ROOT) -> str:
     if bp.exists():
         try:
             b, _ = brief_mod.parse(bp, root)
-            tren = "; ".join(t.teks for t in b.tren_format[:3]) + (" | momen: " + "; ".join(x.teks for x in b.momen_musiman[:3]) if b.momen_musiman else "")
+            kartu = " ".join(tren_mod.ringkas(k) for k in _kartu_diminta(m, root))
+            tren = (f"{kartu} | " if kartu else "") + "; ".join(t.teks for t in b.tren_format if not t.kartu)[:900] + (" | momen: " + "; ".join(x.teks for x in b.momen_musiman[:3]) if b.momen_musiman else "")
         except brief_mod.BriefError:
             tren = ""
     L = [

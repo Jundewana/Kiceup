@@ -17,6 +17,7 @@ import Mulai from './Mulai.jsx'
 import SusunMinggu from './SusunMinggu.jsx'
 import Atur from './Atur.jsx'
 import Tentang from './Tentang.jsx'
+import Tren from './Tren.jsx'
 import Laporan from './Laporan.jsx'
 import SoundTren from './SoundTren.jsx'
 import SuaraNaskah from './SuaraNaskah.jsx'
@@ -94,6 +95,13 @@ function LoloskanQA({ id, selesai }) {
   )
 }
 
+// Konten yang belum tayang tetapi trennya sudah lewat: diberi tahu di tempat keputusannya, bukan hanya di halaman Tren.
+function TrenBasi({ id }) {
+  const [pesan, setPesan] = useState('')
+  useEffect(() => { fetch('/api/tren/nyangkut').then((r) => (r.ok ? r.json() : {})).then((j) => setPesan(j[id] || '')).catch(() => {}) }, [id])
+  return pesan ? <p className="galat" role="status">{pesan} Majukan jadwalnya, ubah, atau hapus.</p> : null
+}
+
 function GiliranAnda({ menunggu, lain, sekarang, semua, buka, kosong, susunJadwal }) {
   const antre = [...menunggu, ...lain]
   const ada = antre.length > 0
@@ -163,6 +171,7 @@ function Pratinjau({ t,papan, catatanRencana, tutup, nonaktif, sesudah }) {
             </div>
             <button type="button" className="tombol" onClick={() => ref.current.close()}>Tutup</button>
           </header>
+          {!['Tayang', 'Dievaluasi', 'Dibatalkan'].includes(t.status) && <TrenBasi id={t.id} />}
           <section>
             <h4>Tahap</h4>
             <ol className={`tahap-rinci nada-${nadaKonten(t)}`}>
@@ -246,6 +255,7 @@ export default function App() {
   const [pilih, setPilih] = useState(null)
   const [halaman, setHalaman] = useState(halamanDariAlamat)
   const [konten, setKonten] = useState(null)
+  const [ideTitipan, setIdeTitipan] = useState(null)         // ide dari halaman Tren yang akan diisikan ke Permintaan baru
   const [galatKonten, setGalatKonten] = useState('')
   const [saringan, setSaringan] = useState(SARINGAN_AWAL)
   const [mingguPilih, setMingguPilih] = useState(PARAM.minggu || '')          // '' = selalu minggu terbaru
@@ -336,7 +346,7 @@ export default function App() {
   const diAtur = halaman === 'atur' && !PARAM.penuh
   const diLaporan = halaman === 'laporan' && !PARAM.penuh
   const diPanduan = halaman === 'panduan' && !PARAM.penuh
-  const diLain = diKonten || diPelajaran || diTentang || diPermintaan || diSambungan || diLaporan || diMulai || diAtur || diPanduan              // bukan halaman Panggung
+  const diLain = diKonten || diPelajaran || diTentang || diPermintaan || diSambungan || diLaporan || diMulai || diAtur || diPanduan || (halaman === 'tren' && !PARAM.penuh)              // bukan halaman Panggung
   const semuaTugas = konten?.tugas || papan.tugas
   const daftar = konten ? daftarMinggu(konten.tugas, konten.disusun) : []
   const aktif = pilihMinggu(daftar, mingguPilih || konten?.bawaan)
@@ -379,7 +389,7 @@ export default function App() {
       <Kepala halaman={halaman} menunggu={menungguSemua} keadaan={keadaan} nada={terputus ? 'putus' : replayServer || bekerja || menyusun ? 'jalan' : ''}
         minggu={!diLain && { daftar: daftar.length ? daftar : papan.minggu ? [{ minggu: papan.minggu, rentang: '', jumlah: 0, menunggu: 0, terbaru: true }] : [], aktif: aktif || papan.minggu, pilih: gantiMinggu }} />
 
-      {diLaporan ? <Laporan /> : diPanduan ? <Panduan tugas={konten?.tugas} susunJadwal={susunJadwal} /> : diMulai ? <Mulai nonaktif={replayServer} /> : diAtur ? <Atur nonaktif={replayServer} /> : diSambungan ? <Sambungan nonaktif={replayServer} /> :diPermintaan ? <Permintaan nonaktif={replayServer} tugas={konten?.tugas} sesudah={segarkan} buka={setPilih} /> : diTentang ? <Tentang /> : diPelajaran ? <Pelajaran nonaktif={replayServer} /> : diKonten ? <>
+      {halaman === 'tren' && !PARAM.penuh ? <Tren nonaktif={replayServer} buka={setPilih} buat={(i) => { setIdeTitipan(i); window.location.hash = 'permintaan' }} /> : diLaporan ? <Laporan /> : diPanduan ? <Panduan tugas={konten?.tugas} susunJadwal={susunJadwal} /> : diMulai ? <Mulai nonaktif={replayServer} /> : diAtur ? <Atur nonaktif={replayServer} /> : diSambungan ? <Sambungan nonaktif={replayServer} /> :diPermintaan ? <Permintaan nonaktif={replayServer} tugas={konten?.tugas} sesudah={segarkan} buka={setPilih} ideAwal={ideTitipan} terimaIde={() => setIdeTitipan(null)} /> : diTentang ? <Tentang /> : diPelajaran ? <Pelajaran nonaktif={replayServer} /> : diKonten ? <>
         <SemuaKonten data={konten} galat={galatKonten} saringan={saringan} setSaringan={setSaringan} kilat={kilat} buka={setPilih} kerja={tahapJalan} />
         {!replayServer && <div className="container"><DaftarArsip selesai={segarkan} /></div>}
       </> : <>

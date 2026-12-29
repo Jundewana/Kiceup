@@ -1,15 +1,17 @@
-"""Jenis animasi video: 2D atau 3D (keputusan operator 18 Des 2026).
+"""Jenis animasi video: 3D (keputusan operator 29 Des 2026: semua video baru 3D), 2D hanya bila diminta.
 
-Video animasi dibagi dua jenis supaya tampilannya beragam: `2d` (gambar datar/kolase/tipografi) dan `3d` (adegan three.js dari
+Dua jenis yang dikenal: `2d` (gambar datar/kolase/tipografi) dan `3d` (adegan three.js dari
 `racik/remotion/src/kit3d`, render --gl=vulkan). Jenisnya dipilih PROGRAM per konten, bukan Perencana:
 1. permintaan admin di judul/catatan ("3D", "2D"), 2. pilihan yang sudah tersimpan di `data/tasks/<ID>/dimensi.txt`,
-3. selang-seling: jenis yang lebih jarang dipakai di video animasi terakhir (seri: lawan dari yang terakhir).
+3. `jenis_animasi` di config/produksi.yaml: `3d` (bawaan), `2d`, atau `selang` (yang lebih jarang dipakai di video terakhir).
 Yang diatur hanya JENIS-nya; bentuk tokoh, perabot kos, dan benda lain dirancang bebas oleh Nakula.
 """
 from __future__ import annotations
 
 import re
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 JENIS = ("2d", "3d")
@@ -49,11 +51,20 @@ def pilih(terakhir: list[str]) -> str:
     return "3d" if baru and baru[-1] == "2d" else "2d"
 
 
+def bawaan(root: Path, terakhir: list[str]) -> str:
+    """Jenis menurut config/produksi.yaml; berkas atau isinya tidak dikenal = 3d."""
+    try:
+        isi = str((yaml.safe_load((root / "config" / "produksi.yaml").read_text(encoding="utf-8")) or {}).get("jenis_animasi") or "3d").lower()
+    except (OSError, AttributeError, yaml.YAMLError):
+        isi = "3d"
+    return pilih(terakhir) if isi == "selang" else isi if isi in JENIS else "3d"
+
+
 def untuk(task_id: str, root: Path, terakhir: list[str], *, teks: str = "") -> str:
-    """Jenis konten ini: permintaan admin > pilihan tersimpan > kode yang sudah ada > dipilihkan program (lalu disimpan)."""
+    """Jenis konten ini: permintaan admin > pilihan tersimpan > kode yang sudah ada > pengaturan (lalu disimpan)."""
     f = root / "data" / "tasks" / task_id / "dimensi.txt"
     tersimpan = f.read_text(encoding="utf-8").strip() if f.exists() else ""
-    jenis = diminta(teks) or (tersimpan if tersimpan in JENIS else None) or jenis_video(task_id, root) or pilih(terakhir)
+    jenis = diminta(teks) or (tersimpan if tersimpan in JENIS else None) or jenis_video(task_id, root) or bawaan(root, terakhir)
     if tersimpan != jenis:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(jenis + "\n", encoding="utf-8")
@@ -68,10 +79,13 @@ BLOK = {
     ),
     "3d": (
         "## Jenis animasi untuk konten ini: 3D\n"
-        "Rancang adegan 3D dengan `../../kit3d` (three.js / `@react-three/fiber`): ruang berkedalaman, kamera bergerak (dolly, orbit, "
-        "dorong masuk), benda bergerak di ruang, pencahayaan toon. Resep tetap menentukan NADA (ritme, caption, hook, CTA); bila resep "
-        "menyebut komponen 2D (Stickman, kertas), terjemahkan gagasannya ke 3D, jangan memaksa tampilan datar. Aturan 3D: satu "
-        "`Panggung3D` per `Adegan`, teks 2D di luar kanvas, `useFrame` dilarang, `@react-three/postprocessing` tidak jalan; cek `stills` dulu.\n"
+        "Bangun adegan dengan `../../kit3d`: `PanggungSakedap` (satu per `Adegan`), tempat `Kosan3D` atau `Gang3D`, tokoh `Ujang3D`, "
+        "`Euis3D`, `MangGalon3D`, `PakDudung3D`, orang lewat `Warga3D`, dan `Kata3D` untuk satu kata besar di dalam ruang (kata tren, "
+        "teriakan). Cara pakainya di skill racik-animasi, bagian \"3D\". Wajah dekat dan setinggi mata, minimal satu bidikan yang wajahnya "
+        "memenuhi separuh layar; kamera selalu bergerak pelan atau berpindah; ganti sudut, ukuran, atau cahaya di tiap adegan. Resep tetap "
+        "menentukan NADA (ritme, caption, hook, CTA); bila resep menyebut komponen 2D (Stickman, kertas), terjemahkan gagasannya ke 3D. "
+        "Gambar penjelas (`Belah`, `Alur`, `Banding`, `GarisWaktu`) boleh ditaruh sebagai lapisan 2D di atas kanvas. Teks 2D di luar kanvas, "
+        "`useFrame` dilarang, `@react-three/postprocessing` tidak jalan.\n"
     ),
 }
 BEBAS = (

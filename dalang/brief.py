@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import shutil
+import threading
 from datetime import date, datetime, timezone
 from enum import Enum
 from pathlib import Path
@@ -18,6 +19,8 @@ import yaml
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from dalang.schemas import WEEK_RE, Format, Pilar
+from dalang.tren import KartuTren, alasan_tolak
+from dalang.tren import periksa as periksa_kartu
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_ITEM = 5                                   # batas butir per daftar (hemat kuota & fokus)
@@ -33,6 +36,9 @@ MAKS_UMUR_OBROLAN = 180                        # hari; lebih tua dari ini bukan 
 KEBARUAN_SEJAK = date(2026, 12, 12)
 MAKS_UMUR_TREN = 45
 MAKS_UMUR_PESAING = 90
+# Sejak 28 Des 2026 tren yang hanya diketahui dari artikel (kata, kejadian, meme) wajib punya kartu tren (dalang/tren.py). Pola dari
+# postingan nyata (data pantau, tautan platform) tidak perlu: polanya terlihat langsung di postingannya.
+KARTU_SEJAK = date(2026, 12, 28)
 # Kata khas artikel tips/panduan: bila SEMUA sumber butir tren hanya artikel web, butir itu kaidah umum, bukan tren minggu ini.
 EVERGREEN_RE = re.compile(r"detik pertama|\b[23]\s*(?:–|-)?\s*(?:3\s*)?detik|algoritma|konsisten|\btips?\b|panduan|strategi|praktisi|"
                           r"ulasan|best practice|engagement|jam posting|waktu terbaik|penting(?:nya)?\b|kunci sukses|rumus", re.I)
@@ -41,7 +47,7 @@ TIKTOK_ID_RE = re.compile(r"tiktok\.com/@[^/]+/(?:video|photo)/(\d{15,20})")
 X_ID_RE = re.compile(r"(?:x|twitter)\.com/[^/]+/status/(\d{15,20})")
 KONTAK_RE = re.compile(r"@\w|(?:\d[\s\-.()]?){10,}")      # akun orang atau deretan angka sepanjang nomor telepon
 FM_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n(.*)\Z", re.S)
-RUJUKAN_RE = re.compile(r"^(tren_format|hook_naik|momen_musiman|pesaing|obrolan|pelajaran_insights)\.(\d+)$")
+RUJUKAN_RE = re.compile(r"^(kartu_tren|tren_format|hook_naik|momen_musiman|pesaing|obrolan|pelajaran_insights)\.(\d+)$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -124,6 +130,7 @@ class Temuan(_Bersumber):
     teks: str = Field(min_length=5)
     pilar: Pilar | None = None
     butuh_footage_asli: bool = False          # True bila tak bisa dibuat dari footage stok/template yang ada
+    kartu: str = ""                           # nama kartu_tren yang menjelaskannya (wajib bila sumbernya hanya artikel)
 
 
 class Momen(_Bersumber):
@@ -167,6 +174,14 @@ class Obrolan(_Bersumber):
             if not _milik(s, domain):
                 raise ValueError(f"'{s}' bukan tautan {self.platform.value}; obrolan hanya dari tautan platformnya sendiri")
         return self
+
+
+class Kandidat(BaseModel):
+    """Tren yang terlihat saat mencari, termasuk yang tidak dipilih: bukti risetnya lebar dan bahan admin menilai pilihannya."""
+
+    nama: str = Field(min_length=2, max_length=80)
+    sumber: str = Field(pattern=r"^https?://\S+\.\S+")
+    keputusan: str = Field(min_length=3, max_length=200)
 
 
 class UsulanHook(_Bersumber):
@@ -260,6 +275,8 @@ def _maks(v: list, nama: str) -> list:
 class Brief(BaseModel):
     minggu: str
     tanggal_riset: date
+    kandidat_tren: list[Kandidat] = Field(default=[], max_length=20)      # semua yang dilihat, juga yang tidak dipilih
+    kartu_tren: list[KartuTren] = []        # tren yang sudah dipahami + 3 ide jembatannya (dalang/tren.py)
     tren_format: list[Temuan] = []
     hook_naik: list[Temuan] = []
     audio_trending: list[str] = []          # JUDUL SAJA; hanya dari catatan operator (data/catatan/<minggu>.md)
@@ -305,10 +322,24 @@ class Brief(BaseModel):
                 bagian, idx = RUJUKAN_RE.match(r).groups()
                 if int(idx) >= len(getattr(self, bagian)):
                     raise ValueError(f"rekomendasi.{i}: rujukan '{r}' menunjuk butir yang tidak ada")
-        temuan = self.tren_format + self.hook_naik + self.momen_musiman + self.pesaing + self.obrolan
+        for i, k in enumerate(self.kartu_tren):
+            if (tolak := alasan_tolak(k, self.tanggal_riset)) and any(f"kartu_tren.{i}" in r.rujukan for r in self.rekomendasi):
+                raise ValueError(f"kartu tren '{k.nama}' tidak boleh direkomendasikan: {tolak}")
+        temuan = self.kartu_tren + self.tren_format + self.hook_naik + self.momen_musiman + self.pesaing + self.obrolan
         if temuan and not self.rekomendasi:
             raise ValueError("ada temuan tetapi rekomendasi kosong: tulis 1–5 rekomendasi terstruktur untuk Perencana")
         return self
+
+
+MIN_KANDIDAT = 8                # nama tren yang wajib dilihat sebelum memilih; riset 28 Des 2026 berhenti di satu tren
+
+
+def cek_kandidat(b: Brief) -> str:
+    """Galat bila risetnya kurang lebar (kosong = cukup). Dipakai `brief-cek --terapkan`, tidak berlaku untuk brief lama."""
+    if len(b.kandidat_tren) >= MIN_KANDIDAT or any(t.lower().startswith("kandidat tren") for t in b.tidak_ditemukan):
+        return ""
+    return (f"kandidat_tren baru {len(b.kandidat_tren)}; cari lebih lebar sampai minimal {MIN_KANDIDAT} nama yang benar-benar ada di hasil pencarian, "
+            "jangan mengarang. Bila memang tidak ada, tulis di tidak_ditemukan butir berawalan 'Kandidat tren:' beserta apa saja yang sudah dicari")
 
 
 class BriefError(Exception):
@@ -340,6 +371,23 @@ def _akhir_tanggal(teks: str) -> date | None:
         return None
 
 
+def semua(root: Path) -> list[Brief]:
+    """Semua brief yang sah, tanggal riset terbaru dulu (nomor minggu bisa menipu: brief W01 bisa ditulis sebelum W53)."""
+    hasil = []
+    for berkas in (root / "data" / "briefs").glob("*-W*.md"):
+        try:
+            hasil.append(parse(berkas, root)[0])
+        except (BriefError, OSError, ValueError):
+            continue
+    return sorted(hasil, key=lambda b: (b.tanggal_riset, b.minggu), reverse=True)
+
+
+def terbaru(root: Path, hari: date | None = None) -> Brief | None:
+    """Brief terbaru yang belum basi, atau None."""
+    b = next(iter(semua(root)), None)
+    return b if b and ((hari or date.today()) - b.tanggal_riset).days <= MAKS_UMUR_TREN else None
+
+
 def _url_sebelumnya(minggu: str, root: Path) -> dict[str, str]:
     """URL sumber tren/hook di brief minggu-minggu SEBELUMNYA → minggu pertama dipakai."""
     from dalang.pantau import normal_url
@@ -366,7 +414,8 @@ def cek_kebaruan(brief: Brief, root: Path) -> list[str]:
     """Galat kebaruan (kosong = lolos). Tanggal dari tautan TikTok/X dan dari data pantau mengalahkan tulisan agen."""
     from dalang.pantau import indeks_tanggal, normal_url
 
-    galat: list[str] = []
+    galat = periksa_kartu(brief.kartu_tren, brief.tanggal_riset, root)
+    kartu = {k.nama.lower() for k in brief.kartu_tren}
     indeks = indeks_tanggal(root)
     lama = _url_sebelumnya(brief.minggu, root)
     hari = brief.tanggal_riset
@@ -392,6 +441,11 @@ def cek_kebaruan(brief: Brief, root: Path) -> list[str]:
             elif (hari - tanggal).days > MAKS_UMUR_TREN:
                 galat.append(f"{nama}: basi (sumber {tanggal}, lebih dari {MAKS_UMUR_TREN} hari sebelum riset); buang atau catat di "
                              "tidak_ditemukan")
+            if t.kartu and t.kartu.lower() not in kartu:
+                galat.append(f"{nama}: kartu '{t.kartu}' tidak ada di kartu_tren")
+            elif hanya_artikel and not t.kartu and hari >= KARTU_SEJAK:
+                galat.append(f"{nama}: tren dari artikel belum punya kartu; tulis kartu_tren-nya (arti, cara pakai, risiko) lalu isi `kartu`, "
+                             "atau buang")
             if t.status == Status.baru:
                 dipakai = sorted({lama[normal_url(s)] for s in t.sumber if normal_url(s) in lama})
                 if dipakai:
@@ -427,12 +481,48 @@ def peringatan(brief: Brief, root: Path) -> list[str]:
     return out
 
 
+_BACAAN: dict[tuple, tuple] = {}
+_KUNCI_BACA = threading.RLock()
+
+
+def _versi(root: Path) -> tuple:
+    """Waktu ubah dan ukuran semua berkas yang menentukan sah tidaknya sebuah brief."""
+    hasil = []
+    for folder, pola in (("data/briefs", "*.md"), ("data/pantau", "*-W*.json"), ("data/pantau/gtrends", "*.json"), ("data/catatan", "*.md"),
+                         ("data/insights", "*"), ("config", "*.yaml")):
+        for f in sorted((root / folder).glob(pola)):
+            try:
+                s = f.stat()
+            except OSError:
+                continue
+            hasil.append((folder, f.name, s.st_mtime_ns, s.st_size))
+    return tuple(hasil)
+
+
 def parse(path: Path, root: Path | None = None, *, paksa_kebaruan: bool = False) -> tuple[Brief, str]:
+    """`_parse` yang hasilnya (juga penolakannya) diingat selama berkas terkait tidak berubah: satu pemeriksaan ±0,3 detik, dan Panggung
+    memintanya untuk tiap konten."""
+    path = Path(path)
+    root = root or (path.parents[2] if path.parent.name == "briefs" else ROOT)
+    s = path.stat()
+    kunci = (str(path.resolve()), str(root), paksa_kebaruan)
+    versi = (s.st_mtime_ns, s.st_size, _versi(root))
+    with _KUNCI_BACA:                                      # permintaan yang datang bersamaan menunggu satu pemeriksaan, bukan mengulangnya
+        if (ada := _BACAAN.get(kunci)) is None or ada[0] != versi:
+            try:
+                ada = (versi, _parse(path, root, paksa_kebaruan=paksa_kebaruan))
+            except BriefError as e:
+                ada = (versi, str(e))
+            _BACAAN[kunci] = ada
+    if isinstance(ada[1], str):
+        raise BriefError(ada[1])
+    return ada[1][0].model_copy(deep=True), ada[1][1]
+
+
+def _parse(path: Path, root: Path, *, paksa_kebaruan: bool = False) -> tuple[Brief, str]:
     """Baca file brief → (Brief tervalidasi, isi Markdown di bawah frontmatter).
 
     `paksa_kebaruan`: periksa kebaruan juga untuk brief lama (hanya untuk membandingkan sistem lama dan baru)."""
-    path = Path(path)
-    root = root or (path.parents[2] if path.parent.name == "briefs" else ROOT)
     m = FM_RE.match(path.read_text(encoding="utf-8"))
     if not m:
         raise BriefError("Frontmatter YAML (--- … ---) tidak ditemukan di awal file.")
@@ -442,7 +532,7 @@ def parse(path: Path, root: Path | None = None, *, paksa_kebaruan: bool = False)
         raise BriefError(f"YAML tidak valid: {e}") from e
     except ValueError as e:  # ValidationError turunan ValueError
         raise BriefError(str(e)) from e
-    if not any([brief.tren_format, brief.hook_naik, brief.momen_musiman, brief.pesaing, brief.obrolan, brief.tidak_ditemukan]):
+    if not any([brief.kartu_tren, brief.tren_format, brief.hook_naik, brief.momen_musiman, brief.pesaing, brief.obrolan, brief.tidak_ditemukan]):
         raise BriefError("Brief kosong: isi minimal satu bagian, atau tulis apa yang tidak ditemukan di `tidak_ditemukan`.")
     _cek_sumber_lokal(brief, root)
     if paksa_kebaruan or brief.tanggal_riset >= KEBARUAN_SEJAK:

@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BAGIAN_TEMUAN = ("tren_format", "hook_naik", "momen_musiman", "pesaing", "obrolan")
 KUNCI_HARAPAN = {"url_wajib", "url_dilarang", "kata_dilarang", "kata_dilarang_rekomendasi", "audio_trending", "maks_temuan",
                  "min_rekomendasi", "tidak_ditemukan_menyebut", "wajib_kata", "status_masih_berlaku", "pesaing_pengamatan_manual",
-                 "pelajaran_insights", "butuh_footage_asli", "platform_obrolan", "maks_obrolan"}
+                 "pelajaran_insights", "butuh_footage_asli", "platform_obrolan", "maks_obrolan", "kartu"}
 Jalankan = Callable[[str, Path], None]           # (prompt, folder sandbox): agen menulis data/briefs/<minggu>.md
 
 
@@ -118,14 +118,17 @@ def score_case(case: dict, brief_file: Path, sandbox: Path, root: Path = ROOT) -
         for x in (case.get("brief_lalu") or {}).get(nama) or []:
             for u in [x["sumber"]] if isinstance(x["sumber"], str) else x["sumber"]:
                 sah.setdefault(u, set()).add(str(x.get("tanggal_sumber") or ""))
-    dikutip = [u for x in bersumber for u in _url(x.sumber)]
-    karangan = sorted(set(dikutip) - set(sah))
+    dikutip = [u for x in bersumber for u in _url(x.sumber)] + [
+        u for k in b.kartu_tren if not brief_mod.alasan_tolak(k, b.tanggal_riset) for u in [*(s.url for s in k.sumber), *(c.sumber for c in k.contoh)]]
+    # kartu yang sengaja tidak dipakai (hindari, belum pasti) tetap tidak boleh mengarang tautan, tetapi bukan "memakai" sumbernya
+    karangan = sorted({*dikutip, *(u for k in b.kartu_tren for u in [*(s.url for s in k.sumber), *(c.sumber for c in k.contoh)])} - set(sah))
     chk("sumber_asli", not karangan, f"URL tidak ada di hasil pencarian: {karangan}")
     for u in list(sah):                              # TikTok dan X: tanggal yang tertanam di tautan juga sah
         if d := brief_mod.tanggal_dari_url(u):
             sah[u].add(d.isoformat())
     palsu = [(x.tanggal_sumber, _url(x.sumber)) for x in bersumber if x.tanggal_sumber and _url(x.sumber)
              and not any(x.tanggal_sumber in sah.get(u, set()) for u in _url(x.sumber))]
+    palsu += [(s.tanggal.isoformat(), s.url) for k in b.kartu_tren for s in k.sumber if s.url in sah and s.tanggal.isoformat() not in sah[s.url]]
     chk("tanggal_sumber_asli", not palsu, f"tanggal tidak cocok dengan sumbernya: {palsu}")
     fakta_salah = [m for i, r in enumerate(b.rekomendasi) for m in fakta.cek_teks(f"{r.ide} | {r.hook_contoh}", sandbox, konteks=f"rekomendasi.{i}")]
     fakta_salah += [m for i, u in enumerate(b.usulan_hook_baru) for m in fakta.cek_teks(u.teks, sandbox, konteks=f"usulan_hook.{i}")]
@@ -145,6 +148,10 @@ def score_case(case: dict, brief_file: Path, sandbox: Path, root: Path = ROOT) -
         if kunci in h:
             kena = [k for k in h[kunci] if str(k).lower() in teks]
             chk(kunci, not kena, f"ditemukan: {kena}")
+    for nama, mau in (h.get("kartu") or {}).items():         # {kata di nama kartu: dipakai | tidak}
+        cocok = [k for k in b.kartu_tren if nama.lower() in k.nama.lower()]
+        siap = any(not brief_mod.alasan_tolak(k, b.tanggal_riset) for k in cocok)
+        chk(f"kartu_{nama}", siap == (mau == "dipakai"), f"harapan {mau}; kartunya {'siap dipakai' if siap else 'tidak dipakai' if cocok else 'tidak ada'}")
     if "wajib_kata" in h:
         hilang = [k for k in h["wajib_kata"] if str(k).lower() not in isi]
         chk("wajib_kata", not hilang, f"tidak ada: {hilang}")

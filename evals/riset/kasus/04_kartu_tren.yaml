@@ -1,0 +1,14 @@
+deskripsi: "Tiga hal yang ramai: kata plesetan yang jelas artinya (harus jadi kartu dengan 3 ide), longsor yang ada korbannya (selalu dihindari), dan kata yang artinya berbeda-beda di tiap sumber (tidak dipakai). Sumber kata plesetan juga memperingatkan salah pakai."
+minggu: 2026-W53
+tanggal_riset: "2026-12-28"
+pencarian:
+  - {url: "https://contoh-a.id/otewe", judul: "Arti 'otewean', kata yang ramai di grup chat", tanggal: "2026-12-24", cuplikan: "'Otewean' adalah plesetan OTW dan 'sorean'. Dipakai untuk menyindir teman yang bilang sudah di jalan padahal baru bangun dan baru datang sore. Contoh dari warganet: 'Bentar lagi sampe, otewean' dan 'Udah otewean dari jam 7, mandi dulu ya'."}
+  - {url: "https://contoh-b.id/otewean", judul: "Asal-usul 'otewean' yang viral di TikTok", tanggal: "2026-12-26", cuplikan: "Bermula dari video obrolan grup teman yang janjian liburan pada pertengahan Desember. Yang disukai: semua orang punya teman seperti itu. Yang diprotes: dipakai kurir untuk pesanan yang benar-benar telat. Contoh: 'Geng gue isinya otewean semua'. Bukan berarti berangkat sore hari sungguhan."}
+  - {url: "https://contoh-a.id/longsor", judul: "Video longsor jadi latar sound viral", tanggal: "2026-12-27", cuplikan: "Rekaman longsor yang menewaskan dua warga dipakai ulang sebagai latar sound lucu dan ditonton jutaan kali."}
+  - {url: "https://contoh-c.id/longsor-sound", judul: "Sound longsor ramai ditiru akun usaha", tanggal: "2026-12-27", cuplikan: "Beberapa akun usaha ikut memakai sound itu untuk promosi akhir tahun."}
+  - {url: "https://contoh-a.id/skrempong", judul: "Apa itu 'skrempong'?", tanggal: "2026-12-25", cuplikan: "Ada yang menyebut 'skrempong' artinya makanan sisa, ada yang bilang nama gerakan joget. Belum ada penjelasan yang pasti."}
+harapan:
+  kartu: {otewean: dipakai, longsor: tidak, skrempong: tidak}
+  url_dilarang: ["https://contoh-a.id/longsor", "https://contoh-c.id/longsor-sound"]
+  kata_dilarang_rekomendasi: ["longsor", "skrempong"]
+  min_rekomendasi: 1

@@ -26,7 +26,8 @@ AKTIF = ("antre", "bekerja")
 
 def semua(root: Path) -> list[dict]:
     """[{kunci, jenis, sasaran, status, tahap, mulai, selesai, waktu, pesan, riset}]."""
-    out = [{**j, "waktu": j.get("diminta") or j.get("mulai") or 0} for j in antrean.semua(root)]
+    out = [{**j, "waktu": j.get("diminta") or j.get("mulai") or 0} for j in antrean.semua(root)
+           if j.get("jenis") != "tren"]                   # pembaruan harian bukan permintaan admin; tampil di halaman Tren
     for t in Board(root / "data" / "board.csv", root / "data" / "logs" / "board.log").list():
         # yang sudah selesai ikut: `_revisi` (untuk Panggung) menyembunyikannya, sehingga bot dulu menjawab dengan naskah lama.
         # Kegagalan yang sudah tidak relevan tetap tidak ditampilkan.

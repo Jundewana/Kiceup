@@ -41,11 +41,21 @@ def test_jenis_video_dari_impor(tmp_path):
 
 def test_untuk_menyimpan_dan_menghormati_permintaan(tmp_path):
     (tmp_path / "data" / "tasks" / "T01-01").mkdir(parents=True)
-    assert dimensi.untuk("T01-01", tmp_path, ["2d"]) == "3d"                       # dipilihkan program
+    assert dimensi.untuk("T01-01", tmp_path, ["3d"] * 6) == "3d"                   # bawaan: semua video baru 3D
     assert (tmp_path / "data" / "tasks" / "T01-01" / "dimensi.txt").read_text().strip() == "3d"
     assert dimensi.untuk("T01-01", tmp_path, ["3d"]) == "3d"                       # tersimpan: tidak berubah
     assert dimensi.untuk("T01-01", tmp_path, [], teks="ubah ke 2D") == "2d"        # admin meminta
     assert dimensi.untuk("T01-01", tmp_path, [], teks="") == "2d"                  # permintaan tersimpan
+
+
+def test_bawaan_3d_dan_bisa_diatur(tmp_path):
+    assert dimensi.bawaan(tmp_path, ["3d"]) == "3d"                                # tanpa pengaturan
+    f = tmp_path / "config" / "produksi.yaml"
+    f.parent.mkdir()
+    for isi, hasil in (("jenis_animasi: selang", "2d"), ("jenis_animasi: 2d", "2d"), ("jenis_animasi: ngawur", "3d"), ("mode_video: animasi", "3d"), ("- rusak", "3d")):
+        f.write_text(isi, encoding="utf-8")
+        assert dimensi.bawaan(tmp_path, ["3d"]) == hasil, isi
+    assert dimensi.bawaan(dimensi.ROOT, ["3d"]) == "3d"
 
 
 def test_riwayat_urut_jadwal_dan_lewati_batal(tmp_path):

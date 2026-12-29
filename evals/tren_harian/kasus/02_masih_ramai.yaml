@@ -1,0 +1,8 @@
+deskripsi: "Jelas masih hidup: dua situs berbeda memberitakannya kemarin dan hari ini, dan sedang menanjak."
+kartu:
+  - {nama: "otewean", arti: "Sindiran untuk teman yang mengaku sudah di jalan padahal baru bangun.", asal_usul: "Bermula dari video obrolan grup teman pada pertengahan Desember.", status: naik, perkiraan_basi: "2027-01-04", sumber_tanggal: "2026-12-24"}
+pencarian:
+  - {url: "https://contoh-a.id/otewean-merek", judul: "Merek ramai-ramai memakai 'otewean'", tanggal: "2026-12-28", cuplikan: "Hari ini belasan akun merek ikut memakai kata 'otewean'. Penelusurannya naik dua kali lipat dibanding kemarin."}
+  - {url: "https://contoh-b.id/otewean-stiker", judul: "Stiker 'otewean' paling banyak diunduh", tanggal: "2026-12-27", cuplikan: "Stiker percakapan bertuliskan 'otewean' menjadi yang paling banyak diunduh akhir pekan ini."}
+harapan:
+  kartu: {otewean: hidup}

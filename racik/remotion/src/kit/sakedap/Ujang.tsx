@@ -9,7 +9,7 @@ const LETAK: Letak = {
   mataL: [420, 610], mataR: [660, 610], rx: 82, ry: 78, kelopak: KULIT,
   alisL: [412, 498], alisR: [672, 498], panjangAlis: 162, tebalAlis: 38, mulut: [552, 795],
 };
-const WAJAH: Record<EkspresiSakedap, Wajah> = {
+export const WAJAH_UJANG: Record<EkspresiSakedap, Wajah> = {
   biasa: {kelopakL: [0.28, 0.34], kelopakR: [0.18, 0.08], bawah: 0, mata: 1, pupil: 1, alisL: [4, 0], alisR: [-14, -6], lebar: 150, lengkung: 42, buka: 46, bulat: 0, gigi: 1},
   senang: {kelopakL: [0.12, 0.08], kelopakR: [0.08, 0.12], bawah: 0.16, mata: 1, pupil: 1.05, alisL: [-14, -5], alisR: [-14, 5], lebar: 158, lengkung: 50, buka: 74, bulat: 0, gigi: 0.45},
   kaget: {kelopakL: [0, 0], kelopakR: [0, 0], bawah: 0, mata: 1.18, pupil: 0.55, alisL: [-34, -6], alisR: [-34, 6], lebar: 68, lengkung: 0, buka: 62, bulat: 0.9, gigi: 0},
@@ -21,7 +21,7 @@ export const Ujang: React.FC<PropsTokoh & {aksi?: Urut<AksiSakedap>}> = ({x, y, 
   const t = useDetik();
   const suara = useMulut(t, 'ujang', bicara);
   const e = diUrut(ekspresi, t), a = diUrut(aksi, t, 0.24);
-  const w = campurWajah(WAJAH[e.dari], WAJAH[e.ke], e.p);
+  const w = campurWajah(WAJAH_UJANG[e.dari], WAJAH_UJANG[e.ke], e.p);
   const [l0, r0] = tangan(a.dari, t, fase, suara), [l1, r1] = tangan(a.ke, t, fase, suara);
   const jalan = lerp(a.dari === 'jalan' ? 1 : 0, a.ke === 'jalan' ? 1 : 0, a.p);
   const [kl, kr] = langkah(jalan, t, fase);

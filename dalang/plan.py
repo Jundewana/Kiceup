@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 
 from dalang import brief as brief_mod
-from dalang import fakta, keutuhan, riwayat, rubrik, tema
+from dalang import fakta, keutuhan, riwayat, rubrik, tema, tren
 from dalang import footage as footage_mod
 from dalang.board import Board
 from dalang.schemas import FORMAT_VIDEO_ANIMASI, Format, Pilar, Plan, PlanItem, Status, Task
@@ -72,7 +72,52 @@ def pola_tersedia(minggu: str, root: Path = ROOT) -> list[str]:
         b, _ = brief_mod.parse(brief_mod.archive_path(minggu, root), root)
     except (brief_mod.BriefError, OSError):
         return []
-    return [f"{bagian}.{n}" for bagian in ("tren_format", "hook_naik") for n in range(len(getattr(b, bagian)))]
+    return [f"{bagian}.{n}" for bagian in ("tren_format", "hook_naik") for n in range(len(getattr(b, bagian)))] + [
+        f"kartu_tren.{n}" for n, k in enumerate(tren.versi_kini(b.kartu_tren, root)) if not tren.alasan_tolak(k, b.tanggal_riset)]
+
+
+TANPA_TREN = "tren tidak dipakai:"          # awal catatan_operator bila Kresna sengaja memakai lebih sedikit tren
+
+
+def cek_tren(plan: Plan, b: brief_mod.Brief, root: Path = ROOT, wajib: bool = False) -> list[str]:
+    """Paling banyak 6 dari 10 konten memakai tren (`tren.maksimal`), dan trennya (menurut pembaruan harian) belum basi pada tanggal tayang.
+    `wajib` (rencana baru): selama kartunya ada, setengah konten memakainya (`tren.minimal`) dan jembatannya ditulis."""
+    kini = tren.versi_kini(b.kartu_tren, root)
+    urut = {k.nama.lower(): n for n, k in enumerate(b.kartu_tren)}
+
+    def kartu(rujukan: list[str]) -> set[int]:
+        hasil = set()
+        for r in rujukan:
+            bagian, _, n = r.partition(".")
+            if bagian == "kartu_tren":
+                hasil.add(int(n))
+            elif bagian in ("tren_format", "hook_naik") and int(n) < len(getattr(b, bagian)) and (nama := getattr(b, bagian)[int(n)].kartu.lower()) in urut:
+                hasil.add(urut[nama])
+        return hasil
+
+    errors, pakai, terpakai = [], [], set()
+    for i, it in enumerate(plan.items):
+        rujukan = [r for n in it.dari_rekomendasi if 0 <= n < len(b.rekomendasi) for r in b.rekomendasi[n].rujukan]
+        ada = {n for n in kartu(rujukan + (it.konsep.kandidat[it.konsep.terpilih].pola if it.konsep else [])) if n < len(b.kartu_tren)}
+        if ada:
+            pakai.append(i)
+            terpakai |= ada
+            if wajib and it.konsep and not any(r.startswith("kartu_tren.") for r in it.konsep.kandidat[it.konsep.terpilih].pola):
+                errors.append(f"item {i}: memakai tren tetapi konsep terpilih tidak menjembataninya; isi `pola` kartu_tren.N dan `pola_cara` (kesamaan nyatanya)")
+        for k in (kini[n] for n in sorted(ada)):
+            if tolak := tren.alasan_tolak(k, date.fromisoformat(it.tanggal_tayang)):
+                errors.append(f"item {i}: tren '{k.nama}' {tolak} pada {it.tanggal_tayang}; majukan atau ganti")
+    if len(pakai) > tren.maksimal(len(plan.items)):
+        errors.append(f"{len(pakai)} dari {len(plan.items)} konten memakai tren (item {pakai}); paling banyak {tren.maksimal(len(plan.items))}")
+    if wajib and plan.items and not any(c.teks.lower().startswith(TANPA_TREN) for c in plan.catatan_operator):
+        awal = date.fromisoformat(min(it.tanggal_tayang for it in plan.items))
+        siap = [n for n, k in enumerate(kini) if not tren.alasan_tolak(k, awal)]
+        perlu = min(tren.minimal(len(plan.items)), len(siap))
+        if len(pakai) < perlu:
+            sisa = "; ".join(f"kartu_tren.{n} {kini[n].nama} (basi {kini[n].perkiraan_basi})" for n in siap if n not in terpakai)
+            errors.append(f"baru {len(pakai)} konten memakai tren, harus {perlu}: ganti item tanpa tren yang paling lemah dengan ide kartu yang belum "
+                          f"dipakai ({sisa}), atau bila memang tidak ada yang pantas tulis catatan_operator berawalan 'Tren tidak dipakai:' dengan alasannya")
+    return errors
 
 
 def cek_pola(plan: Plan, root: Path = ROOT) -> list[str]:
@@ -227,7 +272,7 @@ def cek_resep(plan: Plan, root: Path = ROOT, sebelum: str | None = None) -> list
 
 
 def check(plan: Plan, root: Path = ROOT, *, wajib_konsep: bool = False, wajib_resep: bool = False,
-          resep_sebelum: str | None = None) -> tuple[list[str], list[str]]:
+          resep_sebelum: str | None = None, wajib_tren: bool = False) -> tuple[list[str], list[str]]:
     """Kembalikan (kesalahan, peringatan). Kesalahan = rencana tidak boleh masuk papan tugas.
     `wajib_konsep` (rencana baru): semua slot harus sudah diideasikan. `wajib_resep`: tiap video punya resep edit."""
     errors: list[str] = cek_konsep(plan, root) if wajib_konsep else []
@@ -276,6 +321,7 @@ def check(plan: Plan, root: Path = ROOT, *, wajib_konsep: bool = False, wajib_re
                 for r in it.dari_rekomendasi:
                     if not 0 <= r < len(b.rekomendasi):
                         errors.append(f"item {i}: dari_rekomendasi {r} tidak ada (brief punya {len(b.rekomendasi)})")
+            errors += cek_tren(plan, b, root, wajib_tren)
             pakai = {r for it in plan.items for r in it.dari_rekomendasi}
             for r in sorted(set(range(len(b.rekomendasi))) - pakai):
                 warns.append(f"rekomendasi brief #{r} tidak dipakai di rencana")

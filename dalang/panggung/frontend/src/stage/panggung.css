@@ -188,6 +188,7 @@
 .rencana-meta .angka { color: var(--color-ink); font-weight: 700; }
 .rencana-judul { margin-top: var(--space-2xs); font-size: var(--text-sm); line-height: 1.45; overflow-wrap: anywhere; }
 .rencana li[data-putusan="batal"] .rencana-judul { color: var(--color-muted); text-decoration: line-through; }
+.rencana-tren { margin-top: var(--space-xs); font-size: var(--text-sm); }
 .rencana-peringatan { margin-top: var(--space-xs); padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-pill); background: var(--color-accent-soft); font-size: var(--text-xs); line-height: 1.45; color: var(--color-ink); }
 .rencana details { margin-top: var(--space-2xs); padding-top: 0; border-top: 0; font-size: var(--text-xs); color: var(--color-muted); }
 .rencana summary { font-size: var(--text-xs); line-height: 32px; }

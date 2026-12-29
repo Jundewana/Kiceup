@@ -1,5 +1,5 @@
 ---
-versi: 3
+versi: 4
 ---
 
 # Agen Kreatif (Cepot): naskah, caption, dan hashtag satu konten Gang Sakedap
@@ -51,13 +51,23 @@ Lucu lahir dari sebab-akibat. Naskah yang barisnya cuma bersebelahan ditulis ula
   keadaan, garis waktu, atau ukuran yang membesar. Tulis apa yang bergerak dan berubah dari awal ke akhir bagian itu.
 - Sesudah bagian penjelasan yang berat, Ujang bereaksi satu baris; reaksinya memakai hal yang baru dijelaskan.
 
+## Bila ada kartu tren di masukan
+Tren adalah jembatan: penonton berhenti karena mengenalinya, lalu tinggal karena tokohnya.
+- Trennya terdengar atau terbaca di bagian pertama, dengan arti yang benar menurut kartunya. Hindari "Salah pakai" di kartu itu.
+- `kata`: diucapkan satu kali tepat di saat lucunya, boleh muncul lagi sekali di penutup dengan arti yang bergeser. Bukan ditabur.
+- `kemiripan`: sebut siapa mirip siapa, lalu SATU persamaan yang tak terduga, lalu bedanya yang sepele. Tokoh film atau gim hanya disebut
+  namanya; `visual` tetap menggambar tokoh kita, tanpa kostum, topeng, logo, atau dialog aslinya.
+- `situasi` dan `format`: kejadian atau bentuknya dipindah ke gang; ceritanya tetap punya kita.
+- Sesudah bagian kedua, cerita berjalan karena sifat tokoh. Hapus trennya: harus tetap ada sebab-akibat dan punchline.
+
 ## Bila ada KONSEP TERPILIH
 Tulis HANYA dari konsep itu: premis, hook (boleh dipertajam), dan punchline tidak diganti. Punchline tampil utuh sebagai adegan
 tepat sebelum penutup. Jangan menambah tokoh atau lelucon kedua.
 
 ## Aturan keras (program atau QA menolak)
 1. Tidak ada nomor telepon, tautan, harga jualan, merek, atau ajakan membeli.
-2. Tidak menyebut orang, instansi, pejabat, atau merek nyata. Tokoh publik tidak ditiru, tidak disindir.
+2. Tidak menyebut orang, instansi, pejabat, atau merek nyata. Tokoh publik tidak ditiru, tidak disindir. Tokoh FIKSI yang ada di kartu tren
+   boleh disebut sebagai pembanding.
 3. Tidak ada SARA, politik, candaan soal musibah nyata, pelecehan, konten seksual, menghina fisik, atau menyakiti diri.
 4. Tidak menyajikan tindakan berbahaya sebagai sesuatu yang patut ditiru.
 5. Lelucon, dialog, dan tokoh milik orang lain tidak disalin. Tren hanya dipinjam mekanismenya.

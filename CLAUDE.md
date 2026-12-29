@@ -55,6 +55,15 @@ Alur mingguan: `/senin`, lalu `/edit <ID>`. Status dan perpindahannya ada di `TR
 - Batas durasi 90 detik; `fakta` dan `selingan` sampai 180 detik (`maks_detik` di `dalang/schemas.py`).
 - Penjelasan digambar bergerak: `racik/remotion/src/kit/jelas/` dan resep `jelas-bergambar`.
 
+## Tren dan 3D
+
+- Tren masuk lewat kartu (`dalang/tren.py`): arti dari 2 situs, contoh nyata, risiko, lalu 3 ide yang menjembataninya ke cerita tokoh
+  (`cara`: kata, kemiripan, situasi, format). Separuh sampai 60% konten seminggu memakainya (`tren.minimal`, `tren.maksimal`; `plan.cek_tren`).
+  Disegarkan sekali sehari di `data/tren/harian.json` (`dalang/tren_harian.py`, `TREN_OTOMATIS`), tampil di halaman Tren.
+- Tokoh fiksi film atau gim boleh disebut sebagai pembanding, tidak digambar ulang. Orang nyata dan merek tetap dilarang.
+- Semua video baru 3D (`jenis_animasi` di `config/produksi.yaml`, `dalang/dimensi.py`); 2D hanya bila diminta. Kit 3D: `racik/remotion/src/kit3d/sakedap/`,
+  cara pakai di skill racik-animasi. Resep `aturan-gang` ("Di gang ini, …") meminjam bentuk yang sedang ramai.
+
 ## Folder
 
 - `config/` akun, tokoh, seri, fakta, tema, suara
@@ -67,7 +76,7 @@ Beberapa nama kunci lama dipertahankan karena dibaca kode, misalnya `company_nam
 ## Keadaan sekarang
 
 - Prompt versi baru **belum dieval** dengan model sungguhan.
-- Tokoh tetap dan kamar kos ada di `racik/remotion/src/kit/sakedap/`; video yang menggambarnya sendiri ditolak (`revisi.cek_tokoh`).
+- Tokoh tetap dan kamar kos ada di `racik/remotion/src/kit3d/sakedap/` (3D) dan `kit/sakedap/` (2D); tokoh buatan admin baru punya versi 2D. Video yang menggambarnya sendiri ditolak (`revisi.cek_tokoh`).
 - Dialog di `narasi.txt` (`Ujang: …`, `Euis (panik): …`) disuarakan per tokoh (`dalang/dialog.py`, `racik/racik/dialog.py`); resepnya di
   `config/suara.yaml`, rekaman kalimat khas di `racik/assets/suara_tokoh/`.
 - Unggahan dikirim penjaga Panggung saat jam tayangnya; yang terlewat paling lama 24 jam menyusul (`dalang/kiriman.py`). Tiap platform satu jalur

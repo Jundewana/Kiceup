@@ -4,3 +4,4 @@
 export * from './dasar';
 export * from './dunia';
 export * from './objek';
+export * from './sakedap';

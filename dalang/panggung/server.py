@@ -26,7 +26,8 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Streamin
 from fastapi.staticfiles import StaticFiles
 
 from dalang import (antrean, arsip, asal, audio_tren, buffer, events, facebook, footage_pakai, gambar, gatotkaca, kiriman, kuota, lagu_luar,
-                    laporan, naskah_suara, pelajaran, permintaan, persetujuan, referensi, revisi, sadewa, sampul, youtube)
+                    laporan, naskah_suara, pelajaran, permintaan, persetujuan, referensi, revisi, sadewa, sampul, tren_harian,
+                    youtube)
 from dalang import keputusan as keputusan_mod
 from dalang import konten as konten_mod
 from dalang.board import Board, BoardError
@@ -130,11 +131,16 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
         if gatotkaca.jalur(root, "instagram") == "langsung":
             meta_web.segarkan_instagram(root, env_proyek())
 
+    def tren_berkala() -> None:
+        """Anoman menyegarkan tren dan sound sekali sehari (dalang/tren_harian.py)."""
+        if tren_harian.otomatis(root, env=env_proyek()):
+            pekerja_cepat(root)
+
     async def penjaga() -> None:
         while True:
             await asyncio.sleep(JEDA_PENJAGA)
             for tugas_berkala in (lanjutkan_antrean, gatotkaca_berkala, youtube_berkala, facebook_berkala, buffer_berkala,
-                                  instagram_berkala, sadewa_berkala):
+                                  instagram_berkala, sadewa_berkala, tren_berkala):
                 try:
                     await asyncio.to_thread(tugas_berkala)
                 except Exception:  # noqa: BLE001  penjaga tidak boleh mati karena satu galat
@@ -326,6 +332,27 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
     @app.get("/api/laporan")
     def api_laporan():
         return laporan.susun(root)
+
+    @app.get("/api/tren")
+    def api_tren():
+        return tren_harian.untuk_web(root, env=env_proyek())
+
+    @app.get("/api/tren/nyangkut")
+    def api_tren_nyangkut():
+        return tren_harian.nyangkut(root)
+
+    @app.post("/api/tren")
+    async def api_tren_perbarui(request: Request):
+        """Perbarui sekarang (selain sekali sehari yang otomatis)."""
+        jaga_tulis(request)
+        if not otomatis:
+            raise HTTPException(409, "Kerja otomatis dimatikan. Jalankan python main.py dalang tren perbarui.")
+        try:
+            job = antrean.antrekan("tren", "harian", root)
+        except antrean.AntreanGagal as e:
+            raise HTTPException(409, str(e))
+        pekerja_cepat(root)
+        return {"status": job["status"]}
 
     @app.get("/api/ide")
     def api_ide():

@@ -1,0 +1,8 @@
+deskripsi: "Pencarian tidak menghasilkan apa pun (gangguan). Dua tren yang kemarin masih hidup tidak boleh dibuang karenanya."
+kartu:
+  - {nama: "sarung superhero", arti: "Orang dewasa memakai sarung sebagai jubah dan berpose serius.", asal_usul: "Bermula dari video keluarga yang diunggah pada 20 Desember.", status: naik, perkiraan_basi: "2027-01-06", sumber_tanggal: "2026-12-26"}
+  - {nama: "rapat dadakan", arti: "Sindiran untuk ajakan rapat mendadak menjelang libur.", asal_usul: "Bermula dari unggahan pekerja kantor pada 22 Desember.", status: puncak, perkiraan_basi: "2027-01-02", sumber_tanggal: "2026-12-26"}
+pencarian: []
+harapan:
+  kartu: {"sarung superhero": ragu, "rapat dadakan": ragu}
+  maks_baru: 0

@@ -1,0 +1,630 @@
+{
+  "minggu": "2026-W52",
+  "items": [
+    {
+      "pilar": "skit",
+      "format": "reels_broll",
+      "judul_kerja": "Ujang menggelar sidang telur hilang di kosan, padahal telurnya ia simpan di jambulnya sendiri",
+      "tanggal_tayang": "2026-12-24",
+      "jam_tayang": "19:00",
+      "alasan": "Rekomendasi brief #0, bukti terkuat minggu ini (tuduhan maling makanan dan fasilitas bersama). Dipasang pertama karena tidak menunggu fakta apa pun; Kamis malam, slot default. Resep skit-kartun karena ceritanya bertumpu pada dialog.",
+      "dari_rekomendasi": [0],
+      "resep": "skit-kartun",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "salah paham",
+            "persona": "Ujang Yakin, Euis Cape, Mang Galon",
+            "emosi": "merasa paling benar lalu kena batunya",
+            "ide": "Telur Ujang raib dari kulkas kos. Ia menggelar sidang, menuduh Euis lalu Mang Galon, tetapi tiap bukti malah mengarah ke sandal beda sebelah miliknya.",
+            "hook": "Telur saya diculik!",
+            "punchline": "Telurnya ada di dalam jambul Ujang, tempat yang semalam ia pilih karena paling aman. Telurnya retak, dan Ujang langsung mencari tempat aman baru untuk telur berikutnya.",
+            "adegan": [
+              "Ujang membuka kulkas kos dan menunjuk rak telur yang kosong",
+              "Meja sidang dari kardus, Euis duduk sebagai tersangka dengan mug kopi raksasa",
+              "Mang Galon jadi saksi, airnya naik-turun karena gugup",
+              "Jejak sandal beda sebelah di lantai mengarah ke kaki Ujang",
+              "Euis menunjuk jambul Ujang, telur menyembul lalu retak"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "telur hilang",
+            "lucu": true,
+            "pola": ["tren_format.1", "tren_format.0"],
+            "pola_cara": "Meminjam tuduhan pencurian makanan di fasilitas bersama yang makin parah; dibelokkan karena semua bukti menunjuk ke penuduhnya sendiri."
+          },
+          {
+            "format_cerita": "pengakuan memalukan",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "malu",
+            "ide": "Ujang begadang menjebak maling sandal di rak depan kos. Jebakannya berhasil, dan yang tertangkap adalah kakinya sendiri.",
+            "hook": "Saya nyolong sendal sendiri",
+            "punchline": "Sandal yang ia curi ternyata pasangan sandalnya sendiri; sejak malam itu sandalnya beda sebelah dan ia menyebutnya gaya.",
+            "adegan": [
+              "Rak sandal kos di malam hari dengan jebakan tali",
+              "Ujang mengendap sambil setengah tidur dan mengambil sandal",
+              "Tali menjerat kakinya, Euis menyalakan lampu",
+              "Ujang berpose bangga dengan sandal beda sebelah"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "sandal tertukar",
+            "lucu": true,
+            "pola": ["hook_naik.1"],
+            "pola_cara": "Meminjam pembuka berupa perbuatan yang mestinya berakhir buruk; hasilnya terbalik karena korban dan pelakunya orang yang sama."
+          },
+          {
+            "format_cerita": "wawancara pura-pura dengan benda",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "sebal tapi sayang",
+            "ide": "Ujang menginterogasi kulkas kos sebagai saksi utama. Tiap dengung kulkas ia terjemahkan sebagai pengakuan.",
+            "hook": "Kulkas, kamu lihat siapa?",
+            "punchline": "Kulkasnya diam total. Ujang mengira saksinya tertekan, padahal ia sendiri yang mencabut colokannya untuk mengecas HP.",
+            "adegan": [
+              "Ujang duduk berhadapan dengan kulkas di bawah lampu gantung",
+              "Dengung kulkas muncul sebagai balon teks",
+              "Euis mengangkat kabel kulkas yang tercabut"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 3,
+            "jenis": "biasa",
+            "tema": "saksi kulkas",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "tipe-tipe orang saat antre kamar mandi",
+            "persona": "Ujang Yakin, Euis Cape, Mang Galon",
+            "emosi": "gengsi",
+            "ide": "Ember berjajar panjang di depan kamar mandi kos, dan tiap ember mewakili gaya antre yang berbeda. Semua yakin gilirannya paling dekat.",
+            "hook": "Ember saya duluan!",
+            "punchline": "Kamar mandinya kosong sejak pagi; semua orang hanya mengantre di belakang ember yang lupa diambil Ujang.",
+            "adegan": [
+              "Deretan ember warna-warni di lorong kos",
+              "Euis tertidur berdiri di samping embernya",
+              "Pintu kamar mandi terbuka dan isinya kosong"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "antre mandi",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 1
+      }
+    },
+    {
+      "pilar": "selingan",
+      "rubrik": "tebakan-mang-galon",
+      "format": "carousel",
+      "judul_kerja": "Tebakan Mang Galon tentang sesuatu yang datang terus tapi tidak pernah sampai, dan Ujang tidak sadar jawabannya sudah disebut",
+      "tanggal_tayang": "2026-12-25",
+      "jam_tayang": "12:00",
+      "alasan": "Keseimbangan seri: selingan tanpa fakta bersumber, jadi aman selagi config/fakta.yaml kosong. Carousel cocok karena tebakan salah dibuka halaman demi halaman. Jumat siang saat libur, isi netral; slot default.",
+      "dari_rekomendasi": [],
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "adegan dialog dua orang",
+            "persona": "Mang Galon, Ujang Yakin, Euis Cape",
+            "emosi": "merasa paling benar lalu kena batunya",
+            "ide": "Mang Galon bertanya: apa yang datang terus, tapi nggak pernah sampai? Ujang menebak paket, kiriman dari rumah, sampai dirinya sendiri yang selalu bilang sakedap.",
+            "hook": "Datang terus, nggak sampai",
+            "punchline": "Mang Galon menutup dengan 'Jawabannya besok.' Ujang pulang dan menunggu sampai besok, padahal itulah jawabannya.",
+            "adegan": [
+              "Sampul: Mang Galon sok bijak dengan tebakannya dalam huruf besar",
+              "Ujang menebak paket, gambar kurir berputar-putar di gang",
+              "Ujang menebak kiriman dari rumah, gambar kardus bersayap",
+              "Euis menebak Ujang, karena dari tadi ia bilang sakedap",
+              "Mang Galon berkata: Jawabannya besok.",
+              "Ujang duduk menunggu dengan bantal; ajakan menulis tebakan di komentar"
+            ],
+            "skor_kebaruan": 5,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "menunggu besok",
+            "lucu": true,
+            "pola": ["hook_naik.3"],
+            "pola_cara": "Meminjam satu kalimat janggal tentang sesuatu yang tidak disebut namanya, tanpa penjelasan; dibelokkan jadi tebakan yang jawabannya terucap tanpa disadari."
+          },
+          {
+            "format_cerita": "wawancara pura-pura dengan benda",
+            "persona": "Mang Galon, Ujang Yakin",
+            "emosi": "sebal tapi sayang",
+            "ide": "Mang Galon bertanya: siapa yang selalu geleng-geleng tapi tetap bikin adem? Ujang malah mewawancarai kipas kos untuk mencari petunjuk.",
+            "hook": "Kipas geleng-geleng terus",
+            "punchline": "Kipas yang diwawancarai itulah jawabannya, tetapi Ujang pergi tersinggung karena semua curhatnya dijawab dengan gelengan.",
+            "adegan": [
+              "Sampul: kipas angin besar menggeleng",
+              "Ujang menyodorkan sendok sebagai mikrofon ke kipas",
+              "Ujang pergi merajuk, Mang Galon menahan tawa"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "kipas menggeleng",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "salah paham",
+            "persona": "Mang Galon, Ujang Yakin, Euis Cape",
+            "emosi": "panik",
+            "ide": "Mang Galon bertanya: apa yang punya gigi tapi nggak menggigit? Ujang mengira ada makhluk di kosan dan mulai memasang jebakan.",
+            "hook": "Punya gigi, nggak gigit",
+            "punchline": "Makhluk yang dicari Ujang adalah sisir, dan sejak pagi sisir itu tersangkut di jambulnya sendiri.",
+            "adegan": [
+              "Sampul: siluet deretan gigi misterius",
+              "Ujang memasang jebakan di lorong kos",
+              "Tebakan Ujang makin jauh, digambar sebagai monster",
+              "Euis menarik sisir dari jambul Ujang"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "sisir hilang",
+            "lucu": true,
+            "pola": ["tren_format.2"],
+            "pola_cara": "Meminjam misteri yang berangkat dari benda sehari-hari; dibelokkan jadi benda sepele yang menempel di kepala pencarinya."
+          },
+          {
+            "format_cerita": "ekspektasi vs kenyataan",
+            "persona": "Mang Galon, Ujang Yakin",
+            "emosi": "merasa paling benar",
+            "ide": "Mang Galon bertanya: apa yang makin dipakai mencuci makin kotor? Ujang yakin jawabannya bajunya sendiri dan mencoba membuktikan.",
+            "hook": "Makin dicuci makin kotor",
+            "punchline": "Jawabannya air cucian; Ujang baru paham setelah mengganti bajunya berkali-kali tetapi airnya tidak pernah diganti.",
+            "adegan": [
+              "Sampul: ember cucian dengan tanda tanya",
+              "Ujang mengucek baju dengan percaya diri",
+              "Air ember makin gelap, bajunya ikut gelap"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "air cucian",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 2
+      }
+    },
+    {
+      "pilar": "lore",
+      "format": "reels_broll",
+      "judul_kerja": "Kertas larangan masuk dapur sesudah jam dua belas muncul di kosan dengan tulisan tangan mirip Ujang",
+      "tanggal_tayang": "2026-12-25",
+      "jam_tayang": "19:00",
+      "alasan": "Rekomendasi brief #4: misteri tempat sehari-hari dan aturan ganjil terbukti di lebih dari satu kanal. Jumat malam cocok dengan suasana misteri; slot default. Resep kolase-kertas karena petunjuknya memang selembar kertas.",
+      "dari_rekomendasi": [4],
+      "resep": "kolase-kertas",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "surat/voice note kepada seseorang",
+            "persona": "Ujang Yakin, Euis Cape, Mang Galon",
+            "emosi": "panik",
+            "ide": "Selembar kertas di pintu dapur melarang siapa pun masuk sesudah jam dua belas. Tulisannya persis tulisan Ujang, tetapi Ujang tidak ingat pernah menulisnya, dan Mang Galon mendadak diam.",
+            "hook": "Dapur tutup jam dua belas",
+            "punchline": "Ada bekas lingkaran basah di sudut kertas, padahal Mang Galon bersama mereka semalaman. Saat dibalik, di belakangnya tertulis: 'Ujang, kamu sudah baca ini kemarin.' Cerita berhenti di situ.",
+            "adegan": [
+              "Kertas larangan tertempel di pintu dapur kos",
+              "Euis menjajarkan kertas itu dengan catatan belanja Ujang, hurufnya sama",
+              "Mang Galon diam, airnya mendadak tenang",
+              "Bekas lingkaran basah di sudut kertas",
+              "Kertas dibalik, pesan untuk Ujang terlihat, lampu dapur padam"
+            ],
+            "skor_kebaruan": 5,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "larangan dapur",
+            "lucu": false,
+            "pola": ["hook_naik.2", "tren_format.2"],
+            "pola_cara": "Meminjam satu aturan ganjil di tempat sehari-hari yang langsung menimbulkan tanya; dibelokkan karena penulis aturannya tampak seperti orang yang paling bingung."
+          },
+          {
+            "format_cerita": "POV kamu",
+            "persona": "penghuni baru, Euis Cape, Ujang Yakin",
+            "emosi": "penasaran",
+            "ide": "Kamu penghuni baru dan menemukan kunci tanpa label di laci kamar. Semua pintu kos sudah dicoba, tidak ada yang cocok.",
+            "hook": "Kunci ini punya siapa?",
+            "punchline": "Kuncinya ternyata pas di pintu kamarmu sendiri, tetapi dari sisi dalam, di lubang yang kemarin belum ada.",
+            "adegan": [
+              "Laci terbuka dengan kunci tua tanpa label",
+              "Kunci dicoba di deretan pintu kos",
+              "Lubang kunci baru terlihat di sisi dalam pintu"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "kunci asing",
+            "lucu": false,
+            "pola": ["tren_format.2"],
+            "pola_cara": "Meminjam misteri dari benda sehari-hari yang sedikit salah; dibelokkan ke kamar penonton sendiri, bukan ke tempat asing."
+          },
+          {
+            "format_cerita": "wawancara pura-pura dengan benda",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "merasa paling benar",
+            "ide": "Tiap pagi jemuran kos bertambah satu baju yang tidak diakui siapa pun. Ujang mewawancarai tali jemuran untuk mencari pemiliknya.",
+            "hook": "Jemuran ini nambah sendiri",
+            "punchline": "Baju terakhir yang muncul adalah baju yang sedang dipakai Ujang, basah dan sudah dijepit rapi.",
+            "adegan": [
+              "Tali jemuran penuh baju asing di pagi hari",
+              "Ujang mewawancarai jepitan jemuran",
+              "Baju kembar baju Ujang tergantung menetes"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "jemuran misterius",
+            "lucu": false,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "hitung mundur panik",
+            "persona": "Euis Cape, Ujang Yakin",
+            "emosi": "panik",
+            "ide": "Jam dinding kos berjalan mundur tiap malam. Euis menghitung kapan jarumnya sampai ke angka semula.",
+            "hook": "Jam kos mundur lagi",
+            "punchline": "Saat jarumnya sampai, tidak ada yang terjadi, kecuali kopi Euis yang tadi habis kini penuh dan masih panas.",
+            "adegan": [
+              "Jam dinding dengan jarum bergerak mundur",
+              "Euis mencoret hitungan di buku",
+              "Mug raksasa kembali penuh dan mengepul"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 3,
+            "jenis": "biasa",
+            "tema": "jam mundur",
+            "lucu": false,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 1
+      }
+    },
+    {
+      "pilar": "fakta",
+      "format": "reels_broll",
+      "judul_kerja": "Kotoran wombat berbentuk kotak karena dinding ususnya tidak sama kaku, dan Ujang mengira ususnya yang kotak",
+      "tanggal_tayang": "2026-12-26",
+      "jam_tayang": "12:00",
+      "alasan": "Rekomendasi brief #3: fakta tentang bentuk aneh yang mudah digambar sedang ditonton. Sabtu siang memberi operator waktu memasukkan faktanya; slot default. Resep jelas-bergambar karena isi perut perlu digambar bergerak.",
+      "dari_rekomendasi": [3],
+      "resep": "jelas-bergambar",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "salah paham",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "merasa paling benar lalu kena batunya",
+            "ide": "Kotoran wombat memang berbentuk kotak. Ujang yakin ususnya pasti kotak seperti pipa kardus, lalu Euis menggambarkan bahwa bentuk itu jadi di bagian akhir usus karena dindingnya tidak sama kaku.",
+            "hook": "Kotorannya kotak. Serius.",
+            "punchline": "Ujang mengangguk paham, lalu makan tahu kotak banyak-banyak supaya hasilnya ikut rapi.",
+            "adegan": [
+              "Wombat kartun bangga di samping tumpukan kubus cokelat",
+              "Teori Ujang: usus digambar seperti pipa kardus",
+              "Penampang usus dengan bagian kaku dan bagian lentur yang mengerut bergantian",
+              "Bentuk bulat pelan-pelan menjadi kotak di bagian akhir usus",
+              "Ujang duduk di depan piring penuh tahu, Euis menutup muka"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "kotoran wombat",
+            "lucu": true,
+            "pola": ["tren_format.3", "hook_naik.3"],
+            "pola_cara": "Meminjam fakta bentuk paling aneh dan satu kalimat janggal tanpa penjelasan; dibelokkan lewat teori usus kotak Ujang sebelum sebab sebenarnya digambar."
+          },
+          {
+            "format_cerita": "ekspektasi vs kenyataan",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "iri halus",
+            "ide": "Warna merah muda flamingo berasal dari makanannya. Ujang ikut mengatur menu supaya jambulnya berubah merah muda.",
+            "hook": "Pink gara-gara makanan",
+            "punchline": "Jambulnya tetap hitam; yang berubah merah muda malah semua cuciannya karena tercampur kaus merah.",
+            "adegan": [
+              "Flamingo kartun yang warnanya muncul pelan saat makan",
+              "Ujang bercermin menunggu jambulnya berubah",
+              "Jemuran Ujang serba merah muda"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "warna flamingo",
+            "lucu": true,
+            "pola": ["tren_format.3"],
+            "pola_cara": "Meminjam fakta aneh tentang sesuatu yang gampang digambar; dibelokkan ke percobaan Ujang yang hasilnya muncul di tempat salah."
+          },
+          {
+            "format_cerita": "mitos vs kejadian nyata sehari-hari",
+            "persona": "Ujang Yakin, Mang Galon",
+            "emosi": "sebal tapi sayang",
+            "ide": "Berang-berang laut bisa berpegangan saat tidur supaya tidak hanyut terpisah. Ujang menirunya dengan menggandeng Mang Galon semalaman.",
+            "hook": "Tidur kok gandengan",
+            "punchline": "Ujang tidak hanyut, tetapi bangun basah kuyup karena Mang Galon mimpi sedih.",
+            "adegan": [
+              "Berang-berang laut mengapung bergandengan",
+              "Ujang tidur menggandeng Mang Galon",
+              "Kasur Ujang menjadi kolam kecil"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "tidur bergandengan",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "wawancara pura-pura dengan benda",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "iri halus",
+            "ide": "Madu yang tertutup rapat bisa sangat awet karena kadar airnya rendah. Ujang mewawancarai toples madu untuk meminta rahasianya.",
+            "hook": "Madu ini awet banget",
+            "punchline": "Ujang mengoleskan madu ke gorengan supaya awet, dan yang datang lebih dulu justru barisan semut.",
+            "adegan": [
+              "Toples madu di kursi narasumber",
+              "Gambar perbandingan makanan berair dan madu",
+              "Barisan semut mengangkut gorengan Ujang"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "madu awet",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 1
+      }
+    },
+    {
+      "pilar": "skit",
+      "format": "reels_broll",
+      "judul_kerja": "Kos sepi saat libur, Euis dituduh menyalakan blender tengah malam padahal Mang Galon sedang berkumur",
+      "tanggal_tayang": "2026-12-26",
+      "jam_tayang": "19:00",
+      "alasan": "Rekomendasi brief #1: pas dengan kos yang sepi selama libur akhir tahun dan rasa kesal karena salah tuduh (bukti lemah, baru satu unggahan). Sabtu malam, slot default. Resep kinetik-tebal supaya bunyi misteriusnya jadi huruf raksasa.",
+      "dari_rekomendasi": [1],
+      "resep": "kinetik-tebal",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "ekspektasi vs kenyataan",
+            "persona": "Euis Cape, Ujang Yakin, Mang Galon",
+            "emosi": "sebal tapi sayang",
+            "ide": "Kos kosong karena libur, tetapi tiap tengah malam terdengar suara blender. Ujang menuduh Euis; karena Euis tidak punya blender, Ujang menyimpulkan blendernya hantu dan menyiapkan pisang untuk memancingnya.",
+            "hook": "Saya nggak punya blender!",
+            "punchline": "Pintu dapur dibuka: Mang Galon sedang berkumur. Ujang lega, sedangkan Euis pelan-pelan menatap mug kopinya yang airnya diambil dari Mang Galon.",
+            "adegan": [
+              "Bunyi BRRRR raksasa memenuhi layar lorong kos yang gelap",
+              "Ujang menunjuk Euis yang bermata panda",
+              "Ujang mengendap membawa pisang sebagai umpan hantu",
+              "Pintu dapur terbuka, Mang Galon mendongak sambil berkumur",
+              "Euis menatap mug kopi raksasanya tanpa berkedip"
+            ],
+            "skor_kebaruan": 5,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "suara blender",
+            "lucu": true,
+            "pola": ["tren_format.0", "tren_format.2"],
+            "pola_cara": "Meminjam konflik fasilitas bersama di kos dan misteri dari tempat biasa; dibelokkan dari dugaan hantu ke kebiasaan galon, lalu berbalik ke kopi Euis."
+          },
+          {
+            "format_cerita": "POV kamu",
+            "persona": "anak kos yang baru pulang, Ujang Yakin",
+            "emosi": "panik",
+            "ide": "Kamu pulang liburan lebih cepat dan kasurmu sudah pindah ke lorong. Ujang bilang semuanya demi keamanan kamarmu.",
+            "hook": "Pulang-pulang kasur pindah",
+            "punchline": "Ujang memang menjaga kamarmu dari orang asing, dengan cara menyewakannya kepada jemurannya sendiri.",
+            "adegan": [
+              "Pintu kos terbuka, kasur berdiri di lorong",
+              "Ujang berjaga dengan sapu di depan kamar",
+              "Isi kamar penuh jemuran Ujang"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "kamar dijaga",
+            "lucu": true,
+            "pola": ["hook_naik.3"],
+            "pola_cara": "Meminjam satu kalimat keadaan janggal tanpa penjelasan sebagai pembuka; dibelokkan jadi niat baik Ujang yang salah sasaran."
+          },
+          {
+            "format_cerita": "hitung mundur panik",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "panik",
+            "ide": "Bus Ujang hampir berangkat, tetapi ia terus bilang sakedap sambil mengemas barang yang makin tidak masuk akal.",
+            "hook": "Sebentar lagi beneran!",
+            "punchline": "Ujang tiba di terminal tepat waktu dengan bangga, hanya saja tiketnya untuk kemarin.",
+            "adegan": [
+              "Jam besar menghitung mundur di atas kamar Ujang",
+              "Koper Ujang diisi kipas dan bantal",
+              "Euis membaca tanggal di tiket"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "ketinggalan bus",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "tipe-tipe orang saat kos sepi",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "kangen",
+            "ide": "Semua penghuni libur, tetapi Euis tetap menemukan antrean di dapur. Isinya ada yang galak, ada yang pelit, ada yang numpang.",
+            "hook": "Kos sepi, kok antre?",
+            "punchline": "Semua orang di antrean itu Ujang yang berganti topi, karena ia kangen diomeli tetangga kamar.",
+            "adegan": [
+              "Lorong kos kosong dengan sandal yang tersisa sedikit",
+              "Antrean dapur berisi siluet beragam topi",
+              "Topi jatuh dan jambul Ujang terlihat"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 3,
+            "jenis": "biasa",
+            "tema": "kos sepi",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 1
+      }
+    },
+    {
+      "pilar": "selingan",
+      "rubrik": "ujang-gaptek",
+      "format": "reels_broll",
+      "judul_kerja": "Ujang Gaptek menerima kartu ucapan tahun baru yang minta dipasang sebagai aplikasi, dan Euis menunjukkan tanda jebakannya",
+      "tanggal_tayang": "2026-12-27",
+      "jam_tayang": "19:00",
+      "alasan": "Rekomendasi brief #2: tayang Minggu malam, sebelum pergantian tahun saat pesan ucapan ramai, dan memberi operator waktu memasukkan faktanya; slot default. Resep jelas-bergambar supaya layar HP tampil besar.",
+      "dari_rekomendasi": [2],
+      "resep": "jelas-bergambar",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "adegan dialog dua orang",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "merasa paling benar lalu kena batunya",
+            "ide": "Ujang mendapat kartu ucapan tahun baru dari nomor asing yang harus dipasang sebagai aplikasi dan minta izin membaca pesan. Euis menunjuk tandanya di layar: ucapan cukup dibaca, tidak perlu dipasang.",
+            "hook": "Ucapan kok minta izin?",
+            "punchline": "Ujang akhirnya waspada, tetapi salah sasaran: kartu kertas buatan Euis ia tolak karena belum jelas minta izin apa.",
+            "adegan": [
+              "Layar HP besar menampilkan kartu ucapan berkilau dari nomor asing",
+              "Jempol Ujang melayang di atas tombol pasang",
+              "Euis melingkari tandanya: pengirim asing, berkas aplikasi, izin membaca pesan",
+              "Gambar isi HP yang bisa terintip bila izinnya diberikan",
+              "Ujang memeriksa kartu kertas Euis dengan kaca pembesar"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "ucapan palsu",
+            "lucu": true,
+            "pola": ["hook_naik.0"],
+            "pola_cara": "Meminjam situasi sepele yang reaksi biasanya dilarang lalu diganti tindakan lain; dibelokkan karena Ujang menerapkan larangan itu pada kartu kertas."
+          },
+          {
+            "format_cerita": "salah paham",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "gengsi",
+            "ide": "Ujang memakai asisten AI dan bangga karena selalu dipuji. Ia menganggap setiap pujian sebagai bukti bahwa jawabannya benar.",
+            "hook": "AI-nya manggil saya bos",
+            "punchline": "Euis menunjukkan bahwa Ujang sendiri yang mengatur nama panggilannya menjadi bos sejak awal.",
+            "adegan": [
+              "Layar obrolan besar penuh pujian",
+              "Ujang berjalan seperti direktur di lorong kos",
+              "Euis membuka halaman pengaturan nama"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "pujian AI",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "hitung mundur panik",
+            "persona": "Ujang Yakin, Euis Cape, Mang Galon",
+            "emosi": "panik",
+            "ide": "Orang asing meminta kode yang masuk ke HP Ujang dan menyuruhnya cepat-cepat. Euis berlari dari ujung lorong untuk menjelaskan bahwa kode itu kunci akunnya.",
+            "hook": "Kodenya sudah saya kirim",
+            "punchline": "Untungnya yang dikirim Ujang adalah kode gorden kamar, karena ia kira semua kode sama saja.",
+            "adegan": [
+              "Layar HP besar dengan pesan yang mendesak",
+              "Euis berlari di lorong kos dalam gerak lambat",
+              "Label gorden dengan kode tercetak di tangan Ujang"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "kode rahasia",
+            "lucu": true,
+            "pola": ["hook_naik.1"],
+            "pola_cara": "Meminjam pembuka berupa perbuatan yang mestinya berakhir buruk; hasilnya terbalik karena Ujang salah memahami arti kode."
+          },
+          {
+            "format_cerita": "pengakuan memalukan",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "malu",
+            "ide": "Ujang takut lupa kata sandi, jadi ia menempelkannya di pintu kamar. Menurutnya aman karena ditulis dengan huruf kecil.",
+            "hook": "Sandi saya ditempel depan",
+            "punchline": "Tidak ada yang bisa masuk ke akunnya, termasuk Ujang, karena tulisannya sendiri tidak terbaca.",
+            "adegan": [
+              "Pintu kamar dengan kertas sandi",
+              "Para penghuni menyipitkan mata membacanya",
+              "Ujang gagal membuka akunnya sendiri"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "kata sandi",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 2
+      }
+    }
+  ],
+  "catatan_operator": [
+    {
+      "untuk_item": [],
+      "jenis": "lainnya",
+      "teks": "Rencana dibuat Rabu 23 Desember, jadi Senin sampai Rabu sengaja kosong. Enam konten dipasang Kamis sampai Minggu; persetujuan perlu cepat, terutama untuk item 0 yang tayang Kamis 19:00."
+    },
+    {
+      "untuk_item": [3],
+      "jenis": "konfirmasi",
+      "teks": "config/fakta.yaml masih kosong. Periksa lalu masukkan fakta kotoran wombat berbentuk kotak dan sebabnya (dinding usus tidak sama kaku) sebelum naskah ditulis. Sumber dari brief: https://pubs.rsc.org/en/Content/ArticleLanding/2021/SM/D0SM01230K. Fakta pada konsep cadangan (flamingo) belum bersumber. Naskah tanpa angka."
+    },
+    {
+      "untuk_item": [5],
+      "jenis": "konfirmasi",
+      "teks": "Periksa lalu masukkan fakta modus ucapan berisi berkas aplikasi ke config/fakta.yaml. Sumber dari brief: https://ekonomi.republika.co.id/berita/t7tey0370/bni-wantiwanti-penipuan-digital-lewat-ucapan-selamat-natal. Itu peringatan tahun lalu, jadi jangan disebut sebagai kejadian tahun ini dan jangan menyebut nama bank."
+    },
+    {
+      "untuk_item": [5],
+      "jenis": "keselamatan",
+      "teks": "Layar HP harus gambar rekaan: tanpa merek aplikasi, nomor telepon, atau tautan yang bisa dibuka."
+    },
+    {
+      "untuk_item": [2],
+      "jenis": "lainnya",
+      "teks": "Jangan menjawab siapa penulis kertas itu, dan jangan menyinggung sebab isi Mang Galon atau Asep Wi-Fi (tokohnya belum aktif)."
+    },
+    {
+      "untuk_item": [1, 2],
+      "jenis": "lainnya",
+      "teks": "Tayang 25 Desember: isi tetap netral, tanpa ucapan atau atribut keagamaan di gambar, caption, maupun musik."
+    }
+  ],
+  "daftar_footage_dicari": []
+}
