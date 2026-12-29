@@ -264,15 +264,27 @@ def typecheck() -> None:
     typer.echo("cek tipe: OK")
 
 
+def titik_uji(data: dict, maks: int = 18) -> list[float]:
+    """Detik frame uji: hook, seperempat-seperempat, penutup, dan AKHIR tiap ucapan. Kamera biasanya paling dekat tepat sebelum
+    potongan, jadi teks dan wajah yang terpotong baru kelihatan di sana."""
+    dur = data["durasi"]
+    pokok = [0.5, dur * 0.25, dur * 0.5, dur * 0.75, max(dur - 1.5, 0.5)]
+    akhir = [u["end"] - 0.1 for u in data.get("ucapan") or [] if 0.5 < u["end"] - 0.1 < dur]
+    sisa = maks - len(pokok)
+    if len(akhir) > sisa:
+        akhir = [akhir[int(i * len(akhir) / sisa)] for i in range(sisa)]
+    return sorted({round(t, 2) for t in pokok + akhir})
+
+
 @app.command()
-def stills(task_id: str, detik: list[float] = typer.Option(None, "--detik", help="titik waktu (default: hook, 25/50/75%, CTA)")) -> None:
+def stills(task_id: str, detik: list[float] = typer.Option(None, "--detik", help="titik waktu (default: hook, akhir tiap ucapan, 25/50/75%, CTA)")) -> None:
     """Frame diam ≤ 480 px di beberapa titik → work/<ID>/lembar_stills.jpg (untuk dicek Claude)."""
     import cv2
     import numpy as np
 
     data = _data(check_id(task_id))
     dur, fps = data["durasi"], data["fps"]
-    titik = detik or [0.5, dur * 0.25, dur * 0.5, dur * 0.75, max(dur - 1.5, 0.5)]
+    titik = detik or titik_uji(data)
     out = paths.WORK / task_id / "stills"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
@@ -286,7 +298,9 @@ def stills(task_id: str, detik: list[float] = typer.Option(None, "--detik", help
     for img, t in zip(imgs, titik):
         cv2.putText(img, f"{t:.1f}s", (6, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
     sheet = out.parent / "lembar_stills.jpg"
-    cv2.imwrite(str(sheet), np.hstack(imgs), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    imgs += [np.zeros_like(imgs[0])] * (-len(imgs) % 6 if len(imgs) > 6 else 0)
+    baris = [np.hstack(imgs[i:i + 6]) for i in range(0, len(imgs), 6)]
+    cv2.imwrite(str(sheet), np.vstack(baris), [cv2.IMWRITE_JPEG_QUALITY, 85])
     typer.echo(f"Lembar frame: {sheet}")
 
 

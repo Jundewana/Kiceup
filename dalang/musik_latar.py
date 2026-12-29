@@ -28,7 +28,7 @@ LISENSI = "https://creativecommons.org/licenses/by/4.0/"
 MAKS_BYTE = 25_000_000
 OTOMATIS, TANPA = "otomatis", "tanpa"
 MOOD_BAWAAN = "jenaka"
-VOLUME = {"pelan": -16.0, "sedang": -12.0, "keras": -8.0}      # dB di bawah narasi (keduanya -16 LUFS); Bingkai menaikkannya 5 dB saat jeda
+VOLUME = {"pelan": -11.0, "sedang": -7.0, "keras": -4.0}      # dB; terukur 15, 11, dan 8 dB di bawah ucapan. Bingkai menaikkannya 5 dB saat jeda
 JANGAN_ULANG = 4                                               # lagu dari sekian video terakhir dihindari
 
 

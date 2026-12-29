@@ -43,7 +43,7 @@ export const Warga3D: React.FC<Omit<PropsTokoh3D, 'bicara'> & {rupa?: number; ak
         <Gembul r={[0.026, 0.024, 0.028]} n={2.1} warna={r.kulit} bahan="kulit" posisi={[0, -0.05, 0.24]} />
         <Wajah3D l={l} w={w} muka={MUKA} t={t} fase={f} suara={0} lirik={lirik} />
       </group>
-      <Lengan3D bahu={[362, 1010]} tangan={campurTitik(l0, l1, a.p)} maju={lerp(m0, m1, a.p)} sisi={1} lengan={r.baju} kulit={r.kulit} />
+      <Lengan3D bahu={[362, 1010]} tangan={campurTitik(l0, l1, a.p)} maju={lerp(m0, m1, a.p)} telapak={lerp(a.dari === 'tepok' ? 1 : 0, a.ke === 'tepok' ? 1 : 0, a.p)} sisi={1} lengan={r.baju} kulit={r.kulit} />
       <Lengan3D bahu={[718, 1010]} tangan={campurTitik(r0, r1, a.p)} maju={lerp(n0, n1, a.p)} sisi={-tekuk(a)} lengan={r.baju} kulit={r.kulit} jempol={a.ke === 'jempol' && a.p > 0.6} />
     </Wadah3D>
   );

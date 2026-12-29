@@ -1,5 +1,5 @@
 // Tokoh dan tempat tetap Gang Sakedap versi 3D. Bentuk dan warnanya kanon (config/tokoh.yaml): tidak ikut gaya video.
-export {Gembul, Tabung, Vinil} from './alat';
+export {Gembul, Sandal3D, Tabung, Vinil} from './alat';
 export type {Bahan, PropsTokoh3D} from './alat';
 export * from './Ujang3D';
 export * from './Euis3D';

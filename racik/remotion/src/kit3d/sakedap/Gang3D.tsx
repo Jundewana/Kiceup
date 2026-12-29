@@ -41,7 +41,7 @@ const Pohon: React.FC<{posisi: V3; s?: number; fase?: number}> = ({posisi, s = 1
   );
 };
 
-export const Gang3D: React.FC<{suasana?: SuasanaKosan; /** Bendera kertas melintang di atas gang. */ bendera?: boolean; /** Tulisan papan kosan di kanan depan. */ papanKosan?: string}> = ({suasana = 'siang', bendera = true, papanKosan = 'Kosan Pak Dudung'}) => {
+export const Gang3D: React.FC<{suasana?: SuasanaKosan; /** Bendera kertas melintang di atas gang. */ bendera?: boolean; /** Tulisan papan kosan di kanan depan. */ papanKosan?: string; /** Lampu jalan dan jendela menyala; bawaan hanya malam. `lampu={t < padam}` = padam di depan penonton. */ lampu?: boolean}> = ({suasana = 'siang', bendera = true, papanKosan = 'Kosan Pak Dudung', lampu = suasana === 'malam'}) => {
   const t = useDetik();
   const l = LANGIT[suasana], malam = suasana === 'malam';
   const paving = useMemo(() => {
@@ -65,7 +65,7 @@ export const Gang3D: React.FC<{suasana?: SuasanaKosan; /** Bendera kertas melint
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -4]} receiveShadow><planeGeometry args={[2.9, 19]} /><meshStandardMaterial map={paving} roughness={0.85} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, -8]}><planeGeometry args={[60, 40]} /><meshStandardMaterial color={malam ? '#2b4a4a' : '#7CC765'} roughness={1} /></mesh>
       {[-1, 1].map((s) => <Gembul key={s} r={[0.09, 0.07, 9.5]} n={8} warna="#EFE6DA" posisi={[s * 1.5, 0.05, -4]} />)}
-      {rumah.map(([s, z, dinding, atap, pintu, papan], i) => <Rumah key={i} posisi={[s * 1.75, 0, z]} hadap={-s * Math.PI / 2 + s * 0.12} dinding={dinding} atap={atap} pintu={pintu} papan={papan} nyala={malam} />)}
+      {rumah.map(([s, z, dinding, atap, pintu, papan], i) => <Rumah key={i} posisi={[s * 1.75, 0, z]} hadap={-s * Math.PI / 2 + s * 0.12} dinding={dinding} atap={atap} pintu={pintu} papan={papan} nyala={lampu} />)}
       <Pohon posisi={[-1.7, 0, 1.75]} s={0.8} /><Pohon posisi={[1.75, 0, -1.25]} s={0.75} fase={0.3} /><Pohon posisi={[-1.7, 0, -4.1]} s={0.85} fase={0.6} />
       {/* ujung gang: bukit dan awan */}
       {[[-7, -20, 7], [2, -23, 9], [10, -20, 6]].map(([x, z, r]) => <mesh key={x} position={[x, -r * 0.45, z]}><sphereGeometry args={[r, 40, 24]} /><meshStandardMaterial color={l.bukit} roughness={1} /></mesh>)}
@@ -79,8 +79,8 @@ export const Gang3D: React.FC<{suasana?: SuasanaKosan; /** Bendera kertas melint
         <group key={z} position={[-1.42, 0, z]}>
           <Tabung titik={[[0, 0, 0], [0, 3.1, 0]]} jari={[0.05]} warna="#5E5470" ruas={6} /><Gembul r={[0.4, 0.035, 0.035]} n={6} warna="#5E5470" posisi={[0, 2.9, 0]} />
           <Tabung titik={[[0, 2.4, 0], [0.3, 2.55, 0], [0.5, 2.45, 0]]} jari={[0.022]} warna="#5E5470" ruas={12} />
-          <mesh position={[0.52, 2.38, 0]}><sphereGeometry args={[0.09, 20, 14]} /><meshBasicMaterial color={malam ? '#FFE08A' : '#FFF8E0'} toneMapped={false} /></mesh>
-          {malam ? <pointLight position={[0.55, 2.2, 0]} intensity={i ? 5 : 9} color="#FFC46B" distance={6} /> : null}
+          <mesh position={[0.52, 2.38, 0]}><sphereGeometry args={[0.09, 20, 14]} /><meshBasicMaterial color={lampu ? '#FFE08A' : malam ? '#3A3557' : '#FFF8E0'} toneMapped={false} /></mesh>
+          {lampu ? <pointLight position={[0.55, 2.2, 0]} intensity={i ? 5 : 9} color="#FFC46B" distance={6} /> : null}
         </group>
       ))}
       {[0, 1, 2, 3].map((i) => <Tabung key={i} titik={[[-1.7 + i * 0.2, 2.94, -1.3], [-1.6 + i * 0.16, 2.6 - i * 0.05, -4], [-1.7 + i * 0.2, 2.94, -6.8]]} jari={[0.009]} warna="#2A1B3D" bayangan={false} />)}

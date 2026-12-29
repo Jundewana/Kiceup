@@ -101,10 +101,14 @@ Tiga menit kemudian.
   letaknya `posisi={[x, y, z]}`, `hadap` radian (positif = menoleh ke kanan layar), `skala`. Tinggi: Ujang, Euis, dan Pak Dudung ±1,4;
   Mang Galon ±1 (di samping mereka pakai `skala={0.55}`). Mulut mengikuti dialog sendiri.
 - `Kosan3D`: `pintu={0..1}`, `malam`, `perabot`, `diPintu={<PakDudung3D posisi={[PINTU3D.x, 0, PINTU3D.z]} />}`. Tokoh berdiri di z -0,4 sampai 1.
-- `Gang3D`: `suasana`, `bendera`, `papanKosan`. `Warga3D rupa={0..5}`: orang lewat, tidak pernah diberi nama atau dialog. `Konfeti3D mulai={…}`.
+- `Gang3D`: `suasana`, `bendera`, `papanKosan`, `lampu` (jalan dan jendela; `lampu={t < padam}` = padam di depan penonton). `Warga3D rupa={0..5}`: orang lewat, tidak pernah diberi nama atau dialog. `Konfeti3D mulai={…}`.
 - `Kata3D`: satu kata (huruf besar otomatis) yang jatuh memantul di ruang; `mulai`, `sampai`, `ukuran`, `warna`. Untuk kata tren atau puncak
-  lelucon, bukan pengganti caption. Letakkan supaya tidak menutupi wajah.
+  lelucon, bukan pengganti caption. Program menjaganya tetap utuh di layar saat kamera maju; letakkan supaya tidak menutupi wajah.
+- `CaptionKata` untuk dialog: `ucapan={data.ucapan}` (satu warna per pembicara), 2 sampai 3 kata. `PenghitungNaik label="Uang kos"
+  kunci={[[0, 500000], [detik, 501000]]}` = angka yang naik di kiri atas; sembunyikan di bidikan yang matanya tertutup olehnya.
 - Benda lain dibuat dari `Gembul` (balok gembul), `Tabung` (pipa lentur), dan `Vinil` (bahan mengilap), supaya bahannya sama dengan tokohnya.
+- `aksi="tepok"` menempelkan telapak terbuka di dahi; sikunya keluar ke samping, jadi pakai jarak kamera ±2,3.
+- Caption paling bawah y 1248, jadi di bidikan wajah dekat turunkan `pos` dan `lihat` ±0,17 supaya mulut di atas y 1100, tidak tertutup.
 - Bidikan: wajah dekat kamera z ±1,5 dan tinggi ±1,2; setengah badan z ±2,6; lebar z ±4,8. Fov 34; di 9:16 lebar yang terlihat ±0,35 × jaraknya.
 - `useFrame` dilarang (pakai `useDetik`), `@react-three/postprocessing` tidak jalan. Render memakai `--gl=vulkan` otomatis; cek `stills` dulu.
 

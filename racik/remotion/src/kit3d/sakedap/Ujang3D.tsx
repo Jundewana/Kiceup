@@ -52,7 +52,7 @@ export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>}> = ({po
           <Gembul r={[0.034, 0.03, 0.036]} n={2.1} warna="#EA9A62" bahan="kulit" posisi={[0, -0.045, 0.252]} />
           <Wajah3D l={LETAK} w={w} muka={MUKA} t={t} fase={fase} suara={suara} lirik={lirik} />
         </group>
-        <Lengan3D bahu={[358, 1010]} tangan={campurTitik(l0, l1, a.p)} maju={lerp(ml0, ml1, a.p)} sisi={1} lengan={KAUS} kulit={KULIT} />
+        <Lengan3D bahu={[358, 1010]} tangan={campurTitik(l0, l1, a.p)} maju={lerp(ml0, ml1, a.p)} telapak={lerp(a.dari === 'tepok' ? 1 : 0, a.ke === 'tepok' ? 1 : 0, a.p)} sisi={1} lengan={KAUS} kulit={KULIT} />
         <Lengan3D bahu={[722, 1010]} tangan={campurTitik(r0, r1, a.p)} maju={lerp(mr0, mr1, a.p)} sisi={-tekuk(a)} lengan={KAUS} kulit={KULIT} jempol={a.ke === 'jempol' && a.p > 0.6} telunjuk={a.ke === 'tunjuk' && a.p > 0.5} />
       </group>
     </Wadah3D>

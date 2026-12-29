@@ -4,7 +4,7 @@
 import React, {useEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {goyang, lerp} from '../../kit/gerak';
-import {AksiDudung, AksiSakedap, EkspresiSakedap, Titik, Urut, Wajah, siku} from '../../kit/sakedap/rangka';
+import {AksiDudung, AksiSakedap, EkspresiSakedap, Titik, Urut, Wajah, campurTitik, siku} from '../../kit/sakedap/rangka';
 import type {V3} from '../dasar';
 
 export const u = (x: number) => (x - 540) / 1000;
@@ -259,16 +259,16 @@ export const majuTangan = (aksi: AksiSakedap | AksiDudung, t: number, fase: numb
     case 'pinggang': return [0.12, 0.12];
     case 'angkat': return [0.08, 0.08];
     case 'jalan': return [0.04 + goyang(t, 0.16, 1.6, fase), 0.04 - goyang(t, 0.16, 1.6, fase)];
-    case 'tepok': return [0.345, 0.06];
+    case 'tepok': return [0.33, 0.06];
     case 'sandal': return [0.06, 0.16];
     case 'buku': return [0.26, 0.26];
     default: return [0.06, suara > 0 ? 0.24 : 0.06];
   }
 };
 
-export const Lengan3D: React.FC<{bahu: Titik; tangan: Titik; maju: number; sisi: number; lengan: string; kulit: string; jempol?: boolean; telunjuk?: boolean; panjang?: boolean; bahan?: Bahan}> = ({bahu, tangan, maju, sisi, lengan, kulit, jempol, telunjuk, panjang, bahan = 'kain'}) => {
-  const s = siku(bahu, tangan, sisi);
-  const B: V3 = [u(bahu[0]), v(bahu[1]), 0], S: V3 = [u(s[0]), v(s[1]), maju * (maju > 0.3 && tangan[1] < 700 ? 0.85 : 0.35)], T: V3 = [u(tangan[0]), v(tangan[1]), maju];
+export const Lengan3D: React.FC<{bahu: Titik; tangan: Titik; maju: number; sisi: number; lengan: string; kulit: string; jempol?: boolean; telunjuk?: boolean; panjang?: boolean; /** 0..1: telapak terbuka menempel di dahi (`tepok`); sikunya keluar ke samping supaya mata tetap terlihat. */ telapak?: number; bahan?: Bahan}> = ({bahu, tangan, maju, sisi, lengan, kulit, jempol, telunjuk, panjang, telapak = 0, bahan = 'kain'}) => {
+  const s0 = siku(bahu, tangan, sisi), s = campurTitik(s0, [540 + Math.sign(bahu[0] - 540) * 425, 760], telapak);
+  const B: V3 = [u(bahu[0]), v(bahu[1]), 0], S: V3 = [u(s[0]), v(s[1]), maju * lerp(0.35, 0.6, telapak)], T: V3 = [u(tangan[0]), v(tangan[1]) - 0.055 * telapak, maju];
   const arah = new THREE.Vector3(T[0] - S[0], T[1] - S[1], T[2] - S[2]).normalize();
   const tengah = (a: V3, b: V3, p: number): V3 => [lerp(a[0], b[0], p), lerp(a[1], b[1], p), lerp(a[2], b[2], p)];
   const luar = Math.sign(B[0]) || 1;
@@ -279,7 +279,13 @@ export const Lengan3D: React.FC<{bahu: Titik; tangan: Titik; maju: number; sisi:
       <Tabung titik={[S, tengah(S, T, 0.5), T]} jari={[0.044, 0.04, 0.036]} warna={kulit} bahan="kulit" />
       <Tabung titik={panjang ? [B, tengah(B, S, 0.55), S, ujungLengan] : [B, tengah(B, S, 0.5), tengah(B, S, 0.94)]} jari={panjang ? [0.072, 0.066, 0.06, 0.066] : [0.07, 0.066, 0.068]} warna={lengan} bahan={bahan} />
       <Gembul r={[0.056, 0.06, 0.05]} n={2.3} warna={kulit} bahan="kulit" posisi={T} />
-      {jempol ? <Tabung titik={[T, jari(-luar * 0.006, 0.055, 0.01), jari(-luar * 0.002, 0.1, 0.004)]} jari={[0.026, 0.024, 0.022]} warna={kulit} bahan="kulit" />
+      {telapak > 0.4 ? (
+        <group position={T} rotation={[0, -luar * 0.18, -luar * 0.3]} scale={[-luar, 1, 1]}>
+          <Gembul r={[0.07, 0.072, 0.034]} n={2.5} warna={kulit} bahan="kulit" posisi={[0.03, 0, 0]} />
+          {[0.054, 0.02, -0.015, -0.049].map((y, i) => <Tabung key={y} titik={[[0.07, y * 0.9, 0], [0.13, y * 1.15, 0.004], [[0.185, 0.2, 0.192, 0.165][i], y * 1.35, -0.012]]} jari={[0.02, 0.0195, 0.017]} warna={kulit} bahan="kulit" ruas={10} />)}
+          <Tabung titik={[[0.01, 0.05, 0], [0.05, 0.105, 0.004], [0.085, 0.125, 0]]} jari={[0.024, 0.021, 0.018]} warna={kulit} bahan="kulit" ruas={10} />
+        </group>
+      ) : jempol ? <Tabung titik={[T, jari(-luar * 0.006, 0.055, 0.01), jari(-luar * 0.002, 0.1, 0.004)]} jari={[0.026, 0.024, 0.022]} warna={kulit} bahan="kulit" />
         : <Tabung titik={[T, jari(-luar * 0.045, 0.028, 0.03)]} jari={[0.022, 0.019]} warna={kulit} bahan="kulit" ruas={8} />}
       {telunjuk ? <Tabung titik={[T, jari(arah.x * 0.07, arah.y * 0.07 + 0.012, arah.z * 0.07), jari(arah.x * 0.125, arah.y * 0.125 + 0.014, arah.z * 0.125)]} jari={[0.024, 0.021, 0.019]} warna={kulit} bahan="kulit" /> : null}
     </group>

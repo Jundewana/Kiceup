@@ -21,7 +21,8 @@ Jangan menambah cerita yang tidak ada di naskah. Cara menampilkannya bebas: ambi
 ## Bidikan
 - Satu bidikan per frasa (2 sampai 5 kata), rata-rata ±1 detik. Tidak ada yang lebih dari 2 detik kecuali pembuka (sampai 3 detik) dan
   satu tarikan napas sebelum puncak. Potong tepat di kata pertama frasa berikutnya: `waktuKata`.
-- Cepatnya dari potongan, bukan dari kamera yang ngebut. Tiap bidikan tetap merayap pelan; tidak ada bidikan yang beku.
+- Cepatnya dari potongan, bukan dari kamera yang ngebut. Kamera boleh diam asal ada yang bergerak di gambar. Dorong masuk disimpan untuk
+  dua atau tiga momen kunci; sisanya selang-seling kamera diam, sudut rendah, dan sapuan cepat dari satu wajah ke wajah lain.
 - Sedikit tempat, sering dikunjungi: paling sedikit separuh potongan tetap di tempat yang sama, dari sudut baru.
 - Sebaran: ±50% lebar dan seluruh badan dengan orang lain di gambar, ±35% setengah badan, 10 sampai 15% wajah dekat, sisanya benda.
   Wajah dekat hanya untuk punchline dan reaksi kunci, tidak dua kali berturut.
@@ -31,6 +32,18 @@ Jangan menambah cerita yang tidak ada di naskah. Cara menampilkannya bebas: ambi
 ## Tiga detik pertama
 Satu tokoh besar dan terbaca paling lambat detik 1,5, lebih baik sejak frame 0. Hindari tempat kosong, gambar gelap, orang kecil-kecil, atau
 benda di depan wajah. Aturannya harus terbaca tanpa suara.
+
+## Tempo, puncak, dan akhir (dari ulasan ahli atas demo pertama, 29 Des 2026)
+- Panjang yang dituju 28 sampai 32 detik. Lebih dari itu, buang barisnya, bukan percepat suaranya.
+- Tidak ada bidikan yang ditahan tanpa kejadian baru. Jeda diisi reaksi benda dan orang: sandal jatuh, lampu padam, mata yang melirik.
+- Tokoh misterius dibuka bertahap: catatan di tangannya, sandalnya, baru sosok utuhnya di tengah video. Siluet utuh paling banyak
+  seperempat durasi, dan tidak dua bidikan berturut dengan sudut yang sama.
+- Siapa dia dan apa kuasanya disebut dalam satu kalimat saat pertama muncul ("Pemilik kosnya Pak Dudung"), bukan sesudahnya.
+- Puncak: hening 0,5 sampai 0,8 detik, satu bidikan paling ekstrem yang belum pernah dipakai (±1 detik), lalu langsung wajah yang panik.
+- Akibat yang bertambah punya angka di layar: `PenghitungNaik`. Naiknya makin besar, dan angka terakhir paling keterlaluan.
+- Waktu hanya maju. Terang ke gelap terjadi sekali, di depan penonton: `suasana={t < padam ? 'senja' : 'malam'}` di panggung dan gangnya,
+  `lampu={t < padam}` di `Gang3D`. Jangan siang, malam, lalu siang lagi antarpotongan.
+- Penutup: seseorang keceplosan melanggar aturannya lagi, semua menoleh, lalu bidikan pembuka terulang dengan letak kamera yang sama.
 
 ## Seruan berulang
 Satu kata pendek milik tokohnya (mis. "Yakin!") boleh jadi tanda: baris sendiri di `narasi.txt`, satu potongan per ketukan, tokoh dari sudut
@@ -44,4 +57,5 @@ rendah. Muncul di awal, di puncak, dan sebagai penutup. Kata ini satu-satunya ca
 
 ## Yang membuatnya terasa murah
 Kamera di dalam dinding atau kepala, bahu yang memenuhi gambar, tokoh meluncur tanpa melangkah, semua tokoh tersenyum sama, wajah kaget
-sepanjang video, tempat baru di hampir tiap potongan, dan bidikan diam lebih dari 3 detik.
+sepanjang video, tempat baru di hampir tiap potongan, bidikan diam lebih dari 3 detik, kata yang terpotong tepi layar, dan teks di atas mulut
+atau mata.

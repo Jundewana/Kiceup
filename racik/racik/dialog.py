@@ -25,6 +25,7 @@ SR = tts.SR
 CACHE = paths.WORK / "_suara"
 MAKS_SEMITONE = 2                          # lebih dari ini suaranya terdengar palsu (keputusan operator)
 JEDA, JEDA_TANYA, JEDA_BARIS_KOSONG = 0.22, 0.32, 0.75
+JEDA_DALAM = 0.4                           # hening terpanjang di tengah satu ucapan (dtk, sesudah tempo); ditimpa `jeda_maks` per tokoh
 GEMA = "equalizer=f=240:t=q:w=1:g=3,apad=pad_dur=0.25,aecho=0.9:0.8:31|53|97:0.32|0.24|0.15"
 
 
@@ -50,6 +51,37 @@ def _batas_ucapan(y: np.ndarray, db: float = 38.0) -> tuple[float, float]:
         raise tts.TTSGagal("Rekaman hening.")
     ada = np.flatnonzero(rms > rms.max() * 10 ** (-db / 20))
     return max(0.0, ada[0] / 100 - 0.03), min(len(y) / SR, (ada[-1] + 1) / 100 + 0.08)
+
+
+def _padatkan(y: np.ndarray, maks: float, db: float = 32.0) -> tuple[np.ndarray, list[tuple[float, float]]]:
+    """Potong hening di tengah ucapan yang lebih panjang dari `maks` detik. → (audio, [(detik potong, lama yang dibuang)]).
+    TTS kadang diam lebih dari 2 detik di dalam satu baris; di video itu terasa macet."""
+    n = SR // 100
+    kotak = y[:len(y) // n * n].reshape(-1, n)
+    rms = np.sqrt((kotak ** 2).mean(axis=1))
+    ada = np.flatnonzero(rms > rms.max() * 10 ** (-db / 20))
+    potong, bagian, dari, pudar = [], [], 0, int(0.01 * SR)
+    for p, q in zip(ada[:-1], ada[1:]):
+        lebih = (q - p - 1) / 100 - maks
+        if lebih <= 0.02:
+            continue
+        a = int((p + 1) * n + maks * 0.6 * SR)                  # sisakan ekor kata sebelumnya lebih panjang daripada awal kata berikutnya
+        b = a + int(lebih * SR)
+        potongan = y[dari:a].copy()
+        potongan[-pudar:] *= np.linspace(1, 0, pudar)
+        bagian.append(potongan)
+        potong.append((a / SR, (b - a) / SR))
+        dari = b
+    if not potong:
+        return y, []
+    akhir = y[dari:].copy()
+    akhir[:pudar] *= np.linspace(0, 1, pudar)
+    return np.concatenate([*bagian, akhir]), potong
+
+
+def _geser(t: float, potong: list[tuple[float, float]]) -> float:
+    """Detik di rekaman asli → detik sesudah heningnya dipotong."""
+    return t - sum(min(lama, max(0.0, t - a)) for a, lama in potong)
 
 
 def _blup() -> np.ndarray:
@@ -156,6 +188,9 @@ def _olah(y: np.ndarray, dengar: list[dict], r: dict, edge: bool) -> tuple[np.nd
     """Pangkas hening, ubah nada/tempo, beri gema. → (audio, kata terdengar dengan waktu baru, lama ucapan tanpa ekor gema)."""
     semi = 0 if edge else max(-MAKS_SEMITONE, min(MAKS_SEMITONE, float(r.get("semitone", 0))))
     tempo = 1.0 if edge else float(r.get("tempo", 1))
+    if not r.get("rekaman"):                                    # rekaman pilihan operator dipakai apa adanya
+        y, potong = _padatkan(y, float(r.get("jeda_maks", JEDA_DALAM)) * tempo)
+        dengar = [k | {"start": _geser(k["start"], potong), "end": _geser(k["end"], potong)} for k in dengar]
     a, z = _batas_ucapan(y)
     af = [f"atrim={a:.3f}:{z:.3f}", "asetpts=PTS-STARTPTS"]
     if semi or tempo != 1:

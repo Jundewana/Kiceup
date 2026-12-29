@@ -17,6 +17,7 @@ gemini:
 # ------------------------------------------------------------ suara tokoh (pilihan operator 23 Des 2026; dibaca racik/racik/dialog.py)
 # Dipakai bila narasi.txt menyebut nama tokoh: `Ujang: …` atau `Euis (panik): …`. Narator memakai suara Kore di atas.
 #   suara, semitone (paling banyak ±2), tempo, gema, blup : cara rekaman Gemini diolah
+#   jeda_maks : hening terpanjang di tengah satu ucapan (detik, bawaan 0.4); selebihnya dipotong program supaya video tidak macet
 #   gaya : resep lain untuk tokoh yang sama; gaya yang tidak terdaftar, mis. (berbisik), diteruskan sebagai arahan
 #   khas : kalimat yang rekamannya sudah dipilih operator, dipakai apa adanya; `lisan` = yang diucapkan bila beda dari teks layar
 #   edge : cadangan bila Gemini gagal; kokoro : cadangan luring bila Edge juga gagal
@@ -61,6 +62,7 @@ tokoh:
     suara: Algenib
     semitone: 0
     tempo: 1.35
+    jeda_maks: 0.55
     gema: true
     blup: true
     bahasa: en

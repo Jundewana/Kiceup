@@ -164,6 +164,17 @@ def test_nada_dan_tempo_diterapkan():
     assert np.argmax(np.abs(np.fft.rfft(tengah))) * 2 == pytest.approx(220 * 2 ** (2 / 12), abs=4)
 
 
+def test_hening_panjang_di_tengah_ucapan_dipotong():
+    t = np.arange(48000) / 48000
+    nada_ = np.sin(2 * np.pi * 220 * t) * 0.5
+    y = np.concatenate([nada_, np.zeros(48000 * 2), nada_])
+    kata = [{"start": 0.0, "end": 1.0, "text": "a"}, {"start": 3.0, "end": 4.0, "text": "b"}]
+    _, k, lama = dialog._olah(y, kata, {"tempo": 1.0}, False)
+    assert lama == pytest.approx(2.4, abs=0.1) and k[1]["start"] == pytest.approx(1.4, abs=0.05)
+    _, k, lama = dialog._olah(y, kata, {"tempo": 1.0, "rekaman": "x"}, False)     # rekaman pilihan operator tidak disentuh
+    assert lama == pytest.approx(4.0, abs=0.1) and k[1]["start"] == pytest.approx(3.0, abs=0.05)
+
+
 # ------------------------------------------------------------ data.json, QA, rekaman manusia
 def test_rekaman_manusia_tetap_tahu_siapa_bicara(tmp_path, monkeypatch):
     from racik import animasi

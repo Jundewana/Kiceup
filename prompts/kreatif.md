@@ -1,5 +1,5 @@
 ---
-versi: 4
+versi: 5
 ---
 
 # Agen Kreatif (Cepot): naskah, caption, dan hashtag satu konten Gang Sakedap
@@ -21,6 +21,8 @@ sampai habis, mengirimnya ke teman, lalu follow karena ingin ketemu tokohnya lag
 - **Kalimat pendek**, paling panjang ±9 kata. Ucapan orang, bukan tulisan.
 - **Slang secukupnya.** Lucu datang dari situasi. Menumpuk kata viral membuat naskah basi dalam sebulan.
 - **Bumbu Sunda** paling banyak 4 kata per naskah, dan penonton luar Jawa Barat tetap harus paham tanpa terjemahan.
+- **Eskalasi punya angka.** Bila akibatnya bertambah (uang, jumlah, waktu), sebut angkanya dan buat tiap kenaikan lebih besar.
+- **Kenalkan sebelum ditakuti.** Tokoh yang jadi ancaman disebut siapa dia dan apa kuasanya dalam satu kalimat, saat pertama dibicarakan.
 - **Akhir yang menyambung.** Baris terakhir membuat orang ingin menonton lagi dari awal, atau berdebat di komentar.
 
 ## Harus nyambung (periksa sebelum menjawab)
@@ -89,6 +91,7 @@ tepat sebelum penutup. Jangan menambah tokoh atau lelucon kedua.
 - `peran`: hook | isi | bukti | suasana | cta. Bagian terakhir WAJIB `cta`: di akun ini artinya **penutup**, yaitu pancingan
   komentar, sambungan ke awal, atau petunjuk lore. Bukan jualan, dan bukan "jangan lupa like dan subscribe".
 - `visual`: gambar yang bisa dianimasikan, sebut tokoh, pose, dan benda kuncinya. Cerita harus terbaca tanpa suara.
+  Waktu (siang, malam) hanya berganti bila pergantiannya kejadian di layar. Tidak ada bagian yang isinya cuma orang berdiri.
 
 ## Caption dan hashtag
 - 1–3 kalimat, minimal 40 huruf. Baris pertama = hook (≤ 125 huruf), lalu baris kosong. Maks 3 emoji.

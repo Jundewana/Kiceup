@@ -80,7 +80,7 @@ export const Euis3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>}> = ({pos
         </group>
         <Lengan3D bahu={[720, 1000]} tangan={[mug[0] + 165, mug[1] + 15]} maju={zMug + 0.02} sisi={-1} lengan={BAJU} kulit={KULIT} panjang />
         <Mug posisi={[u(mug[0]), v(mug[1]), zMug]} miring={minum * 0.28} t={t} fase={fase} />
-        <Lengan3D bahu={[360, 1000]} tangan={campurTitik(kiri(a.dari), kiri(a.ke), a.p)} maju={lerp(maju(a.dari), maju(a.ke), a.p)} sisi={tekuk(a)} lengan={BAJU} kulit={KULIT} panjang jempol={a.ke === 'jempol' && a.p > 0.6} telunjuk={a.ke === 'tunjuk' && a.p > 0.5} />
+        <Lengan3D bahu={[360, 1000]} tangan={campurTitik(kiri(a.dari), kiri(a.ke), a.p)} maju={lerp(maju(a.dari), maju(a.ke), a.p)} telapak={lerp(a.dari === 'tepok' ? 1 : 0, a.ke === 'tepok' ? 1 : 0, a.p)} sisi={tekuk(a)} lengan={BAJU} kulit={KULIT} panjang jempol={a.ke === 'jempol' && a.p > 0.6} telunjuk={a.ke === 'tunjuk' && a.p > 0.5} />
       </group>
     </Wadah3D>
   );

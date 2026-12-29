@@ -132,6 +132,9 @@ export const Panggung3D: React.FC<{
   );
 };
 
+/** Isi `userData.jaga` sebuah grup: menyesuaikan grup itu dengan kamera frame ini (dipakai Kata3D). */
+export type JagaBingkai = (cam: THREE.PerspectiveCamera, grup: THREE.Object3D) => void;
+
 export type KunciKamera = {t: number; pos: V3; lihat: V3; fov?: number};
 
 const halus = (x: number) => x * x * x * (x * (x * 6 - 15) + 10); // smootherstep
@@ -139,7 +142,7 @@ const halus = (x: number) => x * x * x * (x * (x * 6 - 15) + 10); // smootherste
 /** Kamera: interpolasi halus antar-kunci (detik absolut) + hentakan (getar) di detik `hentak`. */
 export const Kamera3D: React.FC<{kunci: KunciKamera[]; hentak?: number[]}> = ({kunci, hentak = []}) => {
   const t = useDetik();
-  const {camera} = useThree();
+  const {camera, scene} = useThree();
   let i = 0;
   while (i < kunci.length - 1 && t >= kunci[i + 1].t) i++;
   const a = kunci[i];
@@ -155,6 +158,8 @@ export const Kamera3D: React.FC<{kunci: KunciKamera[]; hentak?: number[]}> = ({k
     cam.fov = lerp(a.fov ?? 40, b.fov ?? 40, q);
     cam.updateProjectionMatrix();
     cam.lookAt(lihat[0], lihat[1], lihat[2]);
+    cam.updateMatrixWorld();
+    scene.traverse((o) => (o.userData.jaga as JagaBingkai | undefined)?.(cam, o));
   });
   return null;
 };
