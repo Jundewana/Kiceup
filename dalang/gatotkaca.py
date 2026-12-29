@@ -33,7 +33,7 @@ from typing import Callable, Mapping
 import httpx
 import yaml
 
-from dalang import audio_tren, revisi
+from dalang import audio_tren, musik_latar, revisi
 from dalang import gambar as gambar_mod
 from dalang import sampul as sampul_mod
 from dalang.board import Board
@@ -124,7 +124,8 @@ def teks_caption(t, root: Path) -> str:
         raise UnggahGagal(f"caption {t.id} kosong.")
     if len(tagar) > BATAS_HASHTAG:
         raise UnggahGagal(f"{len(tagar)} hashtag; batas Instagram {BATAS_HASHTAG}.")
-    teks = isi + (("\n\n" + " ".join(tagar)) if tagar else "")
+    kredit = musik_latar.kredit(t.id, root)                    # lagu CC BY: kreditnya wajib ikut tayang
+    teks = "\n\n".join(x for x in (isi, kredit, " ".join(tagar)) if x)
     if len(teks) > BATAS_CAPTION:
         raise UnggahGagal(f"caption {len(teks)} huruf; batas Instagram {BATAS_CAPTION}.")
     return teks

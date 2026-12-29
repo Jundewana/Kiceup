@@ -1,17 +1,17 @@
 nama: aturan-gang
-versi: 1
+versi: 2
 basis: animasi
 format_cocok: [reels_broll, story]
 butuh_lucu: true
 deskripsi: "Satu aturan aneh diucapkan di detik nol (\"Di gang ini, dilarang …\"), warga mengakalinya makin parah, lalu aturannya ternyata berbalik ke tokohnya. Potongan cepat, wajah dekat, cahaya berganti. Untuk skit, lore, dan jembatan tren."
 huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "satu kata besar Anton di tengah layar; kata tren memakai Kata3D di dalam ruang"}
-caption: {mode: kata, maks_kata: 1, ukuran: 110, posisi: "tengah layar, sedikit di bawah wajah", sorot: "kata kunci kuning, lainnya putih, garis tepi hitam"}
-ritme: {potong_per_10_dtk: [5, 9], durasi_bidikan_dtk: [0.8, 2.2], catatan: "aturan 2 dtk; tiga sampai lima cara mengakali, makin pendek dan makin parah; jeda 0,4 dtk sebelum belokan"}
+caption: {mode: kata, maks_kata: 1, ukuran: 110, posisi: "tengah layar, sedikit di bawah wajah", sorot: "huruf kecil putih bergaris tepi hitam; kata kunci kuning; seruan berulang HURUF BESAR"}
+ritme: {potong_per_10_dtk: [6, 10], durasi_bidikan_dtk: [0.7, 2.0], catatan: "aturan 2 dtk; tiga sampai lima cara mengakali, makin pendek dan makin parah; jeda 0,4 dtk sebelum belokan"}
 kamera: {pola: "wajah sedekat mungkin setinggi mata, lalu bidikan lebar yang ramai; selang-seling", zoom: "dorong cepat ke wajah saat ketahuan"}
 transisi: [potong-langsung]
 popup: {kepadatan: sedang, jenis: "satu Kata3D di puncak lelucon; Konfeti3D paling banyak sekali"}
 sfx: "whoosh di tiap pindah tempat; thump saat aturan muncul; bunyi lucu di belokan"
-musik: {mood: jenaka, volume_db: -24, catatan: "berhenti sekejap tepat sebelum belokan"}
+musik: {mood: jenaka, volume_db: -24, catatan: "lagu yang jahil; `hening` 0,4 sampai 0,7 detik tepat sebelum belokan"}
 hook: {gaya: "aturannya sendiri, kurang dari sepuluh kata, dan akibatnya sudah terlihat di gambar pertama", contoh: "Di gang ini, dilarang yakin"}
 cta: {gaya: "kembali ke bidikan pembuka supaya videonya berulang mulus, lalu tanya aturan berikutnya"}
 aturan_klip: "Tanpa footage. Terang ke gelap: gang siang yang ramai lawan gang malam yang sepi (`suasana`)."

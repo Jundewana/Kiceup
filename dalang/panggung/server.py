@@ -25,7 +25,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from dalang import (antrean, arsip, asal, audio_tren, buffer, events, facebook, footage_pakai, gambar, gatotkaca, kiriman, kuota, lagu_luar,
+from dalang import (antrean, arsip, asal, audio_tren, buffer, events, facebook, footage_pakai, gambar, gatotkaca, kiriman, kuota, lagu_luar, musik_latar,
                     laporan, naskah_suara, pelajaran, permintaan, persetujuan, referensi, revisi, sadewa, sampul, tren_harian,
                     youtube)
 from dalang import keputusan as keputusan_mod
@@ -582,6 +582,30 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
             return {"lagu": await run_in_threadpool(lambda: lagu_luar.pasang(task_id, url, mulai=mulai, utama=utama, volume=volume, root=root))}
         except (lagu_luar.LaguGagal, OSError) as e:
             raise HTTPException(409, str(e))
+
+    @app.post("/api/musik-latar")
+    async def api_musik_latar(request: Request):
+        """Musik latar satu video: otomatis, tanpa, atau lagu dari config/musik.yaml. Video yang sudah jadi langsung diganti audionya."""
+        jaga_tulis(request)
+        try:
+            b = await request.json()
+            task_id, lagu, volume = str(b["id"]), str(b["lagu"]), str(b.get("volume") or "sedang")
+        except (ValueError, KeyError, TypeError, AttributeError):
+            raise HTTPException(422, "Isi: id, lagu, dan volume.")
+        if tugas_mod.reel_path(task_id, root) is None and not _ada_di_papan(task_id):
+            raise HTTPException(404, "Konten itu tidak ada.")
+        try:
+            return {"latar": await run_in_threadpool(musik_latar.atur, task_id, lagu, volume, root)}
+        except (musik_latar.MusikLatarGagal, OSError) as e:
+            raise HTTPException(409, str(e))
+
+    @app.get("/api/lagu-latar/{id_lagu}")
+    def api_dengar_latar(id_lagu: str):
+        """Lagu pustaka untuk didengarkan admin; diunduh dulu bila belum ada."""
+        try:
+            return FileResponse(musik_latar.ambil(id_lagu, root))
+        except musik_latar.MusikLatarGagal as e:
+            raise HTTPException(404, str(e))
 
     @app.get("/api/arsip")
     def api_arsip():

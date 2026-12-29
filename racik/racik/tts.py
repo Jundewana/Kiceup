@@ -136,13 +136,33 @@ def sintesis(teks: str, keluar_wav: Path, suara: str = SUARA_DEFAULT, rate: str 
              mesin: str | None = None, log=print) -> dict:
     """Teks → keluar_wav (48 kHz mono) + {durasi, kata, frasa, suara}. Mesin dari `mesin`, env DALANG_TTS, atau config/suara.yaml.
 
-    Gemini TTS lebih dulu; bila gagal (kuota semua kunci habis, galat, suara membaca arahan) beralih ke Edge TTS (`suara`, `rate`)."""
+    Gemini TTS lebih dulu; bila gagal (kuota semua kunci habis, galat, suara membaca arahan) beralih ke Edge TTS (`suara`, `rate`).
+    Edge juga gagal (mis. internet putus) dan model Kokoro sudah ada di komputer ini: seluruh narasi dibuat luring."""
     import os
 
     from dalang import dialog as naskah
-    from racik import tts_gemini
+    from racik import tts_gemini, tts_kokoro
 
     mesin = mesin or os.getenv("DALANG_TTS") or tts_gemini.muat_config().get("mesin", "edge")
+    if mesin != "kokoro" and tts_kokoro.siap() and not naskah.masalah(teks):
+        try:
+            return _sintesis_daring(teks, keluar_wav, suara, rate, pitch, mesin, log)
+        except TTSGagal as e:
+            log(f"{e} Memakai suara luring Kokoro untuk seluruh narasi.")
+            mesin = "kokoro"
+    if mesin == "kokoro":                                      # narator pun lewat jalur dialog: satu baris satu rekaman
+        from racik import dialog
+
+        n = dialog.sintesis(teks, keluar_wav, suara=suara, rate=rate, mesin=mesin, log=log)
+        log(f"Suara {n['suara']} …")
+        return n
+    return _sintesis_daring(teks, keluar_wav, suara, rate, pitch, mesin, log)
+
+
+def _sintesis_daring(teks: str, keluar_wav: Path, suara: str, rate: str, pitch: str, mesin: str, log) -> dict:
+    from dalang import dialog as naskah
+    from racik import tts_gemini
+
     if naskah.ada_dialog(teks):                                # `Ujang: …`: tiap tokoh dengan suaranya sendiri
         from racik import dialog
 

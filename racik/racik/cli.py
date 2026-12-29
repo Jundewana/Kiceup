@@ -202,16 +202,46 @@ def gambar_cmd(task_id: str) -> None:
 
 @app.command("musik")
 def musik_cmd(task_id: str) -> None:
-    """Gubah musik orisinal dari partitur racik/work/<ID>/musik.json → public/<ID>/musik.wav (+ sfx.wav)."""
+    """Siapkan musik latar dan efek suara satu video → public/<ID>/musik.wav (+ sfx.wav)."""
     from racik import musik
 
     try:
         if not musik.gubah(check_id(task_id), log=typer.echo):
-            typer.echo(f"{musik.score_path(task_id)} belum ada: tulis partitur dulu (format: autoreels/musik_sintesis.py).", err=True)
-            raise typer.Exit(1)
+            typer.echo(f"{task_id} dirender tanpa musik (pilihan admin, resep, atau lagunya belum bisa diunduh).")
     except musik.MusikGagal as e:
         typer.echo(f"Gagal: {e}", err=True)
         raise typer.Exit(1)
+
+
+@app.command("musik-siapkan")
+def musik_siapkan() -> None:
+    """Unduh semua lagu di config/musik.yaml sekarang (±80 MB), supaya render tidak menunggu unduhan."""
+    from dalang import musik_latar
+
+    paths.apply_autoreels_paths()
+    gagal = 0
+    for i, lagu in musik_latar.daftar(paths.ROOT).items():
+        try:
+            musik_latar.ambil(i, paths.ROOT)
+            typer.echo(f"siap: {lagu['judul']}")
+        except musik_latar.MusikLatarGagal as e:
+            gagal += 1
+            typer.echo(str(e), err=True)
+    if gagal:
+        raise typer.Exit(1)
+
+
+@app.command("kokoro-siapkan")
+def kokoro_siapkan() -> None:
+    """Unduh model suara luring Kokoro (±120 MB), cadangan bila Gemini dan Edge gagal."""
+    from racik import tts, tts_kokoro
+
+    try:
+        tts_kokoro.siapkan(log=typer.echo)
+    except tts.TTSGagal as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(1)
+    typer.echo("Suara luring siap.")
 
 
 @app.command("sfx-siapkan")
@@ -262,7 +292,7 @@ def stills(task_id: str, detik: list[float] = typer.Option(None, "--detik", help
 
 @app.command()
 def render(task_id: str, loudness: bool = typer.Option(True, help="normalisasi ≈ −14 LUFS")) -> None:
-    """Render Remotion → racik/output/<ID>/reel.mp4 (+ loudnorm). Musik digubah dulu bila work/<ID>/musik.json ada."""
+    """Render Remotion → racik/output/<ID>/reel.mp4 (+ loudnorm). Musik latar dan efek suara disiapkan dulu."""
     from racik import musik
 
     check_id(task_id)

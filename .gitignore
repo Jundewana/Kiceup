@@ -75,6 +75,8 @@ racik/assets/fonts/ClashDisplay/
 racik/assets/fonts/Satoshi/
 racik/assets/fonts/_arsip_zip/
 racik/assets/models/*.onnx
+# suara luring Kokoro (diunduh `racik kokoro-siapkan`)
+racik/assets/models/kokoro/
 # paket efek suara mentah (6,6 GB; lisensi melarang membagikan bunyinya apa adanya)
 racik/assets/sfx/paket/
 # skill desain pihak ketiga (dipasang sendiri)

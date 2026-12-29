@@ -1,13 +1,20 @@
-"""Musik orisinal: Claude menulis partitur `racik/work/<ID>/musik.json`, kode menyintesisnya (numpy; tanpa sampel/model → bebas hak cipta).
+"""Musik latar dan efek suara video, disiapkan sesaat sebelum dirender: public/<ID>/musik.wav (+ sfx.wav) dan `data.json → audio`.
 
-Format partitur & instrumen: docstring `autoreels/musik_sintesis.py`. Hasil: public/<ID>/musik.wav (+ sfx.wav) dan
-`data.json → audio` diperbarui (Bingkai menurunkan musik di bawah narasi; sfx tidak).
+`racik/work/<ID>/musik.json` (Nakula) boleh berisi:
+  lagu    "auto" (bawaan: dipilih dari config/musik.yaml menurut mood resep), id lagu di sana, "tanpa", atau "sintesis" (partitur di bawah)
+  hening  [[dari, sampai], ...] detik musik berhenti, mis. sekejap sebelum belokan
+  mulai   detik mulai di dalam lagunya
+  sfx     [{"t": 2.1, "jenis": "whoosh"}, ...]
+  bpm, kunci, progresi, bagian ...: partitur, format di docstring `autoreels/musik_sintesis.py`; hanya untuk "sintesis".
+Pilihan admin di Panggung menang atas `lagu`. Musik gagal disiapkan tidak menggagalkan video.
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+
+import numpy as np
 
 from racik import paths, sfx as efek
 
@@ -20,33 +27,80 @@ def score_path(task_id: str) -> Path:
     return paths.WORK / task_id / "musik.json"
 
 
-def gubah(task_id: str, log=print) -> bool:
-    """Gubah musik dari partitur. False bila partitur tidak ada (video tanpa musik)."""
-    sp = score_path(task_id)
-    if not sp.exists():
-        return False
-    paths.apply_autoreels_paths()
-    from autoreels.musik_sintesis import render_score, validate_score
+def _cek(score: dict, partitur: bool) -> list[str]:
+    from autoreels.musik_sintesis import SFX_KINDS, validate_score
 
+    galat = validate_score(score) if partitur else [
+        f"sfx tidak dikenal: {e.get('jenis')} (pilihan: {', '.join(SFX_KINDS)})" for e in score.get("sfx") or [] if e.get("jenis") not in SFX_KINDS]
     try:
-        score = json.loads(sp.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        raise MusikGagal(f"{sp.name} bukan JSON valid: {e}") from e
-    galat = validate_score(score)
-    if galat:
-        raise MusikGagal(f"partitur {task_id} tidak valid: " + "; ".join(galat))
+        if any(not 0 <= float(a) < float(b) for a, b in score.get("hening") or []):
+            galat.append("hening berisi pasangan [dari, sampai] dalam detik")
+        float(score.get("mulai", 0))
+    except (TypeError, ValueError):
+        galat.append("hening berisi pasangan [dari, sampai] dan mulai berisi angka, dalam detik")
+    return galat
+
+
+def _heningkan(wav: Path, hening: list, pudar: float = 0.06) -> None:
+    from autoreels.render.sfx import SR, _read, _write
+
+    y = _read(wav).copy()
+    t = np.arange(len(y)) / SR
+    for a, b in hening:
+        y *= np.interp(t, [float(a) - pudar, float(a), float(b), float(b) + pudar], [1, 0, 0, 1])[:, None]
+    _write(wav, y, normalize=False)
+
+
+def gubah(task_id: str, log=print) -> bool:
+    """Siapkan musik dan efek suara. False bila video ini tanpa musik."""
+    paths.apply_autoreels_paths()
+    from autoreels.musik_sintesis import render_score, sfx_track
+    from autoreels.render.sfx import _write
+    from dalang import musik_latar as latar
+
+    sp, score = score_path(task_id), {}
+    if sp.exists():
+        try:
+            score = json.loads(sp.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            raise MusikGagal(f"{sp.name} bukan JSON valid: {e}") from e
+        if not isinstance(score, dict):
+            raise MusikGagal(f"{sp.name} harus berisi satu objek JSON.")
+    sintesis = score.get("lagu") == "sintesis" and latar.pilihan(task_id, paths.ROOT)["lagu"] == latar.OTOMATIS
+    if galat := _cek(score, sintesis):
+        raise MusikGagal(f"musik.json {task_id} tidak valid: " + "; ".join(galat))
     df = paths.PUBLIC / task_id / "data.json"
     if not df.exists():
         raise MusikGagal(f"{df} belum ada; siapkan data video dulu.")
     data = json.loads(df.read_text(encoding="utf-8"))
-    vdir = paths.PUBLIC / task_id
-    _, sfx = render_score(score, data["durasi"], vdir / "musik.wav", vdir / "sfx.wav", efek.bank())
-    data["audio"]["musik"] = f"{task_id}/musik.wav"
-    data["audio"]["sfx"] = f"{task_id}/sfx.wav" if sfx else None
-    data["audio"]["musik_db"] = float(score.get("musik_db", -20.0))
+    vdir, durasi = df.parent, float(data["durasi"])
+    musik, volume = vdir / "musik.wav", latar.VOLUME[latar.pilihan(task_id, paths.ROOT)["volume"]]
+    terpilih = None if sintesis else latar.pilih(task_id, score.get("lagu"), paths.ROOT)
+    if terpilih:
+        try:
+            latar.siapkan_wav(terpilih, durasi, musik, paths.ROOT, float(score.get("mulai", 0)))
+        except latar.MusikLatarGagal as e:
+            log(f"  {e} Memakai lagu lain.")
+            terpilih = latar.cadangan(terpilih, paths.ROOT)
+            try:
+                if terpilih:
+                    latar.siapkan_wav(terpilih, durasi, musik, paths.ROOT)
+            except latar.MusikLatarGagal as e2:
+                log(f"  {e2} Video ini dirender tanpa musik.")
+                terpilih = None
+    if sintesis:
+        render_score(score, durasi, musik)
+        volume = float(score.get("musik_db", -20.0))
+    ada = bool(terpilih or sintesis)
+    if ada and score.get("hening"):
+        _heningkan(musik, score["hening"])
+    if score.get("sfx"):
+        _write(vdir / "sfx.wav", sfx_track(score["sfx"], durasi, efek.bank()))
+    data["audio"].update(musik=f"{task_id}/musik.wav" if ada else None, musik_db=volume, sfx=f"{task_id}/sfx.wav" if score.get("sfx") else None)
     if "sfx_db" in score:
         data["audio"]["sfx_db"] = float(score["sfx_db"])
     df.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"  musik orisinal: {score.get('bpm')} bpm, {score.get('kunci')} {score.get('skala', 'mayor')}, "
-        f"{len(score.get('sfx', []))} efek suara")
-    return True
+    latar.catat(task_id, terpilih, paths.ROOT)
+    judul = latar.daftar(paths.ROOT)[terpilih]["judul"] if terpilih else "sintesis" if sintesis else "tidak ada"
+    log(f"  musik latar: {judul}, {len(score.get('sfx') or [])} efek suara")
+    return ada

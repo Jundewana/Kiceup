@@ -24,7 +24,10 @@ gaya ke berkas ini.
   `audio.narasi`), `kreatif.json`, `config/akun.yaml`, `racik/work/<ID>/lembar_stills.jpg` (cek frame).
 - Wajib: `data/tasks/<ID>/caption.json` = `{"caption": "…", "hashtags": ["#…"]}`, hook di baris pertama, penutup. QA menolak
   bila tidak ada, atau bila kode/narasi berubah sesudah render.
-- Musik dan efek suara: `racik/work/<ID>/musik.json` (hanya aset tercatat di `racik/assets/**/LICENSES.csv`).
+- Musik dan efek suara: `racik/work/<ID>/musik.json`, contoh `{"lagu": "auto", "hening": [[17.2, 17.8]], "sfx": [{"t": 2.1, "jenis": "whoosh"}]}`.
+  `lagu`: `auto` (dipilih program menurut mood resep), atau satu id dari `config/musik.yaml` bila `cocok`-nya pas dengan cerita. `hening`:
+  detik musik berhenti, untuk jeda sebelum punchline. Jangan memasang lagu lain atau `<Audio>` sendiri.
+- Resep `aturan-gang`: baca `racik/.claude/skills/racik-cerita-aturan/SKILL.md` sebelum menyusun bidikan.
 
 ## Kontrak tampilan (diperiksa program/QA)
 - Hook terlihat di detik 0 dan selesai ≤ 3 dtk. CTA (`KartuIkuti`, data brand) tampil ≥ 2 dtk terakhir.

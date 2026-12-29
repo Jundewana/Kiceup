@@ -77,6 +77,9 @@ Beberapa nama kunci lama dipertahankan karena dibaca kode, misalnya `company_nam
 
 - Prompt versi baru **belum dieval** dengan model sungguhan.
 - Tokoh tetap dan kamar kos ada di `racik/remotion/src/kit3d/sakedap/` (3D) dan `kit/sakedap/` (2D); tokoh buatan admin baru punya versi 2D. Video yang menggambarnya sendiri ditolak (`revisi.cek_tokoh`).
+- Musik latar (`config/musik.yaml`, `dalang/musik_latar.py`) dipasang otomatis sebelum render menurut mood resep; admin menggantinya di kartu
+  konten. Lagu CC BY wajib dikreditkan: `gatotkaca.teks_caption` menambahkannya, jangan dilepas. Lagu tren berhak cipta tidak masuk pustaka.
+- Suara: Gemini, lalu Edge, lalu Kokoro luring (`racik/racik/tts_kokoro.py`, logatnya asing). Skill `racik-cerita-aturan` untuk resep `aturan-gang`.
 - Dialog di `narasi.txt` (`Ujang: …`, `Euis (panik): …`) disuarakan per tokoh (`dalang/dialog.py`, `racik/racik/dialog.py`); resepnya di
   `config/suara.yaml`, rekaman kalimat khas di `racik/assets/suara_tokoh/`.
 - Unggahan dikirim penjaga Panggung saat jam tayangnya; yang terlewat paling lama 24 jam menyusul (`dalang/kiriman.py`). Tiap platform satu jalur

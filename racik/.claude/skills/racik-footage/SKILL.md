@@ -24,7 +24,8 @@ Jangan menambahkan arahan gaya ke berkas ini.
 - Komponen kit: `Klip` (`file`, `mulai` detik di klip SUMBER, `speed`, `mode` `cover`|`blur_pad`, `cx`, `zoom`, `durasi`; sumber
   terpakai = durasi × speed), `TeksFootage`, `KartuIkuti`, `AMAN`, `FONT_JUDUL`, `WARNA`, komponen resep di `src/kit/resep/`.
 - Wajib: `data/tasks/<ID>/caption.json` = `{"caption": "…", "hashtags": ["#…"]}`, hook di baris pertama, penutup.
-- Musik dan efek: `racik/work/<ID>/musik.json` (hanya aset tercatat `LICENSES.csv`).
+- Musik dan efek: `racik/work/<ID>/musik.json`, contoh `{"lagu": "auto", "hening": [[17.2, 17.8]], "sfx": [{"t": 2.1, "jenis": "whoosh"}]}`;
+  `lagu` = `auto` atau satu id dari `config/musik.yaml`.
 
 ## Kontrak tampilan (diperiksa program/QA)
 - Hook di detik 0, selesai ≤ 3 dtk; CTA (`KartuIkuti`) ≥ 2 dtk terakhir; durasi total ±10% dari yang ditetapkan.

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-from dalang import antrean, audio_tren, buffer, edit, events, facebook, gatotkaca, kiriman, lagu_luar, persetujuan, revisi, skill_terpakai, youtube
+from dalang import antrean, audio_tren, buffer, edit, events, facebook, gatotkaca, kiriman, lagu_luar, musik_latar, persetujuan, revisi, skill_terpakai, youtube
 from dalang import gambar as gambar_mod
 from dalang import brief as brief_mod
 from dalang import plan as plan_mod
@@ -113,9 +113,9 @@ def _sound(t, reel, st, root: Path) -> dict | None:
     if not reel:                                           # video belum dibuat: lagu boleh dipilih sejak sekarang (dipasang sesudah render)
         if t.format.value not in FORMAT_VIDEO:
             return None
-        return {"awal": True, "mood": None, "cocok": [], "dipakai": False, "lagu": lagu_luar.info(t.id, root)}
+        return {"awal": True, "mood": None, "cocok": [], "dipakai": False, "lagu": lagu_luar.info(t.id, root), "latar": musik_latar.info(t.id, root)}
     s = audio_tren.info(t.id, t.catatan or "", root) or {"mood": None, "cocok": [], "dipakai": False}
-    return {**s, "lagu": lagu_luar.info(t.id, root)}
+    return {**s, "lagu": lagu_luar.info(t.id, root), "latar": musik_latar.info(t.id, root)}
 
 
 def _insights(tid: str, root: Path) -> dict | None:

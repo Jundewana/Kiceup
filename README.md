@@ -73,7 +73,8 @@ Yang ingin menyunting sendiri, ini berkasnya.
 | Gambar tokoh dan latar | `racik/remotion/src/kit/sakedap/` |
 | Suara tokoh: suara dasar, nada, tempo, arahan akting | `config/suara.yaml` |
 | Isi seri, porsi, tagar, dan rubrik Selingan | `config/pillars.yaml` |
-| Gaya edit: ritme, transisi, teks, musik | `racik/resep/*.yaml` |
+| Gaya edit: ritme, transisi, teks, mood musik | `racik/resep/*.yaml` |
+| Daftar musik latar dan volumenya | `config/musik.yaml` |
 | Gaya visual: palet, garis, huruf | `racik/remotion/src/kit/gaya.json` |
 | Cara agen bercerita dan melucu | `prompts/kreatif.md`, `prompts/ideasi.md` |
 | Cara agen menganimasikan | `prompts/buat_video.md` |

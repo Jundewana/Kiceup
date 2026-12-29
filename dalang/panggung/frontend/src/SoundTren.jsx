@@ -1,6 +1,7 @@
 // Lagu untuk satu video: tempel tautan YouTube (dipasang ke video, boleh sejak sebelum video dibuat), atau pakai sound tren di aplikasi Instagram saat mengunggah.
 import React, { useState } from 'react'
 import { minta } from './Arsip.jsx'
+import MusikLatar from './MusikLatar.jsx'
 
 export default function SoundTren({ t, nonaktif, selesai }) {
   const [sibuk, setSibuk] = useState(false)
@@ -38,7 +39,8 @@ export default function SoundTren({ t, nonaktif, selesai }) {
 
   return (
     <section className="sound-tren">
-      <h4>Lagu</h4>
+      {s.latar && !lagu?.dipasang && <MusikLatar key={t.id} id={t.id} latar={s.latar} nonaktif={nonaktif} selesai={selesai} />}
+      <h4>Lagu dari YouTube</h4>
       {lagu?.dipasang ? (
         <p>Terpasang di video: <strong>{lagu.judul}</strong>{lagu.mulai ? `, mulai detik ${lagu.mulai}` : ''}. Video ini diunggah dengan lagu itu.</p>
       ) : lagu?.menunggu_video ? (

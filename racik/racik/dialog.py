@@ -144,6 +144,14 @@ def _rekam_edge(r: dict) -> tuple[np.ndarray, list[dict]]:
         return _baca(Path(tmp, "r.wav")), kata
 
 
+def _rekam_kokoro(r: dict) -> tuple[np.ndarray, list[dict]]:
+    """Suara luring; waktu katanya diperkirakan dari panjang kata (tanpa internet tidak ada transkripsi)."""
+    from racik import tts_kokoro
+
+    k = r.get("kokoro") or {}
+    return tts_kokoro.ucapkan(r["lisan"], k.get("suara", tts_kokoro.SUARA_NARATOR), k.get("kecepatan", 1.1)), []
+
+
 def _olah(y: np.ndarray, dengar: list[dict], r: dict, edge: bool) -> tuple[np.ndarray, list[dict], float]:
     """Pangkas hening, ubah nada/tempo, beri gema. → (audio, kata terdengar dengan waktu baru, lama ucapan tanpa ekor gema)."""
     semi = 0 if edge else max(-MAKS_SEMITONE, min(MAKS_SEMITONE, float(r.get("semitone", 0))))
@@ -211,8 +219,10 @@ def sintesis(teks: str, keluar_wav: Path, *, suara: str = tts.SUARA_DEFAULT, rat
     rs = [resep(b, cfg, suara, rate) for b in baris]
     kunci = kunci if kunci is not None else kunci_gemini()
     rekaman: dict[int, tuple] = {}
-    edge = {b.tokoh for b in baris} if mesin == "edge" else set()
-    if mesin != "edge":
+    luring = mesin == "kokoro"
+    rekam_cadangan = _rekam_kokoro if luring else _rekam_edge
+    edge = {b.tokoh for b in baris} if mesin in ("edge", "kokoro") else set()
+    if mesin not in ("edge", "kokoro"):
         def satu(i: int):
             try:
                 return _rekam(rs[i], cfg, kunci, transkripsi or voice._groq)
@@ -230,7 +240,7 @@ def sintesis(teks: str, keluar_wav: Path, *, suara: str = tts.SUARA_DEFAULT, rat
     pcm, t, kata, frasa, ucap = [np.zeros(int(tts.LEAD * SR))], int(tts.LEAD * SR) / SR, [], [], []
     for i, (b, r) in enumerate(zip(baris, rs)):
         pakai_edge = b.tokoh in edge
-        y, dengar, lama = _olah(*(_rekam_edge(r) if pakai_edge else rekaman[i]), r, pakai_edge)
+        y, dengar, lama = _olah(*(rekam_cadangan(r) if pakai_edge else rekaman[i]), r, pakai_edge)
         if i:
             jeda = JEDA_BARIS_KOSONG if b.jeda else JEDA_TANYA if baris[i - 1].teks.endswith("?") else JEDA
             pcm.append(np.zeros(int(jeda * SR)))
@@ -253,6 +263,7 @@ def sintesis(teks: str, keluar_wav: Path, *, suara: str = tts.SUARA_DEFAULT, rat
         ucap.append(u)
     keluar_wav.parent.mkdir(parents=True, exist_ok=True)
     _tulis(keluar_wav, np.concatenate(pcm))
-    pemeran = {b.nama or "Narator": (r.get("edge") or {}).get("suara", "Edge") if b.tokoh in edge else r["suara"] for b, r in zip(baris, rs)}
+    jenis = "kokoro" if luring else "edge"
+    pemeran = {b.nama or "Narator": (r.get(jenis) or {}).get("suara", jenis.title()) if b.tokoh in edge else r["suara"] for b, r in zip(baris, rs)}
     return {"durasi": round(t, 3), "kata": kata, "frasa": frasa, "ucapan": ucap,
             "suara": "dialog: " + ", ".join(f"{n}={s}" for n, s in pemeran.items())}

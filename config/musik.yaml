@@ -1,0 +1,33 @@
+# Musik latar video (dibaca dalang/musik_latar.py). Lagu dipasang otomatis sebelum video dirender, dipilih menurut mood resep.
+#   Semua lagu di sini boleh dipakai di video yang dimonetisasi. Lagu Kevin MacLeod berlisensi CC BY 4.0: kreditnya WAJIB ada di caption;
+#   program menambahkannya sendiri saat mengunggah. `sumber: buatan` disintesis program (autoreels/fonk_sintesis.py), tanpa kredit.
+#   Berkas lagu tidak ikut git; diunduh saat pertama dipakai, atau sekaligus dengan `python main.py racik musik-siapkan`.
+#   mood: jenaka | upbeat | santai | tenang | tegas (sama dengan `musik.mood` di racik/resep)
+aktif: true
+volume: sedang            # pelan | sedang | keras
+lagu:
+  # lucu, mengendap-endap, salah tingkah
+  - {id: monyet-berputar, judul: Monkeys Spinning Monkeys, berkas: Monkeys Spinning Monkeys.mp3, mood: [jenaka, upbeat], cocok: "kelakuan konyol yang makin parah"}
+  - {id: mengendap, judul: Sneaky Snitch, berkas: Sneaky Snitch.mp3, mood: [jenaka], cocok: "kabur dari Pak Dudung, rencana diam-diam"}
+  - {id: bebek, judul: Fluffing a Duck, berkas: Fluffing a Duck.mp3, mood: [jenaka], cocok: "percaya diri lalu salah"}
+  - {id: musang-licik, judul: Scheming Weasel (faster version), berkas: Scheming Weasel faster.mp3, mood: [jenaka], cocok: "akal bulus, kejar-kejaran"}
+  - {id: kacau, judul: Run Amok, berkas: Run Amok.mp3, mood: [jenaka, upbeat], cocok: "panik ramai-ramai"}
+  - {id: agenda-rahasia, judul: Hidden Agenda, berkas: Hidden Agenda.mp3, mood: [jenaka], cocok: "curiga, menyelidiki"}
+  - {id: selidik, judul: Investigations, berkas: Investigations.mp3, mood: [jenaka], cocok: "detektif kosan"}
+  - {id: anjing-aneh, judul: Quirky Dog, berkas: Quirky Dog.mp3, mood: [jenaka, upbeat], cocok: "obrolan absurd"}
+  # cepat dan ramai
+  - {id: fonk-gang, judul: Fonk Gang Sakedap, sumber: buatan, mood: [upbeat], cocok: "pamer, kemenangan, aura"}
+  - {id: polka-piksel, judul: Pixel Peeker Polka - faster, berkas: Pixel Peeker Polka - faster.mp3, mood: [upbeat], cocok: "gim, serba cepat"}
+  - {id: komidi-putar, judul: Merry Go, berkas: Merry Go.mp3, mood: [upbeat], cocok: "ramai seperti pasar malam"}
+  - {id: hiper, judul: Hyperfun, berkas: Hyperfun.mp3, mood: [upbeat], cocok: "semangat berlebihan"}
+  # santai, di bawah penjelasan
+  - {id: tanpa-beban, judul: Carefree, berkas: Carefree.mp3, mood: [santai], cocok: "cerita sehari-hari"}
+  - {id: lift, judul: Local Forecast - Elevator, berkas: Local Forecast - Elevator.mp3, mood: [santai], cocok: "menunggu, canggung"}
+  - {id: hidup-enak, judul: Life of Riley, berkas: Life of Riley.mp3, mood: [santai], cocok: "penjelasan ringan"}
+  # misteri dan lore
+  - {id: anak-gelap, judul: Darkest Child, berkas: Darkest Child.mp3, mood: [tenang], cocok: "horor, sosok di gang malam"}
+  - {id: cerita-hantu, judul: Ghost Story, berkas: Ghost Story.mp3, mood: [tenang], cocok: "lore pelan"}
+  - {id: berpikir, judul: Thinking Music, berkas: Thinking Music.mp3, mood: [tenang], cocok: "teka-teki, teori"}
+  # tegang, besar
+  - {id: raja-gunung, judul: Hall of the Mountain King, berkas: Hall of the Mountain King.mp3, mood: [tegas], cocok: "makin cepat sampai puncak"}
+  - {id: fonk-malam, judul: Fonk Malam, sumber: buatan, mood: [tegas], cocok: "kedatangan Pak Dudung, wajah serius"}
