@@ -2,7 +2,8 @@
  "resep": "kinetik-tebal",
  "sesi": [
   "17490659-ee96-4373-8a0f-03e94956490e",
-  "8272c29b-52c2-4691-94a5-65cf8da5973c"
+  "8272c29b-52c2-4691-94a5-65cf8da5973c",
+  "9075fcd2-905b-4c22-a66f-08e01f57f0f0"
  ],
  "terlacak": true,
  "status": "terlacak",
@@ -90,7 +91,8 @@
   "racik/remotion/src/kit3d/sakedap/Euis3D.tsx",
   "racik/remotion/src/kit3d/sakedap/MangGalon3D.tsx",
   "racik/remotion/src/kit3d/dasar.tsx",
-  "racik/remotion/tsconfig.json"
+  "racik/remotion/tsconfig.json",
+  "racik/remotion/src/videos/T53-01/Alat3D.tsx"
  ],
  "contoh_wajib": [
   "racik/remotion/.claude/skills/remotion-markup/text-highlights.md",
@@ -98,5 +100,5 @@
   "racik/remotion/.claude/skills/remotion-markup/timing.md"
  ],
  "contoh_belum": [],
- "diperbarui": "2026-12-29T10:38:03"
+ "diperbarui": "2026-12-29T11:05:04"
 }

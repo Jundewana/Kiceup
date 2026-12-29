@@ -423,3 +423,12 @@ def test_video_baru_3d_dan_kode_2d_dikembalikan(tmp_path):
     assert job["status"] == "selesai", job["pesan"]
     assert "konten ini: 3D" in f.prompt[0] and "harus 3D" in f.prompt[1]
     assert f.perintah_dijalankan.count("render") == 1
+
+
+def test_skit_dari_permintaan_boleh_memakai_resep_lucu(tmp_path):
+    from dalang import resep
+
+    siapkan(tmp_path)
+    lucu, klip = revisi._isi_untuk_resep(TID, tmp_path, False)                # tanpa konsep dari Perencana
+    assert lucu is True
+    assert resep.cocok("aturan-gang", "reels_broll", "animasi", lucu=lucu, klip=klip) == ""

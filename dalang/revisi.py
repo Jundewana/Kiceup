@@ -872,15 +872,16 @@ def _durasi_video(task_id: str, root: Path, rencana: float) -> float:
         return rencana
 
 
-def _isi_untuk_resep(task_id: str, root: Path, footage: bool) -> tuple[bool, int | None]:
-    """(lucu, jumlah klip) untuk syarat resep. Lucu = konsep terpilih punya belokan lucu; konten tanpa konsep
-    (manual) dianggap penawaran biasa. Klip = klip berbeda di data.json video footage (None untuk animasi)."""
+def _isi_untuk_resep(task_id: str, root: Path, footage: bool) -> tuple[bool | None, int | None]:
+    """(lucu, jumlah klip) untuk syarat resep. Lucu = konsep terpilih punya belokan lucu; konten tanpa konsep (Permintaan baru):
+    skit selalu lucu, seri lain tidak diketahui (None), jadi resep yang dipilih admin tidak ditolak. Klip = klip berbeda di data.json video footage (None untuk animasi)."""
     from dalang.agents import kreatif as kreatif_mod
     try:
-        k = kreatif_mod.masukan_dari_papan(task_id, root).konsep or {}
+        m = kreatif_mod.masukan_dari_papan(task_id, root)
+        k, pilar = m.konsep or {}, str(getattr(m.pilar, "value", m.pilar))
     except Exception:
-        k = {}
-    lucu = bool(k.get("lucu"))
+        k, pilar = {}, ""
+    lucu = bool(k.get("lucu")) if k else True if pilar == "skit" else None
     klip = None
     if footage:
         try:

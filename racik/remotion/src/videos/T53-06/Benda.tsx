@@ -39,7 +39,7 @@ export const Papan3D: React.FC<{posisi: V3; jatuh?: number}> = ({posisi, jatuh =
     <group position={posisi}>
       <Tabung titik={[[0, 0, 0], [0, 1.84, 0]]} jari={[0.035]} warna={WARNA.unguMuda} ruas={6} />
       <group position={[0, 1.62, 0.05]} scale={0.25}><PapanTeks teks="SAKEDAP" lebar={3.2} tinggi={0.95} latar={WARNA.kuning} warna={TINTA} ukuranHuruf={0.8} /></group>
-      <group position={[0, 1.41, 0.05]} scale={0.25}><PapanTeks teks="=" lebar={0.6} tinggi={0.44} latar={WARNA.putih} warna={TINTA} ukuranHuruf={0.9} /></group>
+      <group position={[0, 1.41, 0.05]} scale={0.25}><PapanTeks teks="=" lebar={0.6} tinggi={0.44} latar={WARNA.putih} warna={TINTA} ukuranHuruf={1.5} /></group>
       <group position={[-LEBAR / 2 + 0.03, 1.2 - turun, 0.07]} rotation={[0, 0, -ayun]}>
         <group position={[LEBAR / 2 - 0.03, 0, 0]} scale={0.25}><PapanTeks teks="SEBENTAR" lebar={3.2} tinggi={0.95} latar={WARNA.putih} warna={TINTA} ukuranHuruf={0.8} /></group>
       </group>
@@ -57,7 +57,7 @@ export const Bendera3D: React.FC<{posisi: V3}> = ({posisi}) => {
         {Array.from({length: 8}, (_, i) => (
           <mesh key={i} position={[0.03 + i * 0.034, 0.75 + goyang(t, 0.003 * i, 1.3, -i * 0.09), goyang(t, 0.004 * i, 1.3, -i * 0.09)]} castShadow>
             <boxGeometry args={[0.036, 0.22 - i * 0.012, 0.012]} />
-            <Vinil warna={WARNA.hijau} bahan="kain" />
+            <Vinil warna={WARNA.merah} bahan="kain" />
           </mesh>
         ))}
       </group>
@@ -98,7 +98,7 @@ const Sarang3D: React.FC = () => {
 export const DUDUK = 0.46;
 export const Dudukan3D: React.FC<{posisi: V3; /** Detik keran diputar: yang keluar hanya debu. */ debu?: number; tanpaGelas?: boolean; children: React.ReactNode}> = ({posisi, debu = Infinity, tanpaGelas, children}) => {
   const t = useDetik();
-  const putar = masuk(t, debu - 0.15, 0.35);
+  const putar = Number.isFinite(debu) ? masuk(t, debu - 0.15, 0.35) : 0;       // interpolate menolak rentang tak hingga
   return (
     <group position={posisi}>
       <Gembul r={[0.26, 0.025, 0.24]} n={8} warna={WARNA.krem} posisi={[0, DUDUK - 0.025, 0]} />

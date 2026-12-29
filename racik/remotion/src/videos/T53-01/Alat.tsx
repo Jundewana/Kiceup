@@ -10,13 +10,13 @@ const muat = (teks: string, maks: number, lebar = LEBAR_ZONA): number => Math.mi
 const hentak = (d: number): number =>
   interpolate(d, [0, 0.09, 0.2], [1.35, 0.94, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
 
-/** Paling banyak dua baris, rata kiri; tiap baris menghentak di detiknya. `sorot` = nomor baris yang 1,25× dan berwarna. */
+/** Paling banyak dua baris, rata tengah selebar zona aman dan membesar dari tengah; tiap baris menghentak di detiknya. `sorot` = nomor baris yang 1,25× dan berwarna. */
 export const Frasa: React.FC<{baris: string[]; mulai: number[]; sorot?: number; warnaSorot?: string; warnaDasar?: string; atas?: number; maks?: number}> = ({
   baris, mulai, sorot = -1, warnaSorot = 'kuning', warnaDasar = 'putih', atas = ZONA.atas + 16, maks = 150,
 }) => {
   const t = useDetik();
   return (
-    <div style={{position: 'absolute', left: ZONA.kiri, width: LEBAR_ZONA, top: atas}}>
+    <div style={{position: 'absolute', left: ZONA.kiri, width: LEBAR_ZONA, top: atas, textAlign: 'center'}}>
       {baris.map((b, i) => (
         <div
           key={i}
@@ -24,7 +24,7 @@ export const Frasa: React.FC<{baris: string[]; mulai: number[]; sorot?: number; 
             ...gayaHuruf(muat(b, i === sorot ? maks * 1.25 : maks), warna(i === sorot ? warnaSorot : warnaDasar)),
             whiteSpace: 'nowrap',
             marginTop: i ? 14 : 0,
-            transformOrigin: 'left center',
+            transformOrigin: 'center',
             transform: `scale(${hentak(t - mulai[i])})`,
             opacity: t >= mulai[i] ? 1 : 0,
           }}

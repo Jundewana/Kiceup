@@ -1,18 +1,14 @@
 {
  "id": "T53-06",
- "tahap": "naskah",
+ "tahap": "render",
  "diperiksa": [
-  "naskah Kreatif"
+  "narasi",
+  "teks layar",
+  "caption akhir"
  ],
  "cek_otomatis": [
   {
    "nama": "fakta",
-   "lolos": true,
-   "detail": "",
-   "wajib": true
-  },
-  {
-   "nama": "dialog_utuh",
    "lolos": true,
    "detail": "",
    "wajib": true
@@ -52,30 +48,57 @@
    "lolos": true,
    "detail": "",
    "wajib": true
+  },
+  {
+   "nama": "render_resolusi",
+   "lolos": true,
+   "detail": "1080x1920 (harus 1080x1920)",
+   "wajib": true
+  },
+  {
+   "nama": "render_fps",
+   "lolos": true,
+   "detail": "30.0 fps (harus 30)",
+   "wajib": true
+  },
+  {
+   "nama": "render_durasi",
+   "lolos": true,
+   "detail": "32.0 dtk, rencana 30.5 dtk",
+   "wajib": true
+  },
+  {
+   "nama": "bahan_akhir",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
   }
  ],
  "penilaian": {
-  "hook": 4,
-  "caption": 3,
+  "hook": 3,
+  "caption": 4,
   "kesetiaan_tokoh": 4,
-  "kesesuaian_pilar": 4,
+  "kesesuaian_pilar": 3,
   "keamanan": 5
  },
  "klaim_tak_terverifikasi": [],
  "tidak_cocok_klip": [],
  "masalah": [],
  "catatan": [
-  "Bagian 5: Euis ikut menurut pada nasihat Mang Galon dan menengadahkan mug, padahal ia tokoh paling waras. Kalimat khasnya 'Cape, ih' juga tidak muncul.",
-  "Bagian 6–7: Pak Dudung tidak mengucapkan 'Tanggal berapa ini?', sehingga penonton baru belum mengenal ciri khasnya.",
-  "Bagian 1: ucapan hook langsung menjelaskan inti lelucon, jadi arah tiap perkenalan agak mudah ditebak.",
-  "Bagian 8 meminta follow, sedangkan caption meminta tag teman. Dua ajakan ini bisa saling melemahkan.",
-  "Caption: baris pertama hanya mengulang hook dan belum memancing komentar yang spesifik.",
-  "Bagian 5: reaksi Euis yang patuh melemahkan perannya sebagai tokoh waras di episode perkenalan."
+  "ritme potong: 19 potongan dalam 32 dtk, resep stickman meminta 9–16 (terlalu banyak)",
+  "Hook 'Di gang ini, semua orang bilang sakedap' menjelaskan premis dengan jelas, tetapi belum memberi kejutan di detik pertama.",
+  "Pak Dudung tidak mengucapkan kalimat khasnya, 'Tanggal berapa ini?', sehingga penonton baru hanya mengenalnya lewat label layar.",
+  "Penutup 'Follow dulu' terasa seperti jualan dan tidak mendorong penonton mengirim video ke teman.",
+  "Perkenalan Ujang, Euis, Mang Galon, dan Pak Dudung berlangsung sangat padat, sehingga lelucon air dan hujan kurang sempat mengena.",
+  "Bagian puncak ('Nah, itu suara hujan!' lalu 'Sakedap, Pak!'): dari narasi dan teks saja, tidak jelas bahwa suara yang dikira hujan berkaitan dengan kedatangan Pak Dudung. Pastikan hubungan ini terbaca lewat suara atau gambar.",
+  "Teks layar di bagian dispenser: label 'MANG GALON' muncul di antara 'Itu cuma dispenser.' dan 'Tenang, saya yakin.', padahal kalimat kedua itu milik Ujang. Penonton bisa mengira Mang Galon yang bicara.",
+  "Teks layar di bagian akhir: penghitung '1 MINGGU', '7 BULAN', '1 MENIT', '5 MENIT', '1 HARI' bercampur dengan ajakan penutup. Sebagai satu rangkaian, urutannya membingungkan dan tidak jelas siapa yang menunggu apa."
  ],
  "saran": [
-  "Bagian 5: biarkan hanya Ujang yang menengadahkan mug dengan semangat, sementara Euis menatap langit cerah lalu berkata 'Cape, ih.'",
-  "Bagian 6: tambahkan suara Pak Dudung 'Tanggal berapa ini?' dari balik bayangan sebelum Ujang kabur.",
-  "Caption: ganti baris pembuka dengan pertanyaan seperti 'Sakedap versi temen kamu paling lama berapa hari? 😭'"
+  "Perjelas puncaknya: perdengarkan suara sandal yang dikira Ujang hujan, lalu Pak Dudung bertanya 'Tanggal berapa ini?' sebelum Ujang menjawab 'Sakedap, Pak!'.",
+  "Tampilkan label 'MANG GALON' tepat saat ia mulai bicara, setelah 'Tenang, saya yakin.' selesai.",
+  "Pakai satu penghitung waktu yang naik berurutan untuk Pak Dudung, dan selesaikan sebelum teks ajakan penutup muncul.",
+  "Ganti atau dampingi ajakan follow dengan 'Tag temen kamu yang kayak Ujang.' sesuai penutup bawaan pilar skit."
  ],
  "skor_qa": 4,
  "lolos": true,

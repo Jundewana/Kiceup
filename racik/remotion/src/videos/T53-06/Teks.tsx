@@ -14,7 +14,7 @@ export const Ucap: React.FC<{teks: string; mulai: number; sampai: number; sorot?
     <div style={{position: 'absolute', left: ZONA.kiri, width: LEBAR_ZONA, display: 'flex', justifyContent: 'center', ...(atas === undefined ? {bottom: 1920 - ZONA.bawah} : {top: atas})}}>
       <div style={{
         ...gayaHuruf(72, pelat?.fg ?? TINTA), lineHeight: 1.16, textAlign: 'center', textWrap: 'balance', boxSizing: 'border-box', maxWidth: LEBAR_ZONA,
-        background: pelat?.bg ?? WARNA.putih, border: tepi(9), borderRadius: sudut(22), padding: '6px 26px 12px',
+        background: pelat?.bg ?? WARNA.putih, border: tepi(9), borderRadius: sudut(22), padding: '6px 14px 12px',
         opacity: p, transform: `translateY(${(1 - p) * 22}px)`,
       }}>
         {teks.split(' ').map((k, i) => (

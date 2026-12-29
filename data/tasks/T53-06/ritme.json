@@ -1,0 +1,13 @@
+{
+ "resep": "stickman",
+ "potongan": 19,
+ "durasi": 32.0,
+ "target": [
+  9,
+  16
+ ],
+ "per_10_dtk": 5.94,
+ "status": "cepat",
+ "jauh": false,
+ "reel_mtime": 1798516974.9626284
+}
