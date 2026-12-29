@@ -100,6 +100,7 @@ Tiga menit kemudian.
 </Adegan>
 ```
 - `PanggungSakedap`: `suasana` siang | senja | malam (cahaya), `latar` = warna polos pengganti langit. Isi `suasana` yang sama di tempatnya.
+- Jambul Ujang bisa terbelah dua: `jambulPisah={{buka, kiri, kanan}}`; `buka` 0 utuh sampai 1 berjauhan, `kiri`/`kanan` miring tiap belah (radian; positif menjauh, negatif mendekat). Isi dari `useDetik` supaya bergerak, jangan menggambar jambul sendiri.
 - `Ujang3D`, `Euis3D`, `MangGalon3D`, `PakDudung3D`: `ekspresi`, `aksi`, `bicara`, `lirik` persis versi 2D (Pak Dudung tanpa `ekspresi`);
   letaknya `posisi={[x, y, z]}`, `hadap` radian (positif = menoleh ke kanan layar), `skala`. Tinggi: Ujang, Euis, dan Pak Dudung ±1,4;
   Mang Galon ±1 (di samping mereka pakai `skala={0.55}`). Mulut mengikuti dialog sendiri.

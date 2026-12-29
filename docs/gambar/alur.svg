@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1172 470" role="img" aria-labelledby="j d" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title id="j">Alur kerja Dalang</title>
+  <desc id="d">Anoman meriset tren, Kresna menyusun jadwal, kamu menyetujui rencananya, Cepot menulis naskah, Nakula membuat video, Yudistira memeriksa, kamu menyetujui hasilnya, Gatotkaca mengunggah, Sadewa membaca angkanya, lalu kembali ke Anoman.</desc>
+  <style>
+    .k{fill:#fff}.n{font-size:22px;font-weight:700;fill:#23163A}.t{font-size:16px;fill:#5A4E70}
+    .g{fill:#FFC91F}.gn{font-size:22px;font-weight:700;fill:#23163A}.gt{font-size:16px;fill:#4A3A10}
+    .p{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="1172" height="470" rx="24" fill="#5B2EFF"/>
+  <g class="p">
+    <path transform="translate(15)" d="M258 125h26m-9-8 9 8-9 8M536 125h26m-9-8 9 8-9 8M814 125h26m-9-8 9 8-9 8"/>
+    <path d="M1002 192v42a16 16 0 0 1-16 16H166a16 16 0 0 0-16 16v16m-8-9 8 9 8-9"/>
+    <path transform="translate(15)" d="M258 352h26m-9-8 9 8-9 8M536 352h26m-9-8 9 8-9 8M814 352h26m-9-8 9 8-9 8"/>
+  </g>
+  <g text-anchor="middle">
+    <g><rect class="k" x="44" y="64" width="206" height="122" rx="16"/><text class="n" x="147" y="118">Anoman</text><text class="t" x="147" y="148">mencari tren</text></g>
+    <g><rect class="k" x="322" y="64" width="206" height="122" rx="16"/><text class="n" x="425" y="118">Kresna</text><text class="t" x="425" y="148">menyusun jadwal</text></g>
+    <g><rect class="g" x="600" y="64" width="206" height="122" rx="16"/><text class="gn" x="703" y="118">Kamu setuju?</text><text class="gt" x="703" y="148">rencana seminggu</text></g>
+    <g><rect class="k" x="878" y="64" width="250" height="122" rx="16"/><text class="n" x="1003" y="118">Cepot</text><text class="t" x="1003" y="148">menulis naskah</text></g>
+    <g><rect class="k" x="44" y="290" width="206" height="122" rx="16"/><text class="n" x="147" y="332">Nakula</text><text class="t" x="147" y="360">membuat video,</text><text class="t" x="147" y="382">Yudistira memeriksa</text></g>
+    <g><rect class="g" x="322" y="290" width="206" height="122" rx="16"/><text class="gn" x="425" y="344">Kamu setuju?</text><text class="gt" x="425" y="374">video jadinya</text></g>
+    <g><rect class="k" x="600" y="290" width="206" height="122" rx="16"/><text class="n" x="703" y="344">Gatotkaca</text><text class="t" x="703" y="374">mengunggah</text></g>
+    <g><rect class="k" x="878" y="290" width="250" height="122" rx="16"/><text class="n" x="1003" y="332">Sadewa</text><text class="t" x="1003" y="360">membaca angkanya</text><text class="t" x="1003" y="382">untuk minggu depan</text></g>
+  </g>
+</svg>

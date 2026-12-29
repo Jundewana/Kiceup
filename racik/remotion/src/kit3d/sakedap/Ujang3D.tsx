@@ -10,7 +10,19 @@ const KULIT = '#F2AE7A', KAUS = '#FF4530', CELANA = '#2B4C9E', RAMBUT = '#33204E
 const MUKA = mukaGembul(0.262, 0.292, 0.245);
 const LETAK: Letak3D = {mata: [0.118, 0.035], rx: 0.084, ry: 0.082, kelopak: '#E89C66', alis: 0.158, panjangAlis: 0.15, tebalAlis: 0.036, warnaAlis: RAMBUT, mulut: [0.008, -0.135]};
 
-export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>}> = ({posisi, hadap, skala, ekspresi = 'biasa', aksi = 'diam', bicara, lirik = [0.2, 0], fase = 0}) => {
+/** Jambul terbelah dua. `buka` 0 = utuh, 1 = saling menjauh. `kiri` dan `kanan` (dilihat penonton): miring tiap belah dalam radian,
+ *  positif = menjauh dari pasangannya, negatif = mendekat. */
+export type JambulPisah = {buka: number; kiri?: number; kanan?: number};
+
+const Belah: React.FC<{s: -1 | 1; buka: number; miring: number}> = ({s, buka, miring}) => (
+  <group position={[s * (0.02 + 0.045 * buka), 0, 0]} rotation={[0, 0, -s * (0.16 * buka + miring)]}>
+    <Tabung titik={[[s * 0.02, 0.07, 0.17], [s * 0.1, 0.07, 0.165], [s * 0.19, 0.02, 0.12]]} jari={[0.06, 0.078, 0.05]} warna={RAMBUT} bahan="rambut" />
+    <Tabung titik={[[s * 0.08, 0.02, 0.02], [s * 0.06, 0.19, 0.05], [s * 0.1, 0.33, 0.06], [s * 0.2, 0.35, 0.06], [s * 0.27, 0.27, 0.06], [s * 0.24, 0.21, 0.07]]} jari={[0.13, 0.115, 0.1, 0.085, 0.06, 0.03]} warna={RAMBUT} bahan="rambut" ruas={44} />
+    <Tabung titik={[[s * 0.05, 0.13, 0.172], [s * 0.05, 0.25, 0.162], [s * 0.12, 0.35, 0.155]]} jari={[0.007, 0.012, 0.007]} warna="#8E63D6" bahan="rambut" />
+  </group>
+);
+
+export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>; jambulPisah?: JambulPisah}> = ({posisi, hadap, skala, ekspresi = 'biasa', aksi = 'diam', bicara, lirik = [0.2, 0], fase = 0, jambulPisah}) => {
   const t = useDetik();
   const suara = useMulut(t, 'ujang', bicara);
   const e = diUrut(ekspresi, t), a = diUrut(aksi, t, 0.24);
@@ -43,11 +55,20 @@ export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>}> = ({po
           <Gembul r={[0.283, 0.3, 0.272]} sudut={1.5} warna={RAMBUT} bahan="rambut" posisi={[0, 0.045, -0.03]} rotasi={[-0.42, 0, 0]} duaSisi />
           {[-1, 1].map((s) => <Tabung key={s} titik={[[s * 0.238, 0.19, 0.08], [s * 0.262, 0.09, 0.07], [s * 0.262, 0.02, 0.06]]} jari={[0.04, 0.03, 0.012]} warna={RAMBUT} bahan="rambut" />)}
           <group position={[0, 0.2, 0]} rotation={[0, 0, jambul]}>
-            <Tabung titik={[[-0.2, 0.03, 0.12], [-0.1, 0.075, 0.17], [0.05, 0.08, 0.175], [0.2, 0.03, 0.12]]} jari={[0.06, 0.085, 0.085, 0.055]} warna={RAMBUT} bahan="rambut" />
-            <Tabung titik={[[-0.15, 0.06, 0.02], [-0.16, 0.2, 0.05], [-0.04, 0.31, 0.07], [0.12, 0.31, 0.07], [0.24, 0.24, 0.06], [0.245, 0.17, 0.06]]} jari={[0.14, 0.14, 0.125, 0.11, 0.075, 0.03]} warna={RAMBUT} bahan="rambut" ruas={44} />
-            <Tabung titik={[[0.12, 0.05, 0], [0.1, 0.17, 0.02], [0, 0.22, 0.05]]} jari={[0.15, 0.14, 0.1]} warna={RAMBUT} bahan="rambut" />
-            <Tabung titik={[[-0.262, 0.17, 0.13], [-0.2, 0.31, 0.15], [-0.04, 0.4, 0.14]]} jari={[0.008, 0.013, 0.007]} warna="#8E63D6" bahan="rambut" />
-            <Tabung titik={[[-0.13, 0.12, 0.19], [-0.08, 0.22, 0.19], [0.1, 0.29, 0.175]]} jari={[0.008, 0.013, 0.007]} warna="#8E63D6" bahan="rambut" />
+            {jambulPisah && jambulPisah.buka > 0 ? (
+              <>
+                <Belah s={-1} buka={jambulPisah.buka} miring={jambulPisah.kiri ?? 0} />
+                <Belah s={1} buka={jambulPisah.buka} miring={jambulPisah.kanan ?? 0} />
+              </>
+            ) : (
+              <>
+                <Tabung titik={[[-0.2, 0.03, 0.12], [-0.1, 0.075, 0.17], [0.05, 0.08, 0.175], [0.2, 0.03, 0.12]]} jari={[0.06, 0.085, 0.085, 0.055]} warna={RAMBUT} bahan="rambut" />
+                <Tabung titik={[[-0.15, 0.06, 0.02], [-0.16, 0.2, 0.05], [-0.04, 0.31, 0.07], [0.12, 0.31, 0.07], [0.24, 0.24, 0.06], [0.245, 0.17, 0.06]]} jari={[0.14, 0.14, 0.125, 0.11, 0.075, 0.03]} warna={RAMBUT} bahan="rambut" ruas={44} />
+                <Tabung titik={[[0.12, 0.05, 0], [0.1, 0.17, 0.02], [0, 0.22, 0.05]]} jari={[0.15, 0.14, 0.1]} warna={RAMBUT} bahan="rambut" />
+                <Tabung titik={[[-0.262, 0.17, 0.13], [-0.2, 0.31, 0.15], [-0.04, 0.4, 0.14]]} jari={[0.008, 0.013, 0.007]} warna="#8E63D6" bahan="rambut" />
+                <Tabung titik={[[-0.13, 0.12, 0.19], [-0.08, 0.22, 0.19], [0.1, 0.29, 0.175]]} jari={[0.008, 0.013, 0.007]} warna="#8E63D6" bahan="rambut" />
+              </>
+            )}
           </group>
           <Gembul r={[0.034, 0.03, 0.036]} n={2.1} warna="#EA9A62" bahan="kulit" posisi={[0, -0.045, 0.252]} />
           <Wajah3D l={LETAK} w={w} muka={MUKA} t={t} fase={fase} suara={suara} lirik={lirik} />
