@@ -80,6 +80,22 @@ def test_draf_dari_cepot_menjadi_baris_dialog():
     assert "Ujang: Tenang, saya yakin." in baris
 
 
+def test_draf_dialog_tanpa_judul_layar_dan_pembukanya_utuh():
+    from test_kreatif import baik
+
+    d = baik()
+    d["struktur"][0]["teks_layar"] = 'Ujang: "Di gang ini, semua bilang sakedap.\nNggak ada yang sebentar."'
+    d["struktur"][1]["teks_layar"] = 'EUIS CAPE\nUjang: "Orangnya paling santai."'
+    d["struktur"][-1]["teks_layar"] = 'Ujang: "Follow dulu."'
+    assert d["struktur"][-1]["peran"] == "cta"
+    teks = edit.draf_narasi(KreatifOutput(**d))
+    baris = teks.split("\n")
+    assert baris[0] == "Ujang: Di gang ini, semua bilang sakedap. Nggak ada yang sebentar."
+    assert baris[1] == "Ujang: Orangnya paling santai." and "EUIS CAPE" not in teks
+    assert baris[-1] == "Ujang: Follow dulu."                       # penutup tokoh menggantikan CTA narator
+    assert naskah.masalah(teks) == []
+
+
 def test_periksa_tidak_menghitung_nama_dan_memperingatkan_salah_ketik():
     assert naskah_suara.periksa("Ujang: satu dua tiga empat")["detik"] == 2
     assert any("Ujamg" in p for p in naskah_suara.periksa("Euis: Halo.\nUjamg: Tenang.")["peringatan"])

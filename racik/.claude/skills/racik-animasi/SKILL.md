@@ -32,6 +32,9 @@ gaya ke berkas ini.
 ## Kontrak tampilan (diperiksa program/QA)
 - Hook terlihat di detik 0 dan selesai ≤ 3 dtk. CTA (`KartuIkuti`, data brand) tampil ≥ 2 dtk terakhir.
 - Zona aman Instagram: teks utama di x=108–900, y=269–1248; ukuran minimal 72 px (teks lain yang wajib terbaca minimal 48 px).
+- Caption, frasa besar, dan judul RATA TENGAH: `left: ZONA.kiri, width: LEBAR_ZONA, textAlign: 'center'`, membesar dari tengah (`transformOrigin:
+  'center'`), satu sumbu dengan tokoh yang bicara, dan tidak menutupi wajah atau rambutnya. Rata kiri hanya untuk daftar, penghitung, dan tulisan pada
+  benda (papan, karcis, layar HP).
   Teks maksimal 2 baris di layar. Kanan atas dan tepi bawah dibiarkan kosong (antarmuka aplikasi).
 - Font hanya Anton (judul) dan Plus Jakarta Sans (isi); warna dari `WARNA`/token tema, bukan hex mati.
 - Teks layar lewat atribut `teks`, `judul`, `label`, `papan`, `baris`, atau teks JSX biasa agar QA bisa membacanya.
@@ -114,6 +117,6 @@ Tiga menit kemudian.
 
 ## Cek
 - Tipe: `python main.py racik typecheck`. Frame: `python main.py racik stills <ID>` lalu lihat `lembar_stills.jpg` (≤ 480 px):
-  hook terbaca di 0 dtk, teks tidak terpotong/bertumpuk, zona aman, kontras. Maksimal 2 putaran perbaikan.
+  hook terbaca di 0 dtk, teks tidak terpotong/bertumpuk, zona aman, rata tengah, kontras. Maksimal 2 putaran perbaikan.
 - Render dan penyerahan dikerjakan program (`racik render`, `dalang edit-selesai`, `dalang qa`). Jawaban akhir 1–3 kalimat:
   resep yang diikuti, jumlah adegan, durasi, hal yang perlu ditinjau.

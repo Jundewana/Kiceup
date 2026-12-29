@@ -1,6 +1,7 @@
 {
  "resep": "kinetik-tebal",
  "sesi": [
+  "17490659-ee96-4373-8a0f-03e94956490e",
   "8272c29b-52c2-4691-94a5-65cf8da5973c"
  ],
  "terlacak": true,
@@ -75,7 +76,21 @@
   "config/suara.yaml",
   "racik/remotion/src/kit/Bingkai.tsx",
   "racik/remotion/scripts/teks-layar.mjs",
-  "racik/work/T53-01/lembar_stills.jpg"
+  "racik/work/T53-01/lembar_stills.jpg",
+  "racik/remotion/src/videos/T53-01/Alat.tsx",
+  "racik/work/T53-01/musik.json",
+  "data/tasks/T53-01/caption.json",
+  "racik/remotion/src/kit3d/index.ts",
+  "racik/remotion/src/kit3d/sakedap/index.ts",
+  "racik/remotion/src/kit3d/sakedap/alat.tsx",
+  "racik/remotion/src/kit3d/sakedap/Kata3D.tsx",
+  "racik/remotion/src/kit3d/sakedap/Kosan3D.tsx",
+  "racik/remotion/src/kit3d/sakedap/Gang3D.tsx",
+  "racik/remotion/src/kit3d/sakedap/Ujang3D.tsx",
+  "racik/remotion/src/kit3d/sakedap/Euis3D.tsx",
+  "racik/remotion/src/kit3d/sakedap/MangGalon3D.tsx",
+  "racik/remotion/src/kit3d/dasar.tsx",
+  "racik/remotion/tsconfig.json"
  ],
  "contoh_wajib": [
   "racik/remotion/.claude/skills/remotion-markup/text-highlights.md",
@@ -83,5 +98,5 @@
   "racik/remotion/.claude/skills/remotion-markup/timing.md"
  ],
  "contoh_belum": [],
- "diperbarui": "2026-12-29T10:19:38"
+ "diperbarui": "2026-12-29T10:38:03"
 }

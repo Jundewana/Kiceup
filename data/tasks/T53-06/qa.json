@@ -1,0 +1,83 @@
+{
+ "id": "T53-06",
+ "tahap": "naskah",
+ "diperiksa": [
+  "naskah Kreatif"
+ ],
+ "cek_otomatis": [
+  {
+   "nama": "fakta",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "dialog_utuh",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "nomor_kontak",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "hook_3_detik",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "penutup_ada",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "caption_baris_pertama",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "hashtag_pilar",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "lisensi_footage",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  }
+ ],
+ "penilaian": {
+  "hook": 4,
+  "caption": 3,
+  "kesetiaan_tokoh": 4,
+  "kesesuaian_pilar": 4,
+  "keamanan": 5
+ },
+ "klaim_tak_terverifikasi": [],
+ "tidak_cocok_klip": [],
+ "masalah": [],
+ "catatan": [
+  "Bagian 5: Euis ikut menurut pada nasihat Mang Galon dan menengadahkan mug, padahal ia tokoh paling waras. Kalimat khasnya 'Cape, ih' juga tidak muncul.",
+  "Bagian 6–7: Pak Dudung tidak mengucapkan 'Tanggal berapa ini?', sehingga penonton baru belum mengenal ciri khasnya.",
+  "Bagian 1: ucapan hook langsung menjelaskan inti lelucon, jadi arah tiap perkenalan agak mudah ditebak.",
+  "Bagian 8 meminta follow, sedangkan caption meminta tag teman. Dua ajakan ini bisa saling melemahkan.",
+  "Caption: baris pertama hanya mengulang hook dan belum memancing komentar yang spesifik.",
+  "Bagian 5: reaksi Euis yang patuh melemahkan perannya sebagai tokoh waras di episode perkenalan."
+ ],
+ "saran": [
+  "Bagian 5: biarkan hanya Ujang yang menengadahkan mug dengan semangat, sementara Euis menatap langit cerah lalu berkata 'Cape, ih.'",
+  "Bagian 6: tambahkan suara Pak Dudung 'Tanggal berapa ini?' dari balik bayangan sebelum Ujang kabur.",
+  "Caption: ganti baris pembuka dengan pertanyaan seperti 'Sakedap versi temen kamu paling lama berapa hari? 😭'"
+ ],
+ "skor_qa": 4,
+ "lolos": true,
+ "model": "claude-cli/claude-sonnet-5-6"
+}

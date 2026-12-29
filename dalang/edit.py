@@ -105,18 +105,37 @@ def siapkan(task_id: str, *, root: Path = ROOT, board: Board | None = None, jala
 FORMAT_ANIMASI = {f.value for f in FORMAT_VIDEO_ANIMASI}
 
 
+def _baris_ucapan(teks: str) -> str:
+    """Teks layar berdialog → satu baris per ucapan. Judul berhuruf besar ("EUIS CAPE") hanya tulisan di layar, jadi tidak dibacakan;
+    kutipan yang terpotong ganti baris disambung lagi."""
+    hasil: list[str] = []
+    for b in (" ".join(x.split()) for x in teks.splitlines()):
+        if hasil and sum(hasil[-1].count(k) for k in '"“”') % 2:
+            hasil[-1] += " " + b
+        elif b and not (b.isupper() and not dialog.ada_dialog(b)):
+            hasil.append(b if b.rstrip("\"”' ")[-1:] in tuple(".?!") or b.count('"') % 2 or b.count("“") > b.count("”") else b + ".")
+    return "\n".join(hasil)
+
+
 def draf_narasi(out: KreatifOutput) -> str:
     """Draf narasi dari keluaran Kreatif (dipakai bila narasi.txt belum ada; Claude/operator merapikannya di /edit)."""
     if out.naskah_bicara:
         return out.naskah_bicara.strip()
+    bagian = sorted(out.struktur, key=lambda b: b.urutan)
+    if any(dialog.ada_dialog(b.teks_layar) for b in bagian):          # dialog: pembuka dan penutup diucapkan tokohnya, bukan narator
+        kal = [_baris_ucapan(b.teks_layar) for b in bagian]
+        if not dialog.ada_dialog(bagian[0].teks_layar) and bagian[0].peran == "hook":
+            kal[0] = out.hook.strip()
+        if bagian[-1].peran != "cta" or not dialog.ada_dialog(bagian[-1].teks_layar):
+            kal.append(out.cta.strip())
+        return dialog.rapikan("\n".join(k for k in kal if k))
     kal = [out.hook.rstrip("?!. ") + ("?" if out.hook.strip().endswith("?") else ".")]
-    for b in sorted(out.struktur, key=lambda b: b.urutan):
+    for b in bagian:
         t = b.teks_layar.strip()
         if t and t.lower() not in {k.lower().rstrip("?!. ") for k in kal} and b.peran != "hook":
             kal.append(t if t.rstrip("\"”' ")[-1:] in tuple(".?!") else t + ".")
     kal.append(out.cta.strip() if out.cta.strip()[-1:] in ".?!" else out.cta.strip() + ".")
-    naskah = "\n".join(" ".join(k.split()) for k in kal)
-    return dialog.rapikan(naskah) if dialog.ada_dialog(naskah) else " ".join(kal)      # dialog: satu baris per ucapan, `Ujang: …`
+    return " ".join(kal)
 
 
 def daftar_gaya(root: Path = ROOT) -> dict[str, dict]:

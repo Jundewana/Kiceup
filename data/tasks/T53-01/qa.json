@@ -85,14 +85,15 @@
  "tidak_cocok_klip": [],
  "masalah": [],
  "catatan": [
-  "Ujang membuka dengan 'Nggak tahu. Apa tuh?', padahal sifatnya pede total. Perubahannya ke 'Ada... saya yakin' tetap lucu, tetapi karakternya baru terasa di paruh kedua.",
-  "Rubrik meminta Ujang menebak makin jauh. Di sini Mang Galon langsung memberi jawaban dan Ujang hanya menyodorkan satu versi, jadi eskalasinya tipis.",
-  "Hook berupa pertanyaan polos. Rasa penasarannya cukup, tetapi belum memberi tanda bahwa ada pengakuan konyol di ujung.",
-  "Candaan mengambil jemuran terbaca sebagai pengakuan yang membongkar diri sendiri, bukan ajakan meniru. Masih aman."
+  "Hook 'Josjis ada kepanjangannya?' cukup memancing penasaran, tetapi masih berupa pertanyaan biasa tanpa kejutan di detik pertama.",
+  "Ujang hanya menjawab sekali, padahal rubrik meminta tebakan yang makin jauh. Punchline-nya tetap jalan.",
+  "Mang Galon kurang terasa sok bijak atau menyesatkan. 'Jernih. Orisinal. Segar. Jangan Isi Sembarangan.' lucu sebagai bahasa galon, tetapi nadanya masih datar.",
+  "Bumbu Sunda nyaris tidak terasa di narasi.",
+  "Teks layar: kepanjangan versi Mang Galon ('Jernih. Orisinal. Segar. Jangan Isi Sembarangan.') dan versi Ujang ('Jemuran Orang Selalu Jadi Incaran Saya.') tidak tercantum di daftar teks layar. Kalau memang tidak tampil, penonton tanpa suara kehilangan inti teka-teki dan punchline."
  ],
  "saran": [
-  "Buka dengan Ujang yang langsung sok tahu, misalnya 'Ada dong. Tenang, saya yakin.', lalu tahan jawabannya sampai setelah bantahan Euis.",
-  "Setelah 'Incaran Saya', tambahkan reaksi singkat Euis, misalnya menatap jemurannya lalu 'Cape, ih.', supaya pengakuannya lebih menghantam."
+  "Pastikan kedua kepanjangan tampil di layar, muncul per kata dengan huruf awal J-O-S-J-I-S disorot. Kalau sudah tampil sebagai elemen visual di video, abaikan saran ini.",
+  "Tahan kepanjangan versi Ujang sekitar satu detik setelah kata 'Saya' agar penonton sempat menangkap pengakuannya."
  ],
  "skor_qa": 4,
  "lolos": true,

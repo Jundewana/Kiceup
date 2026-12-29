@@ -1,0 +1,138 @@
+{
+ "id": "T53-06",
+ "format": "reels_broll",
+ "judul": "Perkenalan Gang Sakedap: Ujang jadi pemandu wisata",
+ "hook": "Nggak ada yang sebentar.",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Ujang: \"Di gang ini, semua orang bilang sakedap.\nNggak ada yang sebentar.\"",
+   "visual": "Bidikan pembuka: Ujang (jambul tinggi, sandal beda sebelah) berdiri di mulut gang, mengibarkan bendera kecil pemandu wisata ke kamera. Di sampingnya papan 'SAKEDAP = SEBENTAR'. Kata 'SEBENTAR' copot dan jatuh. Jam hitung besar 'MENUNGGU: 1 MENIT' langsung berputar kencang. Nama 'UJANG YAKIN' muncul besar.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "EUIS CAPE\nUjang: \"Ini Euis. Orangnya paling santai.\"",
+   "visual": "Nama 'EUIS CAPE' muncul besar. Ujang merentangkan tangan bangga ke Euis yang bermata panda, duduk kaku memegang mug kopi raksasa kosong di bawah keran galon. Sarang laba-laba sudah menempel di mugnya. Jam: '5 MENIT'.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Santai? Aku nunggu air dari kemarin.\"",
+   "visual": "Euis pelan menoleh ke Ujang dengan tatapan kosong, membalik mug: keluar debu. Jam meloncat ke '1 HARI' sampai papannya bergetar.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "MANG GALON\nUjang: \"Itu cuma dispenser. Tenang, saya yakin.\"",
+   "visual": "Nama 'MANG GALON' muncul besar. Ujang menepuk galon dan menekan kerannya. Galon membuka mata, kumisnya berdiri, airnya naik sampai leher karena tersinggung. Keran tetap tidak menetes.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Mang Galon: \"Hidup mah isi ulang. Tunggu hujan.\"\nEuis: \"Cape, ih.\"",
+   "visual": "Mang Galon memejamkan mata sok bijak, airnya bergoyang tenang, keran ia lipat sendiri ke atas. Hanya Ujang yang menurut: ia menengadahkan mug dengan semangat ke langit cerah tanpa awan. Euis menatap langit, lalu menatap Ujang, capek. Jam meloncat ke '1 MINGGU'.",
+   "durasi_detik": 4.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "PAK DUDUNG, PENAGIH KOS\nUjang: \"Nah, itu suara hujan!\"",
+   "visual": "Bunyi 'plak, plak, plak' sandal mendekat. Ujang girang mengangkat mug. Nama 'PAK DUDUNG, PENAGIH KOS' muncul besar saat bayangan panjang memegang buku tagihan menutupi Ujang. Wajah tidak terlihat.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Sakedap, Pak!\"",
+   "visual": "Ujang melesat kabur, satu sandalnya tertinggal. Jam berganti label 'PAK DUDUNG MENUNGGU:' lalu angkanya meledak ke '7 BULAN'. Bayangan Pak Dudung diam mengetuk-ngetukkan sandal. Euis menyeruput mug kosong.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "cta",
+   "teks_layar": "Ujang: \"Follow dulu. Episode dua sakedap lagi.\"",
+   "visual": "Kepala Ujang nongol dari tepi layar sambil ngos-ngosan, lalu berdiri lagi di mulut gang dengan bendera dan papan yang sama seperti bidikan pembuka. Jam kembali ke 'MENUNGGU: 1 MENIT' dan mulai berputar.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "Sakedap versi temen kamu paling lama berapa hari? 😭\n\nSelamat datang di Gang Sakedap. Pemandunya Ujang, jadi jangan percaya semua perkenalannya.",
+ "hashtag": [
+  "#gangsakedap",
+  "#ujangyakin",
+  "#anakkos",
+  "#skitreceh",
+  "#brainrotindonesia",
+  "#animasi3d"
+ ],
+ "cta": "Tag temen kamu yang kayak Ujang.",
+ "daftar_footage_dicari": [
+  {
+   "kata_kunci_en": [
+    "narrow alley indonesia",
+    "boarding house corridor",
+    "water gallon dispenser",
+    "sandals on floor"
+   ],
+   "kata_kunci_id": [
+    "gang sempit",
+    "lorong kosan",
+    "galon dispenser",
+    "sandal di lantai"
+   ],
+   "durasi_detik": 10,
+   "orientasi": "9:16",
+   "jumlah_klip": 4
+  }
+ ],
+ "catatan_operator": [
+  {
+   "jenis": "lainnya",
+   "teks": "Total durasi 30,5 detik mengikuti permintaan admin (28–32 detik), melewati batas standar skit 12–25 detik. Jika program menolak, batasnya perlu dilonggarkan untuk video ini."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Video diminta 3D. Daftar footage diisi karena validator mewajibkannya saat klip bertag 'skit' kurang dari 3; klip itu hanya cadangan atau referensi, bukan pengganti animasi."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Bayangan Pak Dudung jangan sampai memperlihatkan wajah dari sudut kamera mana pun."
+  },
+  {
+   "jenis": "blur",
+   "teks": "Jika footage dipakai, blur wajah orang, merek galon, dan nomor atau nama tempat yang terlihat."
+  }
+ ],
+ "tema": [],
+ "format_carousel": null
+}
