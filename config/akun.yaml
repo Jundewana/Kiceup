@@ -8,7 +8,7 @@ konsep: "Gang Sakedap, gang kecil fiksi yang penghuninya selalu bilang 'sakedap'
 
 # Handle yang ditampilkan di video dan gambar. Ganti bila handle final berbeda.
 instagram:
-  main: "@gangsakedap.id"
+  main: "@gangsakedap"
 
 # PENGAMAN UNGGAH: hanya akun yang terdaftar yang boleh dipakai. Kosong = semua unggahan dan pembacaan statistik ditolak.
 # JANGAN diisi di sini: berkas ini ikut git, jadi siapa pun yang menyalin proyek ikut mewarisi isinya. Akun Anda sendiri ditulis di

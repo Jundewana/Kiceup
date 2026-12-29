@@ -28,7 +28,7 @@
    "urutan": 3,
    "peran": "isi",
    "teks_layar": "Ujang: \"Disisir? Mereka lagi sensitif!\"",
-   "visual": "Sisir mendekat. Belahan kiri menepisnya ke kanan, belahan kanan menepis balik. Sisir mental mengenai galon berkumis di pojok.",
+   "visual": "Sisir mendekat. Belahan kiri menepisnya ke kanan, belahan kanan menepis balik. Sisir terpental.",
    "durasi_detik": 4.0,
    "jenis_halaman": null,
    "isi": null,
@@ -77,7 +77,7 @@
   {
    "urutan": 8,
    "peran": "isi",
-   "teks_layar": "Ujang: \"Kanan jawab, kangen juga!\"\nEuis: \"Cape, ih.\"",
+   "teks_layar": "Ujang: \"Kanan jawab, kangen juga!\"\nEuis: \"Itu lagi berantem, Jang.\"",
    "visual": "Belahan kanan melempar walkie-talkie ke belahan kiri. Kiri membalas lempar. Euis menutup muka di balik mugnya.",
    "durasi_detik": 4.0,
    "jenis_halaman": null,
@@ -87,9 +87,9 @@
   {
    "urutan": 9,
    "peran": "isi",
-   "teks_layar": "Mang Galon: \"Bikin cemburu, Jang. Puji satu.\"",
-   "visual": "Mang Galon mengelus kumis dengan gaya bijak, bekas benturan sisir di badannya. Airnya naik pelan.",
-   "durasi_detik": 4.0,
+   "teks_layar": "Ujang: \"Tenang. Tinggal saya puji.\"\nUjang: \"Kanan, kamu belahan favorit saya!\"",
+   "visual": "Belahan kanan bangga. Belahan kiri kesal, lalu menyeret kepala Ujang sampai menempel lantai.",
+   "durasi_detik": 5.0,
    "jenis_halaman": null,
    "isi": null,
    "coret": null
@@ -97,9 +97,9 @@
   {
    "urutan": 10,
    "peran": "isi",
-   "teks_layar": "Ujang: \"Kanan, kamu belahan favorit saya!\"",
-   "visual": "Belahan kanan mengembang bangga. Belahan kiri memerah, menegang, lalu menyeret kepala Ujang sampai menempel lantai.",
-   "durasi_detik": 4.0,
+   "teks_layar": "Ujang: \"Kiri nggak marah. Cuma nunduk dikit.\"",
+   "visual": "Pipi Ujang di lantai, jempolnya terangkat.",
+   "durasi_detik": 2.0,
    "jenis_halaman": null,
    "isi": null,
    "coret": null
@@ -107,9 +107,9 @@
   {
    "urutan": 11,
    "peran": "isi",
-   "teks_layar": "Mang Galon: \"Hidup mah isi ulang. Puji kiri.\"",
-   "visual": "Air Mang Galon bergolak semangat. Ujang yang pipinya menempel lantai mengacungkan jempol.",
-   "durasi_detik": 4.0,
+   "teks_layar": "Ujang: \"Kiri juga favorit! Dua-duanya nomor satu!\"",
+   "visual": "Kiri mengangkat kepala Ujang lagi, lalu keduanya berebut sampai rak sepatu roboh.",
+   "durasi_detik": 3.0,
    "jenis_halaman": null,
    "isi": null,
    "coret": null
@@ -117,8 +117,8 @@
   {
    "urutan": 12,
    "peran": "isi",
-   "teks_layar": "Ujang: \"Kiri juga favorit! Dua-duanya nomor satu!\"",
-   "visual": "Kedua belahan merasa diduakan. Mereka menarik berlawanan sampai Ujang melar, menyeret kursi dan menjatuhkan rak sepatu.",
+   "teks_layar": "Euis: \"Udah. Sini, aku sisir.\"",
+   "visual": "Euis menyisir jambul Ujang dua kali sapuan. Kedua belahan merapat lalu menyatu, berkilau. Sejak ini jambul tetap satu.",
    "durasi_detik": 4.0,
    "jenis_halaman": null,
    "isi": null,
@@ -127,8 +127,8 @@
   {
    "urutan": 13,
    "peran": "isi",
-   "teks_layar": "Euis: \"Pak Dudung nagih! Kamu nunggak tiga bulan!\"",
-   "visual": "Bunyi sandal. Bayangan Pak Dudung muncul di gorden pintu, wajahnya tidak terlihat. Euis menunjuk kalender dengan tiga bulan disilang.",
+   "teks_layar": "Ujang: \"Nggak ada kiri tanpa kanan!\"\nEuis: \"Tuh, kan. Tinggal disisir.\"",
+   "visual": "Ujang mengangkat kedua tangan; Euis memegang sisir.",
    "durasi_detik": 4.0,
    "jenis_halaman": null,
    "isi": null,
@@ -136,60 +136,20 @@
   },
   {
    "urutan": 14,
-   "peran": "suasana",
-   "teks_layar": "♪ ♪",
-   "visual": "Jeda lagu tanpa dialog. Kedua belahan jambul kaget, saling tatap, walkie-talkie jatuh. Mereka pelan-pelan berpelukan sementara bayangan sandal mendekat.",
-   "durasi_detik": 4.0,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Iya. Sekarang mereka kompak.\"\nUjang: \"Kompak musuhin kamu.\"",
+   "visual": "Jambul merebut sisir dari tangan Euis, lalu melemparnya sampai menancap di cepolnya.",
+   "durasi_detik": 5.0,
    "jenis_halaman": null,
    "isi": null,
    "coret": null
   },
   {
    "urutan": 15,
-   "peran": "isi",
-   "teks_layar": "Ujang: \"Nggak ada kiri tanpa kanan!\"",
-   "visual": "Ujang mengepalkan tangan terharu. Di kepalanya, dua belahan menyatu jadi satu jambul besar berkilau.",
-   "durasi_detik": 3.0,
-   "jenis_halaman": null,
-   "isi": null,
-   "coret": null
-  },
-  {
-   "urutan": 16,
-   "peran": "isi",
-   "teks_layar": "Ujang: \"Tenang, saya yakin nggak kelihatan.\"",
-   "visual": "Ujang berdiri kaku di balik gorden pendek, memegang kainnya sampai menutupi muka. Ujung jambul mulai naik.",
-   "durasi_detik": 4.0,
-   "jenis_halaman": null,
-   "isi": null,
-   "coret": null
-  },
-  {
-   "urutan": 17,
-   "peran": "isi",
-   "teks_layar": "Euis: \"Jambulmu lebih tinggi dari gorden, Jang.\"",
-   "visual": "Jambul yang rujuk menjulang jauh di atas gorden dan melambai kompak. Bayangan Pak Dudung berhenti, lalu menoleh tepat ke arahnya.",
-   "durasi_detik": 4.0,
-   "jenis_halaman": null,
-   "isi": null,
-   "coret": null
-  },
-  {
-   "urutan": 18,
-   "peran": "isi",
-   "teks_layar": "KRESEK! KRESEK!\nUjang: \"Wah, mereka lagi antre sopan.\"",
-   "visual": "Jambul pecah lagi. Kiri dan kanan saling sikut rebutan posisi paling depan, menyeret Ujang keluar gorden melewati bayangan sandal menuju cermin.",
-   "durasi_detik": 4.0,
-   "jenis_halaman": null,
-   "isi": null,
-   "coret": null
-  },
-  {
-   "urutan": 19,
    "peran": "cta",
-   "teks_layar": "Ujang: \"Yang paling depan tetap hidung saya!\"",
-   "visual": "Kembali ke depan cermin. Ujang menunjuk hidungnya dengan bangga. Kedua belahan melotot ke hidung, lalu saling buang muka seperti di pembuka. Di pantulan cermin, bayangan Pak Dudung menunggu di belakang Ujang.",
-   "durasi_detik": 3.0,
+   "teks_layar": "Euis: \"Cape, ih.\"\nEuis: \"Kamu tim kiri atau tim kanan?\"",
+   "visual": "Sisir masih menancap di cepol Euis. Jambul Ujang bergoyang puas.",
+   "durasi_detik": 5.0,
    "jenis_halaman": null,
    "isi": null,
    "coret": null
@@ -231,7 +191,7 @@
  "catatan_operator": [
   {
    "jenis": "lainnya",
-   "teks": "Total 74 detik dalam 19 bagian, mengikuti permintaan admin (60–75 detik). Ini melewati batas skit reels_broll (5–8 bagian, 12–25 detik), jadi bisa ditolak program atau QA bila batas itu tidak dikecualikan."
+   "teks": "Total sekitar 68 detik dalam 15 bagian, mengikuti permintaan admin (60-75 detik)."
   },
   {
    "jenis": "lainnya",
@@ -239,15 +199,13 @@
   },
   {
    "jenis": "lainnya",
-   "teks": "Bagian 5 dan 14 adalah jeda lagu tanpa dialog; teks layarnya hanya simbol not. Pakai musik yang boleh digunakan akun ini."
+   "teks": "Bagian 5 adalah jeda lagu tanpa dialog; teks layarnya hanya simbol not. Pakai musik yang boleh digunakan akun ini."
   },
   {
    "jenis": "lainnya",
    "teks": "Daftar footage diisi untuk memenuhi validator karena footage bertag skit kurang dari 3 klip. Adegan utama tetap 3D; klip hanya cadangan latar."
   }
  ],
- "tema": [
-  "nagih_kos"
- ],
+ "tema": [],
  "format_carousel": null
 }

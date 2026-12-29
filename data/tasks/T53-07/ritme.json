@@ -1,13 +1,13 @@
 {
  "resep": "skit-kartun",
- "potongan": 43,
- "durasi": 81.3,
+ "potongan": 33,
+ "durasi": 67.87,
  "target": [
-  24,
-  41
+  20,
+  34
  ],
- "per_10_dtk": 5.29,
- "status": "cepat",
+ "per_10_dtk": 4.86,
+ "status": "pas",
  "jauh": false,
- "reel_mtime": 1798526604.852143
+ "reel_mtime": 1798528431.8990636
 }

@@ -875,7 +875,7 @@ def unggah_cmd(
     dry_run: bool = typer.Option(False, "--dry-run", help="tampilkan rencana unggah saja; tidak ada yang dikirim"),
     ya: bool = typer.Option(False, "--ya", help="lewati pertanyaan konfirmasi"),
 ) -> None:
-    """Gatotkaca: unggah konten yang sudah disetujui ke akun Instagram TES (bukan @gangsakedap.id)."""
+    """Gatotkaca: unggah konten yang sudah disetujui ke akun Instagram yang terdaftar di halaman Mulai."""
     from dalang import gatotkaca, kiriman
 
     env = kiriman.env_segar(gatotkaca.ROOT)

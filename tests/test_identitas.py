@@ -34,7 +34,7 @@ def baris(root, tid="T02-01", format_="reels_broll", status=Status.terjadwal, pi
 def test_identitas_per_pilar_dan_mati_tanpa_config(root, tmp_path_factory):
     skit, fakta = identitas.muat("skit", root), identitas.muat("fakta", root)
     assert (skit["aksen"], fakta["aksen"]) == ("#12B76A", "#FF4D3D")
-    assert skit["akun"] == fakta["akun"] == "@gangsakedap.id" and skit["pita"] == fakta["pita"]
+    assert skit["akun"] == fakta["akun"] == "@gangsakedap" and skit["pita"] == fakta["pita"]
     assert identitas.muat("skit", tmp_path_factory.mktemp("kosong")) is None
 
 

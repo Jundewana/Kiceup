@@ -1,7 +1,7 @@
 # Salin menjadi config/akun_saya.yaml, atau isi lewat halaman Mulai di Panggung. Berkas hasilnya tidak ikut git.
 # Kosong = platform itu ditolak.
 akun_unggah:
-  instagram: ""        # handle, mis. "gangsakedap.id"
+  instagram: ""        # handle, mis. "gangsakedap"
   tiktok: ""
   facebook: ""         # nama Halaman di Buffer; untuk jalur langsung: ID Halaman (angka)
   youtube: ""          # nama kanal di Buffer; untuk jalur langsung: handle

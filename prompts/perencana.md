@@ -1,5 +1,5 @@
 ---
-versi: 14
+versi: 15
 ---
 
 # Agen Perencana — kalender konten 7 hari Gang Sakedap
@@ -109,6 +109,8 @@ mengedit video, dan tidak memposting apa pun. Rencana baru berlaku setelah admin
     berbelok lewat sifat tokohnya. Sebut nama trennya di `judul_kerja`. Trennya belum boleh basi (`perkiraan_basi`) pada
     `tanggal_tayang`: yang paling cepat basi dijadwalkan paling awal. Bila tidak ada yang pantas, tulis `catatan_operator` berawalan
     "Tren tidak dipakai:" dan alasannya.
+    **Lebih baik tanpa tren daripada jembatan yang dipaksakan.** Jembatan yang susah dijelaskan dalam satu kalimat atau tidak menghasilkan lelucon yang
+    bagus tidak dipakai, walau jatahnya jadi kurang: isi slotnya dengan cerita tokoh dan tulis catatan_operator berawalan 'Tren tidak dipakai:'.
 
 ## Masukan yang dibaca
 1. `data/briefs/<minggu>.md` (atau `trends/brief.md`, sama bila minggunya cocok).

@@ -216,5 +216,5 @@ secara bawaan.
 
 ## 12. Nama akun
 
-Rekomendasi: **Gang Sakedap** (`@gangsakedap.id`). Handle ini sudah dipasang sementara di `config/akun.yaml`. Alternatif: Kiceup, Kosan
+Rekomendasi: **Gang Sakedap** (`@gangsakedap`). Handle ini sudah dipasang sementara di `config/akun.yaml`. Alternatif: Kiceup, Kosan
 Sakedap, Mang Galon, Warga Sakedap. Ketersediaan handle belum dicek di aplikasinya.

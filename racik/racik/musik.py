@@ -4,6 +4,8 @@
   lagu    "auto" (bawaan: dipilih dari config/musik.yaml menurut mood resep), id lagu di sana, "tanpa", atau "sintesis" (partitur di bawah)
   hening  [[dari, sampai], ...] detik musik berhenti, mis. sekejap sebelum belokan
   mulai   detik mulai di dalam lagunya
+  pudar   [masuk, keluar] detik musik membesar pelan dan mengecil pelan: di awal, di akhir, dan di kiri-kanan `sisipan` (paling lama 5)
+  geser_db  -12..0: musik latar dikecilkan sebanyak ini; `sisipan` tidak ikut
   sisipan [{"berkas": "potongan.wav", "t": 9.9, "mulai": 0, "lama": 9}]: potongan audio dari racik/work/<ID>/ untuk satu adegan;
           musik latar berhenti selama itu. Hanya berkas yang diberikan atau diminta admin.
   sfx     [{"t": 2.1, "jenis": "whoosh"}, ...]
@@ -40,11 +42,14 @@ def _cek(score: dict, partitur: bool) -> list[str]:
         if any(not 0 <= float(a) < float(b) for a, b in score.get("hening") or []):
             galat.append("hening berisi pasangan [dari, sampai] dalam detik")
         float(score.get("mulai", 0))
+        masuk, keluar = score.get("pudar") or (0, 0)
+        if not (0 <= float(masuk) <= 5 and 0 <= float(keluar) <= 5 and -12 <= float(score.get("geser_db", 0)) <= 0):
+            galat.append("pudar berisi [masuk, keluar] 0 sampai 5 detik, dan geser_db -12 sampai 0")
         for s in score.get("sisipan") or []:
             if Path(s["berkas"]).name != s["berkas"] or float(s["t"]) < 0 or float(s.get("mulai", 0)) < 0 or not 0 < float(s["lama"]) <= 20:
                 galat.append("sisipan berisi nama berkas di racik/work/<ID>/, t, dan lama paling banyak 20 detik")
     except (KeyError, TypeError, ValueError):
-        galat.append("hening berisi pasangan [dari, sampai]; mulai dan sisipan berisi angka, dalam detik")
+        galat.append("hening berisi pasangan [dari, sampai]; mulai, pudar, geser_db, dan sisipan berisi angka")
     return galat
 
 
@@ -58,8 +63,9 @@ def _heningkan(wav: Path, hening: list, pudar: float = 0.06) -> None:
     _write(wav, y, normalize=False)
 
 
-def _sisipkan(wav: Path, sisipan: list, folder: Path, durasi: float, ada: bool, pudar: float = 0.25) -> None:
-    """Potongan audio mengganti musik latar selama satu adegan; tanpa musik latar, sisanya hening."""
+def _sisipkan(wav: Path, sisipan: list, folder: Path, durasi: float, ada: bool, pudar: float = 0.25, tepi: tuple[float, float] = (0.3, 0.15)) -> None:
+    """Potongan audio mengganti musik latar selama satu adegan; tanpa musik latar, sisanya hening.
+    `tepi` = lama musik latar kembali sesudahnya dan mengecil sebelumnya."""
     from autoreels.render.sfx import SR, _read, _write
 
     y = _read(wav).copy() if ada else np.zeros((int(durasi * SR), 2), dtype=np.float32)
@@ -79,9 +85,37 @@ def _sisipkan(wav: Path, sisipan: list, folder: Path, durasi: float, ada: bool, 
         if n <= 0:
             raise MusikGagal(f"Potongan audio {f.name} mulai sesudah video selesai.")
         w = np.arange(len(y)) / SR
-        y *= np.interp(w, [t - 0.15, t, t + n / SR, t + n / SR + 0.3], [1, 0, 0, 1])[:, None]
+        y *= np.interp(w, [t - max(tepi[1], 0.15), t, t + n / SR, t + n / SR + max(tepi[0], 0.3)], [1, 0, 0, 1])[:, None]
         y[i:i + n] += x[:n]
     _write(wav, y, normalize=False)
+
+
+def _pudarkan(wav: Path, masuk: float, keluar: float, geser_db: float) -> None:
+    from autoreels.render.sfx import SR, _read, _write
+
+    y = _read(wav) * 10 ** (geser_db / 20)
+    t, akhir = np.arange(len(y)) / SR, len(y) / SR
+    if masuk:
+        y *= np.clip(t / masuk, 0, 1)[:, None]
+    if keluar:
+        y *= np.clip((akhir - t) / keluar, 0, 1)[:, None]
+    _write(wav, y.astype(np.float32), normalize=False)
+
+
+def olah(wav: Path, score: dict, folder: Path, durasi: float, ada: bool) -> bool:
+    """Terapkan `pudar`, `geser_db`, `hening`, dan `sisipan` ke musik latar. Hasilnya: apakah `wav` berisi musik."""
+    ubah = score.get("pudar") or score.get("geser_db")
+    if not score.get("sisipan") and not (ada and (score.get("hening") or ubah)):
+        return ada
+    paths.apply_autoreels_paths()
+    masuk, keluar = (float(x) for x in score.get("pudar") or (0, 0))
+    if ada and ubah:
+        _pudarkan(wav, masuk, keluar, float(score.get("geser_db", 0)))
+    if ada and score.get("hening"):
+        _heningkan(wav, score["hening"])
+    if score.get("sisipan"):
+        _sisipkan(wav, score["sisipan"], folder, durasi, ada, tepi=(masuk, keluar))
+    return True
 
 
 def gubah(task_id: str, log=print) -> bool:
@@ -124,12 +158,7 @@ def gubah(task_id: str, log=print) -> bool:
     if sintesis:
         render_score(score, durasi, musik)
         volume = float(score.get("musik_db", -20.0))
-    ada = bool(terpilih or sintesis)
-    if ada and score.get("hening"):
-        _heningkan(musik, score["hening"])
-    if score.get("sisipan"):
-        _sisipkan(musik, score["sisipan"], sp.parent, durasi, ada)
-        ada = True
+    ada = olah(musik, score, sp.parent, durasi, bool(terpilih or sintesis))
     if score.get("sfx"):
         _write(vdir / "sfx.wav", sfx_track(score["sfx"], durasi, efek.bank()))
     data["audio"].update(musik=f"{task_id}/musik.wav" if ada else None, musik_db=volume, sfx=f"{task_id}/sfx.wav" if score.get("sfx") else None)

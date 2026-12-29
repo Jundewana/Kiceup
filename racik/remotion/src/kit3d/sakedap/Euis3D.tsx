@@ -6,7 +6,7 @@ import {goyang, lerp} from '../../kit/gerak';
 import {WAJAH_EUIS, mugDi} from '../../kit/sakedap/Euis';
 import {AksiSakedap, Titik, Urut, campurTitik, campurWajah, diUrut, langkah, lentur, tangan, tekuk, useMulut} from '../../kit/sakedap/rangka';
 import type {V3} from '../dasar';
-import {Gembul, Isi, Kaki3D, Lengan3D, Letak3D, PropsTokoh3D, Tabung, Vinil, Wadah3D, Wajah3D, majuTangan, mukaGembul, u, useGeo, v} from './alat';
+import {Gembul, Isi, Kaki3D, Lengan3D, Letak3D, Proporsi, PropsTokoh3D, Tabung, Vinil, Wadah3D, Wajah3D, majuTangan, mukaGembul, u, ukurProporsi, useGeo, v} from './alat';
 
 const KULIT = '#F7C39C', BAJU = '#8E6FD8', CELANA = '#4B4F78', RAMBUT = '#5A3046', MUG = '#FF4530';
 const MUKA = mukaGembul(0.246, 0.268, 0.232);
@@ -33,7 +33,8 @@ const Mug: React.FC<{posisi: V3; miring: number; t: number; fase: number}> = ({p
   );
 };
 
-export const Euis3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>}> = ({posisi, hadap, skala, ekspresi = 'biasa', aksi = 'diam', bicara, lirik = [0, 0.1], fase = 0.4}) => {
+export const Euis3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>; proporsi?: Proporsi}> = ({posisi, hadap, skala, ekspresi = 'biasa', aksi = 'diam', bicara, lirik = [0, 0.1], fase = 0.4, proporsi = 'gembul'}) => {
+  const ukur = ukurProporsi(proporsi, 1.165, 0.268);
   const t = useDetik();
   const suara = useMulut(t, 'euis', bicara);
   const e = diUrut(ekspresi, t), a = diUrut(aksi, t, 0.24);
@@ -52,14 +53,14 @@ export const Euis3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>}> = ({pos
   const zMug = lerp(0.3, 0.4, minum);
   return (
     <Wadah3D posisi={posisi} hadap={hadap} skala={skala} tegak={lentur(t, e.sejak)} naik={jalan * Math.abs(goyang(t, 0.012, 1.6, fase))}>
-      <Kaki3D x={-0.095} dari={0.42} celana={{warna: CELANA, sampai: 0.13, jari: 0.078}} kulit={KULIT} sandal={{alas: '#FF8FB1', tali: '#ffffff'}} ayun={-ayun} angkat={kl / 1000} />
-      <Kaki3D x={0.095} dari={0.42} celana={{warna: CELANA, sampai: 0.13, jari: 0.078}} kulit={KULIT} sandal={{alas: '#FF8FB1', tali: '#ffffff'}} ayun={ayun} angkat={kr / 1000} />
-      <group position={[0, napas, 0]}>
+      <Kaki3D x={-0.095} dari={0.42 + ukur.naik} celana={{warna: CELANA, sampai: 0.13, jari: 0.078}} kulit={KULIT} sandal={{alas: '#FF8FB1', tali: '#ffffff'}} ayun={-ayun} angkat={kl / 1000} />
+      <Kaki3D x={0.095} dari={0.42 + ukur.naik} celana={{warna: CELANA, sampai: 0.13, jari: 0.078}} kulit={KULIT} sandal={{alas: '#FF8FB1', tali: '#ffffff'}} ayun={ayun} angkat={kr / 1000} />
+      <group position={[0, napas + ukur.naik, 0]}>
         <Gembul r={[0.225, 0.29, 0.165]} n={2.8} warna={BAJU} bahan="kain" posisi={[0, 0.6, 0]} />
         {/* tudung jaket di tengkuk dan talinya */}
         <Tabung titik={[[-0.13, 0.86, 0.09], [-0.17, 0.89, -0.06], [0, 0.9, -0.15], [0.17, 0.89, -0.06], [0.13, 0.86, 0.09]]} jari={[0.045, 0.06, 0.07, 0.06, 0.045]} warna="#7A5CC6" bahan="kain" ruas={40} />
         {[-1, 1].map((s) => <Tabung key={s} titik={[[s * 0.05, 0.84, 0.13], [s * 0.056, 0.77, 0.165], [s * 0.05 + goyang(t, 0.005, 0.6, fase), 0.7, 0.178]]} jari={[0.008]} warna="#ffffff" bahan="kain" />)}
-        <group position={[0, 1.165 - lemas * 0.012, 0.01]} rotation={[lemas * 0.14, 0, -(goyang(t, 0.02, 0.35, fase) + suara * 0.035 + lemas * 0.07)]}>
+        <group position={[0, ukur.y - lemas * 0.012, 0.01]} scale={ukur.kepala} rotation={[lemas * 0.14, 0, -(goyang(t, 0.02, 0.35, fase) + suara * 0.035 + lemas * 0.07)]}>
           <Gembul r={[0.3, 0.41, 0.15]} n={2.5} warna={RAMBUT} bahan="rambut" posisi={[0, -0.1, -0.13]} />
           <Gembul r={[0.246, 0.268, 0.232]} warna={KULIT} bahan="kulit" />
           <Gembul r={[0.27, 0.29, 0.262]} sudut={1.42} warna={RAMBUT} bahan="rambut" posisi={[0, 0.03, -0.022]} rotasi={[-0.34, 0, 0]} duaSisi />

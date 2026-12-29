@@ -1,7 +1,7 @@
 """Musik latar video: pustaka lagu di config/musik.yaml, dipasang sebelum video dirender supaya video tidak sepi.
 
 Lagunya boleh dipakai bebas asal dikreditkan (CC BY 4.0) atau dibuat program sendiri. Urutan pilihan: admin (Panggung), Nakula (`lagu` di
-musik.json), lalu otomatis menurut mood resep dengan menghindari lagu yang baru dipakai. Lagu yang terpasang dicatat di
+musik.json, kecuali lagunya baru dipakai video lain), lalu otomatis menurut mood dengan menghindari lagu yang baru dipakai. Lagu yang terpasang dicatat di
 data/tasks/<ID>/musik_latar.json; dari situ kreditnya masuk caption saat diunggah (`kredit`, dipakai gatotkaca.teks_caption).
 
 Lagu berhak cipta yang sedang tren tidak ditanam di sini: pakai sound di aplikasinya (audio_tren) atau tautan admin (lagu_luar).
@@ -164,13 +164,13 @@ def pilih(task_id: str, usul: str | None = None, root: Path = ROOT) -> str | Non
         return None if admin == TANPA else admin
     if not c.get("aktif", True) or usul == TANPA:
         return None
-    if usul in c["lagu"]:
+    lama, hindari = terpasang(task_id, root).get("id"), _baru_dipakai(task_id, root)
+    if usul in c["lagu"] and (usul == lama or usul not in hindari):
         return usul
-    m = mood(task_id, root)
-    cocok = [i for i, x in c["lagu"].items() if m in x["mood"]]
-    if (lama := terpasang(task_id, root).get("id")) in cocok:   # revisi tidak mengganti lagunya
+    moods = c["lagu"][usul]["mood"] if usul in c["lagu"] else [mood(task_id, root)]   # usulnya baru dipakai: cari yang senada
+    cocok = [i for i, x in c["lagu"].items() if set(moods) & set(x["mood"])]
+    if lama in cocok:                                           # revisi tidak mengganti lagunya
         return lama
-    hindari = _baru_dipakai(task_id, root)
     cocok = [i for i in cocok if i not in hindari] or cocok
     return cocok[int(hashlib.sha256(task_id.encode()).hexdigest(), 16) % len(cocok)] if cocok else None
 
@@ -208,8 +208,9 @@ def siapkan_wav(id_lagu: str, durasi: float, keluar: Path, root: Path = ROOT, mu
 
 
 def _campur_ulang(task_id: str, id_lagu: str | None, volume: str, root: Path) -> None:
-    """Ganti audio reel.mp4 saja (narasi dan efek suara tetap), tanpa render ulang."""
+    """Ganti audio reel.mp4 saja (narasi, efek suara, jeda musik, dan potongan lagu per adegan tetap), tanpa render ulang."""
     from dalang import audio_tren, lagu_luar
+    from racik import musik
 
     reel = root / "racik" / "output" / task_id / "reel.mp4"
     try:
@@ -217,8 +218,15 @@ def _campur_ulang(task_id: str, id_lagu: str | None, volume: str, root: Path) ->
     except audio_tren.AudioGagal as e:
         raise MusikLatarGagal(str(e)) from e
     with tempfile.TemporaryDirectory() as tmp:
+        wav, kerja = Path(tmp, "musik.wav"), root / "racik" / "work" / task_id
         if id_lagu:
-            trek = [*trek, (siapkan_wav(id_lagu, durasi, Path(tmp, "musik.wav"), root), VOLUME[volume] + 5)]
+            siapkan_wav(id_lagu, durasi, wav, root)
+        try:
+            bermusik = musik.olah(wav, _json(kerja / "musik.json"), kerja, durasi, bool(id_lagu))
+        except musik.MusikGagal as e:
+            raise MusikLatarGagal(str(e)) from e
+        if bermusik:
+            trek = [*trek, (wav, VOLUME[volume] + 5)]
         if not trek:
             raise MusikLatarGagal("Video ini tidak punya suara lain, jadi musiknya tidak bisa dilepas.")
         saring, label = [], []
@@ -227,9 +235,9 @@ def _campur_ulang(task_id: str, id_lagu: str | None, volume: str, root: Path) ->
             pudar = f",afade=t=in:d=0.4,afade=t=out:st={max(0.0, durasi - 1.2)}:d=1.2" if p.name == "musik.wav" else ""
             saring.append(f"[{i}:a]{stereo},volume={db}dB{pudar}[a{i}]")
             label.append(f"[a{i}]")
-        if id_lagu and trek[0][0].name == "narasi.wav":          # merendah saat ada yang bicara, seperti di Bingkai
+        if bermusik and trek[0][0].name == "narasi.wav":          # merendah saat ada yang bicara, seperti di Bingkai
             n = len(trek)
-            saring.append(f"[a1]asplit=2[n1][n2];[a{n}][n2]sidechaincompress=threshold=0.02:ratio=2:attack=60:release=350[m]")
+            saring.append(f"[a1]apad=whole_dur={durasi},asplit=2[n1][n2];[a{n}][n2]sidechaincompress=threshold=0.02:ratio=2:attack=60:release=350[m]")
             label = ["[n1]", *label[1:-1], "[m]"]
         saring.append("".join(label) + f"amix=inputs={len(label)}:normalize=0:duration=longest,apad,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
         sementara = reel.with_name("reel.musik.tmp.mp4")

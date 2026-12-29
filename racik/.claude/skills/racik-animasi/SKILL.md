@@ -26,7 +26,7 @@ gaya ke berkas ini.
   bila tidak ada, atau bila kode/narasi berubah sesudah render.
 - Musik dan efek suara: `racik/work/<ID>/musik.json`, contoh `{"lagu": "auto", "hening": [[17.2, 17.8]], "sfx": [{"t": 2.1, "jenis": "whoosh"}]}`.
   `lagu`: `auto` (dipilih program menurut mood resep), atau satu id dari `config/musik.yaml` bila `cocok`-nya pas dengan cerita. `hening`:
-  detik musik berhenti, untuk jeda sebelum punchline. Jangan memasang lagu lain atau `<Audio>` sendiri.
+  detik musik berhenti, untuk jeda sebelum punchline. `pudar: [masuk, keluar]` = detik musik membesar dan mengecil pelan, `geser_db` (-12..0) = musik lebih kecil. Jangan memasang lagu lain atau `<Audio>` sendiri.
 - Potongan lagu untuk satu adegan (hanya bila admin memberi lagunya): `(jeda 9)` di baris sendiri di `narasi.txt` membuat hening 9 detik (paling lama 12),
   lalu `"sisipan": [{"berkas": "potongan.wav", "t": 10.2, "lama": 9}]` di `musik.json`; berkasnya di `racik/work/<ID>/`.
 - Resep `aturan-gang`: baca `racik/.claude/skills/racik-cerita-aturan/SKILL.md` sebelum menyusun bidikan.
@@ -104,6 +104,9 @@ Tiga menit kemudian.
 - `PanggungSakedap`: `suasana` siang | senja | malam (cahaya), `latar` = warna polos pengganti langit. Isi `suasana` yang sama di tempatnya.
 - Jambul Ujang bisa terbelah dua: `jambulPisah={{buka, kiri, kanan}}`; `buka` 0 utuh sampai 1 berjauhan, `kiri`/`kanan` miring tiap belah (radian; positif menjauh, negatif mendekat). Isi dari `useDetik` supaya bergerak, jangan menggambar jambul sendiri.
   `hanya: 'kiri' | 'kanan'` menyisakan satu belahan. `busana={{kaus, celana, rompi}}` kostum untuk satu adegan, `tunduk` kepala menunduk (+) atau mendongak (-).
+  Saat utuh (`buka: 0`): `condong` memiringkan seluruh jambul, `besar` skalanya.
+- `proporsi="ramping"` di `Ujang3D` dan `Euis3D`: kepala lebih kecil, kaki dan badan lebih tinggi (±3 kepala), tinggi tubuh tetap. Pakai sama untuk semua tokoh
+  dalam satu video. Jangan melebarkan badan tokoh atau mengubah `skala` di tengah cerita.
 - `Ujang3D`, `Euis3D`, `MangGalon3D`, `PakDudung3D`: `ekspresi`, `aksi`, `bicara`, `lirik` persis versi 2D (Pak Dudung tanpa `ekspresi`);
   letaknya `posisi={[x, y, z]}`, `hadap` radian (positif = menoleh ke kanan layar), `skala`. Tinggi: Ujang, Euis, dan Pak Dudung ±1,4;
   Mang Galon ±1 (di samping mereka pakai `skala={0.55}`). Mulut mengikuti dialog sendiri.

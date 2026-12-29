@@ -24,6 +24,15 @@ export type PropsTokoh3D = {
   fase?: number;
 };
 
+/** `gembul` = kepala besar, kaki pendek (±2,5 kepala). `ramping` = kepala lebih kecil, badan dan kaki lebih tinggi (±3 kepala); tinggi
+ *  tubuh seluruhnya tetap, jadi bidikan kamera tidak perlu diubah. Pakai satu pilihan untuk semua tokoh dalam satu video. */
+export type Proporsi = 'gembul' | 'ramping';
+/** `naik` = badan terangkat sebanyak kaki memanjang, `kepala` = skala kepala, `y` = pusat kepala dari pinggang yang belum naik. */
+export const ukurProporsi = (p: Proporsi, pusat: number, jari: number) => {
+  const kepala = p === 'ramping' ? 0.8 : 1;
+  return {naik: p === 'ramping' ? 0.115 : 0, kepala, y: pusat - jari * (1 - kepala)};
+};
+
 // ---------------------------------------------------------------- geometri
 /** Geometri yang dibuat ulang tiap bingkai dibuang sesudah dipakai supaya memori render tidak menumpuk. */
 export function useGeo<T extends THREE.BufferGeometry>(buat: () => T, kunci: React.DependencyList): T {

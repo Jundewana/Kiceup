@@ -67,6 +67,14 @@ def test_lagu_video_terakhir_dihindari(root):
     assert latar.pilih(ID, None, root) == ({"a", "b"} - {pertama}).pop()
 
 
+def test_usul_nakula_ditolak_bila_baru_dipakai_video_lain(root):
+    assert latar.pilih(ID, "a", root) == "a"
+    latar.catat("T01-02", "a", root)
+    assert latar.pilih(ID, "a", root) == "b"                    # yang senada, bukan lagu yang sama lagi
+    latar.catat(ID, "a", root)
+    assert latar.pilih(ID, "a", root) == "a"                    # revisi video yang sama tidak mengganti lagunya
+
+
 def test_podcast_tanpa_musik_dan_admin_menang(root):
     resep(root, "podcast")
     assert latar.pilih(ID, None, root) is None
@@ -140,6 +148,29 @@ def test_ganti_musik_sesudah_video_jadi(root):
     assert d["terpasang"] == "Lagu B" and "Lagu B" in d["kredit"] and reel.read_bytes() != sebelum
     latar.atur(ID, "tanpa", "sedang", root)
     assert latar.terpasang(ID, root) == {}
+
+
+@butuh_ffmpeg
+def test_ganti_musik_menjaga_potongan_lagu_adegan(root):
+    pasang_lagu(root, "a", "b")                                 # b = nada 400 Hz
+    publik, reel = root / "racik" / "remotion" / "public" / ID, root / "racik" / "output" / ID / "reel.mp4"
+    nada(root / "racik" / "work" / ID / "potongan.wav", 3, 1000)
+    (root / "racik" / "work" / ID / "musik.json").write_text(json.dumps({"lagu": "a", "sisipan": [{"berkas": "potongan.wav", "t": 1, "lama": 1.5}]}))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "3", str(publik / "narasi.wav")], check=True)
+    (publik / "data.json").write_text(json.dumps({"durasi": 4.0, "audio": {"narasi": f"{ID}/narasi.wav", "musik": None, "sfx": None}}))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=90x160:d=4", str(reel)], check=True)
+
+    def puncak(dari):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(dari), "-t", "0.5", "-i", str(reel), "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                           capture_output=True, check=True)
+        x = np.frombuffer(r.stdout, dtype=np.float32)
+        return round(float(np.abs(np.fft.rfft(x)).argmax() * 48000 / len(x)), -1), float(np.abs(x).max())
+
+    latar.atur(ID, "b", "sedang", root)
+    assert puncak(3.1)[1] > 0.02                                # narasi habis di detik 3, musiknya tidak ikut terpotong
+    assert [puncak(t)[0] for t in (0.4, 1.5, 3)] == [400, 1000, 400]
+    latar.atur(ID, "tanpa", "sedang", root)
+    assert puncak(1.5)[0] == 1000 and puncak(3.2)[1] < 0.01
 
 
 def test_fonk_buatan_terdengar_di_speaker_kecil():

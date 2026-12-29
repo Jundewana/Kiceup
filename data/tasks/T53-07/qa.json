@@ -64,7 +64,7 @@
   {
    "nama": "render_durasi",
    "lolos": true,
-   "detail": "81.3 dtk, rencana 74.0 dtk",
+   "detail": "67.9 dtk, rencana 60.0 dtk",
    "wajib": true
   },
   {
@@ -77,23 +77,24 @@
  "penilaian": {
   "hook": 4,
   "caption": 4,
-  "kesetiaan_tokoh": 5,
+  "kesetiaan_tokoh": 4,
   "kesesuaian_pilar": 4,
-  "keamanan": 5
+  "keamanan": 4
  },
  "klaim_tak_terverifikasi": [],
  "tidak_cocok_klip": [],
  "masalah": [],
  "catatan": [
-  "ritme potong: 43 potongan dalam 81 dtk, resep skit-kartun meminta 24–41 (terlalu banyak)",
-  "Bagian akhir ('mereka lagi antre sopan', 'Yang paling depan tetap hidung saya!') sulit ditangkap dari teks saja: tidak jelas siapa yang antre. Pastikan visualnya menjelaskan.",
-  "Penutup cerita melompat dari ancaman Pak Dudung ke candaan hidung, sehingga konflik tunggakan terasa menggantung dan punchline-nya lebih lemah daripada bagian walkie-talkie.",
-  "Hashtag #o2h, #nazmie, dan #xxknjt tidak terlihat berkaitan dengan cerita atau akun.",
-  "Caption menyebut walkie-talkie, sedangkan narasi dan teks layar hanya bilang 'lewat ini'. Alatnya harus terlihat jelas di video."
+  "Peralihan 'Eh, eh, eh! / Waaa!' ke 'Jangan muntah ke mug aku' bergantung penuh pada visual. Dari teks saja, penyebab muntah dan pelakunya tidak jelas.",
+  "'Kata kiri, dia kangen / Kanan jawab, kangen juga' lalu 'Itu lagi berantem' agak membingungkan bila bunyi 'KRESEK!' tidak terbaca sebagai pertengkaran.",
+  "Walkie-talkie hanya disebut di caption, sedangkan dialog cuma bilang 'lewat ini'. Pastikan alatnya terlihat jelas saat kalimat itu muncul.",
+  "Kalimat khas Ujang, 'Tenang, saya yakin', tidak dipakai. 'Tenang. Tinggal saya puji.' bisa diarahkan ke sana.",
+  "Hashtag '#xxknjt' berisiko dibaca sebagai singkatan kata kasar Sunda bermakna alat kelamin. Admin perlu memastikan artinya sebelum posting.",
+  "Hashtag '#o2h', '#nazmie', dan '#xxknjt' tidak tampak berhubungan dengan isi atau akun. '#nazmie' juga bisa merujuk ke orang nyata."
  ],
  "saran": [
-  "Perjelas baris antre, misalnya sebut bahwa jambul kiri dan kanan antre di balik gorden, supaya punchline hidung langsung kena.",
-  "Hapus #o2h, #nazmie, dan #xxknjt kecuali memang sengaja dipakai."
+  "Hapus '#xxknjt', '#nazmie', dan '#o2h', kecuali admin tahu asal dan maksudnya. Ganti dengan tag yang relevan, misalnya '#jambul' atau '#komedianimasi'.",
+  "Ubah 'Tenang. Tinggal saya puji.' menjadi 'Tenang, saya yakin. Tinggal dipuji.'"
  ],
  "skor_qa": 4,
  "lolos": true,

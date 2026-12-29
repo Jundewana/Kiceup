@@ -29,7 +29,7 @@ function IsiKunci({ nama, label, ada, nonaktif, sesudah }) {
 }
 
 const AHLI = {
-  instagram: { isi: 'Handle Instagram', contoh: 'gangsakedap.id', langkah: ['Ubah akun ke Bisnis atau Kreator, lalu hubungkan ke Halaman Facebook.',
+  instagram: { isi: 'Handle Instagram', contoh: 'gangsakedap', langkah: ['Ubah akun ke Bisnis atau Kreator, lalu hubungkan ke Halaman Facebook.',
     'Buat aplikasi di Meta for Developers. Ambil token dengan izin instagram_basic, instagram_content_publish, dan instagram_manage_insights.',
     'Isi IG_USER_ID dan IG_ACCESS_TOKEN di berkas .env, lalu pasang cloudflared (winget install Cloudflare.cloudflared).'], url: 'https://developers.facebook.com/apps' },
   facebook: { isi: 'ID Halaman (angka)', contoh: '1234567890', langkah: ['Buat aplikasi di Meta for Developers, lalu ambil token pengguna di Graph API Explorer dengan izin pages_show_list, pages_read_engagement, dan pages_manage_posts.',

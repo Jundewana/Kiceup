@@ -1,9 +1,9 @@
-// Benda 3D khusus T53-07: jambul yang bisa memegang barang, walkie-talkie, sisir, cermin, gorden pendek, kalender, rak sepatu.
+// Benda 3D khusus T53-07: jambul yang bisa memegang barang, walkie-talkie, sisir, cermin, rak sepatu.
 import React, {useMemo} from 'react';
 import {AbsoluteFill} from 'remotion';
 import * as THREE from 'three';
 import {TINTA, WARNA, goyang, lerp, masuk, pop, useDetik} from '../../kit';
-import {Gembul, Kamera3D, Kosan3D, KunciKamera, PanggungSakedap, Sandal3D, Tabung, Ujang3D, V3, Vinil} from '../../kit3d';
+import {Euis3D, Gembul, Kamera3D, Kosan3D, KunciKamera, PanggungSakedap, Sandal3D, Tabung, Ujang3D, V3, Vinil, ukurProporsi} from '../../kit3d';
 
 // ---------------------------------------------------------------- kamera
 /** Satuan dunia per piksel layar pada jarak 1 (fov 34, tinggi 1920). */
@@ -32,26 +32,19 @@ export const pelan = (dari: number, sampai: number, a: Bidik, b: Partial<Bidik> 
 export const Kamar: React.FC<{pintu?: number; perabot?: boolean}> = ({pintu = 0, perabot = true}) => (
   <group scale={[-1, 1, 1]}><Kosan3D pintu={pintu} perabot={perabot} /></group>
 );
-/** Ambang pintu di kamar yang sudah dicerminkan. */
-export const AMBANG: V3 = [-0.72, 0, -1.62];
-
-/** Ruang polos satu warna dengan lantai yang menangkap bayangan. */
-export const Polos: React.FC<{latar: string; children: React.ReactNode}> = ({latar, children}) => (
-  <PanggungSakedap suasana="siang" latar={latar}>
-    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[40, 40]} /><meshStandardMaterial color={latar} roughness={0.95} /></mesh>
-    {children}
-  </PanggungSakedap>
-);
-
 // ---------------------------------------------------------------- jambul
-export type Pisah = {buka: number; kiri: number; kanan: number};
+export type Pisah = {buka: number; kiri: number; kanan: number; condong?: number; besar?: number};
+const UKUR = ukurProporsi('ramping', 1.15, 0.292);
+
+/** Euis dengan proporsi yang sama dengan Ujang di video ini. */
+export const Euis: React.FC<React.ComponentProps<typeof Euis3D>> = (p) => <Euis3D {...p} proporsi="ramping" />;
 
 /** Isi ditempel ke satu belahan jambul; urutan transformasinya sama dengan rambut di Ujang3D. */
 const DiBelahan: React.FC<{s: -1 | 1; pisah: Pisah; children: React.ReactNode}> = ({s, pisah, children}) => {
   const t = useDetik();
   const miring = s === -1 ? pisah.kiri : pisah.kanan;
   return (
-    <group position={[0, 1.15 - goyang(t, 0.005, 0.4), 0.01]} rotation={[0, 0, -goyang(t, 0.024, 0.45)]}>
+    <group position={[0, UKUR.y + UKUR.naik - goyang(t, 0.005, 0.4), 0.01]} rotation={[0, 0, -goyang(t, 0.024, 0.45)]} scale={UKUR.kepala}>
       <group position={[0, 0.2, 0]} rotation={[0, 0, -goyang(t, 0.03, 0.9)]}>
         <group position={[s * (0.02 + 0.045 * pisah.buka), 0, 0]} rotation={[0, 0, -s * (0.16 * pisah.buka + miring)]}>
           <group position={[s * 0.23, 0.34, 0.1]}>{children}</group>
@@ -66,14 +59,12 @@ export const JambulUjang: React.FC<Omit<React.ComponentProps<typeof Ujang3D>, 'j
   pisah?: Pisah;
   /** Condong seluruh badan dari telapak kaki (radian; positif = ke kiri layar). */
   condong?: number;
-  /** Badan melar ke samping (1 = biasa). */
-  melar?: number;
   diKiri?: React.ReactNode;
   diKanan?: React.ReactNode;
-}> = ({posisi = [0, 0, 0], hadap = 0, skala = 1, pisah, condong = 0, melar = 1, diKiri, diKanan, ...lain}) => (
-  <group position={posisi} rotation={[0, 0, condong]} scale={[skala * melar, skala, skala]}>
+}> = ({posisi = [0, 0, 0], hadap = 0, skala = 1, pisah, condong = 0, diKiri, diKanan, ...lain}) => (
+  <group position={posisi} rotation={[0, 0, condong]} scale={skala}>
     <group rotation={[0, hadap, 0]}>
-      <Ujang3D {...lain} jambulPisah={pisah} />
+      <Ujang3D {...lain} jambulPisah={pisah} proporsi="ramping" />
       {pisah && diKiri ? <DiBelahan s={-1} pisah={pisah}>{diKiri}</DiBelahan> : null}
       {pisah && diKanan ? <DiBelahan s={1} pisah={pisah}>{diKanan}</DiBelahan> : null}
     </group>
@@ -91,7 +82,7 @@ export const FotoDuo: React.FC<{mulai: number; sampai: number}> = ({mulai, sampa
   const ada = kini ? Math.min(1, Math.max(0, (d - kini[0] + 0.1) / 0.14)) * Math.min(1, Math.max(0, (kini[1] + 0.16 - d) / 0.16)) : 0;
   const kamera = <Kamera3D kunci={pelan(mulai, sampai, {y: 1.2, px: 900, jarak: 4.5, x: 0.07}, {jarak: 4})} />;
   const kiri = (
-    <Ujang3D posisi={[-0.27, 0, 0]} hadap={-1.05} ekspresi={[[0, 'biasa'], [mulai + 2.25, 'capek'], [mulai + 8.44, 'biasa']]} bicara={[]} tunduk={-0.3} lirik={[-0.2, -0.5]} fase={0.3}
+    <Ujang3D proporsi="ramping" posisi={[-0.27, 0, 0]} hadap={-1.05} ekspresi={[[0, 'biasa'], [mulai + 2.25, 'capek'], [mulai + 8.44, 'biasa']]} bicara={[]} tunduk={-0.3} lirik={[-0.2, -0.5]} fase={0.3}
       busana={{kaus: '#1B1B22', celana: '#1B1B22'}} jambulPisah={{buka: 0, hanya: 'kiri', kiri: goyang(t, 0.03, 0.6)}} />
   );
   return (
@@ -100,7 +91,7 @@ export const FotoDuo: React.FC<{mulai: number; sampai: number}> = ({mulai, sampa
       <AbsoluteFill style={{opacity: ada}}>
         <PanggungSakedap suasana="siang" latar={STUDIO}>
           {kamera}{kiri}
-          <Ujang3D posisi={(kini ?? HADIR[0])[2]} hadap={1.05} ekspresi="capek" bicara={[]} tunduk={0.22} lirik={[0.1, 0.7]}
+          <Ujang3D proporsi="ramping" posisi={(kini ?? HADIR[0])[2]} hadap={1.05} ekspresi="capek" bicara={[]} tunduk={0.22} lirik={[0.1, 0.7]}
             busana={{kaus: '#F7F7FA', celana: '#1B1B22', rompi: '#1B1B22'}} jambulPisah={{buka: 0, hanya: 'kanan', kanan: goyang(t, 0.03, 0.6, 0.5) - 0.3}} />
         </PanggungSakedap>
       </AbsoluteFill>
@@ -140,6 +131,29 @@ export const Sisir3D: React.FC<{posisi?: V3; rotasi?: V3; skala?: number}> = ({p
   </group>
 );
 
+/** Sisir yang sedang menyisir: gagangnya di `posisi`, giginya ke bawah, dipegang lengan Euis dari luar bingkai kanan. */
+export const SisirDipegang: React.FC<{posisi: V3}> = ({posisi: [x, y, z]}) => (
+  <group>
+    <Sisir3D posisi={[x, y, z]} rotasi={[0, 0, Math.PI / 2]} skala={1.15} />
+    <Tabung titik={[[x + 0.03, y - 0.01, z], [x + 0.3, y - 0.14, z + 0.06], [x + 0.75, y - 0.5, z + 0.12]]} jari={[0.045, 0.066, 0.08]} warna="#8E6FD8" bahan="kain" />
+    <Gembul r={[0.056, 0.06, 0.05]} n={2.3} warna="#F7C39C" bahan="kulit" posisi={[x - 0.02, y, z]} />
+  </group>
+);
+
+/** Kilau yang memancar dari jambul begitu dua belahannya menyatu. */
+export const Kilau3D: React.FC<{mulai: number; posisi: V3}> = ({mulai, posisi}) => {
+  const d = useDetik() - mulai;
+  if (d < 0 || d > 0.7) return null;
+  const p = d / 0.7, jauh = 0.24 + 0.22 * (1 - (1 - p) ** 3);
+  return (
+    <group position={posisi}>
+      {Array.from({length: 9}, (_, i) => (i / 8) * Math.PI).map((a) => (
+        <Tabung key={a} titik={[[Math.cos(a) * jauh, Math.sin(a) * jauh, 0], [Math.cos(a) * (jauh + 0.09), Math.sin(a) * (jauh + 0.09), 0]]} jari={[0.013 * (1 - p) + 0.002]} warna={WARNA.kuning} ruas={6} bayangan={false} />
+      ))}
+    </group>
+  );
+};
+
 /** Panah dua arah: jarak yang cuma sejengkal. */
 export const Sejengkal3D: React.FC<{mulai: number; posisi: V3; lebar: number}> = ({mulai, posisi, lebar}) => {
   const n = (lebar / 2) * masuk(useDetik(), mulai, 0.4);
@@ -165,16 +179,6 @@ export const Not3D: React.FC<{mulai: number; posisi: V3; warna: string; fase?: n
   );
 };
 
-/** Bangku kecil; dudukannya di y = BANGKU. */
-export const BANGKU = 0.42;
-export const Bangku3D: React.FC<{posisi: V3; children?: React.ReactNode}> = ({posisi, children}) => (
-  <group position={posisi}>
-    <Gembul r={[0.27, 0.026, 0.25]} n={7} warna={WARNA.krem} posisi={[0, BANGKU - 0.026, 0]} />
-    {[-1, 1].map((a) => [-1, 1].map((b) => <Tabung key={`${a}${b}`} titik={[[a * 0.19, BANGKU - 0.04, b * 0.17], [a * 0.23, 0.02, b * 0.2]]} jari={[0.022]} warna={WARNA.unguMuda} ruas={6} />))}
-    {children ? <group position={[0, BANGKU, 0]}>{children}</group> : null}
-  </group>
-);
-
 // ---------------------------------------------------------------- cermin
 const RX = 0.185, RY = 0.3, JARAK_CERMIN = 1.25;
 
@@ -194,45 +198,6 @@ export const Cermin3D: React.FC<{bidik: Bidik}> = ({bidik}) => {
         <mesh key={x} position={[x, y, 0.001]} rotation={[0, 0, -0.55]}><planeGeometry args={[l, 0.26]} /><meshBasicMaterial color={WARNA.putih} transparent opacity={0.2} depthWrite={false} /></mesh>
       ))}
       <Gembul r={[0.15, 0.011, 0.03]} n={8} warna={WARNA.unguMuda} posisi={[0, -RY - 0.022, 0.02]} bayangan={false} />
-    </group>
-  );
-};
-
-// ---------------------------------------------------------------- gorden pendek
-/** Tinggi rel gorden: Ujang tertutup sampai dahi, jambulnya tidak. */
-export const REL = 1.42;
-export const Gorden3D: React.FC<{posisi: V3}> = ({posisi}) => {
-  const t = useDetik();
-  return (
-    <group position={posisi}>
-      {[-0.74, 0.74].map((x) => <Tabung key={x} titik={[[x, 0, 0], [x, REL + 0.05, 0]]} jari={[0.022]} warna={WARNA.unguMuda} ruas={6} />)}
-      <Tabung titik={[[-0.78, REL, 0], [0.78, REL, 0]]} jari={[0.018]} warna={WARNA.unguMuda} ruas={6} />
-      {Array.from({length: 17}, (_, i) => (
-        <group key={i} position={[-0.68 + i * 0.085, REL, 0]} rotation={[goyang(t, 0.012, 0.5, i * 0.13), 0, 0]}>
-          <Tabung titik={[[0, 0, 0], [0, -0.7, 0.012], [0, -REL + 0.06, 0]]} jari={[0.05, 0.056, 0.06]} warna={i % 2 ? WARNA.merah : WARNA.kuning} bahan="kain" ruas={12} />
-        </group>
-      ))}
-    </group>
-  );
-};
-
-// ---------------------------------------------------------------- kalender
-/** Tiga lembar kalender di dinding; satu per satu disilang merah. */
-export const TigaBulan3D: React.FC<{silang: number[]; posisi: V3}> = ({silang, posisi}) => {
-  const t = useDetik();
-  return (
-    <group position={posisi}>
-      {silang.map((s, i) => {
-        const p = masuk(t, s, 0.22);
-        return (
-          <group key={i} position={[(i - 1) * 0.44, (i % 2) * 0.05, 0]} rotation={[0, 0, (i - 1) * -0.05 + goyang(t, 0.015, 0.6, i * 0.3)]}>
-            <Gembul r={[0.19, 0.24, 0.012]} n={12} warna={WARNA.putih} bahan="kain" />
-            <Gembul r={[0.19, 0.045, 0.018]} n={10} warna={WARNA.ungu} posisi={[0, 0.195, 0.004]} />
-            {Array.from({length: 20}, (_, k) => <mesh key={k} position={[-0.12 + (k % 5) * 0.06, 0.1 - Math.floor(k / 5) * 0.075, 0.014]}><boxGeometry args={[0.03, 0.026, 0.004]} /><meshStandardMaterial color={WARNA.abu} /></mesh>)}
-            {p > 0.05 ? [-1, 1].map((m) => <Tabung key={m} titik={[[-0.14 * p, -0.17 * p * m, 0.04], [0.14 * p, 0.17 * p * m, 0.04]]} jari={[0.024]} warna={WARNA.merah} ruas={6} />) : null}
-          </group>
-        );
-      })}
     </group>
   );
 };
