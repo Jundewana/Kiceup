@@ -24,7 +24,7 @@ import SoundTren from './SoundTren.jsx'
 import SuaraNaskah from './SuaraNaskah.jsx'
 import { kelompokKonten, menungguPembuka, thumbUrl } from './konten.ts'
 import { daftarMinggu, milikMinggu, pilihMinggu } from './minggu.ts'
-import { insightsRingkas, nadaKonten, tanggalPendek } from './stage/inspektur.ts'
+import { angkaKonten, nadaKonten, tanggalPendek } from './stage/inspektur.ts'
 import { aksiTersedia, sedangBekerja } from './stage/nyata.ts'
 import { kalimat } from './stage/engine.ts'
 import { revisiKejadian, simpulKejadian, NODES } from './stage/topologi.ts'
@@ -57,17 +57,23 @@ const simpanMinggu = (m) => {
 }
 const tahapJalan = (t) => (t.pekerjaan?.status === 'bekerja' ? t.pekerjaan.tahap : '')   // pekerjaan video sudah tampil lewat t.revisi
 
-// Insights yang dibaca Sadewa dari akun tes. Kosong (belum ada angka) tidak ditampilkan sebagai nol.
-function InsightsKonten({ insights }) {
-  const { angka, keterangan } = insightsRingkas(insights)
-  if (!angka.length) return null
+// Angka yang dibaca Sadewa, satu baris per platform. Yang tidak diberikan platform ditulis "-", bukan nol.
+const angkaTabel = (n, akhir = '') => (n === null || n === undefined ? '-' : `${Math.round(n).toLocaleString('id-ID')}${akhir}`)
+function AngkaKonten({ unggahan }) {
+  const { baris, total, dibaca } = angkaKonten(unggahan)
+  if (!baris.length) return null
   return (
     <section aria-labelledby="h-insights">
-      <h4 id="h-insights">Insights Instagram</h4>
-      <dl className="insights">
-        {angka.map(([label, nilai]) => <div key={label}><dt>{label}</dt><dd className="angka">{nilai}</dd></div>)}
-      </dl>
-      <p className="meta">{keterangan} {insights.permalink && <a href={insights.permalink} target="_blank" rel="noreferrer">Buka di Instagram</a>}</p>
+      <h4 id="h-insights">Angka: {angkaTabel(total)} tayangan</h4>
+      <table className="angka-platform">
+        <thead><tr><th scope="col">Platform</th><th scope="col">Tayangan</th><th scope="col">Suka</th><th scope="col">Komentar</th><th scope="col">Dibagikan</th><th scope="col">Ditonton</th></tr></thead>
+        <tbody>
+          {baris.map((b) => (
+            <tr key={b.platform}><th scope="row">{b.platform}</th><td>{angkaTabel(b.tayangan)}</td><td>{angkaTabel(b.suka)}</td><td>{angkaTabel(b.komentar)}</td><td>{angkaTabel(b.dibagikan)}</td><td>{angkaTabel(b.persen_ditonton, '%')}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="meta">Dibaca {dibaca}. Angka bisa terlambat sampai 48 jam; TikTok diperbarui sekitar sekali sehari.</p>
     </section>
   )
 }
@@ -208,7 +214,7 @@ function Pratinjau({ t,papan, catatanRencana, tutup, nonaktif, sesudah }) {
               </ul>
             </section>
           )}
-          {t.insights && <InsightsKonten insights={t.insights} />}
+          <AngkaKonten unggahan={t.unggahan} />
           {t.caption && <section><h4>Caption</h4><p className="caption">{t.caption}</p><p className="meta">{(t.hashtag || []).join(' ')}</p></section>}
           {(t.revisi || t.pekerjaan || aksi.length > 0) && (
             <section>

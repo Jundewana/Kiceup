@@ -8,7 +8,9 @@ import type { Kejadian } from './topologi.ts'
 export type Nada = 'anda' | 'jalan' | 'beres' | 'gagal' | 'diam'
 export interface Tahap { kunci: string; label: string; state: string; info: string }
 export interface InsightsKonten { diambil: string; umur_jam: number | null; metrik: Record<string, number>; like_count: number | null; comments_count: number | null; permalink?: string }
-export interface Unggahan { platform: string; terunggah: boolean; privat: boolean; url: string; dibaca?: boolean; tayangan?: number | null }
+/** Bacaan terakhir satu platform (dalang/angka.py). null = platform tidak memberi angkanya. */
+export interface AngkaPlatform { tayangan: number | null; suka: number | null; komentar: number | null; dibagikan: number | null; persen_ditonton: number | null; diambil: string | null }
+export interface Unggahan { platform: string; terunggah: boolean; privat: boolean; url: string; dibaca?: boolean; angka?: AngkaPlatform | null }
 export interface Tugas {
   unggahan?: Unggahan[]
   insights?: InsightsKonten | null
@@ -55,9 +57,7 @@ const TENTANG: Record<string, [string, string, string]> = {     // [tentang, per
   TikTok: ['Tujuan unggah lewat Buffer. Belum tersambung: pilih akunnya di halaman Mulai.', 'python main.py dalang buffer-cek', 'Belum ada konten di sini.'],
   Facebook: ['Tujuan unggah. Belum tersambung: pilih Halamannya di halaman Mulai. Alasannya ada di halaman Sambungan.', 'python main.py dalang facebook-cek', 'Belum ada konten di sini.'],
   YouTube: ['Tujuan unggah untuk video (Shorts). Belum tersambung: pilih kanalnya di halaman Mulai, baru video yang Anda setujui dikirim ke sini.', 'python main.py dalang youtube-masuk', 'Belum ada konten di sini.'],
-  X: ['Tujuan unggah berikutnya. Belum tersambung: pengunggah ke X belum dibuat, dan konten tidak dikirim ke sini.', '', 'Belum ada konten di sini.'],
-  Threads: ['Tujuan unggah berikutnya. Belum tersambung: pengunggah ke Threads belum dibuat, dan konten tidak dikirim ke sini.', '', 'Belum ada konten di sini.'],
-  Analis: ['Membaca Insights konten yang sudah tayang di Instagram (jangkauan, tayangan, suka, komentar) lewat API resmi Meta, lalu menulis ringkasan untuk Riset dan Perencana. Data bisa terlambat sampai 48 jam. Selama Panggung menyala, dibaca sendiri tiap 6 jam. Angka video YouTube juga dibaca, tetapi tidak dipakai Riset dan Perencana karena videonya masih privat.', 'python main.py dalang insights', 'Belum ada Insights yang dibaca.'],
+  Analis: ['Membaca angka konten yang sudah terbit di Instagram, TikTok, YouTube, dan Facebook (tayangan, suka, komentar, dibagikan, lama ditonton), lalu merangkumnya untuk Riset dan Perencana. Selama Panggung menyala dibaca sendiri tiap 6 jam; TikTok sekali sehari. Angka bisa terlambat sampai 48 jam.', 'python main.py dalang insights', 'Belum ada Insights yang dibaca.'],
 }
 
 const tahapKe = (t: Tugas, kunci: string) => t.tahap.find((s) => s.kunci === kunci)
@@ -97,23 +97,22 @@ function butirSimpul(id: string, t: Tugas): Butir | null {
     return u ? b(u.privat ? 'Terunggah, masih privat' : 'Tayang', 'beres') : null
   }
   if (id === 'Analis') {
-    const m = t.insights?.metrik
-    if (m) return b(`Jangkauan ${m.reach ?? '-'}, tayangan ${m.views ?? '-'}`, 'beres')
-    const u = t.unggahan?.find((x) => x.dibaca)
-    return u ? b(`${u.platform}: tayangan ${u.tayangan ?? '-'}`, 'beres') : null
+    const a = angkaKonten(t.unggahan)
+    if (!a.baris.length) return null
+    const rinci = a.baris.filter((x) => x.tayangan !== null).map((x) => `${x.platform} ${x.tayangan}`)
+    return b(`${a.total} tayangan${rinci.length ? `: ${rinci.join(', ')}` : ''}`, 'beres')
   }
   return null
 }
 
-/** Insights satu konten untuk jendela rincian: angka berlabel Indonesia (yang tidak ada dilewati) dan keterangan waktunya. */
-export function insightsRingkas(i: InsightsKonten): { angka: [string, number][]; keterangan: string } {
-  const sumber: [string, number | null | undefined][] = [
-    ['Jangkauan', i.metrik.reach], ['Tayangan', i.metrik.views], ['Suka', i.metrik.likes ?? i.like_count], ['Komentar', i.metrik.comments ?? i.comments_count],
-    ['Disimpan', i.metrik.saved], ['Dibagikan', i.metrik.shares],
-  ]
-  const angka = sumber.filter((x): x is [string, number] => x[1] !== null && x[1] !== undefined)
-  const umur = i.umur_jam === null || i.umur_jam === undefined ? '' : `, ${Math.round(i.umur_jam)} jam sesudah tayang`
-  return { angka, keterangan: `Dibaca ${tanggalPendek(i.diambil.slice(0, 10))} ${i.diambil.slice(11, 16).replace(':', '.')}${umur}. Meta bisa menunda data sampai 48 jam.` }
+/** Angka satu konten dari semua platform yang sudah dibaca, beserta jumlah tayangannya dan kapan terakhir dibaca. */
+export function angkaKonten(unggahan: Unggahan[] = []): { baris: (AngkaPlatform & { platform: string })[]; total: number; dibaca: string } {
+  const baris = unggahan.filter((u) => u.terunggah && u.angka).map((u) => ({ platform: u.platform, ...u.angka! }))
+  const terakhir = baris.map((x) => x.diambil || '').sort().at(-1) || ''
+  return {
+    baris, total: baris.reduce((n, x) => n + (x.tayangan ?? 0), 0),
+    dibaca: terakhir ? `${tanggalPendek(terakhir.slice(0, 10))} ${terakhir.slice(11, 16).replace(':', '.')}` : '',
+  }
 }
 
 const TERSAMBUNG: Record<string, [string, string, string]> = {

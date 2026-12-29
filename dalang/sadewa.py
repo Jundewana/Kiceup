@@ -1,11 +1,12 @@
-"""Sadewa (Analis): membaca Insights konten yang sudah tayang di akun Instagram TES lewat API resmi Meta. Hanya permintaan GET.
+"""Sadewa (Analis): membaca angka konten yang sudah tayang. Berkas ini membaca Instagram dan menulis ringkasan semua platform;
+YouTube di dalang/youtube.py, Facebook dan TikTok di dalang/angka.py. Hanya permintaan GET ke Meta.
 
 Alur: tiap konten Tayang yang punya ig_media_id dibaca metriknya satu per satu (satu metrik yang tidak didukung tidak menggagalkan
 yang lain; Meta bisa menunda data sampai 48 jam, jadi "kosong" ≠ 0). Hasilnya:
 - data/tasks/<ID>/insights.json: cuplikan bertanda waktu (ditambah, tidak ditimpa);
 - kolom insights_h1 (umur 24–72 jam) dan insights_h7 (≥ 7 hari, status → Dievaluasi) di papan tugas;
 - kejadian Instagram → Sadewa untuk Panggung;
-- data/insights/ringkasan.md: bahan Riset dan Perencana, dengan peringatan bahwa ini akun tes dan sampelnya kecil.
+- data/insights/ringkasan.md: bahan Riset dan Perencana, semua platform, dengan peringatan selama sampelnya kecil.
 Token hanya dibaca dari .env (IG_TEST_*), tidak pernah ditulis ke berkas, papan, atau pesan galat.
 """
 
@@ -20,7 +21,7 @@ from typing import Callable, Mapping
 
 import httpx
 
-from dalang import events, gatotkaca, revisi
+from dalang import angka, events, gatotkaca, revisi
 from dalang.board import Board
 from dalang.schemas import Format, Status
 
@@ -29,6 +30,7 @@ MAKS_CUPLIKAN = 50
 SELANG_JAM = 6                      # jarak antar bacaan otomatis
 JAM_H1 = (24.0, 72.0)               # cuplikan pada umur ini boleh menjadi "H+1" di papan
 JAM_H7 = 7 * 24.0
+SAMPEL_CUKUP = 20                   # di bawah ini angkanya petunjuk, bukan kesimpulan (sama dengan prompts/perencana.md)
 MIN_SAMPEL = 5                      # rata-rata per format hanya dihitung dari sekian konten atau lebih
 FIELD_MEDIA = "like_count,comments_count,media_type,media_product_type,timestamp,permalink"
 UMUM = ["reach", "views", "likes", "comments", "saved", "shares", "total_interactions"]
@@ -108,6 +110,7 @@ def baca(t, root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | N
     cuplikan = {"diambil": datetime.fromtimestamp(kini).strftime("%Y-%m-%dT%H:%M:%S"), "umur_jam": _umur_jam(media.get("timestamp"), kini),
                 "akun": username, "jenis": jenis(t), "pilar": t.pilar.value, "metrik": metrik, "tidak_tersedia": tidak_tersedia,
                 "like_count": media.get("like_count"), "comments_count": media.get("comments_count"), "permalink": media.get("permalink", "")}
+    cuplikan["persen_ditonton"] = persen_ditonton(root, t.id, cuplikan)
     _simpan(t, root, cuplikan)
     events.emit("Instagram", "Analis", f"{t.id} insights dibaca", t.id, t.minggu, path=events.events_path(root))
     _isi_papan(board, t, cuplikan)
@@ -152,7 +155,7 @@ def otomatis(root: Path = ROOT, *, env: Mapping[str, str], kini: float | None = 
     if (env.get("SADEWA_OTOMATIS") or "1").strip() == "0":
         return False
     instagram = (env.get("IG_TEST_ACCESS_TOKEN") or env.get("IG_ACCESS_TOKEN")) and terbaca(root)
-    if not (instagram or (env.get("YOUTUBE_REFRESH_TOKEN") and youtube.tertaut(root))):
+    if not (instagram or (env.get("YOUTUBE_REFRESH_TOKEN") and youtube.tertaut(root)) or angka.kiriman_terbit(root, kini=kini)):
         return False
     penanda = root / "data" / "logs" / "sadewa.json"
     kini = kini or time.time()
@@ -170,7 +173,7 @@ def otomatis(root: Path = ROOT, *, env: Mapping[str, str], kini: float | None = 
 
 def semua(root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | None = None, kini: float | None = None, hanya: str | None = None,
           dry_run: bool = False, board: Board | None = None, log: Callable[[str], None] = lambda s: None) -> list[dict]:
-    """Baca Insights semua konten Tayang (atau satu ID), lalu tulis ringkasan. Galat satu konten tidak menghentikan yang lain."""
+    """Baca Insights semua konten Tayang (atau satu ID). Galat satu konten tidak menghentikan yang lain."""
     board = board or Board(root / "data" / "board.csv", root / "data" / "logs" / "board.log")
     hasil = []
     for t in terbaca(root, hanya, board):
@@ -181,8 +184,6 @@ def semua(root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | Non
             hasil.append({"id": t.id, **baca(t, root, env=env, http=http, kini=kini, board=board, log=log)})
         except (SadewaGagal, gatotkaca.UnggahGagal) as e:
             hasil.append({"id": t.id, "galat": str(e)})
-    if not dry_run and any("galat" not in h for h in hasil):
-        tulis_ringkasan(root, kini)
     return hasil
 
 
@@ -218,37 +219,57 @@ def persen_ditonton(root: Path, task_id: str, cuplikan: dict) -> int | None:
     return round(100 * tonton / 1000 / durasi) if durasi else None
 
 
-def tulis_ringkasan(root: Path = ROOT, kini: float | None = None) -> Path:
-    data = _terakhir(root)
-    angka = lambda c, m: c["metrik"].get(m, c.get(f"{m[:-1]}_count") if m in ("likes", "comments") else None)
+def tulis_ringkasan(root: Path = ROOT, kini: float | None = None, board: Board | None = None) -> Path:
+    """data/insights/ringkasan.md: satu baris per konten per platform, dari bacaan terakhir yang tersimpan (tanpa jaringan)."""
+    kini = kini or time.time()
+    board = board or Board(root / "data" / "board.csv", root / "data" / "logs" / "board.log")
+    papan = {t.id: t for t in board.list()}
+    ig = dict(_terakhir(root))
+    data = {}
+    for p in sorted((root / "data" / "tasks").glob("*")):
+        if p.is_dir() and (g := angka.gabungan(root, p.name)):
+            data[p.name] = g
     sel = lambda v: "-" if v is None else str(v)
-    baris = ["| ID | Format | Pilar | Umur (jam) | Jangkauan | Tayangan | Suka | Komentar | Disimpan | Dibagikan | % ditonton |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for tid, c in data:
-        baris.append(f"| {tid} | {c.get('jenis', '?')} | {c.get('pilar', '?')} | {sel(c.get('umur_jam'))} | {sel(angka(c, 'reach'))} | "
-                     f"{sel(angka(c, 'views'))} | {sel(angka(c, 'likes'))} | {sel(angka(c, 'comments'))} | {sel(angka(c, 'saved'))} | "
-                     f"{sel(angka(c, 'shares'))} | {sel(persen_ditonton(root, tid, c))} |")
-    kelompok: dict[str, list[dict]] = {}
-    for _, c in data:
-        kelompok.setdefault(c.get("jenis", "?"), []).append(c)
-    rata = []
-    for j, daftar in sorted(kelompok.items()):
+    seri = lambda tid: papan[tid].pilar.value if tid in papan else ig.get(tid, {}).get("pilar", "?")
+    umur = lambda tid: _umur_jam(f"{papan[tid].tanggal_tayang}T{papan[tid].jam_tayang}", kini) if tid in papan else ig.get(tid, {}).get("umur_jam")
+    baris = ["| ID | Seri | Umur (jam) | Platform | Tayangan | Jangkauan | Suka | Komentar | Dibagikan | Disimpan | Pengikut baru | % ditonton |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    total, per_platform, per_seri = [], {}, {}
+    for tid, g in data.items():
+        for nama, c in g.items():
+            persen = c["persen_ditonton"]
+            if persen is None and nama == "Instagram":
+                persen = persen_ditonton(root, tid, ig[tid])
+            baris.append(f"| {tid} | {seri(tid)} | {sel(umur(tid))} | {nama} | " + " | ".join(sel(c[k]) for k in (
+                "tayangan", "jangkauan", "suka", "komentar", "dibagikan", "disimpan", "pengikut")) + f" | {sel(persen)} |")
+            per_platform.setdefault(nama, []).append(c)
+            per_seri.setdefault((seri(tid), nama), []).append(c)
+        lihat = {n: c["tayangan"] for n, c in g.items() if c["tayangan"] is not None}
+        if lihat:
+            total.append(f"- {tid} ({seri(tid)}): {sum(lihat.values())} tayangan (" + ", ".join(f"{n} {v}" for n, v in lihat.items()) + ").")
+
+    def rata(judul: str, daftar: list[dict]) -> str:
         if len(daftar) < MIN_SAMPEL:
-            rata.append(f"- {j}: belum cukup sampel (butuh minimal {MIN_SAMPEL} konten, sekarang {len(daftar)}).")
-            continue
-        def purata(m):
-            v = [x["metrik"][m] for x in daftar if m in x["metrik"]]
+            return f"- {judul}: belum cukup sampel (butuh minimal {MIN_SAMPEL} konten, sekarang {len(daftar)})."
+        def purata(k):
+            v = [x[k] for x in daftar if x[k] is not None]
             return round(sum(v) / len(v)) if v else "-"
-        rata.append(f"- {j} (n={len(daftar)}): rata-rata jangkauan {purata('reach')}, tayangan {purata('views')}, suka {purata('likes')}.")
-    akun = next((c["akun"] for _, c in data if c.get("akun")), "akun tes")
-    waktu = datetime.fromtimestamp(kini or time.time()).strftime("%Y-%m-%d %H:%M")
+        return (f"- {judul} (n={len(daftar)}): rata-rata tayangan {purata('tayangan')}, jangkauan {purata('jangkauan')}, suka {purata('suka')}, "
+                f"dibagikan {purata('dibagikan')}, ditonton {purata('persen_ditonton')}%.")
+
+    kosong = ["- belum ada konten yang dibaca."]
+    sampel = (f"Baru {len(data)} konten: perlakukan sebagai petunjuk, bukan kesimpulan. Jangan mengubah porsi seri hanya dari sini."
+              if len(data) < SAMPEL_CUKUP else f"{len(data)} konten.")
     isi = "\n".join([
-        f"# Insights Instagram ({waktu})", "",
-        f"Sumber: akun tes @{akun}, BUKAN akun produksi, dengan pengikut sangat sedikit dan sampel kecil. Angka ini menunjukkan bahwa "
-        "pembacaan Insights berfungsi; JANGAN dipakai menaikkan porsi pilar atau format tertentu, dan jangan menyimpulkan tren dari sini.",
-        "Nilai '-' berarti data belum tersedia. Angka 0 pada konten berumur kurang dari 48 jam belum tentu nol sungguhan: Meta menunda "
-        "penghitungan sampai 48 jam. Baca angka hanya dari konten yang umurnya sudah lebih dari 2 hari.", "",
-        *baris, "", "## Rata-rata per format", *(rata or ["- belum ada konten yang dibaca."]), ""])
+        f"# Insights semua platform ({datetime.fromtimestamp(kini).strftime('%Y-%m-%d %H:%M')})", "", sampel,
+        "Tiap platform menghitung tayangan dengan cara berbeda: bandingkan konten di platform yang sama, bukan antar-platform.",
+        "'-' berarti platform tidak memberi angkanya. Angka 0 pada konten berumur kurang dari 48 jam belum tentu nol sungguhan: Meta menunda "
+        "sampai 48 jam dan angka TikTok (lewat Buffer) diperbarui sekitar sekali sehari.", "",
+        "## Tayangan gabungan", *(total or kosong), "",
+        "## Rata-rata per platform", *([rata(n, d) for n, d in per_platform.items()] or kosong), "",
+        "## Rata-rata per seri", *([rata(f"{s} di {n}", d) for (s, n), d in sorted(per_seri.items()) if len(d) >= MIN_SAMPEL]
+                                  or [f"- belum ada seri dengan {MIN_SAMPEL} konten di satu platform."]), "",
+        "## Rincian", *baris, ""])
     p = root / "data" / "insights" / "ringkasan.md"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(isi, encoding="utf-8")

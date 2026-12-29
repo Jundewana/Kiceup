@@ -124,8 +124,8 @@ def teks_caption(t, root: Path) -> str:
         raise UnggahGagal(f"caption {t.id} kosong.")
     if len(tagar) > BATAS_HASHTAG:
         raise UnggahGagal(f"{len(tagar)} hashtag; batas Instagram {BATAS_HASHTAG}.")
-    kredit = musik_latar.kredit(t.id, root)                    # lagu CC BY: kreditnya wajib ikut tayang
-    teks = "\n\n".join(x for x in (isi, kredit, " ".join(tagar)) if x)
+    kredit = musik_latar.kredit(t.id, root)                    # lagu CC BY: kreditnya wajib ikut tayang, paling bawah
+    teks = "\n\n".join(x for x in (isi, " ".join(tagar), kredit) if x)
     if len(teks) > BATAS_CAPTION:
         raise UnggahGagal(f"caption {len(teks)} huruf; batas Instagram {BATAS_CAPTION}.")
     return teks

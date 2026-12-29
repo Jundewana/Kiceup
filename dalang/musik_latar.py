@@ -190,7 +190,7 @@ def kredit(task_id: str, root: Path = ROOT) -> str:
     lagu = daftar(root).get(terpasang(task_id, root).get("id", ""))
     if not lagu or lagu.get("sumber") == "buatan" or audio_tren.dipakai(task_id, root) or (lagu_luar.info(task_id, root) or {}).get("dipasang"):
         return ""
-    return f"Musik: \"{lagu['judul']}\" Kevin MacLeod (incompetech.com), CC BY 4.0 {LISENSI}"
+    return f"🎵 {lagu['judul']}, Kevin MacLeod (incompetech.com), CC BY 4.0: {LISENSI.removeprefix('https://').rstrip('/')}"
 
 
 # ---------------------------------------------------------------- ganti sesudah video jadi

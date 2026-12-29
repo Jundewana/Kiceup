@@ -994,37 +994,47 @@ def pantau_cmd(
 
 @app.command("insights")
 def insights_cmd(
-    task_id: str = typer.Argument(None, help="satu ID konten Tayang; kosong = semua yang sudah tayang"),
-    dry_run: bool = typer.Option(False, "--dry-run", help="tampilkan konten dan metrik yang akan dibaca; tidak ada permintaan ke Instagram"),
+    task_id: str = typer.Argument(None, help="satu ID konten; kosong = semua yang sudah terbit"),
+    dry_run: bool = typer.Option(False, "--dry-run", help="tampilkan yang akan dibaca; tidak ada permintaan ke mana pun"),
 ) -> None:
-    """Sadewa: baca angka konten tayang di akun Instagram TES, lalu video di kanal YouTube tes (hanya membaca)."""
-    from dalang import gatotkaca, sadewa
+    """Sadewa: baca angka konten yang sudah terbit di Instagram, TikTok, YouTube, dan Facebook (hanya membaca)."""
+    from dalang import angka, gatotkaca, sadewa
 
-    # YouTube dulu: kegagalan atau kosongnya Instagram tidak boleh membuatnya terlewat
+    # Tiap platform berdiri sendiri: yang gagal atau kosong tidak membuat yang lain terlewat
     youtube, env = _youtube()
-    ids = [i for i in youtube.tertaut(youtube.ROOT) if task_id in (None, i)]
-    if ids and env.get("YOUTUBE_REFRESH_TOKEN"):
-        if dry_run:
-            typer.echo(f"DRY-RUN (tidak ada yang dikirim): statistik YouTube akan dibaca untuk {', '.join(ids)}")
-        else:
-            _baca_youtube(youtube, env, ids)
-    try:
-        hasil = sadewa.semua(sadewa.ROOT, env=env, hanya=task_id, dry_run=dry_run, log=typer.echo)
-    except (sadewa.SadewaGagal, gatotkaca.UnggahGagal) as e:
-        typer.echo(f"Gagal: {e}", err=True)
-        raise typer.Exit(1)
-    if not hasil:
-        typer.echo("Belum ada konten Tayang dengan ig_media_id." if not task_id else f"{task_id} bukan konten Tayang dengan ig_media_id.")
+    ids = [i for i in youtube.tertaut(youtube.ROOT) if task_id in (None, i)] if env.get("YOUTUBE_REFRESH_TOKEN") else []
+    if dry_run:
+        rencana = [f"YouTube: {', '.join(ids)}"] if ids else []
+        rencana += [f"{k['platform']}: {k['id']}" for k in angka.kiriman_terbit(sadewa.ROOT, task_id)]
+        rencana += [f"Instagram: {h['id']} ({h['jenis']}), {', '.join(h['metrik'])}" for h in sadewa.semua(sadewa.ROOT, env=env, hanya=task_id, dry_run=True)]
+        typer.echo("\n".join(f"DRY-RUN (tidak ada yang dikirim): {r}" for r in rencana) or "Belum ada konten yang terbit.")
         return
+    berhasil = _baca_youtube(youtube, env, ids) if ids else 0
+    jumlah = len(ids)
+    for h in angka.baca(sadewa.ROOT, env=env, hanya=task_id):
+        jumlah += 1
+        if "galat" in h:
+            typer.echo(f"{h['id']} {h['platform']}: GAGAL {h['galat']}", err=True)
+        else:
+            berhasil += 1
+            typer.echo(f"{h['id']} {h['platform']}: tayangan {h.get('tayangan', '-')}, suka {h.get('suka', '-')}, komentar {h.get('komentar', '-')}")
+    try:
+        hasil = sadewa.semua(sadewa.ROOT, env=env, hanya=task_id, log=typer.echo)
+    except (sadewa.SadewaGagal, gatotkaca.UnggahGagal) as e:
+        hasil = [{"id": "Instagram", "galat": str(e)}]
     for h in hasil:
-        if dry_run:
-            typer.echo(f"DRY-RUN (tidak ada yang dikirim): {h['id']} ({h['jenis']}) akan dibaca: {', '.join(h['metrik'])}")
-        elif "galat" in h:
-            typer.echo(f"{h['id']}: GAGAL {h['galat']}", err=True)
-    if not dry_run:
-        typer.echo("Ringkasan ditulis ke data/insights/ringkasan.md" if any("galat" not in h for h in hasil) else "Tidak ada yang berhasil dibaca.")
-        if all("galat" in h for h in hasil):
-            raise typer.Exit(1)
+        jumlah += 1
+        if "galat" in h:
+            typer.echo(f"{h['id']} Instagram: GAGAL {h['galat']}", err=True)
+        else:
+            berhasil += 1
+    if berhasil:
+        typer.echo(f"Ringkasan: {sadewa.tulis_ringkasan(sadewa.ROOT)}")
+    elif jumlah:
+        typer.echo("Tidak ada yang berhasil dibaca.")
+        raise typer.Exit(1)
+    else:
+        typer.echo("Belum ada angka baru yang perlu dibaca.")
 
 
 def _youtube():
@@ -1201,7 +1211,7 @@ def youtube_tautkan_cmd(task_id: str = typer.Argument(..., help="ID konten"),
 
 @app.command("youtube-insights")
 def youtube_insights_cmd(task_id: str = typer.Argument(None, help="satu ID; kosong = semua yang tertaut")) -> None:
-    """Baca statistik YouTube (hanya membaca) → data/insights/ringkasan_youtube.md."""
+    """Baca statistik YouTube saja (hanya membaca), lalu perbarui data/insights/ringkasan.md."""
     youtube, env = _youtube()
     ids = [task_id] if task_id else youtube.tertaut(youtube.ROOT)
     if not ids:
@@ -1209,10 +1219,12 @@ def youtube_insights_cmd(task_id: str = typer.Argument(None, help="satu ID; koso
         return
     if not _baca_youtube(youtube, env, ids):
         raise typer.Exit(1)
+    from dalang import sadewa
+    typer.echo(f"Ringkasan: {sadewa.tulis_ringkasan(youtube.ROOT)}")
 
 
-def _baca_youtube(youtube, env, ids: list[str]) -> bool:
-    """Baca statistik tiap video dan tulis ringkasannya. False bila semuanya gagal."""
+def _baca_youtube(youtube, env, ids: list[str]) -> int:
+    """Baca statistik tiap video; mengembalikan berapa yang berhasil."""
     gagal = 0
     for tid in ids:
         try:
@@ -1221,10 +1233,7 @@ def _baca_youtube(youtube, env, ids: list[str]) -> bool:
         except youtube.YouTubeGagal as e:
             gagal += 1
             typer.echo(f"{tid}: GAGAL {e}", err=True)
-    if gagal == len(ids):
-        return False
-    typer.echo(f"Ringkasan: {youtube.tulis_ringkasan(youtube.ROOT)}")
-    return True
+    return len(ids) - gagal
 
 
 @app.command("unggah-cek")

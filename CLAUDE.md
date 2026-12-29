@@ -84,7 +84,9 @@ Beberapa nama kunci lama dipertahankan karena dibaca kode, misalnya `company_nam
   `config/suara.yaml`, rekaman kalimat khas di `racik/assets/suara_tokoh/`.
 - Unggahan dikirim penjaga Panggung saat jam tayangnya; yang terlewat paling lama 24 jam menyusul (`dalang/kiriman.py`). Tiap platform satu jalur
   (`gatotkaca.jalur`): `buffer` (bawaan, `dalang/buffer.py`) atau `langsung` (`gatotkaca.py`, `facebook.py`, `youtube.py`). Akun operator sendiri
-  langsung, kecuali TikTok. X tidak dipakai. Belum pernah menerbitkan sungguhan.
+  langsung, kecuali TikTok. X tidak dipakai. Terbit sungguhan sejak 29 Des 2026.
+- Sadewa membaca angka keempat platform: `sadewa.py` (Instagram, ringkasan), `youtube.py`, `angka.py` (Facebook, dan TikTok lewat Buffer sekali sehari).
+- Banner kanal: `logo/banner/`, sumbernya `racik/remotion/src/merek/`.
 - Buffer gratis: 1.000 permintaan per kanal per 30 hari. Jangan menambah pengecekan berkala tanpa menghitungnya.
 - Untuk orang awam: `Panggung Dalang.exe` (`peluncur/Panggung.cs`, bangun ulang dengan `peluncur/bangun.ps1`; di belakangnya `Pasang.bat` dan
   `pasang.ps1`), `Buka Panggung.bat` sebagai cadangan, halaman Panduan, Mulai, dan Atur; menu halaman di `Kepala.jsx`; gambar tokoh baru `dalang/gambar_tokoh.py`.

@@ -122,7 +122,8 @@ def test_kredit_masuk_caption_kecuali_lagu_buatan_sendiri(root):
     assert gatotkaca.teks_caption(t, root) == "Halo\n\n#kos"
     latar.catat(ID, "a", root)
     teks = gatotkaca.teks_caption(t, root)
-    assert '"Lagu A" Kevin MacLeod' in teks and "creativecommons.org/licenses/by/4.0" in teks and teks.endswith("#kos")
+    assert "Lagu A, Kevin MacLeod" in teks and teks.index("#kos") < teks.index("Lagu A")                  # kredit paling bawah
+    assert teks.endswith("creativecommons.org/licenses/by/4.0")
     latar.catat(ID, "fonk-gang", root)
     assert gatotkaca.teks_caption(t, root) == "Halo\n\n#kos"
 

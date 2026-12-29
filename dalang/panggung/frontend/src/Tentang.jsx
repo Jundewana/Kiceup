@@ -22,7 +22,7 @@ const ALUR = [
   { nama: 'Gatotkaca', peran: 'Pengunggah', tugas: 'Mengantar konten yang disetujui ke Instagram, TikTok, Facebook, dan YouTube, hanya ke akun yang didaftarkan.',
     asal: 'Bisa terbang, jadi ia yang mengantar.', teknis: 'API resmi Meta, Buffer, dan YouTube; tanpa model.' },
   { nama: 'Sadewa', peran: 'Pembaca Insights', tugas: 'Membaca angka konten yang sudah tayang dan meringkasnya untuk riset berikutnya.',
-    asal: 'Berilmu dan pandai membaca tanda.', teknis: 'API resmi Meta, hanya membaca; tanpa model.' },
+    asal: 'Berilmu dan pandai membaca tanda.', teknis: 'API resmi Meta, YouTube, dan Buffer, hanya membaca; tanpa model.' },
 ]
 
 const PENGAMAN = [
@@ -37,7 +37,6 @@ const BELUM = [
   'Mengunggah sesuai jadwal saat Panggung mati (yang terlewat paling lama sehari menyusul saat dinyalakan)',
   'Tim lapangan dan rekaman sendiri',
   'Mengunggah ke X dan Threads',
-  'Membaca angka TikTok dan Facebook; Sadewa baru membaca Instagram dan YouTube',
   'Bukti bahwa konten ini menaikkan jangkauan atau pesanan; datanya belum cukup',
 ]
 

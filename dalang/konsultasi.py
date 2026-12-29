@@ -63,8 +63,8 @@ def bahan(pertanyaan: str, root: Path = ROOT) -> str:
         bagian.append("## Pekerjaan sedang jalan atau baru selesai\n" + "\n".join(ke_teks(progres.sebagai_pesan(j)) for j in jalan))
     if gagal := [teks for _, teks in keputusan.kegagalan(root)][-5:]:
         bagian.append("## Pekerjaan yang gagal\n" + "\n".join(t[:400] for t in gagal))
-    if isi := _isi(root / "data" / "insights" / "ringkasan.md", 2000):
-        bagian.append(f"## Insights (akun tes)\n{isi}")
+    if isi := _isi(root / "data" / "insights" / "ringkasan.md", 4000):
+        bagian.append(f"## Insights semua platform\n{isi}")
     if isi := _isi(root / "config" / "akun.yaml", 6000):
         bagian.append(f"## Data brand\n{isi}")
     return "\n\n".join(bagian)

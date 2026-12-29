@@ -398,22 +398,3 @@ def insights(task_id: str, root: Path = ROOT, *, env: Mapping[str, str], http: h
     # bacaan Sadewa sendiri (belum ada "tokoh" YouTube di log kejadian), supaya tampil di aktivitasnya
     events.emit("Analis", "Analis", f"{task_id} insights YouTube dibaca", task_id, minggu, path=events.events_path(root))
     return c
-
-
-def tulis_ringkasan(root: Path = ROOT) -> Path:
-    sel = lambda v: "-" if v is None else str(v)
-    baris = ["| ID | Video | Privasi | Tayangan | Suka | Komentar | % ditonton |", "|---|---|---|---|---|---|---|"]
-    for tid in tertaut(root):
-        d = _baca(root, tid)
-        if not d.get("cuplikan"):
-            continue
-        c = d["cuplikan"][-1]
-        baris.append(f"| {tid} | {d['video_id']} | {sel(c.get('privasi'))} | {sel(c.get('views'))} | {sel(c.get('likes'))} | "
-                     f"{sel(c.get('comments'))} | {sel(c.get('averageViewPercentage'))} |")
-    p = root / "data" / "insights" / "ringkasan_youtube.md"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text("\n".join([f"# Insights YouTube ({datetime.now():%Y-%m-%d %H:%M})", "",
-                            "Sumber: kanal tes, BUKAN kanal produksi. Video privat tidak punya penonton, jadi angkanya bukan ukuran "
-                            "mutu konten. Jangan menyimpulkan tren dari sini. '-' berarti data belum tersedia.", "",
-                            *baris, ""]), encoding="utf-8")
-    return p

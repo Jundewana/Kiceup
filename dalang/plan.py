@@ -361,10 +361,15 @@ def check(plan: Plan, root: Path = ROOT, *, wajib_konsep: bool = False, wajib_re
     return errors, warns
 
 
+def _manual(t: Task) -> bool:
+    """Dibuat admin lewat Panggung, bukan dari rencana: tidak punya item."""
+    return t.catatan.startswith("dibuat manual")
+
+
 def pasangan(plan: Plan, tugas: list[Task]) -> list[tuple[PlanItem, Task]] | None:
     """Item rencana ↔ tugas papan. Tugas dibuat berurutan dari item, jadi item ke-i = tugas ke-i pada rombongan terakhir
-    (rombongan lama yang dibatalkan ada di depannya). None bila tugasnya lebih sedikit daripada item."""
-    urut = sorted(tugas, key=lambda t: int(t.id.split("-")[1]))
+    (rombongan lama yang dibatalkan ada di depannya). Konten buatan admin dilewati, supaya tidak menggeser pasangan yang lain. None bila tugasnya lebih sedikit daripada item."""
+    urut = sorted((t for t in tugas if not _manual(t)), key=lambda t: int(t.id.split("-")[1]))
     if len(urut) < len(plan.items):
         return None
     return list(zip(plan.items, urut[-len(plan.items):]))
@@ -390,7 +395,7 @@ def terapkan_revisi(minggu: str, root: Path | None = None, board: Board | None =
     if errors:
         raise PlanError("belum lolos plan-cek:\n  - " + "\n  - ".join(errors))
     di_rencana = {t.id for _, t in pas or []}
-    if pas is None or any(t.status != Status.dibatalkan and t.id not in di_rencana for t in tugas):
+    if pas is None or any(t.status != Status.dibatalkan and not _manual(t) and t.id not in di_rencana for t in tugas):
         raise PlanError("jumlah item rencana berubah; revisi tidak boleh menambah atau menghapus konten")
     tersentuh = [f"item {i} ({t.id}, {t.status.value})" for i, (it, t) in enumerate(pas)
                  if t.status != Status.revisi_rencana and _isi(it) != _isi(t)]

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-from dalang import antrean, audio_tren, buffer, edit, events, facebook, gatotkaca, kiriman, lagu_luar, musik_latar, persetujuan, revisi, skill_terpakai, youtube
+from dalang import angka, antrean, audio_tren, buffer, edit, events, facebook, gatotkaca, kiriman, lagu_luar, musik_latar, persetujuan, revisi, skill_terpakai, youtube
 from dalang import gambar as gambar_mod
 from dalang import brief as brief_mod
 from dalang import plan as plan_mod
@@ -252,12 +252,15 @@ def _unggahan(t, root: Path, sambungan: list[str]) -> list[dict]:
         c = (yt.get("cuplikan") or [{}])[-1]                           # bacaan terakhir Sadewa
         privasi = c.get("privasi") or yt.get("privasi")                # sebelum dibaca Sadewa: jawaban Google saat unggah
         out.append({"platform": "YouTube", "terunggah": bool(vid) or yt_buffer, "privat": bool(vid) and privasi != "public",
-                    "dibaca": bool(c), "tayangan": c.get("views"),
                     "url": f"https://youtu.be/{vid}" if vid else str(lewat["youtube"].get("url") or "")})
+    baca = angka.gabungan(root, t.id)
     for p, nama in (("tiktok", "TikTok"), ("facebook", "Facebook")):
         b = lewat[p]
         if b.get("post_id") or nama in sambungan:
             out.append({"platform": nama, "terunggah": b.get("status") == "sent", "privat": False, "url": str(b.get("url") or "")})
+    for u in out:                                                      # bacaan terakhir Sadewa; tanpa kunci ini = belum dibaca
+        if u["platform"] in baca:
+            u.update(angka=baca[u["platform"]], dibaca=True)
     return out
 
 

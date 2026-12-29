@@ -2,7 +2,7 @@
 // Acuan tampilan: docs/ui-ref/demo_*.png — tokoh disusun bergelombang, garis bezier halus di belakang tokoh.
 
 export type Titik = [number, number]
-export type Bentuk = 'tokoh' | 'gerbang' | 'tujuan'
+export type Bentuk = 'tokoh' | 'gerbang'
 export interface Simpul { id: string; bentuk: Bentuk; x: number; y: number; nama: string; peran: string; inisial: string }
 export interface Garis { id: string; dari: string; ke: string; jenis: 'alur' | 'periksa' | 'umpan' | 'revisi'; p: [Titik, Titik, Titik, Titik] }
 
@@ -12,8 +12,10 @@ export const R = 28                              // tokoh Ø56
 export const GERBANG = { w: 72, h: 44 }
 // Penanda jadwal: satu per konten, ringkas (nomor dan jam); rincian ada di jadwal bawah dan jendela pratinjau.
 export const SLOT = { w: 96, h: 32, x: 1330, atas: 111, jarak: 48, jumlah: 7 }
-// Ujung kanan: Instagram. Tujuan unggah lain (kotak redup) di pojok kanan bawah, di luar alur kerja.
-export const KANAN = { x: 1590, instagram: 300 }
+// Ujung kanan: satu kolom platform, dari atas ke bawah. Instagram paling bawah karena garisnya ke Sadewa memutar lewat bawah;
+// YouTube tepat di atasnya karena bermuara ke garis yang sama.
+export const KANAN = { x: 1650, atas: 60, jarak: 130, urutan: ['Facebook', 'TikTok', 'YouTube', 'Instagram'] }
+const yPlatform = (id: string) => KANAN.atas + KANAN.urutan.indexOf(id) * KANAN.jarak
 
 const s = (id: string, bentuk: Bentuk, x: number, y: number, nama: string, peran: string, inisial: string): Simpul =>
   ({ id, bentuk, x: x + GESER[0], y: y + GESER[1], nama, peran, inisial })
@@ -28,42 +30,21 @@ export const NODES: Simpul[] = [
   s('QA', 'tokoh', 962, 196, 'Yudistira', 'Penjaga kejujuran', 'Y'),
   s('SetujuTayang', 'gerbang', 1076, 380, 'Setuju tayang', 'Admin (Anda)', '✓'),
   s('Unggah', 'tokoh', 1196, 230, 'Gatotkaca', 'Pengunggah', 'G'),
-  s('Instagram', 'tokoh', KANAN.x, KANAN.instagram, 'Instagram', 'Tujuan unggah', 'IG'),
+  s('Instagram', 'tokoh', KANAN.x, yPlatform('Instagram'), 'Instagram', 'Tujuan unggah', 'IG'),
   s('Analis', 'tokoh', 690, 600, 'Sadewa', 'Pembaca Insights', 'S'),
 ]
 
-// Kanal milik akun ini selain Instagram: selalu tampak sebagai bulatan bernama di sekitar Instagram. Belum tersambung = redup
-// bergaris putus. `sudut` = rentang titik tiba garis konten di bulatannya; `tekuk` = seberapa cepat garis itu berbelok, supaya
-// tidak menabrak bulatan dan label tetangganya. Bukan bagian alur kerja agen (tidak ada di NODES/EDGES).
-const KANAL: Record<string, { p: Titik; sudut: [number, number]; tekuk: number }> = {
-  TikTok: { p: [KANAN.x, 130], sudut: [-40, 40], tekuk: 0.5 },
-  Facebook: { p: [KANAN.x + 116, 62], sudut: [-60, -30], tekuk: 0.1 },
-  YouTube: { p: [KANAN.x + 116, 215], sudut: [44, 62], tekuk: 0 },
-}
-export const SALURAN: Simpul[] = Object.entries(KANAL).map(([nama, k]) => s(nama, 'tokoh', k.p[0], k.p[1], nama, 'Tujuan unggah', nama[0]))
-
-// Tujuan lain yang pengunggahnya belum dibuat: kotak seukuran kartu jadwal di pojok kanan bawah, bertumpuk saat tidak disorot.
-export const TUJUAN: Simpul[] = ['X', 'Threads'].map((nama, i) => ({
-  id: nama, bentuk: 'tujuan' as const, x: KANAN.x + GESER[0] - (1 - i) * (SLOT.w + 10), y: 647 + GESER[1], nama, peran: 'Tujuan unggah', inisial: nama[0],
-}))
-export const TUMPUK = {
-  x: (TUJUAN[0].x + TUJUAN[1].x) / 2, y: TUJUAN[0].y, geser: 20,
-  pusat: (i: number): Titik => [TUMPUK.x + (i - 0.5) * TUMPUK.geser, TUMPUK.y],
-}
+// Kanal milik akun ini selain Instagram, sekolom dengannya. Belum tersambung = redup bergaris putus. Bukan bagian alur kerja
+// agen (tidak ada di NODES/EDGES).
+export const SALURAN: Simpul[] = KANAN.urutan.filter((nama) => nama !== 'Instagram')
+  .map((nama) => s(nama, 'tokoh', KANAN.x, yPlatform(nama), nama, 'Tujuan unggah', nama[0]))
 
 export const tataSaluran = (tersambung: string[] = []): { sambung: Simpul[]; belum: Simpul[] } => ({
   sambung: SALURAN.filter((n) => tersambung.includes(n.id)), belum: SALURAN.filter((n) => !tersambung.includes(n.id)),
 })
-/** Jalur kartu jadwal ke-i → kanal `n` (hanya digambar untuk yang sudah terunggah). */
-export const garisKe = (n: Simpul, i: number): [Titik, Titik, Titik, Titik] => {
-  const { sudut: [a0, a1], tekuk } = KANAL[n.id]
-  const [cx, cy] = slotPusat(i), x = cx + SLOT.w / 2, a = ((a0 + ((a1 - a0) * i) / (SLOT.jumlah - 1)) * Math.PI) / 180
-  const qx = n.x - (R + 9) * Math.cos(a), qy = n.y + (R + 9) * Math.sin(a), mx = x + (qx - x) * tekuk
-  return [[x, cy], [mx, cy], [mx, qy], [qx, qy]]
-}
 
 export const simpul = (id: string): Simpul => {
-  const n = [...NODES, ...SALURAN, ...TUJUAN].find((x) => x.id === id)
+  const n = [...NODES, ...SALURAN].find((x) => x.id === id)
   if (!n) throw new Error(`simpul tidak dikenal: ${id}`)
   return n
 }
@@ -100,9 +81,9 @@ export const EDGES: Garis[] = [
   g('Racik', 'QA', 'alur', lengkung('Racik', 'QA', [887, 322], [847, 176])),
   g('QA', 'SetujuTayang', 'alur', lengkung('QA', 'SetujuTayang', [1099, 156], [1019, 380])),
   g('SetujuTayang', 'Unggah', 'alur', lengkung('SetujuTayang', 'Unggah', [1136, 380], [1056, 210])),
-  // Gatotkaca → Instagram tidak punya garis sendiri: lewat kolom jadwal (garisSlot), lalu berkas bersama atau garis konten yang tayang.
-  // Memutar lewat kanan: sisi kiri Instagram milik garis konten, bawahnya label.
-  g('Instagram', 'Analis', 'alur', lengkung('Instagram', 'Analis', [1860, 320], [1620, 640])),
+  // Gatotkaca → Instagram tidak punya garis sendiri: lewat kolom jadwal (garisSlot), lalu garisPlatform.
+  // Memutar lewat kanan: sisi kiri Instagram milik garis dari jadwal, bawahnya label.
+  g('Instagram', 'Analis', 'alur', lengkung('Instagram', 'Analis', [1870, 460], [1950, 700])),
   g('Analis', 'Riset', 'umpan', lengkung('Analis', 'Riset', [320, 730], [-50, 380])),
   // Yudistira memeriksa dua kali: naskah (lengkung atas, sebelum ada video) dan hasil video (lewat Nakula).
   g('Kreatif', 'QA', 'periksa', lengkung('Kreatif', 'QA', [724, 84], [902, 84])),
@@ -120,27 +101,27 @@ export const garisSlot = (i: number): [Titik, Titik, Titik, Titik] => {
   return [[p.x, p.y], [p.x + d * 0.75, p.y], [p.x + d * 0.5, cy], [x, cy]]
 }
 
-/** Titik tiba garis konten ke-i di kiri bulatan Instagram: tersebar dari −75° ke +9° (kiri atas), supaya tiap konten punya
- *  ujung sendiri dan sisi kiri bawah tetap bebas untuk garis ke Sadewa. */
-export const titikInstagram = (i: number): Titik => {
-  const n = simpul('Instagram'), a = ((-75 + (84 * i) / (SLOT.jumlah - 1)) * Math.PI) / 180
-  return [n.x - (R + 9) * Math.cos(a), n.y + (R + 9) * Math.sin(a)]
+// Kolom jadwal → platform: kartu-kartu bermuara ke satu tiang di kanannya, lalu tiap platform mendapat SATU garis dari tengah tiang.
+// Garis per konten per platform bersilangan begitu dua konten tayang (6 konten × 4 platform = 24 garis).
+const tiang = (jumlah: number) => {
+  const n = Math.min(jumlah, SLOT.jumlah), tepi = slotPusat(0)[0] + SLOT.w / 2
+  return { n, tepi, x: tepi + 14, tengah: (slotPusat(0)[1] + slotPusat(n - 1)[1]) / 2 }
 }
-/** Jalur kartu jadwal ke-i → Instagram (hijau bila konten sudah tayang). Sambungan tampilan, bukan bagian topologi alur. */
-export const garisInstagram = (i: number): [Titik, Titik, Titik, Titik] => {
-  const [cx, cy] = slotPusat(i), x = cx + SLOT.w / 2, [qx, qy] = titikInstagram(i), mx = (x + qx) / 2
-  return [[x, cy], [mx, cy], [mx, qy], [qx, qy]]
+/** Tiang abu-abu untuk semua kartu berisi; kosong bila tidak ada konten. */
+export const tiangJadwal = (jumlah: number): string => {
+  const { n, tepi, x } = tiang(jumlah)
+  if (n < 1) return ''
+  return `${Array.from({ length: n }, (_, i) => `M${tepi} ${slotPusat(i)[1]}H${x}`).join('')}M${x} ${slotPusat(0)[1]}V${slotPusat(n - 1)[1]}`
 }
-
-/** Berkas bersama kolom jadwal → Instagram: satu kurung di kanan kartu-kartu berisi, lalu SATU garis ke Instagram.
- *  Garis per konten (garisInstagram) hanya digambar untuk yang sudah tayang. */
-export const berkasInstagram = (jumlah: number): { kurung: string; batang: [Titik, Titik, Titik, Titik] } | null => {
-  const n = Math.min(jumlah, SLOT.jumlah)
-  if (!n) return null
-  const atas = slotPusat(0)[1], bawah = slotPusat(n - 1)[1], tepi = slotPusat(0)[0] + SLOT.w / 2, x = tepi + 14, y = (atas + bawah) / 2
-  const ig = simpul('Instagram'), qx = ig.x - R - 9, mx = (x + qx) / 2
-  const gigi = Array.from({ length: n }, (_, i) => `M${tepi + 3} ${slotPusat(i)[1]}H${x}`).join('')
-  return { kurung: `${gigi}M${x} ${atas}V${bawah}`, batang: [[x, y], [mx, y], [mx, ig.y], [qx, ig.y]] }
+/** Bagian tiang milik kartu ke-i: dari kartunya sampai titik cabang platform (hijau bila sudah terunggah). */
+export const cabangKonten = (i: number, jumlah: number): string => {
+  const { tepi, x, tengah } = tiang(jumlah)
+  return `M${tepi} ${slotPusat(i)[1]}H${x}V${tengah}`
+}
+/** Satu garis dari tengah tiang ke sisi kiri bulatan platform. */
+export const garisPlatform = (n: Simpul, jumlah: number): [Titik, Titik, Titik, Titik] => {
+  const { x, tengah } = tiang(jumlah), qx = n.x - R - 9, mx = (x + qx) / 2
+  return [[x, tengah], [mx, tengah], [mx, n.y], [qx, n.y]]
 }
 
 /** Garis hanya untuk slot yang berisi konten: minggu dengan lima konten tidak boleh menunjuk dua slot kosong. */
@@ -165,7 +146,7 @@ export const titikKubik =([a, b, c, d]: [Titik, Titik, Titik, Titik], t: number)
 }
 
 // Kotak isi (untuk "Lihat semua"), mencakup label di bawah simpul dan kolom slot.
-export const ISI = { x: GESER[0] + 100, y: GESER[1] + 25, w: KANAN.x + 116 + 84 - 100, h: 675 }
+export const ISI = { x: GESER[0] + 100, y: GESER[1] + 25, w: KANAN.x + 140 - 100, h: 675 }
 
 const SISI_RENCANA = new Set(['Dalang', 'Riset', 'Perencana', 'Kreatif', 'Admin'])
 export interface Kejadian { ts: string; dari: string; ke: string; aksi: string; id_tugas?: string; minggu?: string; gambar?: boolean }

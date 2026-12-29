@@ -1,0 +1,35 @@
+{
+ "video_id": "6jiZCZvY4N4",
+ "sidik": "88180a679866d3309690e7853e77c121e0ecf1c9b0cb1ab9df95825ffd20f128",
+ "privasi": "public",
+ "diunggah": "2026-12-29T11:11:34",
+ "cuplikan": [
+  {
+   "diambil": "2026-12-29T11:11:53",
+   "privasi": "public",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "averageViewDuration": 0,
+   "averageViewPercentage": 0
+  },
+  {
+   "diambil": "2026-12-29T11:18:10",
+   "privasi": "public",
+   "views": 100,
+   "likes": 0,
+   "comments": 0,
+   "averageViewDuration": 0,
+   "averageViewPercentage": 0
+  },
+  {
+   "diambil": "2026-12-29T11:31:34",
+   "privasi": "public",
+   "views": 247,
+   "likes": 5,
+   "comments": 0,
+   "averageViewDuration": 0,
+   "averageViewPercentage": 0
+  }
+ ]
+}

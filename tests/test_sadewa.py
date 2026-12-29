@@ -175,12 +175,12 @@ def test_membaca_insights_dicatat_sebagai_kejadian_instagram_ke_sadewa(tmp_path)
 
 
 # ------------------------------------------------------------ ringkasan untuk Riset dan Perencana
-def test_ringkasan_jujur_soal_akun_tes_dan_sampel_kecil(tmp_path):
+def test_ringkasan_jujur_soal_sampel_kecil(tmp_path):
     tayang(tmp_path)
     baca(tmp_path, Meta(nilai={"reach": 120, "views": 300}), jam=10)
     sadewa.tulis_ringkasan(tmp_path, kini=sesudah(10))
     md = (tmp_path / "data" / "insights" / "ringkasan.md").read_text("utf-8")
-    assert "akun tes" in md and "jangan" in md.lower() and "T49-01" in md and "120" in md and "300" in md
+    assert "petunjuk, bukan kesimpulan" in md and "jangan" in md.lower() and "T49-01" in md and "120" in md and "300" in md
     assert "belum cukup sampel" in md.lower()                                           # n=1: tanpa rata-rata
     assert "kurang dari 48 jam" in md and "belum tentu nol" in md                       # nol pada konten muda bukan hasil sungguhan
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { nadaKonten, rincianSimpul, rapikanLabel, hariJadwal, insightsRingkas } from './inspektur.ts'
-import { NODES, SALURAN, TUJUAN } from './topologi.ts'
+import { nadaKonten, rincianSimpul, rapikanLabel, hariJadwal, angkaKonten } from './inspektur.ts'
+import { NODES, SALURAN } from './topologi.ts'
 
 const tahap = (o = {}) => ['rencana', 'naskah', 'suara', 'render', 'qa', 'tinjau']
   .map((kunci) => ({ kunci, label: kunci, state: 'todo', info: '', ...(o[kunci] || {}) }))
@@ -18,7 +18,7 @@ test('nada konten: giliran Anda, mesin jalan, gagal, beres, diam', () => {
 })
 
 test('setiap tokoh dan tujuan unggah punya penjelasan, walau belum ada data', () => {
-  for (const n of [...NODES, ...SALURAN, ...TUJUAN]) {
+  for (const n of [...NODES, ...SALURAN]) {
     const r = rincianSimpul(n.id, [], [])
     assert.equal(r.nama, n.nama)
     assert.ok(r.tentang.length > 20, n.id)
@@ -102,22 +102,24 @@ test('Nakula: pekerjaan yang menunggu kuota Claude menyebut jam lanjutnya', () =
   assert.deepEqual(r.butir.map((b) => b.teks), [pesan, 'Revisi menunggu giliran'])
 })
 
-test('Sadewa: butir per konten yang Insights-nya sudah dibaca', () => {
-  const r = rincianSimpul('Analis', [
-    konten('T49-01', 'Tayang', { insights: { metrik: { reach: 120, views: 300, likes: 9 }, umur_jam: 30, like_count: 9, comments_count: 1 } }),
-    konten('T49-03', 'Tayang'),
-  ], [])
-  assert.deepEqual(r.butir.map((b) => [b.id, b.teks, b.nada]), [['T49-01', 'Jangkauan 120, tayangan 300', 'beres']])
-  assert.match(r.tentang, /Insights/)
+const angka = (x) => ({ tayangan: null, suka: null, komentar: null, dibagikan: null, persen_ditonton: null, diambil: '2026-12-29T11:18:00', ...x })
+const DI_MANA = [
+  { platform: 'Instagram', terunggah: true, angka: angka({ tayangan: 1, suka: 0 }) },
+  { platform: 'YouTube', terunggah: true, angka: angka({ tayangan: 100, diambil: '2026-12-29T17:20:00' }) },
+  { platform: 'TikTok', terunggah: true, angka: null },
+  { platform: 'Facebook', terunggah: true, angka: angka({ tayangan: 4 }) },
+]
+
+test('Sadewa: butir per konten menjumlahkan tayangan semua platform yang sudah dibaca', () => {
+  const r = rincianSimpul('Analis', [konten('T49-01', 'Tayang', { unggahan: DI_MANA }), konten('T49-03', 'Tayang')], [])
+  assert.deepEqual(r.butir.map((b) => [b.id, b.teks, b.nada]), [['T49-01', '105 tayangan: Instagram 1, YouTube 100, Facebook 4', 'beres']])
+  assert.match(r.tentang, /TikTok/)
 })
 
-test('Insights untuk jendela rincian: label Indonesia, yang kosong dilewati, keterangan umur dan penundaan Meta', () => {
-  const r = insightsRingkas({ metrik: { reach: 120, views: 300, saved: 2, shares: 0 }, like_count: 9, comments_count: 1, umur_jam: 30, diambil: '2026-12-03T15:10:00' })
-  assert.deepEqual(r.angka, [['Jangkauan', 120], ['Tayangan', 300], ['Suka', 9], ['Komentar', 1], ['Disimpan', 2], ['Dibagikan', 0]])
-  assert.match(r.keterangan, /3 Des 15\.10/)
-  assert.match(r.keterangan, /30 jam sesudah tayang/)
-  assert.match(r.keterangan, /48 jam/)
-  assert.deepEqual(insightsRingkas({ metrik: {}, like_count: null, comments_count: null, umur_jam: null, diambil: '2026-12-03T15:10:00' }).angka, [])
+test('angka semua platform: yang belum dibaca tidak muncul, waktunya bacaan paling akhir', () => {
+  const a = angkaKonten(DI_MANA)
+  assert.deepEqual([a.baris.map((x) => x.platform), a.total, a.dibaca], [['Instagram', 'YouTube', 'Facebook'], 105, '29 Des 17.20'])
+  assert.deepEqual(angkaKonten().baris, [])
 })
 
 test('label tanpa titik tengah dan tanpa huruf kapital semua', () => {

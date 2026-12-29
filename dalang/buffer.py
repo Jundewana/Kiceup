@@ -17,6 +17,7 @@ Buffer gratis: 1.000 permintaan per kanal per 30 hari. Karena itu status kanal j
 from __future__ import annotations
 
 import base64
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -340,6 +341,33 @@ def _ikuti(http, env, post_id: str, catat: Callable[..., None], tunggu: Callable
             break
     catat(status=status, post_id=post_id, url=url)
     return {"status": status, "url": url}
+
+
+def metrik(ids: list[str], *, env: Mapping[str, str], http: httpx.Client) -> dict[str, dict | None]:
+    """Angka banyak posting dalam SATU permintaan (kuota Buffer dihitung per permintaan). None = postingnya sudah tidak ada."""
+    hasil: dict[str, dict | None] = {}
+    sisa = [i for i in dict.fromkeys(ids) if re.fullmatch(r"[A-Za-z0-9_-]{6,64}", i)]
+    for _ in range(3):                      # satu posting yang hilang membuat Buffer menolak semuanya: ulangi tanpa posting itu
+        if not sisa:
+            break
+        q = "query{" + " ".join(f'p{n}:post(input:{{id:"{i}"}}){{metricsUpdatedAt metrics{{type value}}}}' for n, i in enumerate(sisa)) + "}"
+        try:
+            r = http.post(API, json={"query": q}, headers=_kepala(env))
+            j = r.json()
+        except (httpx.HTTPError, ValueError) as e:
+            raise BufferGagal(f"Buffer tidak bisa dibaca ({type(e).__name__}).") from None
+        galat = [g for g in j.get("errors") or [] if isinstance(g, dict)]
+        hilang = {sisa[int(g["path"][0][1:])] for g in galat if (g.get("extensions") or {}).get("code") == "NOT_FOUND" and g.get("path")}
+        if r.status_code < 400 and not galat:
+            for n, i in enumerate(sisa):
+                p = (j.get("data") or {}).get(f"p{n}") or {}
+                hasil[i] = {"diperbarui": p.get("metricsUpdatedAt"), "angka": {m["type"]: m.get("value") for m in p.get("metrics") or []}}
+            break
+        if not hilang:
+            raise BufferGagal(f"Buffer menolak ({r.status_code}): {_aman(galat[0].get('message') if galat else 'tanpa keterangan', env)}")
+        hasil.update(dict.fromkeys(hilang))
+        sisa = [i for i in sisa if i not in hilang]
+    return hasil
 
 
 def _tayangkan(root: Path, task_id: str, platform: str, akun: str, url: str, board: Board | None = None) -> None:

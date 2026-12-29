@@ -429,10 +429,10 @@ summary { min-height: 32px; cursor: pointer; color: var(--color-muted); font-siz
 .rincian header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-md); }
 .rincian h3 { margin-bottom: var(--space-2xs); }
 .rincian h4 { margin-bottom: var(--space-xs); }
-.insights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); margin: 0 0 var(--space-xs); }
-.insights > div { padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-3); }
-.insights dt { color: var(--color-muted); font-size: var(--text-xs); }
-.insights dd { margin: 0; font-size: var(--text-lg); font-weight: 700; }
+.angka-platform { width: 100%; border-collapse: collapse; margin-bottom: var(--space-xs); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.angka-platform th, .angka-platform td { padding: var(--space-2xs) 0 var(--space-2xs) var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); text-align: right; }
+.angka-platform th:first-child { padding-left: 0; text-align: left; }
+.angka-platform thead th { color: var(--color-muted); font-size: var(--text-xs); font-weight: 400; }
 .caption { max-width: 65ch; margin-bottom: var(--space-xs); white-space: pre-wrap; }
 .tahap-rinci li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-2xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
 .tahap-rinci li span { color: var(--color-muted); }

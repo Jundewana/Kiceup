@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from dalang import youtube
+from dalang import sadewa, youtube
 from dalang.panggung import tugas as panggung
 from dalang.schemas import Format, Status
 
@@ -123,8 +123,8 @@ def test_tautkan_dan_insights_menyimpan_cuplikan_dan_ringkasan(proyek):
     youtube.tautkan("T01-01", "vid999", proyek, env=ENV, http=t.http())
     c = youtube.insights("T01-01", proyek, env=ENV, http=t.http(), hari_ini=date(2027, 1, 10))
     assert c["views"] == 7 and c["likes"] == 2 and c["averageViewPercentage"] == 41.5 and c["privasi"] == "private"
-    ringkasan = youtube.tulis_ringkasan(proyek).read_text(encoding="utf-8")
-    assert "| T01-01 | vid999 | private | 7 | 2 | 0 | 41.5 |" in ringkasan and "kanal tes" in ringkasan
+    ringkasan = sadewa.tulis_ringkasan(proyek).read_text(encoding="utf-8")
+    assert "| YouTube | 7 | - | 2 | 0 | - | - | - | 41.5 |" in ringkasan
 
 
 def test_otomatis_saat_jam_tayang_dan_menyusul_paling_lama_sehari(proyek):
@@ -205,10 +205,10 @@ def test_panggung_tahu_platform_tersambung_dan_tempat_terunggah(proyek):
     assert panggung.tersambung(proyek) == ["YouTube"]
     ig, yt = panggung._unggahan(t, proyek, ["YouTube"])
     assert ig == {"platform": "Instagram", "terunggah": True, "privat": False, "url": "https://www.instagram.com/reel/abc/"}
-    assert yt == {"platform": "YouTube", "terunggah": False, "privat": False, "dibaca": False, "tayangan": None, "url": ""}
+    assert yt == {"platform": "YouTube", "terunggah": False, "privat": False, "url": ""}
     (proyek / "data" / "tasks" / "T01-01" / "youtube.json").write_text(json.dumps({"video_id": "vid123"}), encoding="utf-8")
     yt = panggung._unggahan(t, proyek, ["YouTube"])[1]
-    assert yt == {"platform": "YouTube", "terunggah": True, "privat": True, "dibaca": False, "tayangan": None,
+    assert yt == {"platform": "YouTube", "terunggah": True, "privat": True,
                   "url": "https://youtu.be/vid123"}
 
 
