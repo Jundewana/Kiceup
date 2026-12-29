@@ -1,0 +1,87 @@
+{
+ "resep": "kinetik-tebal",
+ "sesi": [
+  "8272c29b-52c2-4691-94a5-65cf8da5973c"
+ ],
+ "terlacak": true,
+ "status": "terlacak",
+ "skill": {
+  "remotion-markup": [
+   "text-highlights.md",
+   "measuring-text.md",
+   "timing.md",
+   "sequencing.md",
+   "transitions.md",
+   "motion-blur.md",
+   "effects.md",
+   "multi-scene-video.md"
+  ],
+  "racik-animasi": [
+   "SKILL.md"
+  ],
+  "remotion-best-practices": [
+   "SKILL.md"
+  ]
+ },
+ "resep_dibaca": [],
+ "resep_nakula": true,
+ "dibuka": [
+  "prompts/resep_nakula.md",
+  "racik/remotion/.claude/skills/remotion-markup/text-highlights.md",
+  "racik/remotion/.claude/skills/remotion-markup/measuring-text.md",
+  "racik/remotion/.claude/skills/remotion-markup/timing.md",
+  "racik/.claude/skills/racik-animasi/SKILL.md",
+  "data/tasks/T53-01/kreatif.json",
+  "racik/remotion/public/T53-01/data.json",
+  "data/tasks/T53-01/narasi.txt",
+  "config/tokoh.yaml",
+  "config/akun.yaml",
+  "config/pillars.yaml",
+  "config/musik.yaml",
+  "data/tasks/T53-01/revisi.json",
+  "data/tasks/T53-01/qa.json",
+  "racik/remotion/src/videos/T53-01/Video.tsx",
+  "racik/remotion/src/kit/index.ts",
+  "racik/remotion/src/kit/tema.ts",
+  "racik/remotion/src/kit/gaya.json",
+  "racik/remotion/src/kit/data.ts",
+  "racik/remotion/src/kit/gerak.ts",
+  "racik/remotion/src/kit/Panggung.tsx",
+  "racik/remotion/src/kit/KartuIkuti.tsx",
+  "racik/remotion/src/kit/resep/KataHentak.tsx",
+  "racik/remotion/src/kit/sakedap/rangka.tsx",
+  "racik/remotion/src/kit/sakedap/Ujang.tsx",
+  "racik/remotion/src/kit/sakedap/Euis.tsx",
+  "racik/remotion/src/kit/sakedap/MangGalon.tsx",
+  "racik/remotion/src/kit/Teks.tsx",
+  "racik/remotion/src/kit/Ikon.tsx",
+  "racik/remotion/src/kit/resep/zona.ts",
+  "racik/remotion/src/videos/index.ts",
+  "racik/remotion/.claude/skills/remotion-best-practices/SKILL.md",
+  "racik/remotion/.claude/skills/remotion-markup/sequencing.md",
+  "racik/remotion/.claude/skills/remotion-markup/transitions.md",
+  "racik/remotion/.claude/skills/remotion-markup/motion-blur.md",
+  "racik/remotion/.claude/skills/remotion-markup/effects.md",
+  "racik/remotion/.claude/skills/remotion-markup/multi-scene-video.md",
+  "racik/racik/dialog.py",
+  "racik/racik/musik.py",
+  "dalang/dialog.py",
+  "dalang/ritme.py",
+  "dalang/revisi.py",
+  "dalang/agents/qa.py",
+  "racik/remotion/src/kit/jelas/index.tsx",
+  "dalang/bidikan.py",
+  "dalang/hasil.py",
+  "config/suara.yaml",
+  "racik/remotion/src/kit/Bingkai.tsx",
+  "racik/remotion/scripts/teks-layar.mjs",
+  "racik/work/T53-01/lembar_stills.jpg"
+ ],
+ "contoh_wajib": [
+  "racik/remotion/.claude/skills/remotion-markup/text-highlights.md",
+  "racik/remotion/.claude/skills/remotion-markup/measuring-text.md",
+  "racik/remotion/.claude/skills/remotion-markup/timing.md"
+ ],
+ "contoh_belum": [],
+ "diperbarui": "2026-12-29T10:19:38"
+}

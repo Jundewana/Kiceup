@@ -20,6 +20,8 @@ def test_diminta():
     assert dimensi.diminta("3D lalu 2D") is None
     assert dimensi.diminta("Skit pagi 03d") is None
     assert dimensi.diminta("") is None
+    assert dimensi.diminta("gaya datar") == "2d"
+    assert dimensi.diminta("suaranya datar, ekspresinya flat") is None            # keluhan rasa, bukan permintaan 2D
 
 
 def test_pilih_selang_seling():
@@ -37,6 +39,23 @@ def test_jenis_video_dari_impor(tmp_path):
     assert dimensi.jenis_video("T01-01", tmp_path) == "3d"
     assert dimensi.jenis_video("T01-02", tmp_path) == "2d"
     assert dimensi.jenis_video("T01-03", tmp_path) is None
+
+
+def test_kerangka_kosong_bukan_video_2d(tmp_path):
+    from dalang import revisi
+
+    _video(tmp_path, "T01-01", revisi.KERANGKA)
+    assert dimensi.jenis_video("T01-01", tmp_path) is None
+    assert dimensi.untuk("T01-01", tmp_path, []) == "3d"
+    assert dimensi.riwayat([_tugas("T01-01", "2027-01-04")], None, tmp_path) == []
+
+
+def test_cek_jenis(tmp_path):
+    _video(tmp_path, "T01-01", "import {Judul} from '../../kit';")
+    _video(tmp_path, "T01-02", "import {Gang3D} from '../../kit3d';")
+    assert "harus 3D" in dimensi.cek_jenis("T01-01", tmp_path, "3d")
+    assert dimensi.cek_jenis("T01-02", tmp_path, "3d") == ""
+    assert dimensi.cek_jenis("T01-01", tmp_path, "2d") == dimensi.cek_jenis("T01-01", tmp_path, None) == ""
 
 
 def test_untuk_menyimpan_dan_menghormati_permintaan(tmp_path):

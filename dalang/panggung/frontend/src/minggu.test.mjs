@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { daftarMinggu, milikMinggu, pilihMinggu, tetangga } from './minggu.ts'
+import { daftarMinggu, milikMinggu, mingguIso, pilihMinggu, tetangga } from './minggu.ts'
 
 const k = (id, status, minggu) => ({ id, status, minggu })
 const tugas = [
@@ -41,4 +41,11 @@ test('kejadian milik minggu: dari kolom minggu, bila kosong dari awalan ID, bila
   assert.ok(!milikMinggu({ minggu: '', id_tugas: 'T49-03' }, '2026-W50'))
   assert.ok(milikMinggu({ aksi: 'x' }, '2026-W50', true) && !milikMinggu({ aksi: 'x' }, '2026-W49', false))
   assert.ok(milikMinggu({ minggu: '2026-W50' }, ''))                                      // minggu belum diketahui: terima semua
+})
+
+test('minggu ISO dari tanggal, juga di pergantian tahun', () => {
+  assert.equal(mingguIso(0, new Date(2026, 11, 29)), '2026-W53')
+  assert.equal(mingguIso(7, new Date(2026, 11, 29)), '2027-W01')
+  assert.equal(mingguIso(0, new Date(2027, 0, 3)), '2026-W53')                             // Minggu, 3 Januari masih minggu lama
+  assert.equal(mingguIso(0, new Date(2026, 0, 5)), '2026-W02')
 })

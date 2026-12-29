@@ -2,55 +2,40 @@
 
 Resep menetapkan `ritme.potong_per_10_dtk`, tetapi dulu tidak ada yang memeriksanya: T03-01 (meme-cepat, minta 8–12 potongan
 per 10 dtk) ternyata hanya 4 potongan dalam 17 dtk. Modul ini menghitung potongan di reel.mp4 dengan pendeteksi bidikan
-skill capture-style (`.agents/skills/capture-style/scripts/measure_style.py`; diadaptasi dari rea-video, Apache-2.0). Hanya
-bagian pendeteksi bidikan yang dipakai, yang berjalan dengan OpenCV proyek; ±1–2 dtk per reel, tanpa dependensi baru.
+`dalang/bidikan.py` (diadaptasi dari rea-video, Apache-2.0), yang berjalan dengan OpenCV proyek.
 
 - Sebelum Nakula menulis kode, prompt memuat target potongan dalam angka (`blok_prompt`).
 - Sesudah render, bila ritme JAUH meleset, pekerja video mengembalikannya ke Nakula SATU kali (`revisi.kerjakan`).
 - QA tahap render mencatat selisih ritme sebagai catatan, bukan penolakan (`catatan_qa`).
-Hasil: data/tasks/<ID>/ritme.json. Pengukur tidak ada atau gagal = tidak diperiksa (tidak pernah menggagalkan pekerjaan).
+Hasil: data/tasks/<ID>/ritme.json. Pengukur gagal = tidak diperiksa dan dicatat
+di log kejadian (tidak pernah menggagalkan pekerjaan).
 """
 from __future__ import annotations
 
-import importlib.util
 import json
 import math
 from pathlib import Path
 
-from dalang import resep
+from dalang import events, resep
 
 ROOT = Path(__file__).resolve().parent.parent
-PENGUKUR = Path(".agents") / "skills" / "capture-style" / "scripts" / "measure_style.py"
-_MODUL: dict[Path, object] = {}
 
 
 class RitmeGagal(RuntimeError):
     pass
 
 
-def _modul(root: Path):
-    berkas = (root / PENGUKUR).resolve()
-    if berkas not in _MODUL:
-        if not berkas.exists():
-            raise RitmeGagal(f"pengukur tidak ada: {PENGUKUR}")
-        spec = importlib.util.spec_from_file_location("capture_style_measure", berkas)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        if mod.cv2 is None or mod.np is None:
-            raise RitmeGagal("OpenCV/NumPy tidak terpasang")
-        _MODUL[berkas] = mod
-    return _MODUL[berkas]
-
-
-def hitung_potongan(video: Path, root: Path = ROOT) -> tuple[int, float]:
-    """(jumlah potongan, durasi dtk) di video, dari pendeteksi bidikan capture-style."""
-    mod = _modul(root)
-    try:
-        info = mod.probe(video.resolve())
-        track = mod.build_track(mod.read_frames(video.resolve(), info, mod.THUMB_W, 0.0, info["duration"]))
-        bidikan = mod.detect_shots(track, info["fps"])
-    except SystemExit as e:                          # skrip skill keluar dengan sys.exit bila gagal membaca video
+def hitung_potongan(video: Path) -> tuple[int, float]:
+    """(jumlah potongan, durasi dtk) di video, dari pendeteksi bidikan `dalang/bidikan.py`."""
+    try:                                             # diimpor di sini: OpenCV berat dan hanya perlu saat mengukur
+        from dalang import bidikan as b
+        info = b.probe(video.resolve())
+        track = b.build_track(b.read_frames(video.resolve(), info, b.THUMB_W, 0.0, info["duration"]))
+        bidikan = b.detect_shots(track, info["fps"])
+    except (ImportError, OSError, ValueError) as e:
         raise RitmeGagal(str(e)) from None
+    if not bidikan:
+        raise RitmeGagal(f"{video.name} tidak punya gambar yang terbaca")
     return max(0, len(bidikan) - 1), float(info["duration"])
 
 
@@ -99,7 +84,7 @@ def blok_prompt(nama_resep: str, durasi: float, root: Path = ROOT) -> str:
 
 def periksa(task_id: str, root: Path = ROOT, nama_resep: str | None = None) -> dict | None:
     """Ukur ritme reel.mp4 terhadap resepnya dan simpan ke ritme.json. None bila tanpa resep, tanpa video, resep tanpa ritme,
-    atau pengukur tidak tersedia. Hasil lama dipakai ulang bila video dan resepnya sama."""
+    atau pengukur gagal. Hasil lama dipakai ulang bila video dan resepnya sama."""
     nama = nama_resep or resep_tugas(task_id, root)
     reel = root / "racik" / "output" / task_id / "reel.mp4"
     if not nama or not reel.exists():
@@ -120,8 +105,10 @@ def periksa(task_id: str, root: Path = ROOT, nama_resep: str | None = None) -> d
         except (ValueError, OSError):
             pass
     try:
-        n, durasi = hitung_potongan(reel, root)
-    except RitmeGagal:
+        n, durasi = hitung_potongan(reel)
+    except RitmeGagal as e:                          # jangan diam-diam: dulu pengukurnya hilang tanpa ada yang tahu
+        events.emit("Racik", "Racik", f"{task_id}: ritme potong tidak bisa diukur ({str(e)[:120]})", task_id,
+                    path=root / "data" / "logs" / "events.jsonl")
         return None
     target = rentang(r, durasi)
     status, jauh = nilai(n, target)

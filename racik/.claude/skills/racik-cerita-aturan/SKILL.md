@@ -40,7 +40,8 @@ benda di depan wajah. Aturannya harus terbaca tanpa suara.
   seperempat durasi, dan tidak dua bidikan berturut dengan sudut yang sama.
 - Siapa dia dan apa kuasanya disebut dalam satu kalimat saat pertama muncul ("Pemilik kosnya Pak Dudung"), bukan sesudahnya.
 - Puncak: hening 0,5 sampai 0,8 detik, satu bidikan paling ekstrem yang belum pernah dipakai (±1 detik), lalu langsung wajah yang panik.
-- Akibat yang bertambah punya angka di layar: `PenghitungNaik`. Naiknya makin besar, dan angka terakhir paling keterlaluan.
+- Akibat aturannya selalu terlihat di layar sejak bidikan kedua. Tanpa itu ceritanya terasa tidak nyambung; di demo kedua, penghitung uang
+  kos yang membuat operator langsung paham. Yang bertambah punya angka: `PenghitungNaik`. Naiknya makin besar, dan angka terakhir paling keterlaluan.
 - Waktu hanya maju. Terang ke gelap terjadi sekali, di depan penonton: `suasana={t < padam ? 'senja' : 'malam'}` di panggung dan gangnya,
   `lampu={t < padam}` di `Gang3D`. Jangan siang, malam, lalu siang lagi antarpotongan.
 - Penutup: seseorang keceplosan melanggar aturannya lagi, semua menoleh, lalu bidikan pembuka terulang dengan letak kamera yang sama.

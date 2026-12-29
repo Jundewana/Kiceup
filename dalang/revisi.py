@@ -689,6 +689,7 @@ def kerjakan(task_id: str, root: Path, claude: Claude, perintah: Perintah) -> di
         except resep.ResepGagal as e:
             if not url_contoh:
                 events.emit("Racik", "Racik", f"{task_id}: resep tidak dipakai ({e})", task_id, minggu, path=root / "data" / "logs" / "events.jsonl")
+        jenis_wajib = None                                  # diperiksa pada kode jadinya; revisi biasa atas video lama tidak dipaksa
         if not footage:                                     # animasi: jenis 2D/3D dipilihkan program; bentuk benda dirancang bebas
             try:
                 if url_contoh:
@@ -697,6 +698,8 @@ def kerjakan(task_id: str, root: Path, claude: Claude, perintah: Perintah) -> di
                     jenis = dimensi.untuk(task_id, root, dimensi.riwayat(board.list(), task_id, root),
                                           teks=f"{t.judul_kerja}\n{job.get('catatan', '')}")
                     info_resep += dimensi.blok_prompt(jenis)
+                    if buat or dimensi.diminta(job.get("catatan", "")) == jenis:
+                        jenis_wajib = jenis
             except Exception as e:                         # pemilih jenis tidak boleh menggagalkan pekerjaan
                 events.emit("Racik", "Racik", f"{task_id}: jenis 2D/3D tidak dipasang ({e})", task_id, minggu,
                             path=root / "data" / "logs" / "events.jsonl")
@@ -747,7 +750,8 @@ def kerjakan(task_id: str, root: Path, claude: Claude, perintah: Perintah) -> di
                 raise RevisiGagal(f"Nakula tidak mengubah apa pun: {jawaban.strip()[:200]}")
 
             bersih = bersih and _sidik(task_id, root) == sebelum      # tidak diubah sejak lolos cek: tak perlu diulang
-            galat = cek_kode(task_id, root) or ("" if footage else cek_tokoh(task_id, root))
+            galat = cek_kode(task_id, root) or ("" if footage else dimensi.cek_jenis(task_id, root, jenis_wajib)
+                                                  or cek_tokoh(task_id, root))
             if not galat and buat:
                 galat = galat_contoh(jejak)                           # resep: contoh yang wajib dibuka = TOLAK bila belum
             if not galat and dikunci and isi(narasi) != narasi_bersuara:

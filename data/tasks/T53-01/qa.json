@@ -1,0 +1,100 @@
+{
+ "id": "T53-01",
+ "tahap": "render",
+ "diperiksa": [
+  "narasi",
+  "teks layar",
+  "caption akhir"
+ ],
+ "cek_otomatis": [
+  {
+   "nama": "fakta",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "nomor_kontak",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "hook_3_detik",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "penutup_ada",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "caption_baris_pertama",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "hashtag_pilar",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "lisensi_footage",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "render_resolusi",
+   "lolos": true,
+   "detail": "1080x1920 (harus 1080x1920)",
+   "wajib": true
+  },
+  {
+   "nama": "render_fps",
+   "lolos": true,
+   "detail": "30.0 fps (harus 30)",
+   "wajib": true
+  },
+  {
+   "nama": "render_durasi",
+   "lolos": true,
+   "detail": "31.2 dtk, rencana 25.0 dtk",
+   "wajib": true
+  },
+  {
+   "nama": "bahan_akhir",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  }
+ ],
+ "penilaian": {
+  "hook": 3,
+  "caption": 4,
+  "kesetiaan_tokoh": 4,
+  "kesesuaian_pilar": 4,
+  "keamanan": 5
+ },
+ "klaim_tak_terverifikasi": [],
+ "tidak_cocok_klip": [],
+ "masalah": [],
+ "catatan": [
+  "Ujang membuka dengan 'Nggak tahu. Apa tuh?', padahal sifatnya pede total. Perubahannya ke 'Ada... saya yakin' tetap lucu, tetapi karakternya baru terasa di paruh kedua.",
+  "Rubrik meminta Ujang menebak makin jauh. Di sini Mang Galon langsung memberi jawaban dan Ujang hanya menyodorkan satu versi, jadi eskalasinya tipis.",
+  "Hook berupa pertanyaan polos. Rasa penasarannya cukup, tetapi belum memberi tanda bahwa ada pengakuan konyol di ujung.",
+  "Candaan mengambil jemuran terbaca sebagai pengakuan yang membongkar diri sendiri, bukan ajakan meniru. Masih aman."
+ ],
+ "saran": [
+  "Buka dengan Ujang yang langsung sok tahu, misalnya 'Ada dong. Tenang, saya yakin.', lalu tahan jawabannya sampai setelah bantahan Euis.",
+  "Setelah 'Incaran Saya', tambahkan reaksi singkat Euis, misalnya menatap jemurannya lalu 'Cape, ih.', supaya pengakuannya lebih menghantam."
+ ],
+ "skor_qa": 4,
+ "lolos": true,
+ "model": "claude-cli/claude-sonnet-5-6"
+}

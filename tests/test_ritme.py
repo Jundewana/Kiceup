@@ -1,4 +1,4 @@
-"""Ritme potong vs resep: rentang, penilaian, blok prompt, ritme.json, catatan QA, dan pengukur capture-style pada video nyata."""
+"""Ritme potong vs resep: rentang, penilaian, blok prompt, ritme.json, catatan QA, dan pengukurnya pada video nyata."""
 from __future__ import annotations
 
 import json
@@ -9,9 +9,6 @@ from pathlib import Path
 import pytest
 
 from dalang import ritme
-
-ROOT = Path(__file__).resolve().parents[1]
-ADA_PENGUKUR = (ROOT / ritme.PENGUKUR).is_file() and bool(shutil.which("ffmpeg"))
 
 
 def _root(tmp_path: Path, nama: str = "cepat", per10=(8, 12)) -> Path:
@@ -47,7 +44,7 @@ def test_blok_prompt_berisi_angka(tmp_path):
 def test_periksa_menulis_ritme_json_dan_memakai_ulang(tmp_path, monkeypatch):
     root = _root(tmp_path)
     panggil = []
-    monkeypatch.setattr(ritme, "hitung_potongan", lambda v, r: panggil.append(v) or (4, 17.1))
+    monkeypatch.setattr(ritme, "hitung_potongan", lambda v: panggil.append(v) or (4, 17.1))
     h = ritme.periksa("T01-01", root, "cepat")
     assert h["potongan"] == 4 and h["target"] == [13, 21] and h["status"] == "lambat" and h["jauh"]
     simpan = json.loads((root / "data" / "tasks" / "T01-01" / "ritme.json").read_text(encoding="utf-8"))
@@ -62,7 +59,7 @@ def test_resep_dari_berkas_bila_papan_tidak_ada(tmp_path, monkeypatch):
     (root / "data" / "tasks" / "T01-01").mkdir(parents=True)
     (root / "data" / "tasks" / "T01-01" / "resep.txt").write_text("cepat\n", encoding="utf-8")
     assert ritme.resep_tugas("T01-01", root) == "cepat"
-    monkeypatch.setattr(ritme, "hitung_potongan", lambda v, r: (15, 17.0))
+    monkeypatch.setattr(ritme, "hitung_potongan", lambda v: (15, 17.0))
     assert ritme.catatan_qa("T01-01", root) == []               # pas: tanpa catatan
 
 
@@ -70,11 +67,11 @@ def test_catatan_qa_bila_meleset_dan_aman_bila_gagal(tmp_path, monkeypatch):
     root = _root(tmp_path)
     (root / "data" / "tasks" / "T01-01").mkdir(parents=True)
     (root / "data" / "tasks" / "T01-01" / "resep.txt").write_text("cepat\n", encoding="utf-8")
-    monkeypatch.setattr(ritme, "hitung_potongan", lambda v, r: (4, 17.1))
+    monkeypatch.setattr(ritme, "hitung_potongan", lambda v: (4, 17.1))
     [c] = ritme.catatan_qa("T01-01", root)
     assert c.startswith("ritme potong: 4 potongan") and "terlalu sedikit" in c
 
-    def rusak(v, r):
+    def rusak(v):
         raise ritme.RitmeGagal("pengukur tidak ada")
     (root / "data" / "tasks" / "T01-01" / "ritme.json").unlink()
     monkeypatch.setattr(ritme, "hitung_potongan", rusak)
@@ -87,12 +84,19 @@ def test_tanpa_resep_atau_tanpa_video_tidak_diperiksa(tmp_path):
     assert ritme.periksa("T01-01", root) is None                # tidak ada resep
 
 
-@pytest.mark.skipif(not ADA_PENGUKUR, reason="skill capture-style atau ffmpeg tidak ada")
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg tidak ada")
 def test_pengukur_menghitung_potongan_video_nyata(tmp_path):
     video = tmp_path / "tiga.mp4"
     warna = ["red", "green", "blue"]
     masuk = sum((["-f", "lavfi", "-i", f"color=c={w}:s=180x320:d=2:r=30"] for w in warna), [])
     subprocess.run(["ffmpeg", "-y", "-v", "error", *masuk, "-filter_complex", "[0][1][2]concat=n=3:v=1:a=0",
                     "-pix_fmt", "yuv420p", str(video)], check=True)
-    n, durasi = ritme.hitung_potongan(video, ROOT)
+    n, durasi = ritme.hitung_potongan(video)
     assert n == 2 and abs(durasi - 6.0) < 0.2
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg tidak ada")
+def test_video_rusak_tidak_menggagalkan_tetapi_tercatat(tmp_path):
+    root = _root(tmp_path)                                      # reel.mp4 berisi teks
+    assert ritme.periksa("T01-01", root, "cepat") is None
+    assert "ritme potong tidak bisa diukur" in (root / "data" / "logs" / "events.jsonl").read_text(encoding="utf-8")

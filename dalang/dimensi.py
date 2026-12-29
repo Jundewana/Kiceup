@@ -16,8 +16,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 JENIS = ("2d", "3d")
 TIGA_D_RE = re.compile(r"\b3\s*[-]?\s*d\b|tiga\s+dimensi|three\.?js", re.I)
-DUA_D_RE = re.compile(r"\b2\s*[-]?\s*d\b|dua\s+dimensi|\bflat\b|datar", re.I)
+DUA_D_RE = re.compile(r"\b2\s*[-]?\s*d\b|dua\s+dimensi|\b(?:gambar|animasi|gaya|desain)\s+(?:datar|flat)\b|\bflat\s+design\b", re.I)
 IMPOR_3D_RE = re.compile(r"""from\s+['"](\.\./\.\./kit3d|@remotion/three|@react-three/fiber|three)['"]""")
+KERANGKA_RE = re.compile(r"export const Video: React\.FC = \(\) => null;")       # kerangka kosong dari revisi.daftarkan_video
 
 
 def diminta(teks: str | None) -> str | None:
@@ -27,12 +28,13 @@ def diminta(teks: str | None) -> str | None:
 
 
 def jenis_video(task_id: str, root: Path = ROOT) -> str | None:
-    """Jenis video yang SUDAH ada kodenya ('3d' bila mengimpor kit3d); None bila belum ada kode."""
+    """Jenis video yang SUDAH ada kodenya ('3d' bila mengimpor kit3d); None bila belum ada kode (kerangka kosong tidak dihitung)."""
     folder = root / "racik" / "remotion" / "src" / "videos" / task_id
-    kode = [f for f in folder.glob("*.ts*")] if folder.is_dir() else []
+    kode = [isi for f in (folder.glob("*.ts*") if folder.is_dir() else [])
+            if not KERANGKA_RE.search(isi := f.read_text(encoding="utf-8", errors="replace"))]
     if not kode:
         return None
-    return "3d" if any(IMPOR_3D_RE.search(f.read_text(encoding="utf-8", errors="replace")) for f in kode) else "2d"
+    return "3d" if any(IMPOR_3D_RE.search(isi) for isi in kode) else "2d"
 
 
 def riwayat(tugas: list, id_ini: str | None = None, root: Path = ROOT) -> list[str]:
@@ -69,6 +71,14 @@ def untuk(task_id: str, root: Path, terakhir: list[str], *, teks: str = "") -> s
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(jenis + "\n", encoding="utf-8")
     return jenis
+
+
+def cek_jenis(task_id: str, root: Path, wajib: str | None) -> str:
+    """Video yang harus 3D tetapi kodenya 2D ditolak sebelum dirender. Kosong = sesuai."""
+    if wajib != "3d" or jenis_video(task_id, root) != "2d":
+        return ""
+    return ("Video ini harus 3D, tetapi kodenya 2D (tidak ada impor dari '../../kit3d'). Susun ulang adegannya dengan `PanggungSakedap` "
+            "dan tokoh 3D menurut bagian \"3D\" di skill racik-animasi; gagasan, naskah, dan ritmenya tetap.")
 
 
 BLOK = {

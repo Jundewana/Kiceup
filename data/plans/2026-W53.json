@@ -1,0 +1,539 @@
+{
+  "minggu": "2026-W53",
+  "items": [
+    {
+      "pilar": "selingan",
+      "rubrik": "tebakan-mang-galon",
+      "format": "reels_broll",
+      "judul_kerja": "Tebakan Mang Galon soal kepanjangan josjis, dan jawaban Ujang malah membongkar siapa yang suka mengambil jemuran",
+      "tanggal_tayang": "2026-12-30",
+      "jam_tayang": "19:00",
+      "alasan": "Rekomendasi brief #4. Josjis paling cepat basi, jadi tayang paling awal. Rubrik ini juga dipakai di rencana minggu lalu, tetapi hanya rubrik ini yang tidak butuh fakta bersumber selagi config/fakta.yaml kosong; tebakannya baru. Rabu malam, slot default. Resep kinetik-tebal supaya hurufnya muncul satu per satu.",
+      "dari_rekomendasi": [4],
+      "resep": "kinetik-tebal",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "adegan dialog dua orang",
+            "persona": "Mang Galon, Ujang Yakin, Euis Cape",
+            "emosi": "merasa paling benar lalu kena batunya",
+            "ide": "Mang Galon menantang anak kos menebak kepanjangan josjis. Versinya sendiri soal air: Jernih, Orisinal, Segar, Jangan Isi Sembarangan. Ujang tidak mau kalah dan mengarang versinya huruf demi huruf.",
+            "hook": "Josjis ada kepanjangannya?",
+            "punchline": "Versi Ujang: Jemuran Orang Selalu Jadi Incaran Saya. Ia menunggu tepuk tangan, sedangkan Euis pelan-pelan menoleh ke tali jemurannya yang tinggal jepitan.",
+            "adegan": [
+              "Kata JOSJIS raksasa memenuhi layar, Mang Galon muncul sok bijak di sampingnya",
+              "Huruf demi huruf terbuka menjadi versi air Mang Galon, airnya naik karena bangga",
+              "Euis bilang itu cuma pujian, plesetan dari jos, tidak ada kepanjangannya",
+              "Ujang tetap membuka versinya huruf demi huruf dengan pose juara",
+              "Euis menoleh ke tali jemuran yang tinggal jepitan; ajakan menulis kepanjangan versi penonton"
+            ],
+            "skor_kebaruan": 5,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "kepanjangan josjis",
+            "lucu": true,
+            "pola": ["kartu_tren.1"],
+            "pola_cara": "Memakai katanya langsung. Kesamaannya: warganet memang mengarang kepanjangan josjis, dan mengarang makna adalah keahlian Mang Galon; dibelokkan karena karangan Ujang menjadi pengakuan tanpa sengaja."
+          },
+          {
+            "format_cerita": "wawancara pura-pura dengan benda",
+            "persona": "Mang Galon, Ujang Yakin",
+            "emosi": "iri halus",
+            "ide": "Mang Galon bertanya: apa yang makin diisi makin ringan? Ujang mewawancarai balon sisa pesta di lorong untuk mencari petunjuk, dan Mang Galon iri karena ia sendiri makin diisi makin berat.",
+            "hook": "Diisi malah makin ringan",
+            "punchline": "Jawabannya memang balon. Ujang menerapkannya dengan mengikat semua balon ke Mang Galon, yang kini memberi nasihat dari langit-langit.",
+            "adegan": [
+              "Balon sisa pesta duduk di kursi narasumber",
+              "Ujang menyodorkan sendok sebagai mikrofon",
+              "Mang Galon melayang menempel di langit-langit lorong"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "balon ringan",
+            "lucu": true,
+            "pola": ["hook_naik.2"],
+            "pola_cara": "Meminjam satu kalimat yang langsung mematahkan harapannya sendiri dengan akibat janggal; dibelokkan menjadi teka-teki tentang benda sehari-hari."
+          },
+          {
+            "format_cerita": "salah paham",
+            "persona": "Mang Galon, Ujang Yakin, Euis Cape",
+            "emosi": "panik",
+            "ide": "Mang Galon bertanya: apa yang naik terus dan tidak bisa turun? Ujang mengira itu peringatan soal tangga kos dan melarang semua orang ke lantai atas.",
+            "hook": "Naik terus, lupa turun",
+            "punchline": "Jawabannya umur. Ujang lega bukan tangga, lalu tetap duduk di lantai bawah supaya umurnya tidak ikut naik.",
+            "adegan": [
+              "Tangga kos digambar menjulang sampai awan",
+              "Ujang memasang pita larangan di anak tangga",
+              "Ujang duduk kaku di lantai sementara Euis lewat naik tangga"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "umur naik",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "tipe-tipe orang saat ditebak-tebaki",
+            "persona": "Mang Galon, Ujang Yakin, Euis Cape",
+            "emosi": "sebal tapi sayang",
+            "ide": "Ada yang menjawab terlalu cepat, ada yang menjawab sambil tidur, dan ada Mang Galon yang selalu menjawab air untuk semua tebakan.",
+            "hook": "Semua tebakan dijawab air",
+            "punchline": "Euis akhirnya membuat tebakan yang jawabannya memang air, dan Mang Galon menjawab: Ujang.",
+            "adegan": [
+              "Ujang menekan bel kuis sebelum pertanyaannya selesai",
+              "Euis menjawab sambil memejamkan mata",
+              "Mang Galon salah menjawab satu-satunya tebakan tentang air"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "kuis air",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 1
+      }
+    },
+    {
+      "pilar": "skit",
+      "format": "reels_broll",
+      "judul_kerja": "Malam tahun baru Ujang masuk ke bawah meja membawa anggur demi jodoh, dan Pak Dudung sudah ada di sana",
+      "tanggal_tayang": "2026-12-31",
+      "jam_tayang": "12:00",
+      "alasan": "Rekomendasi brief #1: kebiasaan anggur di bawah meja hanya hidup sampai pergantian tahun, jadi tayang Kamis siang supaya sempat ditonton sebelum tengah malam; slot default. Resep skit-kartun karena ceritanya bertumpu pada dialog dan balon suara dari gelap.",
+      "dari_rekomendasi": [1],
+      "resep": "skit-kartun",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "ekspektasi vs kenyataan",
+            "persona": "Ujang Yakin, Euis Cape, Pak Dudung",
+            "emosi": "panik",
+            "ide": "Menjelang tengah malam, Ujang duduk di bawah meja sambil memegang anggur supaya cepat dapat jodoh. Ia menyebut syaratnya: yang setia menunggu, hafal namanya, dan rajin mencarinya tiap bulan.",
+            "hook": "Geser, ini meja jodoh",
+            "punchline": "Dari gelap di sebelahnya terdengar suara halus: 'Itu mah saya.' Pak Dudung ternyata menunggu di sana sejak sore. Kembang api meletus, dan ia bertanya ramah: 'Tanggal berapa ini?'",
+            "adegan": [
+              "Jambul Ujang menyembul dari bawah meja dapur, tangannya memegang setangkai anggur",
+              "Euis lewat membawa mug raksasa, menatap sebentar, lalu memilih tidak bertanya",
+              "Ujang menyebut syarat jodohnya satu per satu, tiap syarat muncul sebagai balon hati",
+              "Sepasang sandal dan bayangan terlihat di sisi gelap meja, semua balon hati pecah",
+              "Kembang api di jendela, kalender berganti, Ujang membeku memeluk anggurnya"
+            ],
+            "skor_kebaruan": 5,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "anggur jodoh",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "hitung mundur panik",
+            "persona": "Ujang Yakin, Euis Cape, Mang Galon",
+            "emosi": "merasa paling benar",
+            "ide": "Ujang memimpin hitung mundur tahun baru di kosan, tetapi tiap hampir selesai ia bilang sakedap karena ada yang kurang, lalu mengulang dari awal.",
+            "hook": "Sepuluh! Eh, ulang lagi",
+            "punchline": "Hitungannya selesai tepat saat matahari terbit. Ujang bersorak sendirian dan menyimpulkan gang lain terlalu cepat.",
+            "adegan": [
+              "Ujang berdiri di kursi dengan panci sebagai lonceng",
+              "Hitungan berulang sementara Euis makin rebah di meja",
+              "Matahari terbit di belakang Ujang yang bersorak"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "hitung mundur",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "pengakuan memalukan",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "malu",
+            "ide": "Kertas resolusi tahun baru Ujang lenyap. Ia menuduh Euis mencurinya karena iri pada masa depannya, lalu menggeledah seisi dapur.",
+            "hook": "Resolusi saya dicuri orang",
+            "punchline": "Kertasnya terlipat di bawah kaki meja yang goyang, dipasang Ujang sendiri. Itu satu-satunya resolusinya yang pernah berguna.",
+            "adegan": [
+              "Dinding dengan bekas tempelan kertas yang kosong",
+              "Ujang menggeledah dapur dengan kaca pembesar",
+              "Meja goyang begitu lipatan kertas ditarik dari kakinya"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "resolusi hilang",
+            "lucu": true,
+            "pola": ["tren_format.1"],
+            "pola_cara": "Meminjam cerita tuduhan maling di kos yang berakhir memalukan; dibelokkan karena penuduhnya sendiri yang memakai barang itu."
+          },
+          {
+            "format_cerita": "wawancara pura-pura dengan benda",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "gengsi",
+            "ide": "Terompet tahun baru Ujang tidak mau berbunyi. Ia mewawancarainya baik-baik dan menganggapnya sedang demam panggung.",
+            "hook": "Terompet saya nggak bunyi",
+            "punchline": "Euis mengambilnya, membalik, lalu menuang minyak goreng: itu corong dapur yang ia cari sejak pagi.",
+            "adegan": [
+              "Ujang meniup sampai jambulnya tegak, tanpa suara",
+              "Corong duduk di kursi narasumber",
+              "Euis memakai corong itu untuk menuang minyak"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "terompet bisu",
+            "lucu": true,
+            "pola": ["hook_naik.1"],
+            "pola_cara": "Meminjam pembuka protes orang pertama atas perlakuan tidak masuk akal di tempat tinggalnya; dibelokkan karena yang tidak masuk akal ternyata pemrotesnya."
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 2
+      }
+    },
+    {
+      "pilar": "lore",
+      "format": "reels_broll",
+      "judul_kerja": "Ujang menerima karcis parkir bertanggal besok dengan alamat kamar pojok, dan Mang Galon mendadak diam",
+      "tanggal_tayang": "2027-01-01",
+      "jam_tayang": "19:00",
+      "alasan": "Rekomendasi brief #3: misteri tagihan salah alamat sedang banyak ditonton, walau buktinya baru dari satu kanal. Karcis bertanggal besok pas dengan malam pertama tahun baru; Jumat malam, slot default. Resep kolase-kertas karena petunjuk utamanya selembar karcis.",
+      "dari_rekomendasi": [3],
+      "resep": "kolase-kertas",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "surat/voice note kepada seseorang",
+            "persona": "Ujang Yakin, Euis Cape, Mang Galon",
+            "emosi": "panik",
+            "ide": "Selembar karcis parkir atas nama Ujang terselip di pintunya, padahal ia tidak memarkir apa pun. Alamatnya kamar pojok, dan tanggal masuknya besok.",
+            "hook": "Karcisnya tanggal besok",
+            "punchline": "Mang Galon bersumpah tidak ada yang lewat, tetapi airnya diam total. Besok malamnya, jejak ban basah berhenti tepat di pintu kamar pojok, dan di karcis Ujang muncul cap baru: SUDAH KELUAR. Cerita berhenti di situ.",
+            "adegan": [
+              "Karcis terselip di pintu kamar Ujang, namanya tertulis jelas",
+              "Euis menunjuk tanggal di karcis lalu kalender di dinding: besok",
+              "Alamat di karcis dicocokkan dengan pintu kamar pojok yang gelap",
+              "Mang Galon berkata tidak ada yang lewat, permukaan airnya rata tidak bergerak",
+              "Jejak ban basah berhenti di pintu kamar pojok, cap baru muncul di karcis, lampu lorong padam"
+            ],
+            "skor_kebaruan": 5,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "karcis parkir",
+            "lucu": false,
+            "pola": ["tren_format.2", "hook_naik.1"],
+            "pola_cara": "Meminjam misteri sepele soal tagihan salah alamat di rumah sendiri; dibelokkan dengan tanggal yang belum terjadi dan petunjuk yang saling bertentangan."
+          },
+          {
+            "format_cerita": "POV kamu",
+            "persona": "penghuni baru, Euis Cape",
+            "emosi": "penasaran",
+            "ide": "Kamu menerima paket di kosan. Nama penerimanya kamu, nama pengirimnya juga kamu, dan tulisan tangannya memang tulisanmu.",
+            "hook": "Pengirimnya nama saya",
+            "punchline": "Isinya gunting yang sama persis dengan yang baru kamu pakai membuka paket. Saat menoleh ke meja, gunting yang tadi sudah tidak ada.",
+            "adegan": [
+              "Paket di depan pintu dengan dua nama yang sama",
+              "Euis mencocokkan tulisan di paket dengan catatanmu",
+              "Gunting di dalam paket, meja di sebelahnya kosong"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "paket sendiri",
+            "lucu": false,
+            "pola": ["tren_format.2"],
+            "pola_cara": "Meminjam misteri paket yang datang ke orang yang salah; dibelokkan karena pengirimnya justru penerimanya sendiri."
+          },
+          {
+            "format_cerita": "hitung mundur panik",
+            "persona": "Euis Cape, Ujang Yakin",
+            "emosi": "panik",
+            "ide": "Tiap malam rak depan kos bertambah satu sandal kiri. Euis mencatatnya dan sadar rak itu hampir penuh.",
+            "hook": "Sandalnya nambah tiap malam",
+            "punchline": "Malam rak itu penuh, semua sandal kiri sudah berbalik arah, ujungnya menghadap ke dalam kos.",
+            "adegan": [
+              "Rak sandal dengan satu sandal kiri asing",
+              "Coretan hitungan di buku Euis",
+              "Semua sandal menghadap ke pintu"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "sandal kiri",
+            "lucu": false,
+            "pola": ["tren_format.3"],
+            "pola_cara": "Meminjam horor sangat pendek yang berpusat pada satu benda sederhana; dibelokkan ke rak sandal kos yang dilewati tiap hari."
+          },
+          {
+            "format_cerita": "wawancara pura-pura dengan benda",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "merasa paling benar",
+            "ide": "Bel kos berbunyi tiap malam walau kabelnya sudah lama tidak tersambung. Ujang menanyai bel itu dengan kode bunyi.",
+            "hook": "Bel bunyi, kabelnya putus",
+            "punchline": "Bel menjawab semua pertanyaan dengan benar, sampai Ujang bertanya siapa yang menekan. Bunyinya lalu terdengar dari dalam kamar.",
+            "adegan": [
+              "Bel tua dengan kabel menjuntai",
+              "Ujang mencatat kode bunyi",
+              "Ujang dan Euis menoleh ke lorong di belakang mereka"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "bel misterius",
+            "lucu": false,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 1
+      }
+    },
+    {
+      "pilar": "skit",
+      "format": "reels_broll",
+      "judul_kerja": "Euis melarang hihu di kosan karena Ujang terus menipu soal Pak Dudung, lalu Pak Dudung sendiri yang melanggarnya",
+      "tanggal_tayang": "2027-01-02",
+      "jam_tayang": "19:00",
+      "alasan": "Rekomendasi brief #0: hihu sedang di puncak dan diperkirakan bertahan sampai 8 Januari, jadi aman sesudah josjis yang lebih cepat basi. Sabtu malam, slot default, berjarak dua hari dari skit pertama. Resep aturan-gang karena ceritanya satu larangan yang diakali lalu berbalik.",
+      "dari_rekomendasi": [0],
+      "resep": "aturan-gang",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "salah paham",
+            "persona": "Ujang Yakin, Euis Cape, Pak Dudung",
+            "emosi": "merasa paling benar lalu kena batunya",
+            "ide": "Ujang terus menakuti Euis dengan kabar palsu bahwa Pak Dudung datang, lalu berseru hihu. Euis memasang larangan hihu, dan Ujang mengakalinya dengan cara yang makin parah sampai bayangan Pak Dudung sungguhan muncul di pintu.",
+            "hook": "Dilarang hihu di kos ini",
+            "punchline": "Pak Dudung berkata halus: 'Bulan ini gratis.' Ujang bersujud syukur. Suara sandal menjauh, hening sebentar, lalu dari balik pintu terdengar pelan: 'Hihu.'",
+            "adegan": [
+              "Euis menempel kertas larangan hihu, Ujang masih tertawa di belakangnya",
+              "Ujang mengakali larangan: hihu dibisikkan ke panci, lalu ditulis di jambulnya sendiri",
+              "Bayangan Pak Dudung jatuh di pintu, Ujang mengira itu balasan Euis",
+              "Ujang bersujud syukur mendengar kabar gratis, Euis hampir ikut percaya",
+              "Pintu tertutup, satu kata kecil muncul dari baliknya, Ujang masih dalam posisi sujud"
+            ],
+            "skor_kebaruan": 5,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "kabar palsu",
+            "lucu": true,
+            "pola": ["kartu_tren.0", "tren_format.4"],
+            "pola_cara": "Memakai katanya: kabar palsu yang bikin panik lalu dibatalkan satu kata. Kesamaannya, kabar paling bikin panik di kosan adalah kedatangan Pak Dudung; dibelokkan karena korban terbesarnya justru Ujang, lewat suara paling halus."
+          },
+          {
+            "format_cerita": "ekspektasi vs kenyataan",
+            "persona": "Euis Cape, Ujang Yakin, Mang Galon",
+            "emosi": "sebal tapi sayang",
+            "ide": "Karena sudah kapok kena hihu, Ujang menganggap peringatan Euis soal keran yang menyala sebagai jebakan. Ia menjelaskan kecerdikannya sementara air naik di belakangnya.",
+            "hook": "Kerannya beneran nyala!",
+            "punchline": "Ujang bangga tidak tertipu saat sandalnya hanyut lewat. Mang Galon malah mendekat ke air: 'Rezeki.'",
+            "adegan": [
+              "Euis menunjuk keran yang mengucur",
+              "Ujang berceramah soal kewaspadaan, air naik pelan di belakangnya",
+              "Sandal beda sebelah hanyut melewati Mang Galon"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "keran menyala",
+            "lucu": true,
+            "pola": ["kartu_tren.0"],
+            "pola_cara": "Memindahkan akibat trennya: peringatan sungguhan jadi tidak dipercaya. Di kosan, yang selalu benar tetapi tidak didengar adalah Euis."
+          },
+          {
+            "format_cerita": "mitos vs kejadian nyata sehari-hari",
+            "persona": "Mang Galon, Ujang Yakin, Euis Cape",
+            "emosi": "malu",
+            "ide": "Ujang menjalankan nasihat Mang Galon satu per satu dan semuanya kacau. Euis menyimpulkan nasihat itu sama saja dengan hihu.",
+            "hook": "Nasihat Galon mirip hihu",
+            "punchline": "Mang Galon tersinggung karena selama ini ia serius. Airnya turun sedih, lalu ia memberi nasihat baru dan Ujang langsung mencatat.",
+            "adegan": [
+              "Nasihat Mang Galon muncul sebagai tulisan megah",
+              "Potongan cepat akibatnya di kamar Ujang",
+              "Air Mang Galon turun, Ujang membuka buku catatan"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "nasihat sesat",
+            "lucu": true,
+            "pola": ["kartu_tren.0"],
+            "pola_cara": "Meminjam kemiripannya: terdengar seperti peringatan penting dan baru ketahuan kosong sesudah dituruti; dibelokkan karena pemberinya sungguh-sungguh."
+          },
+          {
+            "format_cerita": "surat/voice note kepada seseorang",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "malu",
+            "ide": "Ujang merekam nyanyiannya di kamar mandi untuk disimpan sendiri, tetapi rekamannya masuk ke grup penghuni kos.",
+            "hook": "Voice note saya kekirim",
+            "punchline": "Semua diam lama. Balasan pertama datang dari Euis: ia minta versi tanpa suara Ujang, karena bunyi embernya bagus.",
+            "adegan": [
+              "Ujang bernyanyi dengan gayung sebagai mikrofon",
+              "Layar HP rekaan dengan tanda terkirim",
+              "Euis mendengarkan sambil mengangguk mengikuti bunyi ember"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "salah kirim",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 1
+      }
+    },
+    {
+      "pilar": "fakta",
+      "format": "reels_broll",
+      "judul_kerja": "Secara botani pisang termasuk buah beri sedangkan stroberi bukan, dan Ujang salah belanja karenanya",
+      "tanggal_tayang": "2027-01-03",
+      "jam_tayang": "19:00",
+      "alasan": "Keseimbangan seri: brief minggu ini tidak membawa fakta, jadi dipilih fakta yang mudah digambar dan bisa diceritakan tanpa angka. Ditaruh Minggu malam supaya operator sempat memeriksa sumbernya; slot default. Resep jelas-bergambar karena bagian dalam buah perlu digambar.",
+      "dari_rekomendasi": [],
+      "resep": "jelas-bergambar",
+      "konsep": {
+        "kandidat": [
+          {
+            "format_cerita": "mitos vs kejadian nyata sehari-hari",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "merasa paling benar lalu kena batunya",
+            "ide": "Dalam botani, pisang termasuk buah beri dan stroberi justru bukan. Euis menggambarkan sebabnya: beri tumbuh dari bakal buah dengan biji di dalam daging, sedangkan daging stroberi berasal dari dasar bunga dan bintiknya adalah buah yang sebenarnya.",
+            "hook": "Pisang itu buah beri",
+            "punchline": "Euis menitip selai stroberi. Ujang pulang memanggul setandan pisang: 'Kamu minta beri, saya bawakan yang asli.'",
+            "adegan": [
+              "Pisang memakai mahkota beri, stroberi menatap tidak terima",
+              "Teori Ujang: semua yang merah dan kecil pasti beri",
+              "Penampang pisang dan anggur: bakal buah tumbuh menjadi daging dengan biji di dalam",
+              "Stroberi diperbesar: dasar bunga membengkak, bintik di luarnya menyala satu per satu",
+              "Ujang di pintu memanggul setandan pisang, Euis memegang roti tanpa selai"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "pisang beri",
+            "lucu": true,
+            "pola": ["hook_naik.2"],
+            "pola_cara": "Meminjam pernyataan yang langsung mematahkan harapan penonton; dibelokkan dengan sebab yang digambar, lalu Ujang menerapkan fakta benar di tempat yang salah."
+          },
+          {
+            "format_cerita": "salah paham",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "gengsi",
+            "ide": "Bunglon berubah warna terutama untuk memberi isyarat dan mengatur suhu tubuh, bukan sekadar bersembunyi. Ujang lalu yakin bisa membaca perasaan orang dari warna bajunya.",
+            "hook": "Bunglon bukan lagi ngumpet",
+            "punchline": "Ujang menyimpulkan Euis sedang marah karena bajunya merah. Tadinya tidak, sekarang iya.",
+            "adegan": [
+              "Bunglon kartun berganti warna di dahan",
+              "Gambar isyarat ke bunglon lain dan tubuh yang menghangat",
+              "Ujang mencocokkan baju Euis dengan tabel warna buatannya"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "warna bunglon",
+            "lucu": true,
+            "pola": ["hook_naik.0"],
+            "pola_cara": "Meminjam cara menahan reaksi yang biasa lalu menggantinya dengan pengertian baru; dibelokkan karena Ujang memakai penggantinya pada baju Euis."
+          },
+          {
+            "format_cerita": "pengakuan memalukan",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "malu",
+            "ide": "Letak jantung udang ada di bagian tubuh yang biasa kita sebut kepalanya. Ujang merasa akhirnya menemukan alasan kenapa ia selalu berpikir pakai perasaan.",
+            "hook": "Jantungnya ada di kepala",
+            "punchline": "Ujang memeriksakan kepalanya sendiri dengan menempelkan gelas. Yang terdengar cuma gema.",
+            "adegan": [
+              "Udang kartun dengan jantung berdetak di bagian depan tubuh",
+              "Ujang menempelkan gelas ke kepalanya",
+              "Euis ikut mendengarkan lalu menggeleng"
+            ],
+            "skor_kebaruan": 3,
+            "skor_footage": 5,
+            "jenis": "biasa",
+            "tema": "jantung udang",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          },
+          {
+            "format_cerita": "wawancara pura-pura dengan benda",
+            "persona": "Ujang Yakin, Euis Cape",
+            "emosi": "sebal tapi sayang",
+            "ide": "Kucing tidak bisa mengecap rasa manis. Ujang mewawancarai sepotong donat yang merasa ditolak kucing gang.",
+            "hook": "Donatnya ditolak kucing",
+            "punchline": "Ujang menghibur donat itu dengan memakannya, lalu menulis di laporan: narasumber merasa diterima.",
+            "adegan": [
+              "Donat duduk murung di kursi narasumber",
+              "Gambar lidah kucing yang tidak menangkap rasa manis",
+              "Kursi narasumber kosong, mulut Ujang penuh gula"
+            ],
+            "skor_kebaruan": 4,
+            "skor_footage": 4,
+            "jenis": "biasa",
+            "tema": "rasa manis",
+            "lucu": true,
+            "pola": [],
+            "pola_cara": ""
+          }
+        ],
+        "terpilih": 0,
+        "cadangan": 1
+      }
+    }
+  ],
+  "catatan_operator": [
+    {
+      "untuk_item": [],
+      "jenis": "lainnya",
+      "teks": "Rencana dibuat Selasa 29 Desember, jadi Senin dan Selasa sengaja kosong. Persetujuan perlu cepat: item 0 tayang Rabu 30 Desember 19:00 dan item 1 harus tayang sebelum malam tahun baru."
+    },
+    {
+      "untuk_item": [4],
+      "jenis": "konfirmasi",
+      "teks": "config/fakta.yaml masih kosong dan brief tidak punya sumber untuk fakta ini. Cari sumber botani tepercaya, lalu masukkan: pisang termasuk buah beri, stroberi bukan, beserta sebabnya. Lakukan sebelum naskah ditulis; bila tidak terkonfirmasi, tahan item ini. Fakta pada kandidat lain, termasuk cadangan (bunglon), juga belum bersumber. Naskah tanpa angka."
+    },
+    {
+      "untuk_item": [1],
+      "jenis": "keselamatan",
+      "teks": "Anggur hanya dipegang. Jangan memperlihatkan atau mengajak makan anggur cepat-cepat karena bisa tersedak, dan jangan menyatakan kebiasaan ini benar mendatangkan jodoh."
+    },
+    {
+      "untuk_item": [3],
+      "jenis": "keselamatan",
+      "teks": "Hihu hanya dipakai di dalam kosan. Jangan memperagakan prank kepada pengendara motor."
+    },
+    {
+      "untuk_item": [1, 3],
+      "jenis": "lainnya",
+      "teks": "Pak Dudung hanya bayangan, sandal, dan suara; wajahnya tidak pernah terlihat. Kedua skit ditutup olehnya, jadi bedakan: item 1 soal syarat jodoh dan pergantian tanggal, item 3 soal kabar bohong. Jangan menjadikan keduanya cerita menagih yang sama."
+    },
+    {
+      "untuk_item": [2],
+      "jenis": "lainnya",
+      "teks": "Jangan mengungkap siapa penghuni kamar pojok, jangan menyebut Asep Wi-Fi (tokohnya belum aktif), dan jangan menjelaskan kenapa Mang Galon diam."
+    },
+    {
+      "untuk_item": [0],
+      "jenis": "lainnya",
+      "teks": "Semua kepanjangan josjis di video adalah karangan tokoh; Euis menegaskan kata itu tidak punya kepanjangan. Jangan menyebut kampus atau pembuat video asalnya."
+    },
+    {
+      "untuk_item": [],
+      "jenis": "lainnya",
+      "teks": "Rekomendasi brief #2 (kursi empuk) tidak dipakai karena kartu josjis sudah dipakai item 0 dan ceritanya kembali ke soal menagih kos. Hanya dua kartu tren yang punya ide, dan keduanya sudah dipakai."
+    }
+  ],
+  "daftar_footage_dicari": []
+}

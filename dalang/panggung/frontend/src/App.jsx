@@ -10,6 +10,7 @@ import Kepala, { HALAMAN } from './Kepala.jsx'
 import Panduan from './Panduan.jsx'
 import { DaftarArsip, Hapus, minta } from './Arsip.jsx'
 import { TambahKonten, UbahKonten } from './KelolaKonten.jsx'
+import UnggahSekarang from './UnggahSekarang.jsx'
 import Pelajaran from './Pelajaran.jsx'
 import Permintaan from './Permintaan.jsx'
 import Sambungan from './Sambungan.jsx'
@@ -232,6 +233,7 @@ function Pratinjau({ t,papan, catatanRencana, tutup, nonaktif, sesudah }) {
           )}
           {!nonaktif && !['Tayang', 'Dievaluasi'].includes(t.status) && (
             <section>
+              {['Siap disetujui', 'Terjadwal'].includes(t.status) && <UnggahSekarang t={t} selesai={sesudah} />}
               {t.status !== 'Dibatalkan' && <UbahKonten key={`${t.id}-${t.judul}-${t.tanggal}-${t.jam}-${t.status}`} t={t} selesai={sesudah} />}
               <Hapus sasaran={t.id} label={`Hapus ${t.id}`} selesai={() => { ref.current?.close(); sesudah?.() }} />
             </section>

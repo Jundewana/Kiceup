@@ -150,7 +150,11 @@ a.tombol { text-decoration: none; }
 .sambungan .isi-kunci .galat { flex-basis: 100%; }
 .sambungan ol { list-style: decimal; display: grid; gap: var(--space-2xs); margin: 0; padding-left: 1.3em; }
 .susun-minggu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); padding-block: var(--space-sm); }
-.susun-minggu p { flex-basis: 100%; margin: 0; }
+.susun-minggu p { flex-basis: 100%; margin: 0; max-width: 65ch; }
+.susun-minggu select { max-width: 100%; min-height: 40px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; text-overflow: ellipsis; }
+.unggah-sekarang { display: grid; gap: var(--space-xs); justify-items: start; margin-bottom: var(--space-sm); font-size: var(--text-sm); }
+.unggah-sekarang .galat { color: var(--color-bad); }
+.unggah-sekarang .pilihan { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .daftar-akun { display: grid; width: 100%; margin: 0; padding: 0; list-style: none; }
 .daftar-akun > li { display: grid; justify-items: start; gap: var(--space-xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
 .daftar-akun h4 { margin: 0; }

@@ -405,3 +405,21 @@ def test_nakula_menolak_sesudah_qa_menolak_video_tidak_dibuang(tmp_path):
     assert (tmp_path / "data" / "tasks" / TID / "caption.json").exists()
     assert (tmp_path / "racik" / "output" / TID / "reel.mp4").exists()
     assert not revisi._cadangan(TID, tmp_path).exists()
+
+
+def test_video_baru_3d_dan_kode_2d_dikembalikan(tmp_path):
+    b = siapkan(tmp_path)
+
+    def tulis_kode(isi):
+        def a(f):
+            tulis_video()(f)
+            tulis(f.video("Video.tsx"), isi)
+            return "ok"
+        return a
+
+    f = Pembuat(tmp_path, b, [tulis_kode("import {Judul} from '../../kit';\nexport const Video = () => <Judul />;\n"),
+                              tulis_kode("import {Gang3D} from '../../kit3d';\nexport const Video = () => <Gang3D />;\n")], tid=TID)
+    job = buat(tmp_path, b, f)
+    assert job["status"] == "selesai", job["pesan"]
+    assert "konten ini: 3D" in f.prompt[0] and "harus 3D" in f.prompt[1]
+    assert f.perintah_dijalankan.count("render") == 1

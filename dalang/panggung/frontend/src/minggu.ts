@@ -36,3 +36,11 @@ export function milikMinggu(e: { minggu?: string; id_tugas?: string }, minggu: s
   if (e.id_tugas) return !!nomor && e.id_tugas.startsWith(`T${nomor}-`)
   return terbaru
 }
+
+/** Minggu ISO (Senin sampai Minggu) dari tanggal lokal, digeser `geser` hari: "2026-W53". */
+export function mingguIso(geser = 0, kini = new Date()): string {
+  const d = new Date(Date.UTC(kini.getFullYear(), kini.getMonth(), kini.getDate() + geser))
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7))                // Kamis minggu itu menentukan tahunnya
+  const awal = Date.UTC(d.getUTCFullYear(), 0, 1)
+  return `${d.getUTCFullYear()}-W${String(Math.ceil(((d.getTime() - awal) / 864e5 + 1) / 7)).padStart(2, '0')}`
+}

@@ -1,0 +1,130 @@
+{
+ "id": "T53-01",
+ "format": "reels_broll",
+ "judul": "Kepanjangan josjis versi Ujang bikin jemuran terbongkar",
+ "hook": "Josjis ada kepanjangannya?",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Mang Galon: \"Josjis ada kepanjangannya?\"",
+   "visual": "Kata JOSJIS raksasa menghentak layar, dikelilingi bintang dan jempol pujian. Mang Galon menyembul dari samping sambil memelintir kumis. Di belakang, Ujang berpose dengan jambul tegak, Euis memeluk mug raksasa, dan tali jemuran bertanda EUIS tinggal berisi jepitan.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Nggak tahu. Apa tuh?\"\nMang Galon: \"Jernih. Orisinal. Segar.\"",
+   "visual": "Ujang mengangkat bahu dengan wajah tetap pede. Huruf J, O, S lalu terbuka satu per satu menjadi JERNIH, ORISINAL, SEGAR. Tiap kata muncul, air di badan Mang Galon naik setingkat dan kumisnya terangkat bangga.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Mang Galon: \"Jangan Isi Sembarangan.\"",
+   "visual": "Huruf J, I, S terbuka menjadi JANGAN, ISI, SEMBARANGAN. Air Mang Galon naik sampai tutup dan muncrat sedikit. Ujang menyipitkan mata, tidak mau kalah.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Itu cuma pujian, dari kata jos.\nNggak ada kepanjangannya.\"",
+   "visual": "Euis maju dengan mata panda dan mug kopi. Di sampingnya, kata JOS memanjang menjadi JOSJIS lalu diberi jempol. Deretan kepanjangan Mang Galon dicoret, airnya turun drastis.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Ada. Tenang, saya yakin.\"",
+   "visual": "Ujang menggeser Euis ke pinggir, naik ke ember terbalik, dada dibusungkan, sandal beda sebelah terlihat jelas. Enam kotak huruf J O S J I S berjajar di atasnya.",
+   "durasi_detik": 2.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Jemuran Orang Selalu\nJadi Incaran Saya.\"",
+   "visual": "Kotak huruf terbuka satu per satu dengan hentakan tebal: JEMURAN, ORANG, SELALU, JADI, INCARAN, SAYA. Ujang berganti pose juara di tiap kata, berakhir dengan dua tangan terangkat menunggu tepuk tangan.",
+   "durasi_detik": 5.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Josjis!\"",
+   "visual": "Ujang masih menunggu tepuk tangan. Euis pelan-pelan menoleh ke tali jemurannya. Kamera mendekat ke deretan jepitan kosong yang bergoyang, lalu mata Euis bergeser ke Ujang. Senyum Ujang membeku.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "cta",
+   "teks_layar": "Kepanjangan josjis versimu apa?\nAwas ketahuan.",
+   "visual": "Enam kotak huruf J O S J I S kembali kosong. Mang Galon mengintip dari samping, Ujang berjingkat kabur, Euis mengejar sambil mengacungkan satu jepitan.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "Josjis ada kepanjangannya?\n\nAslinya nggak ada, semua ini karangan anak gang. Tapi karangan Ujang kok mirip pengakuan 👀 Versimu apa?",
+ "hashtag": [
+  "#gangsakedap",
+  "#selingansakedap",
+  "#ujangyakin",
+  "#josjis",
+  "#brainrotindonesia",
+  "#anakkos"
+ ],
+ "cta": "Tulis kepanjangan josjis versimu di komentar.",
+ "daftar_footage_dicari": [
+  {
+   "kata_kunci_en": [
+    "clothes pegs on empty clothesline",
+    "laundry line swaying",
+    "water gallon dispenser bubbles"
+   ],
+   "kata_kunci_id": [
+    "jepitan di tali jemuran kosong",
+    "jemuran di kosan",
+    "galon air bergelembung"
+   ],
+   "durasi_detik": 10,
+   "orientasi": "9:16",
+   "jumlah_klip": 4
+  }
+ ],
+ "catatan_operator": [
+  {
+   "jenis": "lainnya",
+   "teks": "Resep kinetik-tebal: munculkan huruf J-O-S-J-I-S satu per satu, terutama di bagian 6. Beri jeda hening sebentar saat Euis menoleh di bagian 7."
+  },
+  {
+   "jenis": "konfirmasi",
+   "teks": "Permintaan memuat hal yang butuh konfirmasi atau sumber: angka tanpa sumber di config/fakta.yaml: 29 desember, 0 tayang, 30 desember; angka tanpa sumber di config/fakta.yaml: 0 dan; angka tanpa sumber di config/fakta.yaml: 1"
+  }
+ ],
+ "tema": [
+  "kepanjangan_josjis"
+ ],
+ "format_carousel": null
+}

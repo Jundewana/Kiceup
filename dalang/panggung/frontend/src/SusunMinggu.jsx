@@ -1,6 +1,8 @@
 // Tombol menyusun jadwal seminggu: riset tren, lalu rencana yang menunggu persetujuan.
 import React, { useEffect, useRef, useState } from 'react'
 import { minta } from './Arsip.jsx'
+import { rentangMinggu } from './konten.ts'
+import { mingguIso } from './minggu.ts'
 
 export default function SusunMinggu({ selesai, buka }) {
   const ref = useRef(null)
@@ -27,7 +29,11 @@ export default function SusunMinggu({ selesai, buka }) {
     <details className="kelola" ref={ref}>
       <summary>Susun jadwal seminggu</summary>
       <form className="susun-minggu" onSubmit={kirim}>
-        <label>Untuk <select value={kapan} onChange={(e) => setKapan(e.target.value)}><option value="depan">minggu depan</option><option value="ini">minggu ini</option></select></label>
+        <label htmlFor="susun-kapan">Untuk</label>
+        <select id="susun-kapan" value={kapan} onChange={(e) => setKapan(e.target.value)}>
+          <option value="depan">Minggu depan, {rentangMinggu(mingguIso(7))}</option>
+          <option value="ini">Minggu ini, {rentangMinggu(mingguIso(0))}</option>
+        </select>
         <button type="submit" className="tombol" disabled={sibuk}>Susun jadwal</button>
         <p className="meta">Claude meriset tren lalu mengusulkan 5 sampai 7 konten. Memakai kuota Claude Anda dan bisa makan waktu lama. Tidak ada yang dibuat sebelum Anda setujui.</p>
         {pesan && <p role="status">{pesan}</p>}

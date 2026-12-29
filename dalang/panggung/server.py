@@ -30,6 +30,7 @@ from dalang import (antrean, arsip, asal, audio_tren, buffer, events, facebook, 
                     youtube)
 from dalang import keputusan as keputusan_mod
 from dalang import konten as konten_mod
+from dalang import unggah_sekarang
 from dalang.board import Board, BoardError
 from dalang.panggung import atur_web, buffer_web, langkah, meta_web, mulai_web, tentang, youtube_web
 from dalang.panggung import tugas as tugas_mod
@@ -482,6 +483,25 @@ def create_app(*, root: Path = ROOT, events_file: Path | None = None, replay: li
                 return konten_mod.periksa_ubah(task_id, isi, root)
             asal.hapus(root, task_id)
             return konten_mod.ubah(task_id, isi, "admin(panggung)", root)
+        except (konten_mod.KontenGagal, BoardError, OSError) as e:
+            raise HTTPException(409, str(e))
+
+    @app.post("/api/unggah-sekarang")
+    async def api_unggah_sekarang(request: Request):
+        """Terbitkan satu konten tanpa menunggu jamnya. Tanpa `yakin: true` hanya memperlihatkan akun tujuannya."""
+        jaga_tulis(request)
+        if not otomatis:
+            raise HTTPException(409, "Unggah otomatis dimatikan di Panggung ini, jadi tidak ada yang akan mengirimnya.")
+        try:
+            b = await request.json()
+            task_id, yakin = str(b["id"]), b.get("yakin") is True
+        except (ValueError, KeyError, TypeError, AttributeError):
+            raise HTTPException(422, "Isi: id, yakin.")
+        try:
+            if not yakin:
+                return unggah_sekarang.periksa(task_id, root, env=env_proyek())
+            asal.hapus(root, task_id)
+            return unggah_sekarang.jalankan(task_id, "Panggung", root, env=env_proyek())
         except (konten_mod.KontenGagal, BoardError, OSError) as e:
             raise HTTPException(409, str(e))
 

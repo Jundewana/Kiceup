@@ -1,0 +1,13 @@
+{
+ "resep": "kinetik-tebal",
+ "potongan": 25,
+ "durasi": 31.2,
+ "target": [
+  15,
+  25
+ ],
+ "per_10_dtk": 8.01,
+ "status": "pas",
+ "jauh": false,
+ "reel_mtime": 1798514474.6404724
+}
