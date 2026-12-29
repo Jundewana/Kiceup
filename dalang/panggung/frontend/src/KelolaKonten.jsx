@@ -6,7 +6,7 @@ import { hariMinggu } from './konten.ts'
 const PILAR = ['skit', 'fakta', 'lore', 'selingan']
 const FORMAT = ['reels_broll', 'story', 'reels_bicara', 'before_after', 'carousel', 'poster']
 const FORMAT_FOOTAGE = ['reels_broll', 'story']
-const NAMA = { judul: 'Judul', pilar: 'Pilar', format: 'Format', tanggal: 'Tanggal', jam: 'Jam', caption: 'Caption' }
+const NAMA = { judul: 'Judul', pilar: 'Pilar', format: 'Format', tanggal: 'Tanggal', jam: 'Jam', caption: 'Caption', hashtag: 'Hashtag' }
 
 function Isian({ awalan, kunci, nilai, ubah, nonaktif, minggu }) {
   const id = `${awalan}-${kunci}`
@@ -16,7 +16,7 @@ function Isian({ awalan, kunci, nilai, ubah, nonaktif, minggu }) {
     <label className={`isian isian-${kunci}`} htmlFor={id}>
       <span>{NAMA[kunci]}</span>
       {pilihan ? <select {...sifat}>{pilihan.map((p) => <option key={p} value={p}>{p}</option>)}</select>
-        : kunci === 'caption' ? <textarea {...sifat} rows={6} maxLength={2200} />
+        : ['caption', 'hashtag'].includes(kunci) ? <textarea {...sifat} rows={kunci === 'caption' ? 6 : 2} maxLength={2200} />
           : kunci === 'tanggal' ? <input {...sifat} type="date" min={hariMinggu(minggu || '')?.[0]} max={hariMinggu(minggu || '')?.[1]} required />
             : <input {...sifat} type={kunci === 'jam' ? 'time' : 'text'} maxLength={200} required />}
     </label>
@@ -70,8 +70,9 @@ export function TambahKonten({ minggu, selesai }) {
   )
 }
 
-export function UbahKonten({ t, selesai }) {
-  const awal = { judul: t.judul, pilar: t.pilar, format: t.format, tanggal: t.tanggal, jam: t.jam, caption: t.caption || '' }
+// `tulisan`: hanya caption dan hashtag, dipasang tepat di bawah captionnya.
+export function UbahKonten({ t, selesai, tulisan = false }) {
+  const awal = { judul: t.judul, pilar: t.pilar, format: t.format, tanggal: t.tanggal, jam: t.jam, caption: t.caption || '', hashtag: (t.hashtag || []).join(' ') }
   const [isi, setIsi] = useState(awal)
   const [rencana, setRencana] = useState(null)
   const [galat, setGalat] = useState('')
@@ -92,12 +93,13 @@ export function UbahKonten({ t, selesai }) {
 
   return (
     <details className="formulir-konten">
-      <summary>Ubah {t.id}</summary>
+      <summary>{tulisan ? 'Ubah caption dan hashtag' : `Ubah ${t.id}`}</summary>
       <form onSubmit={(e) => { e.preventDefault(); jalankan(false) }}>
-        {['judul', 'pilar', 'format'].map((k) => <Isian key={k} awalan={t.id} kunci={k} nilai={isi[k]} ubah={ubah} nonaktif={konsepTerkunci} />)}
-        {konsepTerkunci && <p className="meta">Judul, pilar, dan format terkunci karena sudah dibuat. Untuk menggantinya, hapus lalu tambah konten baru.</p>}
-        {['tanggal', 'jam'].map((k) => <Isian key={k} awalan={t.id} kunci={k} nilai={isi[k]} ubah={ubah} minggu={t.minggu} />)}
-        {awal.caption && <Isian awalan={t.id} kunci="caption" nilai={isi.caption} ubah={ubah} />}
+        {tulisan && ['caption', 'hashtag'].map((k) => <Isian key={k} awalan={t.id} kunci={k} nilai={isi[k]} ubah={ubah} />)}
+        {tulisan && <p className="meta">Hashtag dipisah spasi; tanda # boleh tidak ditulis.</p>}
+        {!tulisan && ['judul', 'pilar', 'format'].map((k) => <Isian key={k} awalan={t.id} kunci={k} nilai={isi[k]} ubah={ubah} nonaktif={konsepTerkunci} />)}
+        {!tulisan && konsepTerkunci && <p className="meta">Judul, pilar, dan format terkunci karena sudah dibuat. Untuk menggantinya, hapus lalu tambah konten baru.</p>}
+        {!tulisan && ['tanggal', 'jam'].map((k) => <Isian key={k} awalan={t.id} kunci={k} nilai={isi[k]} ubah={ubah} minggu={t.minggu} />)}
         {!rencana && <button type="submit" className="tombol" disabled={sibuk || !Object.keys(beda).length}>Periksa perubahan</button>}
       </form>
       {rencana && (

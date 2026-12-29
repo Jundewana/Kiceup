@@ -767,13 +767,14 @@ def konten_ubah_cmd(
     task_id: str,
     judul: str = typer.Option(None), pilar: str = typer.Option(None), format_: str = typer.Option(None, "--format"),
     tanggal: str = typer.Option(None), jam: str = typer.Option(None), caption: str = typer.Option(None),
+    hashtag: str = typer.Option(None, help="seluruh hashtag, dipisah spasi"),
     ya: bool = typer.Option(False, "--ya", help="benar-benar tulis (tanpa ini hanya diperlihatkan akibatnya)"),
 ) -> None:
-    """Ubah judul, pilar, format, jadwal, atau caption satu konten."""
+    """Ubah judul, pilar, format, jadwal, caption, atau hashtag satu konten."""
     from dalang import konten
 
     isi = {k: v for k, v in (("judul", judul), ("pilar", pilar), ("format", format_), ("tanggal", tanggal), ("jam", jam),
-                             ("caption", caption)) if v is not None}
+                             ("caption", caption), ("hashtag", hashtag)) if v is not None}
     try:
         r = konten.periksa_ubah(task_id, isi)
         typer.echo(f"{r['id']}: " + ", ".join(sorted(r["perubahan"])) + f" · {r['status_lama']} → {r['status_baru']}")

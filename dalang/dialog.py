@@ -1,7 +1,7 @@
 """Naskah dialog: siapa mengucapkan apa di `narasi.txt`.
 
 Satu baris satu ucapan: `Ujang: Tenang, saya yakin.` atau dengan gaya, `Euis (panik): Pak Dudung di depan!`. Baris tanpa nama
-diucapkan narator. Baris kosong = jeda lebih panjang. Naskah tanpa nama tokoh sama sekali tetap narasi biasa (satu suara).
+diucapkan narator. Baris kosong = jeda lebih panjang; baris `(jeda 9)` = hening 9 detik, mis. untuk potongan lagu. Naskah tanpa nama tokoh sama sekali tetap narasi biasa (satu suara).
 Nama dikenali dari config/tokoh.yaml. Suaranya dibuat racik/racik/dialog.py.
 """
 
@@ -16,6 +16,8 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SAPAAN = {"mang", "pak", "bi", "kang", "juragan", "si", "bu"}
 KUTIP = re.compile(r"[\"“”]")
+DIAM = re.compile(r"^\(\s*jeda\s+(\d+(?:[.,]\d+)?)\s*(?:detik|dtk)?\s*\)$", re.I)
+MAKS_DIAM = 12.0
 LABEL = re.compile(r"^\s*([A-Z][\w-]*(?: [A-Z][\w-]*){0,2})\s*(?:\([^)\n]*\))?\s*:\s")
 
 
@@ -27,6 +29,7 @@ class Baris:
     gaya: str = ""
     aktif: bool = True
     jeda: bool = False          # didahului baris kosong
+    diam: float = 0.0           # didahului `(jeda N)`: hening N detik
 
 
 def _tokoh(root: Path) -> list[dict]:
@@ -80,11 +83,14 @@ def _potong(baris: str, pola: re.Pattern) -> list[tuple[str, str, str]]:
 
 def pecah(teks: str, root: Path = ROOT) -> list[Baris]:
     nama = daftar_nama(root)
-    pola, hasil, kosong = _pola(nama), [], False
+    pola, hasil, kosong, diam = _pola(nama), [], False, 0.0
     for mentah in (teks or "").replace("\r", "").split("\n"):
         mentah = " ".join(mentah.split())
         if not mentah:
             kosong = bool(hasil)
+            continue
+        if m := DIAM.match(mentah):
+            diam = min(MAKS_DIAM, float(m[1].replace(",", "."))) if hasil else 0.0
             continue
         for sebutan, gaya, isi in _potong(mentah, pola):
             t = nama.get(sebutan) or {}
@@ -92,8 +98,8 @@ def pecah(teks: str, root: Path = ROOT) -> list[Baris]:
             if not isi:
                 continue
             hasil.append(Baris(isi, str(t.get("id", "")), panggilan(t["nama"]) if t else "", gaya if t else "",
-                               t.get("status", "aktif") == "aktif", kosong))
-            kosong = False
+                               t.get("status", "aktif") == "aktif", kosong, diam))
+            kosong, diam = False, 0.0
     return hasil
 
 
@@ -111,7 +117,7 @@ def rapikan(teks: str, root: Path = ROOT) -> str:
     baris = pecah(teks, root)
     if not any(b.tokoh for b in baris):
         return " ".join((teks or "").split())
-    return "\n".join(("\n" if b.jeda else "") + (f"{b.nama}{f' ({b.gaya})' if b.gaya else ''}: " if b.tokoh else "") + b.teks for b in baris)
+    return "\n".join(("\n" if b.jeda else "") + (f"(jeda {b.diam:g})\n" if b.diam else "") + (f"{b.nama}{f' ({b.gaya})' if b.gaya else ''}: " if b.tokoh else "") + b.teks for b in baris)
 
 
 def masalah(teks: str, root: Path = ROOT) -> list[str]:

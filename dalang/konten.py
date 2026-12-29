@@ -12,6 +12,7 @@ Teks dari admin tetap diperiksa fakta (placeholder, instansi nyata).
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -22,9 +23,11 @@ from dalang.board import Board, BoardError
 from dalang.schemas import WEEK_RE, Format, Pilar, Status, Task
 
 ROOT = Path(__file__).resolve().parent.parent
-MAKS_JUDUL, MAKS_CAPTION = 200, 2200                      # 2200 = batas caption Instagram
+MAKS_JUDUL, MAKS_CAPTION, MAKS_HASHTAG = 200, 2200, 30     # 2200 dan 30 = batas caption dan hashtag Instagram
 KOLOM = {"judul": "judul_kerja", "pilar": "pilar", "format": "format", "tanggal": "tanggal_tayang", "jam": "jam_tayang"}
 KONSEP = {"judul", "pilar", "format"}
+TULISAN = {"caption", "hashtag"}
+HASHTAG_DI = (("caption.json", "hashtags"), ("kreatif.json", "hashtag"))
 BELUM_DIPRODUKSI = (Status.direncanakan, Status.revisi_rencana, Status.disetujui)
 
 
@@ -45,6 +48,21 @@ def _teks(nilai: str, root: Path, nama: str, maks: int, angka: bool) -> str:
     if masalah := fakta.cek_teks(teks, root, konteks=nama, angka=angka):
         raise KontenGagal("; ".join(masalah[:3]))
     return teks
+
+
+def rapikan_hashtag(teks: str) -> list[str]:
+    """"o2h, #Kos  #kos" → ["#o2h", "#Kos"]: tanda # ditambahkan, yang kembar dibuang."""
+    hasil: dict[str, str] = {}
+    for h in re.split(r"[\s,#]+", str(teks or "")):
+        if h and not re.fullmatch(r"\w+", h):
+            raise KontenGagal(f"Hashtag \"{h}\" hanya boleh huruf, angka, dan garis bawah.")
+        if h:
+            hasil.setdefault(h.lower(), f"#{h}")
+    if not hasil:
+        raise KontenGagal("Tulis minimal satu hashtag.")
+    if len(hasil) > MAKS_HASHTAG:
+        raise KontenGagal(f"{len(hasil)} hashtag; paling banyak {MAKS_HASHTAG}.")
+    return list(hasil.values())
 
 
 def _pilihan(nilai: str, jenis, nama: str) -> str:
@@ -151,12 +169,14 @@ def periksa_ubah(task_id: str, perubahan: dict, root: Path = ROOT) -> dict:
     for j in (antrean.keadaan(f"naskah-{t.id}", root), revisi.keadaan(t.id, root)):
         if j and j["status"] in ("antre", "bekerja"):
             raise KontenGagal(f"{t.id} sedang dikerjakan agen; tunggu selesai.")
-    asing = set(perubahan) - set(KOLOM) - {"caption"}
+    asing = set(perubahan) - set(KOLOM) - {"caption", "hashtag"}
     if asing:
         raise KontenGagal(f"Tidak bisa diubah: {', '.join(sorted(asing))}.")
 
     lama = {"judul": t.judul_kerja, "pilar": t.pilar.value, "format": t.format.value, "tanggal": t.tanggal_tayang, "jam": t.jam_tayang,
-            "caption": caption(t.id, root)}
+            "caption": caption(t.id, root), "hashtag": " ".join(hashtag(t.id, root))}
+    if perubahan.get("hashtag") is not None:
+        perubahan = {**perubahan, "hashtag": " ".join(rapikan_hashtag(perubahan["hashtag"]))}
     baru = {k: str(v).strip() for k, v in perubahan.items() if v is not None and str(v).strip() != lama[k]}
     if not baru:
         raise KontenGagal("Tidak ada yang berubah.")
@@ -180,14 +200,15 @@ def periksa_ubah(task_id: str, perubahan: dict, root: Path = ROOT) -> dict:
         if t.status not in BELUM_DIPRODUKSI or _sudah_diproduksi(t.id, root):
             raise KontenGagal(f"{t.id} sudah dibuat videonya/gambarnya; judul, pilar, dan format tidak bisa diganti. "
                               "Hapus lalu buat konten baru.")
-        if "caption" in baru:
+        if TULISAN & set(baru):
             raise KontenGagal("Ubah caption terpisah: mengganti judul/pilar/format membuat naskah dan caption ditulis ulang.")
         status = Status.direncanakan
         akibat.append("Kembali ke Direncanakan dan perlu disetujui lagi; naskah lama disisihkan.")
-    if "caption" in baru:
+    if TULISAN & set(baru):
         if not lama["caption"]:
             raise KontenGagal(f"{t.id} belum punya caption; tunggu naskahnya ditulis.")
-        baru["caption"] = _teks(baru["caption"], root, "Caption", MAKS_CAPTION, angka=True)
+        if "caption" in baru:
+            baru["caption"] = _teks(baru["caption"], root, "Caption", MAKS_CAPTION, angka=True)
         if t.status in (Status.siap_disetujui, Status.terjadwal, Status.revisi_edit, Status.dirender):
             status = Status.dirender
         akibat.append("Yudistira memeriksa ulang; konten baru bisa tayang bila lolos dan Anda setujui lagi.")
@@ -195,6 +216,17 @@ def periksa_ubah(task_id: str, perubahan: dict, root: Path = ROOT) -> dict:
         akibat.append("Hanya jadwal; status tetap.")
     return {"id": t.id, "minggu": t.minggu, "status_lama": t.status.value, "status_baru": status.value, "perubahan": baru,
             "akibat": akibat}
+
+
+def hashtag(task_id: str, root: Path = ROOT) -> list[str]:
+    for nama, kunci in HASHTAG_DI:
+        try:
+            isi = json.loads((root / "data" / "tasks" / task_id / nama).read_text(encoding="utf-8")).get(kunci)
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isi:
+            return [str(h) for h in isi]
+    return []
 
 
 def caption(task_id: str, root: Path = ROOT) -> str:
@@ -208,12 +240,15 @@ def caption(task_id: str, root: Path = ROOT) -> str:
     return ""
 
 
-def _tulis_caption(task_id: str, teks: str, root: Path) -> None:
-    for nama in ("caption.json", "kreatif.json"):
+def _tulis_caption(task_id: str, baru: dict, root: Path) -> None:
+    for nama, kunci in HASHTAG_DI:
         f = root / "data" / "tasks" / task_id / nama
         if f.exists():
             d = json.loads(f.read_text(encoding="utf-8"))
-            d["caption"] = teks
+            if "caption" in baru:
+                d["caption"] = baru["caption"]
+            if "hashtag" in baru:
+                d[kunci] = baru["hashtag"].split()
             f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -248,17 +283,17 @@ def ubah(task_id: str, perubahan: dict, oleh: str, root: Path = ROOT, *, periksa
     catatan = f"diubah {', '.join(sorted(baru))} oleh {oleh}"
     if KONSEP & set(baru):
         _sisihkan_naskah(t.id, root)
-    if "caption" in baru:
-        _tulis_caption(t.id, baru["caption"], root)
+    if TULISAN & set(baru):
+        _tulis_caption(t.id, baru, root)
         if tujuan == Status.dirender and t.status != Status.dirender:              # lewat jalur sah: ... → Revisi edit → Dirender
             if t.status != Status.revisi_edit:
                 board.set_status(t.id, Status.revisi_edit, note=catatan, actor=oleh)
-            board.set_status(t.id, Status.dirender, note="caption diubah: diperiksa ulang", actor=oleh)
+            board.set_status(t.id, Status.dirender, note=f"{' dan '.join(sorted(TULISAN & set(baru)))} diubah: diperiksa ulang", actor=oleh)
     kolom = {KOLOM[k]: v for k, v in baru.items() if k in KOLOM}
     if kolom:
         board.ubah_isi(t.id, kolom, tujuan if KONSEP & set(baru) else None, catatan)
         _perbarui_rencana(t, baru, root)
-    if "caption" in baru and tujuan in (Status.dirender, Status.disetujui):
+    if TULISAN & set(baru) and tujuan in (Status.dirender, Status.disetujui):
         try:
             (periksa_qa or _qa_latar)(root, t.id)
         except OSError as e:

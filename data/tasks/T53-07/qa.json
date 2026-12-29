@@ -1,0 +1,101 @@
+{
+ "id": "T53-07",
+ "tahap": "render",
+ "diperiksa": [
+  "narasi",
+  "teks layar",
+  "caption akhir"
+ ],
+ "cek_otomatis": [
+  {
+   "nama": "fakta",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "nomor_kontak",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "hook_3_detik",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "penutup_ada",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "caption_baris_pertama",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "hashtag_pilar",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "lisensi_footage",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "render_resolusi",
+   "lolos": true,
+   "detail": "1080x1920 (harus 1080x1920)",
+   "wajib": true
+  },
+  {
+   "nama": "render_fps",
+   "lolos": true,
+   "detail": "30.0 fps (harus 30)",
+   "wajib": true
+  },
+  {
+   "nama": "render_durasi",
+   "lolos": true,
+   "detail": "81.3 dtk, rencana 74.0 dtk",
+   "wajib": true
+  },
+  {
+   "nama": "bahan_akhir",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  }
+ ],
+ "penilaian": {
+  "hook": 4,
+  "caption": 4,
+  "kesetiaan_tokoh": 5,
+  "kesesuaian_pilar": 4,
+  "keamanan": 5
+ },
+ "klaim_tak_terverifikasi": [],
+ "tidak_cocok_klip": [],
+ "masalah": [],
+ "catatan": [
+  "ritme potong: 43 potongan dalam 81 dtk, resep skit-kartun meminta 24–41 (terlalu banyak)",
+  "Bagian akhir ('mereka lagi antre sopan', 'Yang paling depan tetap hidung saya!') sulit ditangkap dari teks saja: tidak jelas siapa yang antre. Pastikan visualnya menjelaskan.",
+  "Penutup cerita melompat dari ancaman Pak Dudung ke candaan hidung, sehingga konflik tunggakan terasa menggantung dan punchline-nya lebih lemah daripada bagian walkie-talkie.",
+  "Hashtag #o2h, #nazmie, dan #xxknjt tidak terlihat berkaitan dengan cerita atau akun.",
+  "Caption menyebut walkie-talkie, sedangkan narasi dan teks layar hanya bilang 'lewat ini'. Alatnya harus terlihat jelas di video."
+ ],
+ "saran": [
+  "Perjelas baris antre, misalnya sebut bahwa jambul kiri dan kanan antre di balik gorden, supaya punchline hidung langsung kena.",
+  "Hapus #o2h, #nazmie, dan #xxknjt kecuali memang sengaja dipakai."
+ ],
+ "skor_qa": 4,
+ "lolos": true,
+ "model": "claude-cli/claude-sonnet-5-6"
+}

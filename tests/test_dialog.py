@@ -220,3 +220,27 @@ def test_mulut_tokoh_membaca_ucapan_dengan_id_kanon():
     for t in yaml.safe_load((ROOT / "config" / "tokoh.yaml").read_text(encoding="utf-8"))["tokoh"]:
         if t["status"] == "aktif":
             assert f"useMulut(t, '{t['id']}', bicara)" in (kit / f"{t['komponen']}.tsx").read_text(encoding="utf-8")
+
+
+def test_jeda_lagu_dibaca_dan_tidak_diucapkan(tmp_path, mesin):
+    teks = "Ujang: Halo.\n(jeda 3)\nEuis: Apa."
+    assert [b.diam for b in naskah.pecah(teks)] == [0.0, 3.0]
+    assert naskah.rapikan(teks) == teks and naskah.ucapan(teks) == "Halo. Apa."
+    n = tts.sintesis(teks, tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    a, b = n["ucapan"]
+    assert 2.9 < b["start"] - a["end"] < 3.2
+
+
+def test_batas_per_menit_gemini_ditunggu_bukan_ganti_suara(tmp_path, mesin, monkeypatch):
+    asli, sekali, tunggu = tts_gemini._panggil, [], []
+
+    def panggil(teks, cfg, kunci):
+        if teks == "Apa." and not sekali:
+            sekali.append(1)
+            raise tts.TTSGagal("Gemini TTS gagal: gemini kunci#1: HTTP 429")
+        return asli(teks, cfg, kunci)
+
+    monkeypatch.setattr(tts_gemini, "_panggil", panggil)
+    monkeypatch.setattr(dialog.time, "sleep", tunggu.append)
+    n = tts.sintesis("Euis: Halo.\nEuis: Apa.", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    assert tunggu == [dialog.TUNGGU_KUOTA] and n["suara"] == "dialog: Euis=Leda"

@@ -1,0 +1,253 @@
+{
+ "id": "T53-07",
+ "format": "reels_broll",
+ "judul": "Jambul Ujang pecah kongsi: belahan kiri dan kanan musuhan",
+ "hook": "Jambul saya musuhan!",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Ujang: \"Jambul saya musuhan!\"",
+   "visual": "Ujang3D jambulPisah. Ujang menatap cermin kosan. Jambulnya terbelah dua, belahan kiri dan kanan saling buang muka.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Itu rambut, Jang. Disisir.\"",
+   "visual": "Euis dengan mata panda dan mug kopi raksasa menyodorkan sisir. Kedua belahan jambul serentak mundur.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Disisir? Mereka lagi sensitif!\"",
+   "visual": "Sisir mendekat. Belahan kiri menepisnya ke kanan, belahan kanan menepis balik. Sisir mental mengenai galon berkumis di pojok.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Kiri mau keluar. Kanan mau rebahan.\"",
+   "visual": "Belahan kiri menunjuk pintu di kiri, belahan kanan menunjuk kasur di kanan. Kepala Ujang tertarik bolak-balik.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "suasana",
+   "teks_layar": "♪ ♪",
+   "visual": "Jeda lagu tanpa dialog. Kiri menarik ke kiri, kanan ke kanan, Ujang berputar di tempat makin cepat. Sandal beda sebelah terlempar, baju jemuran ikut terlilit.",
+   "durasi_detik": 5.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Sekarang cuma mau ngomong lewat ini.\"",
+   "visual": "Ujang yang masih pusing mengangkat dua walkie-talkie mini. Tiap belahan jambul merebut satu, padahal jarak mereka cuma sejengkal.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "isi",
+   "teks_layar": "KRESEK!\nUjang: \"Kata kiri, dia kangen.\"",
+   "visual": "Belahan kiri menekan tombol sambil menuding kanan dengan ujung rambut runcing. Ujang tersenyum terharu.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Kanan jawab, kangen juga!\"\nEuis: \"Cape, ih.\"",
+   "visual": "Belahan kanan melempar walkie-talkie ke belahan kiri. Kiri membalas lempar. Euis menutup muka di balik mugnya.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 9,
+   "peran": "isi",
+   "teks_layar": "Mang Galon: \"Bikin cemburu, Jang. Puji satu.\"",
+   "visual": "Mang Galon mengelus kumis dengan gaya bijak, bekas benturan sisir di badannya. Airnya naik pelan.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 10,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Kanan, kamu belahan favorit saya!\"",
+   "visual": "Belahan kanan mengembang bangga. Belahan kiri memerah, menegang, lalu menyeret kepala Ujang sampai menempel lantai.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 11,
+   "peran": "isi",
+   "teks_layar": "Mang Galon: \"Hidup mah isi ulang. Puji kiri.\"",
+   "visual": "Air Mang Galon bergolak semangat. Ujang yang pipinya menempel lantai mengacungkan jempol.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 12,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Kiri juga favorit! Dua-duanya nomor satu!\"",
+   "visual": "Kedua belahan merasa diduakan. Mereka menarik berlawanan sampai Ujang melar, menyeret kursi dan menjatuhkan rak sepatu.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 13,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Pak Dudung nagih! Kamu nunggak tiga bulan!\"",
+   "visual": "Bunyi sandal. Bayangan Pak Dudung muncul di gorden pintu, wajahnya tidak terlihat. Euis menunjuk kalender dengan tiga bulan disilang.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 14,
+   "peran": "suasana",
+   "teks_layar": "♪ ♪",
+   "visual": "Jeda lagu tanpa dialog. Kedua belahan jambul kaget, saling tatap, walkie-talkie jatuh. Mereka pelan-pelan berpelukan sementara bayangan sandal mendekat.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 15,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Nggak ada kiri tanpa kanan!\"",
+   "visual": "Ujang mengepalkan tangan terharu. Di kepalanya, dua belahan menyatu jadi satu jambul besar berkilau.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 16,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Tenang, saya yakin nggak kelihatan.\"",
+   "visual": "Ujang berdiri kaku di balik gorden pendek, memegang kainnya sampai menutupi muka. Ujung jambul mulai naik.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 17,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Jambulmu lebih tinggi dari gorden, Jang.\"",
+   "visual": "Jambul yang rujuk menjulang jauh di atas gorden dan melambai kompak. Bayangan Pak Dudung berhenti, lalu menoleh tepat ke arahnya.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 18,
+   "peran": "isi",
+   "teks_layar": "KRESEK! KRESEK!\nUjang: \"Wah, mereka lagi antre sopan.\"",
+   "visual": "Jambul pecah lagi. Kiri dan kanan saling sikut rebutan posisi paling depan, menyeret Ujang keluar gorden melewati bayangan sandal menuju cermin.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 19,
+   "peran": "cta",
+   "teks_layar": "Ujang: \"Yang paling depan tetap hidung saya!\"",
+   "visual": "Kembali ke depan cermin. Ujang menunjuk hidungnya dengan bangga. Kedua belahan melotot ke hidung, lalu saling buang muka seperti di pembuka. Di pantulan cermin, bayangan Pak Dudung menunggu di belakang Ujang.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "Jambul saya musuhan! 😭\n\nBelahan kiri dan kanan cuma mau ngobrol lewat walkie-talkie. Kamu tim kiri atau tim kanan? Tag temen kamu yang kayak Ujang.",
+ "hashtag": [
+  "#gangsakedap",
+  "#ujangyakin",
+  "#anakkos",
+  "#skitreceh",
+  "#brainrotindonesia",
+  "#animasi3d",
+  "#o2h",
+  "#nazmie",
+  "#xxknjt"
+ ],
+ "cta": "Kamu tim kiri atau tim kanan? Tag temen kamu yang kayak Ujang.",
+ "daftar_footage_dicari": [
+  {
+   "kata_kunci_en": [
+    "boarding house room interior",
+    "bedroom mirror",
+    "door curtain shadow",
+    "walkie talkie close up"
+   ],
+   "kata_kunci_id": [
+    "kamar kos",
+    "cermin kamar",
+    "bayangan di gorden pintu",
+    "walkie talkie"
+   ],
+   "durasi_detik": 10,
+   "orientasi": "9:16",
+   "jumlah_klip": 4
+  }
+ ],
+ "catatan_operator": [
+  {
+   "jenis": "lainnya",
+   "teks": "Total 74 detik dalam 19 bagian, mengikuti permintaan admin (60–75 detik). Ini melewati batas skit reels_broll (5–8 bagian, 12–25 detik), jadi bisa ditolak program atau QA bila batas itu tidak dikecualikan."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Produksi 3D: pakai Ujang3D jambulPisah. Tiap belahan jambul perlu bisa menunjuk, memegang walkie-talkie, berpelukan, dan menjulang."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Bagian 5 dan 14 adalah jeda lagu tanpa dialog; teks layarnya hanya simbol not. Pakai musik yang boleh digunakan akun ini."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Daftar footage diisi untuk memenuhi validator karena footage bertag skit kurang dari 3 klip. Adegan utama tetap 3D; klip hanya cadangan latar."
+  }
+ ],
+ "tema": [
+  "nagih_kos"
+ ],
+ "format_carousel": null
+}

@@ -13,6 +13,7 @@ import hashlib
 import json
 import subprocess
 import tempfile
+import time
 import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -25,6 +26,7 @@ SR = tts.SR
 CACHE = paths.WORK / "_suara"
 MAKS_SEMITONE = 2                          # lebih dari ini suaranya terdengar palsu (keputusan operator)
 JEDA, JEDA_TANYA, JEDA_BARIS_KOSONG = 0.22, 0.32, 0.75
+TUNGGU_KUOTA, ULANG_KUOTA = 62.0, 2       # batas per menit Gemini gratis: tunggu lalu ulangi baris yang gagal, paling banyak dua kali
 JEDA_DALAM = 0.4                           # hening terpanjang di tengah satu ucapan (dtk, sesudah tempo); ditimpa `jeda_maks` per tokoh
 GEMA = "equalizer=f=240:t=q:w=1:g=3,apad=pad_dur=0.25,aecho=0.9:0.8:31|53|97:0.32|0.24|0.15"
 
@@ -265,7 +267,16 @@ def sintesis(teks: str, keluar_wav: Path, *, suara: str = tts.SUARA_DEFAULT, rat
                 return e
 
         with ThreadPoolExecutor(3) as kolam:
-            for i, h in enumerate(kolam.map(satu, range(len(baris)))):
+            semua = dict(enumerate(kolam.map(satu, range(len(baris)))))
+            for _ in range(ULANG_KUOTA):                        # naskah panjang melewati batas per menit; tanpa ini satu baris mengubah suara tokohnya
+                gagal = [i for i, h in semua.items() if isinstance(h, tts.TTSGagal) and ("HTTP 429" in str(h) or "dilewati" in str(h))]
+                if not gagal:
+                    break
+                log(f"Kuota per menit Gemini habis; {len(gagal)} baris dicoba lagi dalam {TUNGGU_KUOTA:.0f} detik.")
+                time.sleep(TUNGGU_KUOTA)
+                tts_gemini.HABIS.clear()
+                semua.update(zip(gagal, kolam.map(satu, gagal)))
+            for i, h in semua.items():
                 if isinstance(h, tts.TTSGagal):
                     log(f"{h} {baris[i].nama or 'Narator'} memakai Edge TTS sebagai cadangan.")
                     edge.add(baris[i].tokoh)
@@ -277,7 +288,7 @@ def sintesis(teks: str, keluar_wav: Path, *, suara: str = tts.SUARA_DEFAULT, rat
         pakai_edge = b.tokoh in edge
         y, dengar, lama = _olah(*(rekam_cadangan(r) if pakai_edge else rekaman[i]), r, pakai_edge)
         if i:
-            jeda = JEDA_BARIS_KOSONG if b.jeda else JEDA_TANYA if baris[i - 1].teks.endswith("?") else JEDA
+            jeda = b.diam or JEDA_BARIS_KOSONG if b.diam or b.jeda else JEDA_TANYA if baris[i - 1].teks.endswith("?") else JEDA
             pcm.append(np.zeros(int(jeda * SR)))
             t += len(pcm[-1]) / SR
         ks = [{"start": round(k["start"] + t, 3), "end": round(k["end"] + t, 3), "text": k["text"]}

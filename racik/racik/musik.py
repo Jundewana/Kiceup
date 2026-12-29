@@ -4,6 +4,8 @@
   lagu    "auto" (bawaan: dipilih dari config/musik.yaml menurut mood resep), id lagu di sana, "tanpa", atau "sintesis" (partitur di bawah)
   hening  [[dari, sampai], ...] detik musik berhenti, mis. sekejap sebelum belokan
   mulai   detik mulai di dalam lagunya
+  sisipan [{"berkas": "potongan.wav", "t": 9.9, "mulai": 0, "lama": 9}]: potongan audio dari racik/work/<ID>/ untuk satu adegan;
+          musik latar berhenti selama itu. Hanya berkas yang diberikan atau diminta admin.
   sfx     [{"t": 2.1, "jenis": "whoosh"}, ...]
   bpm, kunci, progresi, bagian ...: partitur, format di docstring `autoreels/musik_sintesis.py`; hanya untuk "sintesis".
 Pilihan admin di Panggung menang atas `lagu`. Musik gagal disiapkan tidak menggagalkan video.
@@ -12,6 +14,8 @@ Pilihan admin di Panggung menang atas `lagu`. Musik gagal disiapkan tidak mengga
 from __future__ import annotations
 
 import json
+import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -36,8 +40,11 @@ def _cek(score: dict, partitur: bool) -> list[str]:
         if any(not 0 <= float(a) < float(b) for a, b in score.get("hening") or []):
             galat.append("hening berisi pasangan [dari, sampai] dalam detik")
         float(score.get("mulai", 0))
-    except (TypeError, ValueError):
-        galat.append("hening berisi pasangan [dari, sampai] dan mulai berisi angka, dalam detik")
+        for s in score.get("sisipan") or []:
+            if Path(s["berkas"]).name != s["berkas"] or float(s["t"]) < 0 or float(s.get("mulai", 0)) < 0 or not 0 < float(s["lama"]) <= 20:
+                galat.append("sisipan berisi nama berkas di racik/work/<ID>/, t, dan lama paling banyak 20 detik")
+    except (KeyError, TypeError, ValueError):
+        galat.append("hening berisi pasangan [dari, sampai]; mulai dan sisipan berisi angka, dalam detik")
     return galat
 
 
@@ -48,6 +55,32 @@ def _heningkan(wav: Path, hening: list, pudar: float = 0.06) -> None:
     t = np.arange(len(y)) / SR
     for a, b in hening:
         y *= np.interp(t, [float(a) - pudar, float(a), float(b), float(b) + pudar], [1, 0, 0, 1])[:, None]
+    _write(wav, y, normalize=False)
+
+
+def _sisipkan(wav: Path, sisipan: list, folder: Path, durasi: float, ada: bool, pudar: float = 0.25) -> None:
+    """Potongan audio mengganti musik latar selama satu adegan; tanpa musik latar, sisanya hening."""
+    from autoreels.render.sfx import SR, _read, _write
+
+    y = _read(wav).copy() if ada else np.zeros((int(durasi * SR), 2), dtype=np.float32)
+    for s in sisipan:
+        f, t, lama = folder / s["berkas"], float(s["t"]), float(s["lama"])
+        if not f.is_file():
+            raise MusikGagal(f"Potongan audio {f.name} tidak ada di {folder}.")
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(float(s.get("mulai", 0))), "-t", str(lama), "-i", str(f), "-af",
+                                f"loudnorm=I=-16:TP=-2:LRA=11,afade=t=in:d=0.05,afade=t=out:st={max(0.0, lama - pudar)}:d={pudar}",
+                                "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(Path(tmp, "s.wav"))], capture_output=True, text=True, errors="replace")
+            if r.returncode != 0:
+                raise MusikGagal(f"Potongan audio {f.name} tidak terbaca: {r.stderr[-200:]}")
+            x = _read(Path(tmp, "s.wav"))
+        i = int(t * SR)
+        n = min(len(x), len(y) - i)
+        if n <= 0:
+            raise MusikGagal(f"Potongan audio {f.name} mulai sesudah video selesai.")
+        w = np.arange(len(y)) / SR
+        y *= np.interp(w, [t - 0.15, t, t + n / SR, t + n / SR + 0.3], [1, 0, 0, 1])[:, None]
+        y[i:i + n] += x[:n]
     _write(wav, y, normalize=False)
 
 
@@ -94,6 +127,9 @@ def gubah(task_id: str, log=print) -> bool:
     ada = bool(terpilih or sintesis)
     if ada and score.get("hening"):
         _heningkan(musik, score["hening"])
+    if score.get("sisipan"):
+        _sisipkan(musik, score["sisipan"], sp.parent, durasi, ada)
+        ada = True
     if score.get("sfx"):
         _write(vdir / "sfx.wav", sfx_track(score["sfx"], durasi, efek.bank()))
     data["audio"].update(musik=f"{task_id}/musik.wav" if ada else None, musik_db=volume, sfx=f"{task_id}/sfx.wav" if score.get("sfx") else None)

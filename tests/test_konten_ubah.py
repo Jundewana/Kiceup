@@ -169,3 +169,23 @@ def test_kalimat_bebas_berawalan_ubah_atau_tambah_tidak_dibajak():
     assert perintah.urai("ubah latar videonya jadi lebih terang") is None
     assert perintah.urai("tambah satu video lagi dong") is None
     assert perintah.urai("ubah T02-01 judul Baru")[0] == "ubah" and perintah.urai("/ubah")[0] == "ubah"
+
+
+def test_ubah_hashtag_dirapikan_ditulis_dan_diperiksa_qa(root):
+    t = baru(root)
+    tulis(root, f"data/tasks/{t.id}/kreatif.json", {"caption": "Caption lama di sini", "hashtag": ["#gangsakedap"]})
+    tulis(root, f"data/tasks/{t.id}/caption.json", {"caption": "Caption lama di sini", "hashtags": ["#gangsakedap"]})
+    papan(root).set_status(t.id, Status.disetujui, note="uji", actor="uji")
+    qa = []
+    konten.ubah(t.id, {"hashtag": "#gangsakedap o2h, #O2H  #nazmie"}, "uji", root, periksa_qa=lambda r, i: qa.append(i))
+    assert baca(root, f"data/tasks/{t.id}/caption.json") == {"caption": "Caption lama di sini", "hashtags": ["#gangsakedap", "#o2h", "#nazmie"]}
+    assert baca(root, f"data/tasks/{t.id}/kreatif.json")["hashtag"] == ["#gangsakedap", "#o2h", "#nazmie"]
+    assert qa == [t.id]
+    with pytest.raises(konten.KontenGagal, match="Tidak ada yang berubah"):
+        konten.periksa_ubah(t.id, {"hashtag": "#gangsakedap #o2h #nazmie"}, root)
+
+
+@pytest.mark.parametrize("nilai, pesan", [("", "minimal satu"), ("#a-b", "huruf"), (" ".join(f"#t{i}" for i in range(31)), "paling banyak 30")])
+def test_hashtag_salah_ditolak(nilai, pesan):
+    with pytest.raises(konten.KontenGagal, match=pesan):
+        konten.rapikan_hashtag(nilai)

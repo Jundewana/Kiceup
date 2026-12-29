@@ -495,7 +495,7 @@ def _jalankan_pelajaran(root: Path, isi: dict) -> str:
 # ---------------------------------------------------------------- tambah & ubah konten
 CARA_TAMBAH = ("Tulis: tambah MINGGU pilar format TANGGAL JAM judul\nContoh: tambah 2027-W02 skit poster 2027-01-17 10:00 Ujang nyuci pakai sampo\n"
                "Video dari footage asli: akhiri dengan #footage (format reels_broll atau story).")
-CARA_UBAH = ("Tulis: ubah ID judul|jadwal|pilar|format|caption nilai\nContoh: ubah T02-03 jadwal 2027-01-14 19:00\n"
+CARA_UBAH = ("Tulis: ubah ID judul|jadwal|pilar|format|caption|hashtag nilai\nContoh: ubah T02-03 jadwal 2027-01-14 19:00\n"
              "ubah T02-03 judul Mang Galon curhat tengah malam")
 
 
@@ -529,7 +529,7 @@ def _ubah_konten(root: Path, argumen: str, state: dict, kini: float) -> Balasan:
         if len(bagian) != 2:
             return Balasan(f"Jadwal ditulis tanggal dan jam, mis. ubah {task_id} jadwal 2027-01-14 19:00")
         isi = {"tanggal": bagian[0], "jam": bagian[1]}
-    elif apa in ("judul", "pilar", "format", "caption", "tanggal", "jam"):
+    elif apa in ("judul", "pilar", "format", "caption", "hashtag", "tanggal", "jam"):
         isi = {apa: nilai}
     else:
         return Balasan(CARA_UBAH)

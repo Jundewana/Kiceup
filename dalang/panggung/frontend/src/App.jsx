@@ -215,7 +215,8 @@ function Pratinjau({ t,papan, catatanRencana, tutup, nonaktif, sesudah }) {
             </section>
           )}
           <AngkaKonten unggahan={t.unggahan} />
-          {t.caption && <section><h4>Caption</h4><p className="caption">{t.caption}</p><p className="meta">{(t.hashtag || []).join(' ')}</p></section>}
+          {t.caption && <section><h4>Caption</h4><p className="caption">{t.caption}</p><p className="meta">{(t.hashtag || []).join(' ')}</p>
+            {!nonaktif && !['Dibatalkan', 'Tayang', 'Dievaluasi'].includes(t.status) && <UbahKonten key={`tulisan-${t.id}-${t.caption}-${(t.hashtag || []).join()}`} t={t} selesai={sesudah} tulisan />}</section>}
           {(t.revisi || t.pekerjaan || aksi.length > 0) && (
             <section>
               <h4>Pekerjaan</h4>

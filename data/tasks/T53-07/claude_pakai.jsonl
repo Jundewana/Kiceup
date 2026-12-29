@@ -1,0 +1,4 @@
+{"waktu": "2026-12-29T12:01:00", "model": "claude-opus-5-6", "effort": "medium", "giliran": 60, "detik": 53.1, "token_masuk": 364670, "token_keluar": 5813, "biaya_setara_usd": 1.4897184, "galat": true}
+{"waktu": "2026-12-29T13:18:29", "model": "claude-opus-5-6", "effort": "medium", "giliran": 88, "detik": 471.5, "token_masuk": 1447172, "token_keluar": 61566, "biaya_setara_usd": 3.9134496000000003, "galat": false}
+{"waktu": "2026-12-29T13:21:01", "model": "claude-opus-5-6", "effort": "medium", "giliran": 4, "detik": 19.2, "token_masuk": 1264735, "token_keluar": 1859, "biaya_setara_usd": 4.2853976, "galat": false}
+{"waktu": "2026-12-29T13:23:19", "model": "claude-opus-5-6", "effort": "medium", "giliran": 14, "detik": 39.4, "token_masuk": 982260, "token_keluar": 4519, "biaya_setara_usd": 4.6832384, "galat": false}

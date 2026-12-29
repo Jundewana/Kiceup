@@ -12,7 +12,9 @@ const LETAK: Letak3D = {mata: [0.118, 0.035], rx: 0.084, ry: 0.082, kelopak: '#E
 
 /** Jambul terbelah dua. `buka` 0 = utuh, 1 = saling menjauh. `kiri` dan `kanan` (dilihat penonton): miring tiap belah dalam radian,
  *  positif = menjauh dari pasangannya, negatif = mendekat. */
-export type JambulPisah = {buka: number; kiri?: number; kanan?: number};
+export type JambulPisah = {buka: number; kiri?: number; kanan?: number; /** Hanya satu belahan yang ada, disisir ke depan. */ hanya?: 'kiri' | 'kanan'};
+/** Kostum untuk satu adegan (mis. foto studio). Tanpa ini Ujang memakai baju tetapnya. */
+export type BusanaUjang = {kaus: string; celana: string; rompi?: string};
 
 const Belah: React.FC<{s: -1 | 1; buka: number; miring: number}> = ({s, buka, miring}) => (
   <group position={[s * (0.02 + 0.045 * buka), 0, 0]} rotation={[0, 0, -s * (0.16 * buka + miring)]}>
@@ -22,8 +24,9 @@ const Belah: React.FC<{s: -1 | 1; buka: number; miring: number}> = ({s, buka, mi
   </group>
 );
 
-export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>; jambulPisah?: JambulPisah}> = ({posisi, hadap, skala, ekspresi = 'biasa', aksi = 'diam', bicara, lirik = [0.2, 0], fase = 0, jambulPisah}) => {
+export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>; jambulPisah?: JambulPisah; busana?: BusanaUjang; /** Kepala menunduk (positif) atau mendongak (negatif), radian. */ tunduk?: number}> = ({posisi, hadap, skala, ekspresi = 'biasa', aksi = 'diam', bicara, lirik = [0.2, 0], fase = 0, jambulPisah, busana, tunduk = 0}) => {
   const t = useDetik();
+  const kaus = busana?.kaus ?? KAUS, celana = busana?.celana ?? CELANA;
   const suara = useMulut(t, 'ujang', bicara);
   const e = diUrut(ekspresi, t), a = diUrut(aksi, t, 0.24);
   const w = campurWajah(WAJAH_UJANG[e.dari], WAJAH_UJANG[e.ke], e.p);
@@ -37,13 +40,19 @@ export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>; jambulP
   const jambul = -(goyang(t, 0.03 + suara * 0.05, 0.9, fase) + lemas * 0.16 - (e.ke === 'kaget' ? 0.09 * e.p : 0));
   return (
     <Wadah3D posisi={posisi} hadap={hadap} skala={skala} tegak={lentur(t, e.sejak)} naik={jalan * Math.abs(goyang(t, 0.016, 1.6, fase))}>
-      <Kaki3D x={-0.1} dari={0.42} celana={{warna: CELANA, sampai: 0.25, jari: 0.092}} kulit={KULIT} sandal={{alas: '#ffffff', tali: '#12B76A'}} ayun={-ayun} angkat={kl / 1000} />
-      <Kaki3D x={0.1} dari={0.42} celana={{warna: CELANA, sampai: 0.25, jari: 0.092}} kulit={KULIT} sandal={{alas: '#FFC91F', tali: '#5B2EFF'}} ayun={ayun} angkat={kr / 1000} />
-      <Gembul r={[0.19, 0.1, 0.135]} n={3} warna={CELANA} bahan="kain" posisi={[0, 0.42, 0]} />
+      <Kaki3D x={-0.1} dari={0.42} celana={{warna: celana, sampai: 0.25, jari: 0.092}} kulit={KULIT} sandal={{alas: '#ffffff', tali: '#12B76A'}} ayun={-ayun} angkat={kl / 1000} />
+      <Kaki3D x={0.1} dari={0.42} celana={{warna: celana, sampai: 0.25, jari: 0.092}} kulit={KULIT} sandal={{alas: '#FFC91F', tali: '#5B2EFF'}} ayun={ayun} angkat={kr / 1000} />
+      <Gembul r={[0.19, 0.1, 0.135]} n={3} warna={celana} bahan="kain" posisi={[0, 0.42, 0]} />
       <group position={[0, napas, 0]}>
-        <Gembul r={[0.212, 0.245, 0.152]} n={2.9} warna={KAUS} bahan="kain" posisi={[0, 0.645, 0]} />
+        <Gembul r={[0.212, 0.245, 0.152]} n={2.9} warna={kaus} bahan="kain" posisi={[0, 0.645, 0]} />
+        {busana?.rompi ? (
+          <>
+            <Gembul r={[0.219, 0.232, 0.162]} n={3.2} warna={busana.rompi} bahan="kain" posisi={[0, 0.625, 0]} />
+            {[0.72, 0.62, 0.52].map((y) => <Gembul key={y} r={[0.014, 0.014, 0.008]} n={2.1} warna="#E8E3D4" posisi={[0.03, y, 0.162]} />)}
+          </>
+        ) : null}
         <Tabung titik={[[0, 0.82, 0], [0, 0.92, 0]]} jari={[0.082, 0.078]} warna="#DE9560" bahan="kulit" ruas={6} />
-        <group position={[0, 1.15 - lemas * 0.014, 0.01]} rotation={[lemas * 0.16 + suara * 0.03, 0, -(goyang(t, 0.024, 0.45, fase) + suara * 0.04)]}>
+        <group position={[0, 1.15 - lemas * 0.014, 0.01]} rotation={[lemas * 0.16 + suara * 0.03 + tunduk, 0, -(goyang(t, 0.024, 0.45, fase) + suara * 0.04)]}>
           <Gembul r={[0.262, 0.292, 0.245]} warna={KULIT} bahan="kulit" />
           {[-1, 1].map((s) => (
             <group key={s} position={[s * 0.262, -0.005, -0.01]} rotation={[0, s * 0.5, 0]}>
@@ -55,7 +64,11 @@ export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>; jambulP
           <Gembul r={[0.283, 0.3, 0.272]} sudut={1.5} warna={RAMBUT} bahan="rambut" posisi={[0, 0.045, -0.03]} rotasi={[-0.42, 0, 0]} duaSisi />
           {[-1, 1].map((s) => <Tabung key={s} titik={[[s * 0.238, 0.19, 0.08], [s * 0.262, 0.09, 0.07], [s * 0.262, 0.02, 0.06]]} jari={[0.04, 0.03, 0.012]} warna={RAMBUT} bahan="rambut" />)}
           <group position={[0, 0.2, 0]} rotation={[0, 0, jambul]}>
-            {jambulPisah && jambulPisah.buka > 0 ? (
+            {jambulPisah?.hanya ? (
+              <group position={[0, 0, -0.03]} rotation={[0, jambulPisah.hanya === 'kiri' ? 1.25 : -1.25, 0]}>
+                <Belah s={jambulPisah.hanya === 'kiri' ? -1 : 1} buka={0} miring={(jambulPisah.hanya === 'kiri' ? jambulPisah.kiri : jambulPisah.kanan) ?? 0} />
+              </group>
+            ) : jambulPisah && jambulPisah.buka > 0 ? (
               <>
                 <Belah s={-1} buka={jambulPisah.buka} miring={jambulPisah.kiri ?? 0} />
                 <Belah s={1} buka={jambulPisah.buka} miring={jambulPisah.kanan ?? 0} />
@@ -73,8 +86,8 @@ export const Ujang3D: React.FC<PropsTokoh3D & {aksi?: Urut<AksiSakedap>; jambulP
           <Gembul r={[0.034, 0.03, 0.036]} n={2.1} warna="#EA9A62" bahan="kulit" posisi={[0, -0.045, 0.252]} />
           <Wajah3D l={LETAK} w={w} muka={MUKA} t={t} fase={fase} suara={suara} lirik={lirik} />
         </group>
-        <Lengan3D bahu={[358, 1010]} tangan={campurTitik(l0, l1, a.p)} maju={lerp(ml0, ml1, a.p)} telapak={lerp(a.dari === 'tepok' ? 1 : 0, a.ke === 'tepok' ? 1 : 0, a.p)} sisi={1} lengan={KAUS} kulit={KULIT} />
-        <Lengan3D bahu={[722, 1010]} tangan={campurTitik(r0, r1, a.p)} maju={lerp(mr0, mr1, a.p)} sisi={-tekuk(a)} lengan={KAUS} kulit={KULIT} jempol={a.ke === 'jempol' && a.p > 0.6} telunjuk={a.ke === 'tunjuk' && a.p > 0.5} />
+        <Lengan3D bahu={[358, 1010]} tangan={campurTitik(l0, l1, a.p)} maju={lerp(ml0, ml1, a.p)} telapak={lerp(a.dari === 'tepok' ? 1 : 0, a.ke === 'tepok' ? 1 : 0, a.p)} sisi={1} lengan={kaus} kulit={KULIT} />
+        <Lengan3D bahu={[722, 1010]} tangan={campurTitik(r0, r1, a.p)} maju={lerp(mr0, mr1, a.p)} sisi={-tekuk(a)} lengan={kaus} kulit={KULIT} jempol={a.ke === 'jempol' && a.p > 0.6} telunjuk={a.ke === 'tunjuk' && a.p > 0.5} />
       </group>
     </Wadah3D>
   );

@@ -197,7 +197,7 @@ a.tombol { text-decoration: none; }
 .formulir-konten summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .formulir-konten form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-sm); align-items: end; max-width: 760px; }
 .formulir-konten .isian { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); min-width: 0; }
-.formulir-konten .isian-judul, .formulir-konten .isian-caption, .formulir-konten form > .meta { grid-column: 1 / -1; }
+.formulir-konten .isian-judul, .formulir-konten .isian-caption, .formulir-konten .isian-hashtag, .formulir-konten form > .meta { grid-column: 1 / -1; }
 .formulir-konten input, .formulir-konten select, .formulir-konten textarea { width: 100%; min-height: 40px; padding: var(--space-2xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); font: inherit; }
 .formulir-konten :disabled { opacity: .55; cursor: not-allowed; }
 .formulir-konten .galat { color: var(--color-bad); font-size: var(--text-sm); }
