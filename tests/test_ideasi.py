@@ -34,6 +34,7 @@ def test_slot_harus_empat_kandidat_dengan_pilihan_dan_cadangan_berbeda(ubah):
 
 def rencana(tmp_path, konsep_per_video=True, **ubah):
     items = tujuh()
+    items[6]["pendek"] = True                      # hari kedua video: slot siangnya pendek
     if konsep_per_video:
         for it, awalan in zip(items, ["Kunci", "Dompet", "Sandal", "Payung", "Charger", "Sarung", "Termos"]):
             it["konsep"] = slot(awalan)

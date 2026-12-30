@@ -45,15 +45,18 @@ class Buffer:
         return httpx.Client(transport=httpx.MockTransport(self))
 
 
-def test_tiktok_dibaca_sekali_minta_dan_paling_sering_sekali_sehari(tmp_path):
+def test_tiktok_dibaca_sekali_minta_dan_dijeda_menurut_umur(tmp_path):
     terbit(tmp_path), terbit(tmp_path, "T53-06", "buf-post-2")
     b = Buffer()
     baca = lambda kini, **x: angka.baca(tmp_path, env=ENV, http=b.http(), kini=kini, durasi=lambda *_: 25.0, **x)
     hasil = baca(KINI)
     assert [(h["id"], h["platform"], h["tayangan"], h["suka"], h["persen_ditonton"]) for h in hasil] == [("T53-01", "TikTok", 250, 9, 50), ("T53-06", "TikTok", 250, 9, 50)]
     assert len(b.minta) == 1                                             # dua posting, satu permintaan dari kuota
-    assert baca(KINI + 6 * 3600) == [] and len(b.minta) == 1             # belum sehari
-    assert len(baca(KINI + 6 * 3600, hanya="T53-01")) == 1               # diminta sendiri: tetap dibaca
+    assert baca(KINI + 2 * 3600) == [] and len(b.minta) == 1             # posting baru: belum 3 jam
+    assert len(baca(KINI + 3 * 3600)) == 2 and len(b.minta) == 2
+    assert len(baca(KINI + 4 * 86400)) == 2                              # sudah lewat 3 hari
+    assert baca(KINI + 4 * 86400 + 6 * 3600) == []                       # posting lama: sekali sehari
+    assert len(baca(KINI + 4 * 86400 + 6 * 3600, hanya="T53-01")) == 1   # diminta sendiri: tetap dibaca
     assert len(baca(KINI + 40 * 86400)) == 0                             # sudah lewat 30 hari
 
 

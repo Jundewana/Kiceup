@@ -35,7 +35,7 @@ export default function SusunMinggu({ selesai, buka }) {
           <option value="ini">Minggu ini, {rentangMinggu(mingguIso(0))}</option>
         </select>
         <button type="submit" className="tombol" disabled={sibuk}>Susun jadwal</button>
-        <p className="meta">Claude meriset tren lalu mengusulkan 5 sampai 7 konten. Memakai kuota Claude Anda dan bisa makan waktu lama. Tidak ada yang dibuat sebelum Anda setujui.</p>
+        <p className="meta">Claude meriset tren lalu mengusulkan sekitar 10 konten. Memakai kuota Claude Anda dan bisa makan waktu lama. Tidak ada yang dibuat sebelum Anda setujui.</p>
         {pesan && <p role="status">{pesan}</p>}
         {galat && <p className="galat" role="alert">{galat}</p>}
       </form>

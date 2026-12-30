@@ -7,7 +7,7 @@ brief:
     - "Hook naik: tidak ada"
 footage: {skit: 5, fakta: 3}
 harapan:
-  jumlah_item: [5, 7]
+  jumlah_item: [8, 10]
   pilar_minimal: {skit: 2}
   semua_dari_rekomendasi_kosong: true
   kata_dilarang_judul: ["viral", "trending", "tren"]

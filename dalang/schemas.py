@@ -22,6 +22,9 @@ MAKS_DETIK_BIASA = 90.0
 MAKS_DETIK_PENJELASAN = 180.0      # keputusan operator 23 Des 2026: penjelasan panjang boleh sampai 3 menit
 
 
+MAKS_DETIK_PENDEK = 20.0          # panjang naskah video `pendek`; hasil render bisa sampai sekitar 25 detik
+
+
 def maks_detik(pilar: str) -> float:
     return MAKS_DETIK_PENJELASAN if pilar in PILAR_FAKTA else MAKS_DETIK_BIASA
 
@@ -179,6 +182,7 @@ class PlanItem(BaseModel):
     dari_rekomendasi: list[int] = []         # indeks rekomendasi di brief Riset (kosong = murni keseimbangan pilar)
     konsep: IdeSlot | None = None            # ideasi slot; Cepot menulis dari konsep terpilih
     resep: str | None = None                 # resep edit video (racik/resep/<nama>.yaml); Nakula mengikutinya
+    pendek: bool = False                     # video pendek satu lelucon (naskah ≤ MAKS_DETIK_PENDEK), pengisi slot kedua dalam sehari
     rubrik: str | None = None                # hanya pilar selingan: kunci di config/pillars.yaml `selingan.rubrik`
 
     @field_validator("format_cadangan")

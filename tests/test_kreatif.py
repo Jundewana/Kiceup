@@ -211,3 +211,12 @@ def test_extract_json_rusak():
         llm.extract_json("tidak ada json di sini")
     with pytest.raises(LLMError):
         llm.extract_json("{rusak: }")
+
+
+def test_video_pendek_dibatasi_dua_puluh_detik(root):
+    data = baik()
+    data["struktur"][-1]["durasi_detik"] = 20
+    out = k.KreatifOutput(**data)
+    assert "## VIDEO PENDEK" in k.bangun_konteks(masukan(pendek=True), root) and "## VIDEO PENDEK" not in k.bangun_konteks(masukan(), root)
+    assert any("video pendek paling panjang 20" in e for e in k.validasi_bisnis(out, masukan(pendek=True), root))
+    assert not any("total durasi" in e for e in k.validasi_bisnis(out, masukan(), root))

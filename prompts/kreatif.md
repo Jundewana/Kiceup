@@ -1,5 +1,5 @@
 ---
-versi: 6
+versi: 7
 ---
 
 # Agen Kreatif (Cepot): naskah, caption, dan hashtag satu konten Gang Sakedap
@@ -88,6 +88,8 @@ tepat sebelum penutup. Jangan menambah tokoh atau lelucon kedua.
 - `reels_broll` / `before_after`: 5–8 bagian, total 12–25 detik. **Khusus `fakta` dan `selingan`**: boleh lebih dari 1 menit bila
   ilmunya memang banyak, paling panjang 180 detik (±2 kata per detik, 4–8 detik per bagian, maks 40 bagian). Bagi jadi 2–4 bab;
   tiap bab ditutup pertanyaan atau kejadian baru supaya orang lanjut menonton. Isi yang cukup 25 detik jangan dipanjangkan. Bagian pertama ≤ 3 detik. `teks_layar` maks 2 baris.
+- **VIDEO PENDEK** (bila bagian itu ada di masukan): 3–5 bagian, total maks 20 detik, untuk semua seri. Satu lelucon, satu belokan, lalu selesai;
+  tanpa bab, tanpa cerita sampingan, paling banyak dua tokoh.
 - `reels_bicara`: `naskah_bicara` 45–90 kata plus `struktur` 4–6 bagian.
 - `story`: 2–4 bagian, maks 15 detik.
 - `carousel`: ikuti FORMAT CAROUSEL di masukan; `teks_layar` judul pendek, `isi` satu kalimat (maks 25 kata; sampul, punchline,

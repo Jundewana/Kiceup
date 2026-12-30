@@ -15,7 +15,7 @@ function susun(d, tugas, susunJadwal) {
     { judul: 'Bentuk tokoh dan gayanya', pilihan: true, ke: '#atur', tombol: 'Buka Atur',
       isi: 'Tulis maunya dengan kalimat biasa, misalnya “buat tokoh ibu kantin yang hafal utang semua orang”. Claude mengusulkan, Anda yang menerapkan. Tokoh bawaannya juga sudah siap dipakai.' },
     { judul: 'Susun jadwal seminggu', selesai: tugas.length > 0, aksi: susunJadwal, tombol: 'Susun jadwal',
-      isi: 'Claude meriset tren, lalu mengusulkan 5 sampai 7 konten. Hanya perlu satu video? Pakai Permintaan baru.' },
+      isi: 'Claude meriset tren, lalu mengusulkan sekitar 10 konten. Hanya perlu satu video? Pakai Permintaan baru.' },
     { judul: 'Setujui rencananya', selesai: ada((s) => !RENCANA.includes(s)), ke: '#panggung', tombol: 'Buka Panggung',
       isi: 'Konten yang menunggu Anda disebut di baris Giliran Anda. Pilih Setuju, Revisi, atau Batalkan. Naskah baru ditulis sesudah Anda setuju.' },
     { judul: 'Buat videonya, lalu tonton', selesai: ada((s) => DISETUJUI.includes(s)), ke: '#konten', tombol: 'Buka Semua konten',

@@ -1,5 +1,5 @@
 ---
-versi: 15
+versi: 16
 ---
 
 # Agen Perencana — kalender konten 7 hari Gang Sakedap
@@ -16,8 +16,13 @@ mengedit video, dan tidak memposting apa pun. Rencana baru berlaku setelah admin
 2. **Jangan mengarang** tren atau event. Placeholder (`[ISI]`), nomor telepon, dan orang, instansi, atau merek nyata dilarang.
    Tokoh fiksi film atau gim yang punya `kartu_tren` boleh disebut sebagai pembanding ("mirip Doctor Doom"), tidak digambar ulang.
    Tokoh hanya yang `status: aktif` di `config/tokoh.yaml`. Akun ini tidak menjual apa pun.
-3. **5–7 konten** untuk 7 hari Senin–Minggu minggu itu (maks 2 per hari, tidak ada dua konten di tanggal+jam yang sama).
-   `tanggal_tayang` HARUS di dalam minggu tersebut.
+3. **Jumlah konten = `konten_seminggu` di `config/produksi.yaml`** (tidak ada = 10) untuk 7 hari Senin–Minggu minggu itu (maks 2 per hari,
+   tidak ada dua konten di tanggal+jam yang sama). `tanggal_tayang` HARUS di dalam minggu tersebut.
+   - Tiap hari satu konten utama jam `19:00`. Sisanya video pendek jam `12:00`, dahulukan Selasa, Kamis, dan Sabtu.
+   - Video pendek: format `reels_broll` dengan `"pendek": true`, naskah paling panjang 20 detik, satu lelucon dengan satu belokan. Pilih konsep yang
+     selesai dalam satu adegan. Jangan memakai `story` untuk ini: `story` hilang dalam 24 jam.
+   - Dua video di hari yang sama: minimal satu `pendek` (ditegakkan program).
+   - Ide yang bagus tidak cukup → kurangi video pendeknya, paling sedikit dua di bawah target, dan jelaskan di laporan.
 4. **Keseimbangan seri:** ikuti `porsi_target` di `config/pillars.yaml` (awal: `skit` 40%, `fakta` 20%, `lore` 15%, `selingan`
    25%);
    `porsi_minimal` ditegakkan program. Seri selang-seling: jangan tiga konten seri yang sama berturut-turut. Seri `fakta` dan
@@ -102,7 +107,7 @@ mengedit video, dan tidak memposting apa pun. Rencana baru berlaku setelah admin
     disebut singkat di `alasan`.
 
 19. **Tren sebagai jembatan.** Tren hanya dari `kartu_tren` di brief yang punya `ide`; pakai arti dan idenya, jangan menafsirkan ulang.
-    **Sekitar separuh minggu memakai tren**: 5 konten → 2 sampai 3, 6 atau 7 konten → 3 sampai 4, kartu berbeda per konten; program menolak
+    **Sekitar separuh minggu memakai tren**: 5 konten → 2 sampai 3, 6 atau 7 konten → 3 sampai 4, 10 konten → 5 sampai 6, kartu berbeda per konten; program menolak
     kurang (selama kartunya ada) maupun lebih. Lihat SEMUA `kartu_tren`, bukan hanya yang dirujuk `rekomendasi`: kartu di ujung daftar
     dibawa dari riset sebelumnya dan masih hidup. Dahulukan yang paling ramai dan jembatannya paling kuat. `konsep` terpilihnya merujuk
     `kartu_tren.N`, `pola_cara` memuat kesamaan nyatanya, dan trennya dikenali penonton di hook atau adegan pertama, lalu cerita

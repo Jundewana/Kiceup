@@ -9,7 +9,7 @@ brief:
     - {ide: "Petunjuk baru dari kamar pojok", pilar: lore, format: carousel, hook_contoh: "Kamar pojok nyala lagi", alasan: "Memancing teori", rujukan: [tren_format.0]}
 footage: {skit: 6, fakta: 4, bicara: 3, lore: 3}
 harapan:
-  jumlah_item: [5, 7]
+  jumlah_item: [8, 10]
   pilar_minimal: {skit: 2}
   maks_reels_bicara: 1
   tanpa_daftar_footage: true

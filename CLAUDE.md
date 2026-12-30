@@ -52,6 +52,7 @@ Alur mingguan: `/senin`, lalu `/edit <ID>`. Status dan perpindahannya ada di `TR
 
 - Empat seri: `skit`, `fakta`, `lore`, `selingan`. Porsi dan sembilan rubrik Selingan ada di `config/pillars.yaml`; rubrik dirotasi lewat
   `aktif` (`dalang/rubrik.py`).
+- Target 10 konten seminggu (`konten_seminggu` di `config/produksi.yaml`): satu tiap hari, plus video `pendek` (naskah maks 20 detik) di slot kedua.
 - Batas durasi 90 detik; `fakta` dan `selingan` sampai 180 detik (`maks_detik` di `dalang/schemas.py`).
 - Penjelasan digambar bergerak: `racik/remotion/src/kit/jelas/` dan resep `jelas-bergambar`.
 

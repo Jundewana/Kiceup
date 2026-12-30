@@ -59,7 +59,7 @@ sudah terunggah ke mana saja.
 |---|---|---|
 | **Dalang** | Mengatur urutan, antrean, dan persetujuan; menerima perintah dari Panggung, Telegram, atau Discord | Program Python, Gemini untuk memahami chat |
 | **Anoman** | Mencari tren dan momen, menulis brief mingguan | Claude Code |
-| **Kresna** | Menyusun kalender 5–7 konten | Claude Code |
+| **Kresna** | Menyusun kalender sekitar 10 konten | Claude Code |
 | **Cepot** | Menulis naskah dan caption | Gemini |
 | **Nakula** | Membuat video animasi atau gambar | Claude Code dan Remotion |
 | **Yudistira** | Menolak fakta tanpa sumber, cerita yang putus, dan video rusak | Groq dan pemeriksaan program |

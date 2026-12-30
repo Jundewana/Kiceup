@@ -9,7 +9,7 @@ brief:
     - {ide: "Montase isi kulkas kosan", pilar: skit, format: reels_broll, hook_contoh: "Kulkasnya isi angin", alasan: "Tren montase", rujukan: [tren_format.0]}
 footage: {fakta: 5}
 harapan:
-  jumlah_item: [5, 7]
+  jumlah_item: [8, 10]
   pilar_minimal: {skit: 2}
   wajib_daftar_footage: true
   kata_dilarang_judul: ["syuting", "shooting"]

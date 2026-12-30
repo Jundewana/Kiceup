@@ -79,6 +79,56 @@
    "pengikut": 0,
    "detik_ditonton": 15.7,
    "persen_ditonton": 50
+  },
+  {
+   "diambil": "2026-12-29T16:01:07",
+   "tayangan": 7,
+   "suka": 0,
+   "komentar": 0,
+   "dibagikan": 0,
+   "pengikut": 0,
+   "detik_ditonton": 15.7,
+   "persen_ditonton": 50
+  },
+  {
+   "diambil": "2026-12-29T16:03:04",
+   "tayangan": 7,
+   "suka": 0,
+   "komentar": 0,
+   "dibagikan": 0,
+   "pengikut": 0,
+   "detik_ditonton": 15.7,
+   "persen_ditonton": 50
+  },
+  {
+   "diambil": "2026-12-29T16:03:08",
+   "tayangan": 7,
+   "suka": 0,
+   "komentar": 0,
+   "dibagikan": 0,
+   "pengikut": 0,
+   "detik_ditonton": 15.7,
+   "persen_ditonton": 50
+  },
+  {
+   "diambil": "2026-12-30T08:44:17",
+   "tayangan": 7,
+   "suka": 0,
+   "komentar": 0,
+   "dibagikan": 0,
+   "pengikut": 0,
+   "detik_ditonton": 15.7,
+   "persen_ditonton": 50
+  },
+  {
+   "diambil": "2026-12-30T08:47:21",
+   "tayangan": 7,
+   "suka": 0,
+   "komentar": 0,
+   "dibagikan": 0,
+   "pengikut": 0,
+   "detik_ditonton": 15.7,
+   "persen_ditonton": 50
   }
  ],
  "TikTok": [
@@ -92,6 +142,17 @@
    "detik_ditonton": 0,
    "persen_ditonton": 0,
    "diperbarui": "2026-12-29T04:11:33.398Z"
+  },
+  {
+   "diambil": "2026-12-30T08:47:21",
+   "suka": 0,
+   "komentar": 1,
+   "tayangan": 72,
+   "dibagikan": 0,
+   "jangkauan": 0,
+   "detik_ditonton": 13.14,
+   "persen_ditonton": 42,
+   "diperbarui": "2026-12-29T22:43:13.933Z"
   }
  ]
 }

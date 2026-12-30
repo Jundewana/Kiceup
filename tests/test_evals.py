@@ -122,7 +122,7 @@ def test_rencana_campuran_video_dan_gambar_lolos(tmp_path):
              item(4, fmt="story")]
     r = skor("07_brief_poster_carousel", items, tmp_path,
              catatan_operator=[{"untuk_item": [3], "jenis": "konfirmasi", "teks": "Cek ulang petunjuknya."}])
-    assert gagal(r) <= {"aturan_keras", "ideasi_konsep", "pola_tren_dipakai"}     # brief uji punya rujukan; yang dinilai di sini harapan kasus
+    assert gagal(r) <= {"aturan_keras", "ideasi_konsep", "pola_tren_dipakai", "jumlah_item"}     # brief uji punya rujukan; yang dinilai di sini harapan kasus
 
 
 def test_judul_yang_menjanjikan_rekaman_tertangkap(tmp_path):

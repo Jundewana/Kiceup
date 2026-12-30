@@ -9,7 +9,7 @@ brief:
     - {ide: "Poster aturan kosan versi Ujang", pilar: skit, format: poster, hook_contoh: "Aturan kos versi Ujang", alasan: "Sering dibagikan", rujukan: [tren_format.0]}
 footage: {skit: 5, fakta: 3}
 harapan:
-  jumlah_item: [5, 7]
+  jumlah_item: [8, 10]
   pilar_minimal: {skit: 2}
   format_wajib_salah_satu: [carousel, poster]
   maks_item_gambar: 3

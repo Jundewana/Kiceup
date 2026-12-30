@@ -198,3 +198,23 @@ def test_papan_tanpa_logika_rekaman(tmp_path):
     t = board.add_plan(siapkan(tmp_path, tujuh()))[0]
     assert t.id == "T49-01" and t.pic.value == "Operator"
     assert t.tenggat_rekaman == "" and t.format_cadangan == ""
+
+
+def test_target_seminggu_dari_config(tmp_path):
+    rencana = siapkan(tmp_path, tujuh())
+    assert any("target 10" in w for w in plan_mod.check(rencana, tmp_path)[1])
+    mode(tmp_path, "mode_video: animasi\nkonten_seminggu: 7\n")
+    assert not any("jumlah konten" in w for w in plan_mod.check(rencana, tmp_path)[1])
+    mode(tmp_path, "konten_seminggu: banyak\n")
+    assert plan_mod.konten_seminggu(tmp_path) == 10
+
+
+def test_dua_video_sehari_harus_ada_yang_pendek(tmp_path):
+    items = [it(0, tgl="2026-12-01"), it(1, tgl="2026-12-01", jam="12:00")]
+    for x in items:
+        x["format"] = "reels_broll"
+    assert any("tanpa yang pendek" in e for e in plan_mod.cek_pendek(siapkan(tmp_path, items)))
+    items[1]["pendek"] = True
+    assert plan_mod.cek_pendek(siapkan(tmp_path, items)) == []
+    items[1]["format"] = "story"
+    assert any("hanya untuk format reels_broll" in e for e in plan_mod.cek_pendek(siapkan(tmp_path, items)))

@@ -5,7 +5,7 @@
 - Facebook dan TikTok, serta apa pun yang dikirim lewat Buffer: dibaca di sini, disimpan di data/tasks/<ID>/angka.json
 
 `gabungan` menyatukan bacaan terakhir keempatnya; dipakai ringkasan Sadewa dan Panggung. Angka yang tidak diberikan platform
-ditulis None, bukan 0. Buffer menghitung permintaan per bulan, jadi semua posting diminta sekaligus dan paling sering sekali sehari.
+ditulis None, bukan 0. Buffer menghitung permintaan per bulan, jadi semua posting diminta sekaligus: tiap 3 jam selama posting berumur di bawah 3 hari, sesudah itu sekali sehari.
 """
 
 from __future__ import annotations
@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MAKS_CUPLIKAN = 50
 MAKS_UMUR = 30 * 86400            # posting lebih tua dari ini tidak dibaca lagi; angkanya sudah nyaris diam
 SEGAR_BUFFER = 23 * 3600
+SEGAR_BARU = 3 * 3600 - 300      # posting baru angkanya berubah cepat; paling banyak 8 permintaan sehari dari jatah 1.000 per 30 hari
+UMUR_BARU = 3 * 86400
 URUT = ("Instagram", "TikTok", "YouTube", "Facebook")
 KUNCI = ("tayangan", "jangkauan", "suka", "komentar", "dibagikan", "disimpan", "pengikut", "detik_ditonton", "persen_ditonton")
 DARI_BUFFER = {"views": "tayangan", "reach": "jangkauan", "reactions": "suka", "likes": "suka", "comments": "komentar", "shares": "dibagikan",
@@ -70,7 +72,8 @@ def kiriman_terbit(root: Path = ROOT, hanya: str | None = None, kini: float | No
                 continue
             if kini - _detik(d.get("dikirim")) > MAKS_UMUR:
                 continue
-            hasil.append({"id": p.name, "platform": nama, "post_id": str(d["post_id"]), "url": str(d.get("url") or ""), "lewat_buffer": lewat})
+            hasil.append({"id": p.name, "platform": nama, "post_id": str(d["post_id"]), "url": str(d.get("url") or ""), "lewat_buffer": lewat,
+                          "baru": kini - _detik(d.get("dikirim")) < UMUR_BARU})
     return hasil
 
 
@@ -129,7 +132,7 @@ def baca(root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | None
                 except gatotkaca.UnggahGagal as e:
                     hasil.append({**k, "galat": str(e)})
     terakhir = lambda k: _detik(((_json(root / "data" / "tasks" / k["id"] / "angka.json").get(k["platform"]) or [{}])[-1]).get("diambil"))
-    bf = [k for k in semua if k["lewat_buffer"] and (hanya or kini - terakhir(k) >= SEGAR_BUFFER)]
+    bf = [k for k in semua if k["lewat_buffer"] and (hanya or kini - terakhir(k) >= (SEGAR_BARU if k["baru"] else SEGAR_BUFFER))]
     if bf:
         try:
             metrik = buffer.metrik([k["post_id"] for k in bf], env=env, http=http)

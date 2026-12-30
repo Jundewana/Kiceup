@@ -22,7 +22,7 @@ from dalang import tema as tema_mod
 from dalang import footage as footage_mod
 from dalang import plan as plan_mod
 from dalang.llm import LLMClient, LLMError, extract_json
-from dalang.schemas import PILAR_FAKTA, CatatanKreatif, KreatifOutput, maks_detik
+from dalang.schemas import MAKS_DETIK_PENDEK, PILAR_FAKTA, CatatanKreatif, KreatifOutput, maks_detik
 
 FORMAT_VIDEO = {f.value for f in plan_mod.FORMAT_VIDEO}
 
@@ -53,6 +53,7 @@ class Masukan:
     konsep: dict | None = None                        # konsep terpilih Kresna (ideasi); Cepot menulis hanya dari ini
     konsep_cadangan: dict | None = None
     rubrik: str | None = None                         # hanya pilar selingan (dalang/rubrik.py)
+    pendek: bool = False                              # video pendek satu lelucon (PlanItem.pendek)
     format_carousel: str | None = None                # carousel: susunan halaman yang ditetapkan program (dalang/carousel.py)
 
 
@@ -72,6 +73,7 @@ def masukan_dari_papan(task_id: str, root: Path = ROOT, board=None) -> Masukan:
         if 0 <= idx < len(plan.items):
             it = plan.items[idx]
             m.alasan = it.alasan
+            m.pendek = it.pendek
             if it.konsep:
                 m.konsep = it.konsep.kandidat[it.konsep.terpilih].model_dump()
                 m.konsep_cadangan = it.konsep.kandidat[it.konsep.cadangan].model_dump()
@@ -169,6 +171,8 @@ def bangun_konteks(m: Masukan, root: Path = ROOT) -> str:
     ]
     if m.pilar == rubrik.PILAR and (info := rubrik.info_prompt(m.rubrik, root)):
         L += [info, ""]
+    if m.pendek:
+        L += ["## VIDEO PENDEK", f"Total durasi paling panjang {MAKS_DETIK_PENDEK:.0f} detik, 3 sampai 5 bagian, satu lelucon saja: pembuka, satu belokan, selesai.", ""]
     if m.konsep:                                        # menulis HANYA dari konsep terpilih: tanpa bank hook lama
         c = m.konsep
         L += ["## KONSEP TERPILIH (tulis HANYA dari konsep ini; jangan ganti premisnya)",
@@ -264,9 +268,9 @@ def validasi_bisnis(out: KreatifOutput, m: Masukan, root: Path = ROOT) -> list[s
         d = out.struktur[0].durasi_detik
         if d is None or d > 3.0:
             err.append(f"bagian pertama (hook) harus berdurasi ≤ 3,0 detik (sekarang {d})")
-        total, batas = sum(b.durasi_detik or 0 for b in out.struktur), maks_detik(m.pilar)
+        total, batas = sum(b.durasi_detik or 0 for b in out.struktur), MAKS_DETIK_PENDEK if m.pendek else maks_detik(m.pilar)
         if total > batas:
-            err.append(f"total durasi {total:.0f} detik; pilar {m.pilar} paling panjang {batas:.0f} detik")
+            err.append(f"total durasi {total:.0f} detik; {'video pendek' if m.pendek else f'pilar {m.pilar}'} paling panjang {batas:.0f} detik")
     elif len(out.struktur) > 10:
         err.append(f"{len(out.struktur)} bagian; gambar paling banyak 10 halaman")
     baris1 = out.caption.strip().splitlines()[0] if out.caption.strip() else ""

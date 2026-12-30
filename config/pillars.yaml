@@ -5,7 +5,7 @@ skit:
   label: "Skit receh"
   priority: 1
   porsi_target: 0.4
-  porsi_minimal: 0.28        # 2 dari 7; empat seri harus muat dalam 5-7 konten
+  porsi_minimal: 0.28        # 2 dari 7, 3 dari 10
   audience: ["anak kos", "mahasiswa dan pelajar", "pekerja muda"]
   goal: "ditonton sampai habis lalu dikirim ke teman"
   default_style: skit_receh

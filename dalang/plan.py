@@ -54,6 +54,26 @@ def mode_video(root: Path = ROOT) -> str:
         return "footage"
 
 
+def konten_seminggu(root: Path = ROOT) -> int:
+    """Target konten seminggu (`konten_seminggu` di config/produksi.yaml), 1 sampai 14; tidak diisi atau rusak = 10."""
+    try:
+        n = int((yaml.safe_load((root / "config" / "produksi.yaml").read_text(encoding="utf-8")) or {})["konten_seminggu"])
+        return n if 1 <= n <= 14 else 10
+    except (OSError, yaml.YAMLError, KeyError, TypeError, ValueError):
+        return 10
+
+
+def cek_pendek(plan: Plan) -> list[str]:
+    """`pendek` hanya untuk reels_broll (story hilang dalam 24 jam), dan dua video sehari berarti minimal satu pendek."""
+    errors = [f"item {i}: `pendek` hanya untuk format reels_broll, bukan {it.format.value}"
+              for i, it in enumerate(plan.items) if it.pendek and it.format != Format.reels_broll]
+    for tgl in sorted({it.tanggal_tayang for it in plan.items}):
+        video = [i for i, it in enumerate(plan.items) if it.tanggal_tayang == tgl and it.format in FORMAT_VIDEO]
+        if len(video) > 1 and not any(plan.items[i].pendek for i in video):
+            errors.append(f"{tgl}: dua video (item {video}) tanpa yang pendek; beri `\"pendek\": true` pada salah satunya")
+    return errors
+
+
 def porsi_minimal(root: Path = ROOT) -> dict[str, float]:
     """`porsi_minimal` tiap pilar di config/pillars.yaml. Operator menggesernya sesudah ada data performa."""
     try:
@@ -275,7 +295,7 @@ def check(plan: Plan, root: Path = ROOT, *, wajib_konsep: bool = False, wajib_re
           resep_sebelum: str | None = None, wajib_tren: bool = False) -> tuple[list[str], list[str]]:
     """Kembalikan (kesalahan, peringatan). Kesalahan = rencana tidak boleh masuk papan tugas.
     `wajib_konsep` (rencana baru): semua slot harus sudah diideasikan. `wajib_resep`: tiap video punya resep edit."""
-    errors: list[str] = cek_konsep(plan, root) if wajib_konsep else []
+    errors: list[str] = cek_konsep(plan, root) + cek_pendek(plan) if wajib_konsep else []
     if wajib_resep:
         errors += cek_resep(plan, root, resep_sebelum)
     warns: list[str] = []
@@ -302,8 +322,9 @@ def check(plan: Plan, root: Path = ROOT, *, wajib_konsep: bool = False, wajib_re
         ada = sum(1 for it in plan.items if it.pilar.value == pilar)
         if ada / n < minimal:
             errors.append(f"pilar {pilar} hanya {ada}/{n}; minimal {int(minimal * 100)}% (config/pillars.yaml)")
-    if not 5 <= n <= 7:
-        warns.append(f"jumlah konten {n}; target 5–7 per minggu")
+    target = konten_seminggu(root)
+    if not target - 2 <= n <= target:
+        warns.append(f"jumlah konten {n}; target {target} per minggu")
     if any(c > 2 for c in per_day.values()):
         errors.append("lebih dari 2 konten dalam satu hari")
     kosong = sorted(days - set(per_day))

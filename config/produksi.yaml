@@ -5,3 +5,7 @@ mode_video: animasi
 
 # Tampilan video animasi: 3d (bawaan) | 2d | selang (bergantian). Permintaan "2D" atau "3D" di judul atau catatan konten selalu menang.
 jenis_animasi: 3d
+
+# Banyaknya konten yang disusun Kresna untuk satu minggu penuh. 10 = satu tiap hari, ditambah video pendek di tiga hari (uji dua minggu
+# sejak Januari 2027). Turunkan ke 7 bila rata-rata tayangan per video turun atau leluconnya mulai dipaksakan.
+konten_seminggu: 10
