@@ -86,7 +86,7 @@ def test_info_prompt_menyarankan_komponen_tanpa_mewajibkan():
 def test_resep_tanpa_saran_komponen_tetap_valid(tmp_path):
     import shutil
 
-    for bagian in ("resep", "remotion/src/kit", "remotion/.claude"):
+    for bagian in ("resep", "remotion/src/kit", "remotion/src/kit3d", "remotion/src/videos/T53-10", "remotion/.claude"):
         shutil.copytree(ROOT / "racik" / bagian, tmp_path / "racik" / bagian)
     f =tmp_path / "racik" / "resep" / "skit-kartun.yaml"
     f.write_text("\n".join(l for l in f.read_text(encoding="utf-8").splitlines() if not l.startswith("komponen_saran")), encoding="utf-8")

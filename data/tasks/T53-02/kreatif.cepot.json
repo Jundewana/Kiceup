@@ -1,0 +1,134 @@
+{
+ "id": "T53-02",
+ "format": "reels_broll",
+ "judul": "Ujang menunggu jodoh di bawah meja",
+ "hook": "Geser, ini meja jodoh",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Ujang: \"Geser, ini meja jodoh.\"",
+   "visual": "Malam. Jambul Ujang menyembul dari bawah meja dapur, sandalnya beda sebelah, tangannya memegang setangkai anggur. Tanpa menoleh, ia menyikut sisi meja yang gelap. Di tepi gelap ada gelas teh yang tinggal sedikit. Sesuatu bergeser, bunyi khas: \"srek\". Di dinding, kalender 31 Desember dan jam 23.59.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "suasana",
+   "teks_layar": "Ujang: \"Tenang, saya yakin.\"",
+   "visual": "Euis lewat membawa mug kopi raksasa, berhenti, menatap Ujang dengan mata panda. Mulutnya terbuka mau bertanya, lalu menutup lagi. Ia jalan terus. Ujang mengangkat anggurnya dengan bangga.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Jodoh saya harus setia nunggu.\"",
+   "visual": "Ujang memejamkan mata sambil memeluk anggur. Balon hati pertama muncul bergambar jam pasir. Di sisi gelap, gelas teh terangkat pelan keluar dari layar.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Harus hafal nama saya.\"",
+   "visual": "Balon hati kedua muncul bertuliskan UJANG. Ujang tersenyum lebar, jambulnya makin tegak. Gelas teh kembali turun dalam keadaan kosong.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Dan rajin nyari saya tiap bulan.\"",
+   "visual": "Balon hati ketiga, paling besar, bergambar kalender yang halamannya berputar. Tiga balon memenuhi kolong meja. Ujang memonyongkan bibir penuh harap ke arah gelap.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "Pak Dudung: \"Itu mah saya.\nNunggu dari sore.\"",
+   "visual": "Sepasang sandal dan bayangan tanpa wajah terlihat di sisi gelap, di sebelah bantal duduk dan gelas kosong. Bunyi khas: \"srek\". Ketiga balon hati pecah berurutan. Mata Ujang membelalak.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "suasana",
+   "teks_layar": "00.00\n1 JANUARI",
+   "visual": "Kembang api meletus di jendela. Jarum jam pindah ke 00.00 dan lembar kalender 31 Desember jatuh, memperlihatkan 1 Januari. Ujang membeku, anggurnya ikut gemetar.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "cta",
+   "teks_layar": "Pak Dudung: \"Tanggal berapa ini?\"",
+   "visual": "Bayangan Pak Dudung condong ramah ke arah Ujang. Ujang, masih memeluk anggur, pelan-pelan bergeser menjauh. Sandal Pak Dudung ikut bergeser, bunyi khas: \"srek\".",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "Geser, ini meja jodoh.\n\nSyarat Ujang cuma tiga. Sialnya, ada yang lolos semua 🍇",
+ "hashtag": [
+  "#gangsakedap",
+  "#ujangyakin",
+  "#anakkos",
+  "#skitreceh",
+  "#brainrotindonesia",
+  "#tahunbaru"
+ ],
+ "cta": "Tag temen kamu yang kayak Ujang.",
+ "daftar_footage_dicari": [
+  {
+   "kata_kunci_en": [
+    "under kitchen table at night",
+    "hand holding grapes",
+    "new year fireworks through window"
+   ],
+   "kata_kunci_id": [
+    "kolong meja dapur malam",
+    "tangan memegang anggur",
+    "kembang api tahun baru dari jendela"
+   ],
+   "durasi_detik": 10,
+   "orientasi": "9:16",
+   "jumlah_klip": 4
+  }
+ ],
+ "catatan_operator": [
+  {
+   "jenis": "keselamatan",
+   "teks": "Anggur hanya dipegang, jangan dianimasikan dimakan. Naskah tidak menyatakan kebiasaan ini mendatangkan jodoh."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Harus tayang Kamis 31 Desember siang, sebelum malam tahun baru, jadi persetujuan perlu cepat."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Pakai satu bunyi sandal \"srek\" yang sama di bagian 1, 6, dan 8. Suara Pak Dudung halus dan ramah. Wajahnya tidak boleh terlihat, termasuk saat kembang api menerangi ruangan."
+  }
+ ],
+ "tema": [
+  "anggur_jodoh"
+ ],
+ "format_carousel": null
+}

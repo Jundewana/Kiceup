@@ -1,0 +1,127 @@
+{
+ "id": "T53-05",
+ "format": "reels_broll",
+ "judul": "Ujang disuruh beli selai stroberi, pulang bawa pisang",
+ "hook": "Pisang itu buah beri",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Euis: \"Pisang itu buah beri.\"",
+   "visual": "Euis menaruh mahkota bertulis BERI di atas pisang. Stroberi di sebelahnya melotot tidak terima. Di meja ada roti tawar polos",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Salah. Beri itu merah, kecil.\"",
+   "visual": "Ujang pede menjejer benda merah kecil: cabai, tomat mini, kancing baju. Masing-masing ia tempeli label BERI",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "bukti",
+   "teks_layar": "Euis: \"Bakal buah jadi daging.\nBiji di dalamnya.\"",
+   "visual": "Penampang anggur dan pisang berdampingan. Bakal buah kecil membesar, dindingnya menebal jadi daging. Di anggur menyala label 'biji', di bintik tengah pisang label 'sisa bakal biji'",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "bukti",
+   "teks_layar": "Euis: \"Stroberi? Dagingnya dasar bunga.\nBuah aslinya bintik itu.\"",
+   "visual": "Stroberi diperbesar: dasar bunga membengkak jadi daging merah, lalu bintik di luarnya menyala satu per satu dengan label 'buah asli'. Stempel BUKAN BERI menghantam stroberi",
+   "durasi_detik": 5.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Titip selai stroberi, ya.\"\nUjang: \"Tenang, saya yakin.\"",
+   "visual": "Euis menunjuk roti polos sambil memegang mug kopi raksasa. Ujang melirik stempel BUKAN BERI, lalu melesat keluar dengan sandal beda sebelah",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Kamu minta beri,\nsaya bawakan yang asli.\"",
+   "visual": "Ujang berdiri di pintu, terbungkuk memanggul setandan pisang yang bermahkota BERI. Euis memegang roti tanpa selai dengan mata panda menatap kosong",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "cta",
+   "teks_layar": "Euis: \"Cape, ih.\"\nTim Ujang atau tim Euis?",
+   "visual": "Euis pasrah menggencet pisang di atas roti. Pisang itu masih memakai mahkota BERI, stroberi berstempel mengintip dari pinggir meja",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "Pisang itu buah beri\n\nBerarti selai pisang termasuk selai beri, setuju nggak? 🍌",
+ "hashtag": [
+  "#gangsakedap",
+  "#faktaaneh",
+  "#barutahu",
+  "#ujangyakin",
+  "#brainrotindonesia"
+ ],
+ "cta": "Kamu tim Ujang atau tim Euis?",
+ "daftar_footage_dicari": [
+  {
+   "kata_kunci_en": [
+    "banana cross section close up",
+    "strawberry macro seeds",
+    "grapes cut in half"
+   ],
+   "kata_kunci_id": [
+    "penampang pisang",
+    "stroberi jarak dekat",
+    "anggur dibelah"
+   ],
+   "durasi_detik": 10,
+   "orientasi": "9:16",
+   "jumlah_klip": 4
+  }
+ ],
+ "catatan_operator": [
+  {
+   "jenis": "konfirmasi",
+   "teks": "TAHAN, JANGAN TAYANG DULU. Poin utama QA (klaim tak terverifikasi) BELUM selesai dan tidak bisa selesai lewat naskah, karena klaim itu inti konsep terpilih. Daftar Fakta TERVERIFIKASI masih hanya memuat desimal dan gelar S.E. Saya tidak bisa membuka sumber di sesi ini."
+  },
+  {
+   "jenis": "konfirmasi",
+   "teks": "Cek lalu masukkan ke config/fakta.yaml beserta URL sumbernya: (1) secara botani pisang tergolong buah beri; (2) beri tumbuh dari bakal buah, dindingnya menjadi daging dengan biji di dalam; (3) bintik di tengah pisang budidaya adalah sisa bakal biji; (4) daging stroberi berasal dari dasar bunga, sehingga stroberi bukan beri; (5) bintik di luar stroberi adalah buah sejati. Menurut pengetahuan umum saya kelimanya benar, tetapi itu bukan verifikasi. Titik awal pencarian: Encyclopaedia Britannica, entri 'berry', 'banana', dan 'strawberry'. Sesudah masuk daftar, jalankan QA lagi."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Saran QA sudah dipakai: label 'sisa bakal biji' di pisang, stempel BUKAN BERI menggantikan mahkota yang lepas, dan caption diberi pancingan. Urutan peran juga diubah agar tidak sama dengan struktur terkunci."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Footage bertag 'fakta' belum ada di INDEX.csv, jadi daftar_footage_dicari diisi. Klip hanya pelengkap; mahkota, label, stempel, dan tokoh tetap perlu dianimasikan."
+  }
+ ],
+ "tema": [
+  "pisang_beri"
+ ],
+ "format_carousel": null
+}

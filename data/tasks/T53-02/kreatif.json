@@ -1,0 +1,135 @@
+{
+ "id": "T53-02",
+ "format": "reels_broll",
+ "judul": "Jodoh Ujang cocok 100%",
+ "hook": "Jang, ngapain di bawah meja?",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Euis: \"Jang, ngapain di bawah meja?\"",
+   "visual": "Malam tahun baru di kamar kos. Ujang tengkurap di kolong meja memegang anggur. Kaki bersandal hijau mengintip dari balik taplak; kalender 31 Desember di dinding.",
+   "durasi_detik": 2.6,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Nunggu jodoh. Katanya harus bawa anggur.\"\nEuis: \"Jodoh yang gimana?\"",
+   "visual": "Wajah Ujang senang, lalu wajah Euis datar.",
+   "durasi_detik": 5.6,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Satu, yang setia nungguin saya.\"",
+   "visual": "Balon hati SETIA muncul.",
+   "durasi_detik": 2.4,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Dua, yang hafal nama saya.\"",
+   "visual": "Balon hati HAFAL muncul.",
+   "durasi_detik": 2.4,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Tiga, yang nyariin saya tiap bulan.\"",
+   "visual": "Balon hati NYARIIN muncul.",
+   "durasi_detik": 2.4,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "Pak Dudung: \"Itu mah saya.\"",
+   "visual": "Hening. Suara dari balik taplak. Taplak tersingkap: sosok gelap tanpa wajah bersandal hijau, dengan gelas teh dan termos. Tiga balon hati pindah satu per satu dari Ujang ke dia.",
+   "durasi_detik": 8,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Pak, dari kapan di sini?\"\nPak Dudung: \"Dari sore.\"",
+   "visual": "Ujang melotot; Pak Dudung tenang di sebelahnya.",
+   "durasi_detik": 3.4,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "suasana",
+   "teks_layar": "1 JAN",
+   "visual": "Kembang api di jendela, lembar kalender 31 Desember lepas dan jatuh.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 9,
+   "peran": "isi",
+   "teks_layar": "Pak Dudung: \"Tanggal berapa ini?\"\nEuis: \"Tanggal satu. Bayar kos, Jang.\"",
+   "visual": "Kepala Ujang jatuh ke lantai, ketiga balon hati pecah.",
+   "durasi_detik": 6.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 10,
+   "peran": "cta",
+   "teks_layar": "Euis: \"Syarat jodoh kamu apa?\"",
+   "visual": "Euis menghadap penonton, kartu ikuti.",
+   "durasi_detik": 3,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "catatan_operator": [
+  {
+   "jenis": "keselamatan",
+   "teks": "Anggur hanya dipegang, tidak dimakan."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Tayang paling lambat 31 Desember siang. Naskah asli Cepot ada di kreatif.cepot.json."
+  }
+ ],
+ "caption": "Syarat jodoh Ujang cuma tiga 🍇\n\nSialnya, ada yang lolos semua. Syarat jodohmu apa?",
+ "hashtag": [
+  "#gangsakedap",
+  "#ujangyakin",
+  "#anakkos",
+  "#tahunbaru",
+  "#animasi3d",
+  "#skitreceh",
+  "#komediindonesia"
+ ],
+ "cta": "Syarat jodoh kamu apa?",
+ "daftar_footage_dicari": [],
+ "tema": [
+  "anggur_jodoh"
+ ],
+ "format_carousel": null
+}

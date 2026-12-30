@@ -1,0 +1,132 @@
+{
+ "id": "T53-04",
+ "format": "reels_broll",
+ "judul": "Dilarang hihu, kecuali Pak Dudung",
+ "hook": "Dilarang hihu di kos ini",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Ujang: \"Pak Dudung di depan! Hihu!\"",
+   "visual": "Kamar kos. Euis (mata panda, mug kopi raksasa tumpah) menempel kertas besar DILARANG HIHU di pintu bagian dalam. Di belakangnya Ujang (jambul tinggi, sandal beda sebelah) terpingkal sambil menunjuk Euis. Bunyi: tepukan kertas ke pintu.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Tiga kali! Penagih kos bukan mainan!\"",
+   "visual": "Euis mengacungkan tiga jari di depan wajah Ujang, tangan satunya menepuk kertas larangan. Di dinding ada tiga bekas cipratan kopi berjejer. Ujang pelan-pelan melirik panci di rak.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Ujang (ke panci): \"Hihu.\"\nEuis: \"Panci juga masih kosan!\"",
+   "visual": "Kepala Ujang masuk ke panci. Gema bergelombang keluar dari panci dan membesar: HIHU, HIHU, HIHU. Euis menarik panci itu, jambul Ujang ikut tertarik.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Tenang, saya yakin. Tulisan nggak bunyi.\"\nEuis: \"Cape, ih.\"",
+   "visual": "Ujang berpose bangga. Di jambulnya tertancap kertas bertuliskan HIHU seperti bendera. Ia menggoyang jambul ke arah Euis. Euis menutup wajah dengan mug.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "bukti",
+   "teks_layar": "Euis: \"Itu Pak Dudung beneran!\"\nUjang: \"Nggak mempan, Euis!\"",
+   "visual": "Pintu terbuka sedikit. Bayangan panjang Pak Dudung jatuh di lantai, sepasang sandal terlihat di ambang. Euis pucat menunjuk. Ujang membelakangi pintu, santai berkacak pinggang, kertas HIHU masih di jambul. Bunyi khas: plak, plak sandal.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "Pak Dudung: \"Bulan ini gratis.\"\nUjang: \"Makasih, Pak! Makasih!\"",
+   "visual": "Suara halus datang dari bayangan di pintu. Ujang berbalik, matanya berbinar, lalu bersujud syukur menghadap pintu. Euis ikut tersenyum, lututnya mulai menekuk.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "suasana",
+   "teks_layar": "(hening)\nDari balik pintu: \"Hihu.\"",
+   "visual": "Pintu menutup. Bayangan hilang, bunyi khas plak, plak menjauh. Hening, Ujang masih sujud, Euis membeku setengah jongkok. Lalu kata kecil 'hihu.' muncul dari balik pintu, tepat di bawah kertas DILARANG HIHU.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "cta",
+   "teks_layar": "Ujang: \"Pak! Di sini dilarang hihu!\"",
+   "visual": "Masih dalam posisi sujud, Ujang mengangkat satu tangan menunjuk kertas larangan. Kertas HIHU di jambulnya terkulai. Euis menyeruput kopi dengan wajah datar.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "Dilarang hihu di kos ini 🚫\n\nUjang paling semangat bela aturan ini, mulai lima detik yang lalu. Menurut kamu, Pak Dudung kena larangan juga nggak?",
+ "hashtag": [
+  "#gangsakedap",
+  "#ujangyakin",
+  "#anakkos",
+  "#skitreceh",
+  "#brainrotindonesia",
+  "#hihu"
+ ],
+ "cta": "Tag temen kamu yang kayak Ujang.",
+ "daftar_footage_dicari": [
+  {
+   "kata_kunci_en": [
+    "shadow under door",
+    "sandals at doorway",
+    "small rented room door",
+    "cooking pot on shelf"
+   ],
+   "kata_kunci_id": [
+    "bayangan di bawah pintu",
+    "sandal di depan pintu",
+    "pintu kamar kos",
+    "panci di rak"
+   ],
+   "durasi_detik": 10,
+   "orientasi": "9:16",
+   "jumlah_klip": 4
+  }
+ ],
+ "catatan_operator": [
+  {
+   "jenis": "lainnya",
+   "teks": "Bunyi sandal 'plak, plak' dipakai saat Pak Dudung datang dan pergi. Beri hening sekitar 1,5 detik sebelum 'Hihu' terakhir, tanpa musik."
+  },
+  {
+   "jenis": "sensitivitas",
+   "teks": "Sujud hanya ungkapan lega yang komikal. Jangan tambahkan atribut atau bacaan ibadah."
+  }
+ ],
+ "tema": [
+  "kabar_palsu"
+ ],
+ "format_carousel": null
+}

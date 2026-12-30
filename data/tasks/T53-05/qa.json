@@ -1,0 +1,96 @@
+{
+ "id": "T53-05",
+ "tahap": "naskah",
+ "diperiksa": [
+  "naskah Kreatif"
+ ],
+ "cek_otomatis": [
+  {
+   "nama": "fakta",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "dialog_utuh",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "nomor_kontak",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "hook_3_detik",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "penutup_ada",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "caption_baris_pertama",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "hashtag_pilar",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "lisensi_footage",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  }
+ ],
+ "penilaian": {
+  "hook": 4,
+  "caption": 4,
+  "kesetiaan_tokoh": 5,
+  "kesesuaian_pilar": 4,
+  "keamanan": 5
+ },
+ "klaim_tak_terverifikasi": [
+  "Pisang itu buah beri (hook, baris 1, dan caption)",
+  "Bakal buah jadi daging. Biji di dalamnya. (baris 3, sebagai ciri beri pada anggur dan pisang)",
+  "sisa bakal biji (label bintik tengah pisang, baris 3)",
+  "Stroberi? Dagingnya dasar bunga. Buah aslinya bintik itu. (baris 4, termasuk label 'buah asli')",
+  "BUKAN BERI (stempel pada stroberi, baris 4)",
+  "selai pisang termasuk selai beri (caption)"
+ ],
+ "tidak_cocok_klip": [],
+ "masalah": [
+  "klaim tak terverifikasi: Pisang itu buah beri (hook, baris 1, dan caption)",
+  "klaim tak terverifikasi: Bakal buah jadi daging. Biji di dalamnya. (baris 3, sebagai ciri beri pada anggur dan pisang)",
+  "klaim tak terverifikasi: sisa bakal biji (label bintik tengah pisang, baris 3)",
+  "klaim tak terverifikasi: Stroberi? Dagingnya dasar bunga. Buah aslinya bintik itu. (baris 4, termasuk label 'buah asli')",
+  "klaim tak terverifikasi: BUKAN BERI (stempel pada stroberi, baris 4)",
+  "klaim tak terverifikasi: selai pisang termasuk selai beri (caption)",
+  "Semua klaim botani (hook, baris 3, baris 4, caption) tidak ada di Fakta TERVERIFIKASI. Daftar itu hanya memuat fakta desimal dan gelar S.E., jadi konten pilar fakta ini belum punya dasar yang disetujui, walaupun cek otomatis 'fakta' lolos.",
+  "Baris 2: label BERI pada cabai dan tomat disajikan sebagai salah, padahal secara botani keduanya beri. Koreksi Euis tidak membedakan mana yang keliru."
+ ],
+ "catatan": [
+  "Cabai dan tomat secara botani juga termasuk beri. Di baris 2 keduanya tampil sebagai bagian dari kesalahan Ujang, jadi penonton bisa mengira keduanya bukan beri.",
+  "Hook dan baris pertama caption sama persis, sehingga caption kehilangan kesempatan menambah kejutan.",
+  "Belokan Ujang membawa setandan pisang sebagai 'beri asli' lucu dan menyambung baik dengan hook."
+ ],
+ "saran": [
+  "Tambahkan ke Fakta TERVERIFIKASI, lengkap dengan sumber tepercaya yang sudah dicek: (a) pisang secara botani termasuk beri beserta alasannya, (b) bintik tengah pisang adalah sisa bakal biji, (c) daging stroberi berasal dari dasar bunga dan bintik luarnya adalah buah asli, sehingga stroberi bukan beri. Lalu jalankan QA ulang.",
+  "Baris 2: ganti cabai dan tomat mini dengan benda merah yang jelas bukan beri, misalnya tutup botol atau kelereng merah, di samping kancing baju.",
+  "Caption: pakai baris pertama yang berbeda dari hook, misalnya 'Ujang disuruh beli stroberi, pulangnya manggul beri', lalu pertahankan pertanyaan selai pisang setelah faktanya terverifikasi."
+ ],
+ "skor_qa": 3,
+ "lolos": false,
+ "model": "claude-cli/claude-sonnet-5-6"
+}

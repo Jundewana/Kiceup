@@ -1,0 +1,24 @@
+nama: gim-simulasi
+versi: 1
+basis: animasi
+format_cocok: [reels_broll, story]
+butuh_lucu: true
+deskripsi: "Kamar kos dilihat seperti maket gim simulasi: penanda di atas kepala, batang keadaan, pilihan tindakan atau daftar syarat, dan satu akibat yang berulang makin parah. Untuk skit yang pilihannya jelas dan akibatnya bisa ditunjukkan pada benda."
+huruf: {judul: Anton, isi: Plus Jakarta Sans, catatan: "dialog di balon (BalonSim), bukan caption kata per kata; Anton hanya untuk panel pencapaian"}
+caption: {mode: kalimat, maks_kata: 6, ukuran: 60, posisi: "balon di y 285–490, ekornya mengarah ke yang bicara; pilihan atau daftar di y 1000–1248; batang keadaan di y 1282–1400", sorot: "satu warna balon per tokoh; kalimat panjang dipecah jadi dua balon berurutan mengikuti suaranya"}
+ritme: {potong_per_10_dtk: [4, 7], durasi_bidikan_dtk: [1.2, 3.0], catatan: "akibat pertama di bawah 3 dtk; tiga sampai enam pengulangan yang makin parah; jeda 1 sampai 1,5 dtk sebelum yang terbesar; total 30 sampai 40 dtk; parameter dan akibatnya harus baru di tiap video: jangan mengulang pola T53-10 (gengsi, lalu barang hilang) dengan nama lain"}
+kamera: {pola: "maket utuh dari atas sebagai pembuka, lalu wajah dekat dan bidikan berdua; `bidikMaket(dari, sampai, …)` menaruh `pusat` tepat di ketinggian layar `px`", zoom: "maju pelan sepanjang bidikan; tidak ada getaran tanpa hantaman"}
+transisi: [potong-langsung]
+popup: {kepadatan: sedang, jenis: "MenuPilihan atau DaftarSyarat (salah satu), BatangKeadaan paling banyak tiga, PanelPencapaian sekali di puncak"}
+sfx: "satu bunyi khas untuk satu akibat, sama persis tiap kali, tepat di detik akibatnya; klik untuk pilihan; `level` sekali di puncak; sisanya seperlunya"
+musik: {mood: jenaka, volume_db: -24, catatan: "`geser_db` -6; musik mati (`hening`) sejak sebelum puncak sampai reaksinya selesai, lalu kembali saat cerita ditutup"}
+hook: {gaya: "keadaan janggal yang sudah terlihat di detik nol, dipertanyakan atau diumumkan tokohnya dalam satu kalimat", contoh: "Di kos ini, tiap saya gengsi, barang saya hilang satu"}
+cta: {gaya: "tokoh yang waras menghadap penonton dan menanyakan hal yang sama, bersama KartuIkuti"}
+aturan_klip: "Tanpa footage. Tampilan milik sendiri: jangan menyebut, meniru logo, menu, bahasa, atau penanda kristal hijau gim mana pun. Batang keadaan harus ikut bercerita: yang jadi lelucon di akhir (misalnya Uang kos kosong) sudah terlihat sejak awal. Isi menu dan daftar tidak boleh menutup mulut atau benda yang sedang dibahas."
+komponen_saran: [BalonSim, MenuPilihan, BatangKeadaan, DaftarSyarat, PanelPencapaian]
+contoh:
+  - {berkas: racik/remotion/src/videos/T53-10/Video.tsx, tiru: "pilihan yang sama diulang, satu benda lenyap tiap kali, hening sebelum yang terbesar"}
+  - {berkas: racik/remotion/src/kit3d/sakedap/Maket3D.tsx, tiru: "RuangMaket dan perabotnya, Penanda3D, Lenyap3D, Rebah3D, bidikMaket"}
+  - {berkas: racik/remotion/src/kit/simulasi.tsx, tiru: "balon, menu, batang, daftar, dan panel beserta letaknya"}
+referensi: []
+bedah: "Penonton langsung paham aturannya karena bentuknya seperti gim: memilih, lalu kena akibat. Mereka bertahan untuk melihat apa yang kena berikutnya, dan bunyi yang sama tiap kali membuat akibatnya ditunggu. Yang dipinjam hanya kebiasaan gim simulasi pada umumnya; bentuk, ikon, dan leluconnya milik Gang Sakedap."

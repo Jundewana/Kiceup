@@ -1,0 +1,136 @@
+{
+ "id": "T53-03",
+ "format": "reels_broll",
+ "judul": "Karcis parkir Ujang bertanggal besok",
+ "hook": "Karcisnya tanggal besok",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Ujang: \"Is, karcisnya tanggal besok!\"",
+   "visual": "Kolase kertas. Selembar karcis parkir terselip di pintu kamar Ujang, tulisan 'NAMA: UJANG' dan 'MASUK: 2 JAN' besar. Ujang panik, mata membelalak, menahan tombol rekam voice note di ponsel. Gelombang suara bergerak di layar.",
+   "durasi_detik": 2.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Padahal motor aja aku nggak punya!\"",
+   "visual": "Masih merekam, Ujang menunjuk parkiran kosong di lorong, lalu mengangkat sepasang sandal beda sebelah sebagai satu-satunya kendaraannya.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "bukti",
+   "teks_layar": "Euis: \"Masuknya tanggal dua.\"\nEuis: \"Ini baru tanggal satu.\"",
+   "visual": "Euis datang membawa mug kopi raksasa, ponselnya masih memutar voice note Ujang. Euis menunjuk '2 JAN' di karcis, lalu kalender dinding yang menunjukkan 1 Januari. Dua tanggal itu dilingkari bergantian.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Tenang, saya yakin. Salah kamar.\"\nEuis: \"Alamatnya memang kamar pojok.\"",
+   "visual": "Ujang tersenyum gemetar dan menempelkan karcis ke pintunya sendiri. Euis menggeser jari ke baris 'ALAMAT: KAMAR POJOK'. Garis putus-putus merambat dari karcis ke pintu pojok yang gelap di ujung lorong.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Mang, ada yang lewat?\"\nMang Galon: \"Sumpah. Nggak ada.\"",
+   "visual": "Di samping pintu pojok, Mang Galon berkumis menatap lurus. Jeda hening sebelum menjawab. Permukaan airnya rata sempurna, tidak bergerak sama sekali, padahal Ujang mengguncang galonnya.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "suasana",
+   "teks_layar": "Ujang: \"Is, ini udah besok malam…\"",
+   "visual": "Lembar kalender 1 Januari sobek dan jatuh, muncul angka 2, lorong berubah malam. Jejak ban basah merambat pelan melewati Ujang yang merekam voice note, lalu berhenti tepat di pintu kamar pojok.",
+   "durasi_detik": 3.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "bukti",
+   "teks_layar": "SUDAH KELUAR",
+   "visual": "Jarak dekat karcis di tangan Ujang. Cap merah 'SUDAH KELUAR' muncul sendiri, bunyi khas: 'CETOK!' stempel. Lampu lorong langsung padam.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "cta",
+   "teks_layar": "Siapa yang sudah keluar?",
+   "visual": "Gelap. Hanya layar ponsel Ujang yang masih merekam, menerangi karcis bercap dan ujung jejak ban di bawah pintu pojok. Kamera mendekat ke '2 JAN' sehingga menyambung ke karcis di adegan awal.",
+   "durasi_detik": 2.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "Karcisnya tanggal besok.\n\nUjang nggak punya motor, Mang Galon bilang nggak ada yang lewat. Terus itu jejak apa? 👀",
+ "hashtag": [
+  "#gangsakedap",
+  "#loregangsakedap",
+  "#manggalon",
+  "#ujangyakin",
+  "#anakkos",
+  "#brainrotindonesia"
+ ],
+ "cta": "Menurut kamu, siapa yang sudah keluar dari kamar pojok?",
+ "daftar_footage_dicari": [
+  {
+   "kata_kunci_en": [
+    "parking ticket close up",
+    "dark boarding house corridor",
+    "wet tire tracks on floor",
+    "rubber stamp on paper"
+   ],
+   "kata_kunci_id": [
+    "karcis parkir",
+    "lorong kos gelap",
+    "jejak ban basah",
+    "cap stempel di kertas"
+   ],
+   "durasi_detik": 10,
+   "orientasi": "9:16",
+   "jumlah_klip": 4
+  }
+ ],
+ "catatan_operator": [
+  {
+   "jenis": "lainnya",
+   "teks": "Daftar footage diisi karena validator mewajibkannya (klip bertag 'lore' kurang dari 3). Rencana produksinya tetap kolase kertas, jadi klip ini hanya cadangan."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Penutup bawaan dan #asepwifi sengaja tidak dipakai, sesuai catatan Perencana untuk tidak menyebut Asep Wi-Fi."
+  },
+  {
+   "jenis": "lainnya",
+   "teks": "Tanggal di layar (1 dan 2 Januari) mengikuti jadwal tayang 1 Januari 2027. Kalau jadwal digeser, sesuaikan kalender dan karcis."
+  }
+ ],
+ "tema": [
+  "karcis_parkir"
+ ],
+ "format_carousel": null
+}

@@ -66,7 +66,8 @@ Alur mingguan: `/senin`, lalu `/edit <ID>`. Status dan perpindahannya ada di `TR
   masuk halaman Tren dan masukan Cepot. Bank pola: `data/referensi.md`.
 - Tokoh fiksi film atau gim boleh disebut sebagai pembanding, tidak digambar ulang. Orang nyata dan merek tetap dilarang.
 - Semua video baru 3D (`jenis_animasi` di `config/produksi.yaml`, `dalang/dimensi.py`); 2D hanya bila diminta. Kit 3D: `racik/remotion/src/kit3d/sakedap/`,
-  cara pakai di skill racik-animasi. Resep `aturan-gang` ("Di gang ini, …") meminjam bentuk yang sedang ramai.
+  cara pakai di skill racik-animasi. Resep `aturan-gang` ("Di gang ini, …") meminjam bentuk yang sedang ramai; `gim-simulasi`
+  (maket kamar, balon, batang keadaan) memakai `kit/simulasi.tsx` dan `kit3d/sakedap/Maket3D.tsx`.
 
 ## Folder
 

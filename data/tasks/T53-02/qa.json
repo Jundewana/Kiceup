@@ -1,0 +1,101 @@
+{
+ "id": "T53-02",
+ "tahap": "render",
+ "diperiksa": [
+  "narasi",
+  "teks layar",
+  "caption akhir"
+ ],
+ "cek_otomatis": [
+  {
+   "nama": "fakta",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "nomor_kontak",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "hook_3_detik",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "penutup_ada",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "caption_baris_pertama",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "hashtag_pilar",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "lisensi_footage",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "render_resolusi",
+   "lolos": true,
+   "detail": "1080x1920 (harus 1080x1920)",
+   "wajib": true
+  },
+  {
+   "nama": "render_fps",
+   "lolos": true,
+   "detail": "30.0 fps (harus 30)",
+   "wajib": true
+  },
+  {
+   "nama": "render_durasi",
+   "lolos": true,
+   "detail": "38.7 dtk, rencana 38.8 dtk",
+   "wajib": true
+  },
+  {
+   "nama": "bahan_akhir",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  }
+ ],
+ "penilaian": {
+  "hook": 3,
+  "caption": 4,
+  "kesetiaan_tokoh": 4,
+  "kesesuaian_pilar": 4,
+  "keamanan": 5
+ },
+ "klaim_tak_terverifikasi": [],
+ "tidak_cocok_klip": [],
+ "masalah": [],
+ "catatan": [
+  "Hook: teks layar 'Syarat jodohmu apa?' belum memancing rasa penasaran soal Ujang di bawah meja, padahal itu bagian yang paling aneh.",
+  "Konteks tahun baru tidak disebut di narasi maupun teks layar (hanya lewat hashtag). Penonton yang tidak tahu tren anggur di bawah meja bisa bingung.",
+  "Penutup 'Syarat jodoh kamu apa?' diucapkan Euis kepada Ujang atau penonton tidak jelas, apalagi Ujang baru saja menyebut syaratnya. Ini juga melemahkan punchline 'Bayar kos, Jang'.",
+  "Ciri pede Ujang kurang terasa: ia hanya menjelaskan ritual dan syaratnya, tanpa keyakinan berlebihan seperti 'Tenang, saya yakin'."
+ ],
+ "saran": [
+  "Ganti teks layar pembuka menjadi 'Cari jodoh di bawah meja, malah ketemu...' agar penonton menunggu sampai Pak Dudung muncul.",
+  "Ubah jawaban pertama Ujang menjadi 'Tahun baru, Is. Makan anggur di sini, jodoh datang. Saya yakin.'",
+  "Ubah baris terakhir menjadi 'Kalau syarat jodoh kalian?' dan beri jeda setelah 'Bayar kos, Jang' supaya punchline sempat terasa."
+ ],
+ "skor_qa": 4,
+ "lolos": true,
+ "model": "claude-cli/claude-sonnet-5-6"
+}

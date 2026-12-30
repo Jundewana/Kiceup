@@ -33,6 +33,9 @@ gaya ke berkas ini.
 - Potongan lagu untuk satu adegan (hanya bila admin memberi lagunya): `(jeda 9)` di baris sendiri di `narasi.txt` membuat hening 9 detik (paling lama 12),
   lalu `"sisipan": [{"berkas": "potongan.wav", "t": 10.2, "lama": 9}]` di `musik.json`; berkasnya di `racik/work/<ID>/`.
 - Resep `aturan-gang`: baca `racik/.claude/skills/racik-cerita-aturan/SKILL.md` sebelum menyusun bidikan.
+- Resep `gim-simulasi`: ruangnya `RuangMaket` dan perabot `*Maket`, kameranya `bidikMaket(dari, sampai, {pusat, px, jarak, putar, dongak}, {…akhir})` dari `../../kit3d`;
+  lapisan layarnya `BalonSim`, `MenuPilihan`, `BatangKeadaan`, `DaftarSyarat`, `PanelPencapaian` dari `../../kit`. Tokoh berbaring dibungkus `Rebah3D`; benda lenyap
+  memakai `Lenyap3D` dan `Asap3D`. Menu atau daftar menempati y 1000–1248, jadi di bidikan wajah pilih `px` ±665 supaya dagu tetap di atasnya.
 
 ## Kontrak tampilan (diperiksa program/QA)
 - Hook terlihat di detik 0 dan selesai ≤ 3 dtk. CTA (`KartuIkuti`, data brand) tampil ≥ 2 dtk terakhir.
@@ -46,6 +49,10 @@ gaya ke berkas ini.
 - `waktuKata(data, 'kata', detikAwalAdegan)` mencocokkan awalan kata ("jas" kena "jasa"): selalu beri detik awal.
 - Bentuk benda (motor, helm, orang) bebas dirancang. Kendaraan yang berjalan menempel pada jalannya bila ada jalan (jalan
   perspektif = posisi dihitung dari kurva jalan yang sama). Tidak ada benda melayang atau menembus tanpa alasan cerita.
+- **Ruangan harus utuh dan penuh.** Adegan di dalam ruangan memakai lantai sampai ke depan kamera, dinding di belakang dan kedua sisi, plafon, dan ukuran kos
+  sungguhan (lebar ±4). Isi dindingnya (rak, jam, baju gantung, poster), bagian belakangnya (lemari, kardus, galon), dan lantai depannya (kasur, meja lipat,
+  barang berserakan). Jangan mengambang di langit, jangan luas tapi kosong. Contoh: `KamarPenuh`, `PerabotKamar`, dan `IsiKamar` di
+  `racik/remotion/src/videos/T53-02/Benda.tsx`. Barang di depan tidak boleh menutup mulut, kaki, atau benda yang sedang dibahas.
 - **Sentuhan harus napak.** Benda yang dipegang menempel di telapak dengan jari melingkar di depannya, dan ikut gerak tangan itu; benda di
   lantai punya bayangan sentuh. Benda berlapis (tali sandal dan jari kaki, gelang, tas) lewat di celah atau di atas kulit, tidak menembusnya.
   Kaki bersandal memakai `Kaki3D` (lima jari, tali di sela jempol); jangan menggambar sendiri. Bagian yang di-close-up wajib dilihat

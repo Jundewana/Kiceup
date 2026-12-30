@@ -18,3 +18,4 @@ export * from './TeksFootage';
 export * from './resep';
 export * from './sakedap';
 export * from './jelas';
+export * from './simulasi';

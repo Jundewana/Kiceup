@@ -1,5 +1,7 @@
 # Perubahan prompt
 
+- 2026-12-30: ruangan 3D harus utuh dan penuh barang, contohnya kamar T53-02 (operator menolak ruangan kosong, mengambang, dan luas tapi kopong): skill `racik-animasi`. **Belum dieval.**
+- 2026-12-30: resep baru `gim-simulasi` v1 dari contoh T53-10 yang disukai operator (maket kamar, batang keadaan, satu bunyi khas, musik mati sebelum puncak), kitnya di `kit/simulasi.tsx` dan `kit3d/sakedap/Maket3D.tsx`, skill `racik-animasi`. **Belum dieval.**
 - 2026-12-30: belajar dari video bertayangan besar (operator: tiru cara cerita dan penempatan bunyi contoh yang ramai): `tren_harian` v7 membedah satu contoh sehari, `riset` v12 memakai tema dan bentuk judul yang sedang ditonton, `kreatif` v8 mendapat bagian "Belajar dari video yang ramai", `buat_video` v19 dan `buat_video_footage` v12 mendapat tujuh efek suara baru dan aturan satu bunyi khas, juga resep `aturan-gang` v4 dan skill `racik-cerita-aturan`. **Belum dieval.**
 - 2026-12-30: tren lebih banyak (operator: hanya dapat Josjis dan Hihu): `tren_harian` v6 mencari sembilan jenis, mencatat semua `kandidat`, dan ditagih sekali lagi selama kartu yang bisa dipakai di bawah 10; `riset` v11 menargetkan 6–10 kartu. **Belum dieval.**
 - 2026-12-30: gerakan besar harus berbunyi sepanjang geraknya (efek baru `nyerosot`), dan getaran kamera harus punya hantaman yang terlihat (operator: kertas T53-08 meluncur tanpa suara, detik 17 bergetar tanpa sebab): `buat_video` v18, `buat_video_footage` v11, skill `racik-animasi`. **Belum dieval.**
