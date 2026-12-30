@@ -129,6 +129,16 @@
    "pengikut": 0,
    "detik_ditonton": 12.4,
    "persen_ditonton": 39
+  },
+  {
+   "diambil": "2026-12-30T14:44:18",
+   "tayangan": 4,
+   "suka": 0,
+   "komentar": 0,
+   "dibagikan": 0,
+   "pengikut": 0,
+   "detik_ditonton": 12.4,
+   "persen_ditonton": 39
   }
  ],
  "TikTok": [
@@ -145,6 +155,17 @@
   },
   {
    "diambil": "2026-12-30T08:47:35",
+   "suka": 4,
+   "komentar": 1,
+   "tayangan": 70,
+   "dibagikan": 0,
+   "jangkauan": 0,
+   "detik_ditonton": 12.37,
+   "persen_ditonton": 39,
+   "diperbarui": "2026-12-29T22:43:13.932Z"
+  },
+  {
+   "diambil": "2026-12-30T14:44:18",
    "suka": 4,
    "komentar": 1,
    "tayangan": 70,
