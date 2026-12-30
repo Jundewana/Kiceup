@@ -30,7 +30,8 @@ Nama agen (wayang) berbeda dari nama tokoh cerita (Ujang, Euis, Mang Galon, Pak 
    sesudah admin menekan Terapkan. Hanya tokoh `aktif` yang boleh muncul.
 5. Seri `fakta` dan `selingan`: angka hanya dari `config/fakta.yaml` beserta sumbernya. Skit dan lore adalah fiksi.
 6. Rahasia hanya di `.env`. Login Claude hanya lewat `claude auth login` resmi; aplikasi tidak menyimpannya. Jangan menulisnya ke berkas lain, log, atau obrolan.
-7. Tanpa scraper. Video orang lain hanya untuk dipelajari polanya, tidak disalin atau diunggah ulang.
+7. Halaman publik boleh dibaca program untuk riset (`dalang/jaring.py`): tanpa login, tanpa menembus captcha, berjeda dan berjatah. Video orang lain hanya
+   dipelajari polanya, tidak disalin atau diunggah ulang.
 8. Biaya Rp0: kuota Claude Pro, dan API gratis Gemini serta Groq.
 9. Semua teks untuk manusia memakai Bahasa Indonesia.
 
@@ -61,6 +62,8 @@ Alur mingguan: `/senin`, lalu `/edit <ID>`. Status dan perpindahannya ada di `TR
 - Tren masuk lewat kartu (`dalang/tren.py`): arti dari 2 situs, contoh nyata, risiko, lalu 3 ide yang menjembataninya ke cerita tokoh
   (`cara`: kata, kemiripan, situasi, format). Separuh sampai 60% konten seminggu memakainya (`tren.minimal`, `tren.maksimal`; `plan.cek_tren`).
   Disegarkan sekali sehari di `data/tren/harian.json` (`dalang/tren_harian.py`, `TREN_OTOMATIS`), tampil di halaman Tren.
+- Contoh bertayangan besar (`dalang/contoh.py`): dicari tiap `pantau`, diringkas temanya, satu dibedah sehari (`bunyi_contoh.py` mengukur bunyinya); pelajarannya
+  masuk halaman Tren dan masukan Cepot. Bank pola: `data/referensi.md`.
 - Tokoh fiksi film atau gim boleh disebut sebagai pembanding, tidak digambar ulang. Orang nyata dan merek tetap dilarang.
 - Semua video baru 3D (`jenis_animasi` di `config/produksi.yaml`, `dalang/dimensi.py`); 2D hanya bila diminta. Kit 3D: `racik/remotion/src/kit3d/sakedap/`,
   cara pakai di skill racik-animasi. Resep `aturan-gang` ("Di gang ini, …") meminjam bentuk yang sedang ramai.

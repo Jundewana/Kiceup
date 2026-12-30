@@ -1,0 +1,104 @@
+{
+ "id": "T53-10",
+ "format": "reels_broll",
+ "judul": "Gengsi level 99",
+ "hook": "Gengsi = barang hilang",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Ujang: \"Di kos ini, tiap saya gengsi, barang saya hilang satu.\"",
+   "visual": "Kamar kos dilihat seperti maket. Kursor memilih Gengsi, televisi lenyap jadi asap. Bunyi khas: hilang.",
+   "durasi_detik": 4,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Jang, lagi di mana?\"\nUjang: \"Di kafe.\"",
+   "visual": "Ujang rebahan di kasur memegang ponsel, memilih Gengsi. Kipas lenyap.",
+   "durasi_detik": 4.4,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Kopinya berapa?\"\nUjang: \"Murah. 50 ribu doang!\"",
+   "visual": "Memilih Gengsi lagi. Lemari lenyap.",
+   "durasi_detik": 5.2,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Siapa yang bayar?\"\nUjang: \"Saya traktir semua!\"",
+   "visual": "Kasurnya lenyap; Ujang melayang sekejap lalu jatuh ke lantai. Hening.",
+   "durasi_detik": 4.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Itu bunyi apa?\"\nUjang: \"Musik jazz.\"",
+   "visual": "Tembok kamar lenyap. Euis ternyata di kamar sebelah sejak tadi.",
+   "durasi_detik": 4.3,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Jang. Kita sebelahan.\"\nUjang: \"Kafenya konsep terbuka.\"",
+   "visual": "Pilihannya tinggal Gengsi dan Gengsi banget. Lantai lenyap, Ujang jatuh, keahlian gengsi naik ke level 99.",
+   "durasi_detik": 6.7,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Lantainya mana?\"\nUjang: \"Lagi direnovasi!\"",
+   "visual": "Ujang di atas awan masih gengsi; awannya ikut lenyap.",
+   "durasi_detik": 3.4,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "cta",
+   "teks_layar": "Euis: \"Kamu terakhir gengsi soal apa?\"",
+   "visual": "Euis menghadap penonton, kartu ikuti.",
+   "durasi_detik": 3.4,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "catatan_operator": [],
+ "caption": "Di kos ini, tiap gengsi ada harganya 😭\n\nBarang apa yang bakal hilang duluan dari kamarmu? Tag temen yang ngakunya \"lagi di kafe\".",
+ "hashtag": [
+  "#gangsakedap",
+  "#ujangyakin",
+  "#anakkos",
+  "#animasi3d",
+  "#dikosini",
+  "#komediindonesia",
+  "#brainrotindonesia"
+ ],
+ "cta": "Kamu terakhir gengsi soal apa?",
+ "daftar_footage_dicari": [],
+ "tema": [],
+ "format_carousel": null
+}

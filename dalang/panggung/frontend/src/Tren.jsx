@@ -8,6 +8,7 @@ import { catatanSelang, jadwalTren, saranFormat, sisaTren } from './tren.ts'
 
 const RISIKO = { aman: 'Aman', 'hati-hati': 'Hati-hati', hindari: 'Hindari' }
 const PILAR = { skit: 'Skit', fakta: 'Fakta', lore: 'Lore', selingan: 'Selingan' }
+const ribuan = (n) => n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')} juta` : `${Math.round(n / 1e3)} ribu`
 const situs = (url) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } }
 
 function Ide({ i, buat }) {
@@ -99,6 +100,12 @@ export default function Tren({ nonaktif, buat, buka }) {
           <section aria-label="Tren yang bisa dipakai">
             {hidup.length === 0 && <p>Belum ada tren yang layak dipakai hari ini.</p>}
             {hidup.map((k) => <Kartu key={k.nama} k={k} buat={nonaktif ? null : buat} />)}
+            {d.kandidat?.length > 0 && (
+              <details className="tren-lewat">
+                <summary>Juga ramai, belum dibuatkan ide ({d.kandidat.length})</summary>
+                <ul>{d.kandidat.map((k) => <li key={k.nama}><a href={k.sumber} target="_blank" rel="noreferrer">{k.nama}</a>: {k.keputusan}</li>)}</ul>
+              </details>
+            )}
             {lewat.length > 0 && (
               <details className="tren-lewat">
                 <summary>Tidak dipakai lagi ({lewat.length})</summary>
@@ -107,6 +114,24 @@ export default function Tren({ nonaktif, buat, buka }) {
             )}
           </section>
           <aside>
+            {d.contoh?.video > 0 && (
+              <section aria-labelledby="j-contoh">
+                <h3 id="j-contoh">Video animasi yang ramai</h3>
+                <p className="meta">{d.contoh.video} video dalam 30 hari, biasanya {ribuan(d.contoh.median_tayangan)} tayangan dan {d.contoh.median_durasi} detik. {d.contoh.kanal_kecil} di antaranya dari kanal kecil.</p>
+                <h4>Tentang apa</h4>
+                <ul>{d.contoh.tema.map((t) => <li key={t.nama}><a href={t.contoh} target="_blank" rel="noreferrer">{t.nama}</a> <span className="meta">{t.video} video, {ribuan(t.median_tayangan)} tayangan</span></li>)}</ul>
+                <details>
+                  <summary>Contoh teratas</summary>
+                  <ul>{d.contoh.teratas.map((v) => <li key={v.url}><a href={v.url} target="_blank" rel="noreferrer">{v.judul}</a> <span className="meta">{v.platform}, {ribuan(v.tayangan)} tayangan, {v.durasi} detik</span></li>)}</ul>
+                </details>
+                {d.contoh.pelajaran.length > 0 && (
+                  <details>
+                    <summary>Pelajaran dari yang sudah dibedah ({d.contoh.pelajaran.length})</summary>
+                    <ul>{d.contoh.pelajaran.map((p) => <li key={p.url}><a href={p.url} target="_blank" rel="noreferrer">{p.judul}</a>: {p.pelajaran} <span className="meta">Bunyi: {p.bunyi}</span></li>)}</ul>
+                  </details>
+                )}
+              </section>
+            )}
             <section aria-labelledby="j-sound">
               <h3 id="j-sound">Sound yang sedang naik</h3>
               {d.audio.length === 0 && <p className="meta">Belum ada.</p>}

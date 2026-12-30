@@ -8,7 +8,7 @@
   geser_db  -12..0: musik latar dikecilkan sebanyak ini; `sisipan` tidak ikut
   sisipan [{"berkas": "potongan.wav", "t": 9.9, "mulai": 0, "lama": 9}]: potongan audio dari racik/work/<ID>/ untuk satu adegan;
           musik latar berhenti selama itu. Hanya berkas yang diberikan atau diminta admin.
-  sfx     [{"t": 2.1, "jenis": "whoosh"}, ...]
+  sfx     [{"t": 2.1, "jenis": "whoosh"}, {"t": 10.8, "jenis": "nyerosot", "lama": 1.4}, ...]; `lama` hanya untuk nyerosot dan jatuh
   bpm, kunci, progresi, bagian ...: partitur, format di docstring `autoreels/musik_sintesis.py`; hanya untuk "sintesis".
 Pilihan admin di Panggung menang atas `lagu`. Musik gagal disiapkan tidak menggagalkan video.
 """
@@ -34,7 +34,7 @@ def score_path(task_id: str) -> Path:
 
 
 def _cek(score: dict, partitur: bool) -> list[str]:
-    from autoreels.musik_sintesis import SFX_KINDS, validate_score
+    from autoreels.musik_sintesis import SFX_KINDS, SFX_LAMA, validate_score
 
     galat = validate_score(score) if partitur else [
         f"sfx tidak dikenal: {e.get('jenis')} (pilihan: {', '.join(SFX_KINDS)})" for e in score.get("sfx") or [] if e.get("jenis") not in SFX_KINDS]
@@ -45,6 +45,8 @@ def _cek(score: dict, partitur: bool) -> list[str]:
         masuk, keluar = score.get("pudar") or (0, 0)
         if not (0 <= float(masuk) <= 5 and 0 <= float(keluar) <= 5 and -12 <= float(score.get("geser_db", 0)) <= 0):
             galat.append("pudar berisi [masuk, keluar] 0 sampai 5 detik, dan geser_db -12 sampai 0")
+        if any("lama" in e and not SFX_LAMA[0] <= float(e["lama"]) <= SFX_LAMA[1] for e in score.get("sfx") or []):
+            galat.append(f"lama efek suara {SFX_LAMA[0]} sampai {SFX_LAMA[1]} detik")
         for s in score.get("sisipan") or []:
             if Path(s["berkas"]).name != s["berkas"] or float(s["t"]) < 0 or float(s.get("mulai", 0)) < 0 or not 0 < float(s["lama"]) <= 20:
                 galat.append("sisipan berisi nama berkas di racik/work/<ID>/, t, dan lama paling banyak 20 detik")

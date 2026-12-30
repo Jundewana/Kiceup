@@ -183,6 +183,11 @@ class Kandidat(BaseModel):
     sumber: str = Field(pattern=r"^https?://\S+\.\S+")
     keputusan: str = Field(min_length=3, max_length=200)
 
+    @field_validator("keputusan", mode="before")
+    @classmethod
+    def _ringkas(cls, v):                                   # alasan kepanjangan bukan sebab menolak seluruh riset
+        return v if not isinstance(v, str) or len(v) <= 200 else v[:199].rsplit(" ", 1)[0] + "…"
+
 
 class UsulanHook(_Bersumber):
     """Usulan pola hook baru; TIDAK otomatis masuk config/hooks.yaml (manusia yang menyetujui)."""

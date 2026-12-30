@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from dalang.schemas import Format, Pilar
 
 ROOT = Path(__file__).resolve().parent.parent
-MAKS_KARTU = 8
+MAKS_KARTU = 12
 MAKS_UMUR_SUMBER = 45           # hari; sama dengan batas tren di brief
 HARI_CEPAT = 3                  # sisa umur sesingkat ini: jalur cepat (draf hari itu juga, tetap menunggu persetujuan admin)
 PORSI_MAKS = 0.6                # bagian konten seminggu yang boleh memakai tren

@@ -136,8 +136,53 @@ def test_pekerja_memperbaiki_jawaban_lalu_menyimpan(root, hari_ini):  # noqa: F8
     antrean.antrekan("tren", "harian", root)
     antrean.kerjakan_antrean(root, claude=claude, perintah=lambda a: (perintah.append(a[1]), (False, "jaringan putus"))[1])
     assert antrean.keadaan(antrean.KUNCI_TREN, root)["status"] == "selesai" and perintah == ["pantau"]      # pantau gagal tidak menghentikan
-    assert [p[1] for p in panggilan] == [None, "s1"] and panggilan[0][0].startswith("tren:") and "Gerbong Ungu" in panggilan[0][2]
+    assert [p[1] for p in panggilan] == [None, "s1", "s1"] and "kurang 4 kartu" in panggilan[2][2] and panggilan[0][0].startswith("tren:") and "Gerbong Ungu" in panggilan[0][2]
     assert tren.harian(root)["diperbarui"] == hari_ini.isoformat()
+
+
+def _jalankan(root, *jawaban):  # noqa: F811
+    sisa, tanya = list(jawaban), []
+
+    def claude(prompt, label, sesi):
+        tanya.append(prompt)
+        x = sisa.pop(0)
+        if isinstance(x, Exception):
+            raise x
+        return x, "s"
+
+    return tren_harian.jalankan(root, claude, lambda a: (True, ""), lambda *a: None, HARI), tanya
+
+
+LIHAT = {"nama": "Bhap", "sumber": "https://a.id/bhap", "keputusan": "belum ada jembatan"}
+
+
+def test_kurang_dari_target_ditagih_sekali_lalu_digabung(root):  # noqa: F811
+    tulis(root)
+    d, tanya = _jalankan(root, jawab(kartu_baru=[baru()], kandidat=[LIHAT]), json.dumps({"kartu_baru": [baru("Topi Miring"), baru()], "kandidat": [LIHAT]}))
+    assert len(tanya) == 2 and "kurang 3 kartu" in tanya[1] and "minimal 4" in tanya[0]
+    assert [k["kartu"]["nama"] for k in d["kartu"]] == ["Payung Lipat", "Topi Miring"] and d["kandidat"] == [LIHAT]
+    web = tren_harian.untuk_web(root, HARI)
+    assert web["kandidat"] == [LIHAT] and len(web["kartu"]) == 3
+
+
+def test_cukup_kartu_tidak_ditagih(root):  # noqa: F811
+    tulis(root)
+    _, tanya = _jalankan(root, jawab(kartu_baru=[baru(n) for n in ("Payung Lipat", "Topi Miring", "Sepatu Basah", "Kipas Angin")]))
+    assert len(tanya) == 1
+
+
+@pytest.mark.parametrize("tambahan", ["bukan json", kuota.KuotaHabis("limit"), json.dumps({"kartu_baru": [{"nama": "Cacat"}]})])
+def test_tagihan_gagal_tidak_membuang_hasil_pertama(root, tambahan):  # noqa: F811
+    tulis(root)
+    d, _ = _jalankan(root, jawab(kartu_baru=[baru()]), tambahan)
+    assert [k["kartu"]["nama"] for k in d["kartu"]] == ["Payung Lipat"]
+
+
+def test_satu_kartu_cacat_tidak_menggagalkan_yang_lain(root):  # noqa: F811
+    tulis(root)
+    cacat = jawab(kartu_baru=[baru(), {**baru("Topi Miring"), "sumber": []}])
+    d, tanya = _jalankan(root, cacat, cacat, json.dumps({"kartu_baru": []}))
+    assert "Program menolak" in tanya[1] and [k["kartu"]["nama"] for k in d["kartu"]] == ["Payung Lipat"]
 
 
 def test_gagal_tiga_kali_mempertahankan_daftar_kemarin(root, hari_ini):  # noqa: F811

@@ -208,7 +208,8 @@ def _baca(root: Path, task_id: str) -> dict:
 # ---------------------------------------------------------------- unggah
 def _judul_dan_uraian(t, root: Path) -> tuple[str, str]:
     teks = gatotkaca.teks_caption(t, root).replace("<", "").replace(">", "")
-    judul = teks.strip().splitlines()[0][:100].strip() or t.judul_kerja[:100]
+    hook = " ".join(str(kiriman.baca(root, t.id, "kreatif").get("hook") or "").replace("<", "").replace(">", "").split())
+    judul = hook[:100].strip() or teks.strip().splitlines()[0][:100].strip() or t.judul_kerja[:100]    # caption tetap di uraian
     return judul, f"{teks}\n\n#Shorts"[:5000]
 
 

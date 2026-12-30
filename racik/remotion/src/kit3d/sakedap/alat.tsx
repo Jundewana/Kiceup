@@ -301,14 +301,19 @@ export const Lengan3D: React.FC<{bahu: Titik; tangan: Titik; maju: number; sisi:
   );
 };
 
-/** Sandal jepit; ujung depan ke arah +z. */
-export const Sandal3D: React.FC<{alas?: string; tali: string; posisi?: V3; rotasi?: V3; skala?: number}> = ({alas = '#ffffff', tali, posisi, rotasi, skala = 1}) => (
+/** Sandal jepit; ujung depan ke arah +z. `jepit` = geser tiang tali ke samping, supaya jatuh di sela jempol saat dipakai. */
+export const Sandal3D: React.FC<{alas?: string; tali: string; posisi?: V3; rotasi?: V3; skala?: number; jepit?: number}> = ({alas = '#ffffff', tali, posisi, rotasi, skala = 1, jepit = 0}) => (
   <group position={posisi} rotation={rotasi} scale={skala}>
     <Gembul r={[0.078, 0.02, 0.135]} n={3} warna={alas} posisi={[0, 0.02, 0.02]} />
-    <Tabung titik={[[-0.066, 0.034, -0.012], [-0.05, 0.075, 0.04], [0, 0.05, 0.1]]} jari={[0.013]} warna={tali} />
-    <Tabung titik={[[0.066, 0.034, -0.012], [0.05, 0.075, 0.04], [0, 0.05, 0.1]]} jari={[0.013]} warna={tali} />
+    {[-1, 1].map((s) => <Tabung key={s} titik={[[s * 0.068, 0.03, -0.012], [s * 0.052, 0.094, 0.04], [jepit, 0.093, 0.103]]} jari={[0.013, 0.013, 0.01]} warna={tali} />)}
+    <Tabung titik={[[jepit, 0.093, 0.103], [jepit, 0.068, 0.119], [jepit, 0.034, 0.121]]} jari={[0.009, 0.0065, 0.0065]} warna={tali} />
   </group>
 );
+
+/** Tiang tali sandal lewat di sela jempol dan jari kedua; jari-jari di bawah ini memberi celah selebar tiang itu. */
+const SELA_JEMPOL = -0.014;
+/** Jari kaki dari jempol (sisi dalam) ke kelingking: [geser ke luar, jari-jari, maju]. */
+const JARI_KAKI = [[-0.042, 0.0205, 0.092], [0.008, 0.015, 0.096], [0.029, 0.0138, 0.09], [0.047, 0.0128, 0.079], [0.061, 0.0118, 0.063]] as const;
 
 /** Kaki kiri dan kanan layar. `ayun` = maju mundur saat berjalan, `angkat` = tinggi telapak. */
 export const Kaki3D: React.FC<{x: number; dari: number; celana?: {warna: string; sampai: number; jari: number}; kulit: string; sandal: {alas: string; tali: string}; ayun?: number; angkat?: number}> = ({x, dari, celana, kulit, sandal, ayun = 0, angkat = 0}) => {
@@ -320,7 +325,10 @@ export const Kaki3D: React.FC<{x: number; dari: number; celana?: {warna: string;
       <Tabung titik={[[x * 0.92, dari, 0], lutut, kaki]} jari={[0.05, 0.04, 0.036]} warna={kulit} bahan="kulit" />
       {celana ? <Tabung titik={[[x * 0.9, dari, 0], [lerp(x * 0.9, kaki[0], p * 0.5), lerp(dari, kaki[1], p * 0.5), ayun * p * 0.4], [lerp(x * 0.9, kaki[0], p), lerp(dari, kaki[1], p), ayun * p]]} jari={[celana.jari, celana.jari * 1.02, celana.jari]} warna={celana.warna} bahan="kain" /> : null}
       <Gembul r={[0.056, 0.04, 0.095]} n={2.3} warna={kulit} bahan="kulit" posisi={[kaki[0], angkat + 0.062, ayun + 0.035]} />
-      <Sandal3D alas={sandal.alas} tali={sandal.tali} posisi={[kaki[0], angkat, ayun + 0.02]} rotasi={[0, Math.sign(x) * 0.12, 0]} />
+      <group position={[kaki[0], angkat + 0.056, ayun + 0.035]} rotation={[0, Math.sign(x) * 0.12, 0]}>
+        {JARI_KAKI.map(([dx, r, z]) => <Gembul key={dx} r={[r, r * 0.95, r * 1.6]} n={2.2} warna={kulit} bahan="kulit" posisi={[Math.sign(x) * dx, r - 0.016, z]} />)}
+      </group>
+      <Sandal3D alas={sandal.alas} tali={sandal.tali} posisi={[kaki[0], angkat, ayun + 0.02]} rotasi={[0, Math.sign(x) * 0.12, 0]} jepit={Math.sign(x) * SELA_JEMPOL} />
     </group>
   );
 };

@@ -1,0 +1,114 @@
+{
+ "id": "T53-09",
+ "format": "reels_broll",
+ "judul": "Formulir Ujang",
+ "hook": "IPK-nya disunat formulir!",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Ujang: \"Euis! IPK sepupu saya disunat formulir!\"",
+   "visual": "Ujang panik memegang tablet berisi formulir. Angka 0 di IPK 3,70 copot dan jatuh ke lantai.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Disunat gimana?\"\nUjang: \"Tadi 3,70. Sekarang 3,7!\"",
+   "visual": "Layar formulir dari dekat, kolom IPK kehilangan nolnya.",
+   "durasi_detik": 6.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Itu sama, Jang. Nih, cokelat.\"",
+   "visual": "Euis datar, lalu dua cokelat sama besar.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "7 dari 10, 70 dari 100. Sama banyak!\nUjang: \"Oh, nolnya cuma numpang.\"",
+   "visual": "Cokelat pertama dipotong 10 dan diambil 7, cokelat kedua dipotong 100 dan diambil 70: panjangnya sama.",
+   "durasi_detik": 7.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Kalau kolom gelarnya, depan S, belakang E.\"",
+   "visual": "Tiga balok berdiri berjajar: S., UDIN, E.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "isi",
+   "teks_layar": "Euis: \"S.E. itu satu gelar, Jang. Semuanya di belakang nama.\"",
+   "visual": "Balok S. melompat ke belakang nama: UDIN, S.E.",
+   "durasi_detik": 5.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 7,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Kirain biar namanya nggak jatuh.\"",
+   "visual": "Balok UDIN yang tidak diapit lagi roboh.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 8,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Formulirnya belum dikirim, kan?\"\nUjang: \"Tenang. Udah!\"",
+   "visual": "Tablet menampilkan TERKIRIM. Euis menepuk dahi, lalu bertanya ke penonton.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 9,
+   "peran": "cta",
+   "teks_layar": "Euis: \"Kamu pernah salah isi formulir apa?\"",
+   "visual": "Euis menepuk dahi di samping Ujang yang bangga.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "IPK \"3,70\" jadi \"3,7\" itu bukan disunat 😭\n\nTag temen kamu yang kalau isi formulir suka panik duluan.",
+ "hashtag": [
+  "#gangsakedap",
+  "#selingansakedap",
+  "#barutahu",
+  "#ujangyakin",
+  "#cpns2026",
+  "#ipk",
+  "#brainrotindonesia"
+ ],
+ "cta": "Kamu pernah salah isi formulir apa?",
+ "daftar_footage_dicari": [],
+ "catatan_operator": [],
+ "tema": [],
+ "format_carousel": null
+}

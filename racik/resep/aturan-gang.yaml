@@ -1,5 +1,5 @@
 nama: aturan-gang
-versi: 3
+versi: 4
 basis: animasi
 format_cocok: [reels_broll, story]
 butuh_lucu: true
@@ -10,7 +10,7 @@ ritme: {potong_per_10_dtk: [6, 10], durasi_bidikan_dtk: [0.7, 2.0], catatan: "at
 kamera: {pola: "wajah sedekat mungkin setinggi mata, lalu bidikan lebar yang ramai; selang-seling", zoom: "hanya di dua atau tiga momen kunci; sisanya kamera diam, sudut rendah, atau sapuan cepat"}
 transisi: [potong-langsung]
 popup: {kepadatan: sedang, jenis: "satu Kata3D di puncak lelucon; Konfeti3D paling banyak sekali"}
-sfx: "whoosh di tiap pindah tempat; thump saat aturan muncul; bunyi lucu di belokan"
+sfx: "satu bunyi khas untuk akibat aturannya, selalu sama, tepat di detik akibatnya; hening sebelum yang terbesar; bunyi lain seperlunya"
 musik: {mood: jenaka, volume_db: -24, catatan: "lagu yang jahil; `hening` 0,5 sampai 0,8 detik tepat sebelum belokan"}
 hook: {gaya: "aturannya sendiri, kurang dari sepuluh kata, dan akibatnya sudah terlihat di gambar pertama", contoh: "Di gang ini, dilarang yakin"}
 cta: {gaya: "kembali ke bidikan pembuka supaya videonya berulang mulus, lalu tanya aturan berikutnya"}

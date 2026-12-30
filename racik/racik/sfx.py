@@ -1,8 +1,8 @@
-"""Efek suara rekaman untuk partitur musik (pilihan dari paket Sonniss GameAudioGDC 2026).
+"""Efek suara rekaman untuk partitur musik (pilihan dari paket Sonniss GameAudioGDC 2026 dan paket CC0 Kenney).
 
 `racik/assets/sfx/LICENSES.csv` adalah daftar sekaligus resepnya: jenis bunyi dan berkas asalnya di paket. Potongan
 di `rekaman/` tidak di-commit (lisensi melarang membagikan bunyi mentahnya) dan dibuat ulang dengan
-`python main.py racik sfx-siapkan`. Tanpa potongan itu, partitur memakai bunyi sintesis.
+`python main.py racik sfx-siapkan`. Yang di `cc0/` domain publik, jadi ikut git dan diubah ke wav saat pertama dipakai. Tanpa potongan itu, partitur memakai bunyi sintesis.
 """
 
 from __future__ import annotations
@@ -33,15 +33,27 @@ def bank(folder: Path = DIR) -> dict[str, list[Path]]:
     out: dict[str, list[Path]] = {}
     for b in _baris(folder):
         p = folder / b["berkas"]
+        if p.exists() and p.suffix != ".wav":
+            p = _ke_wav(p, folder)
         if p.exists():
             out.setdefault(b["jenis"], []).append(p)
     return out
+
+
+def _ke_wav(asal: Path, folder: Path) -> Path:
+    hasil = folder / "rekaman" / f"cc0_{asal.stem}.wav"
+    if not hasil.exists():
+        hasil.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(asal), "-af", SARINGAN, "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(hasil)], check=False)
+    return hasil
 
 
 def siapkan(paket: Path = PAKET, folder: Path = DIR) -> tuple[list[str], list[str]]:
     """Potong bunyi tercatat dari paket → (berkas yang dibuat, asal yang tidak ditemukan)."""
     dibuat, hilang = [], []
     for b in _baris(folder):
+        if b["berkas"].startswith("cc0/"):
+            continue
         asal = paket / b["asal"]
         if not asal.exists():
             hilang.append(b["asal"])

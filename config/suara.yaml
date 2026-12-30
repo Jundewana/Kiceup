@@ -18,6 +18,7 @@ gemini:
 # Dipakai bila narasi.txt menyebut nama tokoh: `Ujang: …` atau `Euis (panik): …`. Narator memakai suara Kore di atas.
 #   suara, semitone (paling banyak ±2), tempo, gema, blup : cara rekaman Gemini diolah
 #   jeda_maks : hening terpanjang di tengah satu ucapan (detik, bawaan 0.4); selebihnya dipotong program supaya video tidak macet
+#   nada : nada tengah suara tokoh (Hz, sesudah diolah). Rekaman yang meleset lebih dari 5 semitone direkam ulang; gaya tidak dicek kecuali punya `nada` sendiri
 #   gaya : resep lain untuk tokoh yang sama; gaya yang tidak terdaftar, mis. (berbisik), diteruskan sebagai arahan
 #   khas : kalimat yang rekamannya sudah dipilih operator, dipakai apa adanya; `lisan` = yang diucapkan bila beda dari teks layar
 #   edge : cadangan bila Gemini gagal; kokoro : cadangan luring bila Edge juga gagal
@@ -29,6 +30,7 @@ tokoh:
   ujang:
     suara: Puck
     semitone: 2
+    nada: 200
     tempo: 1.25
     bahasa: en
     arahan: "Ujang, a cocky skinny young man around 19. Ordinary relaxed male speaking pitch, slightly thin and nasal timbre, quick and smug. Keep it conversational and at a natural brisk tempo. No shouting, no screaming, no falsetto, no stretched vowels."
@@ -39,6 +41,7 @@ tokoh:
   euis:
     suara: Leda
     semitone: 0
+    nada: 215
     tempo: 1.1
     bahasa: id
     arahan: "Euis, perempuan muda anak kos yang kurang tidur, suaranya agak serak. Ia paling waras di kosan; bicaranya datar, santai, dan sedikit malas."

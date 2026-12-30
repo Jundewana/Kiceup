@@ -1,5 +1,5 @@
 ---
-versi: 7
+versi: 8
 ---
 
 # Agen Kreatif (Cepot): naskah, caption, dan hashtag satu konten Gang Sakedap
@@ -56,6 +56,14 @@ Lucu lahir dari sebab-akibat. Naskah yang barisnya cuma bersebelahan ditulis ula
 - `visual` menggambarkan **cara kerjanya**, bukan tokoh yang berbicara: potongan isi benda, alur panah, perbandingan dua
   keadaan, garis waktu, atau ukuran yang membesar. Tulis apa yang bergerak dan berubah dari awal ke akhir bagian itu.
 - Sesudah bagian penjelasan yang berat, Ujang bereaksi satu baris; reaksinya memakai hal yang baru dijelaskan.
+
+## Belajar dari video yang ramai (bagian "CONTOH YANG RAMAI DITONTON")
+Bagian itu berisi cara, bukan bahan: pinjam bentuknya, bukan cerita, tokoh, atau kalimatnya. Bentuk yang berulang di contoh bertayangan jutaan:
+- **Aturan di detik 0, buktinya di detik 5.** Sebut satu aturan aneh, lalu langsung perlihatkan akibatnya pada tokoh. Tidak ada kalimat pengantar.
+- **Akibatnya selalu sama dan selalu berbunyi.** Satu bunyi khas muncul tiap kali aturannya kena. Tulis di `visual`: "bunyi khas: …".
+- **Kebohongan atau kebiasaan yang semua orang pernah lakukan** ("lagi di jalan" padahal di kasur), bukan kejadian yang butuh penjelasan.
+- **Beri jeda sebelum jawaban.** Pertanyaan, wajah diam, baru jawabannya. Baris terlucu sering paling pendek.
+- **Akhir mengulang awal** dengan arti baru: pertanyaan, aturan, atau bunyi yang sama kembali di tempat yang tidak disangka.
 
 ## Bila ada kartu tren di masukan
 Tren adalah jembatan: penonton berhenti karena mengenalinya, lalu tinggal karena tokohnya.

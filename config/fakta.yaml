@@ -1,4 +1,6 @@
 # Fakta untuk seri `fakta` dan `selingan`. Angka di naskah kedua seri itu DITOLAK kecuali tertulis di sini beserta sumbernya.
 # Diisi/disetujui operator. Contoh bentuk (bukan data):
 #   - {teks: "kalimat fakta lengkap dengan angkanya", sumber: "https://…", tanggal_cek: "2026-12-23"}
-terverifikasi: []
+terverifikasi:
+  - {teks: "Nol paling belakang sesudah koma desimal tidak mengubah nilai: 3,70 sama dengan 3,7, karena 7 dari 10 bagian sama banyak dengan 70 dari 100 bagian.", sumber: "https://www.jawapos.com/opini/1904280027/membaca-desimal", tanggal_cek: "2026-12-30"}
+  - {teks: "S.E. (Sarjana Ekonomi) adalah satu gelar utuh dan ditulis di belakang nama, dipisahkan tanda koma.", sumber: "https://www.detik.com/edu/detikpedia/d-7700063/cara-menuliskan-gelar-sarjana-magister-dan-doktor-sesuai-eyd", tanggal_cek: "2026-12-30"}

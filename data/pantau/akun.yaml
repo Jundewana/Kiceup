@@ -3,3 +3,6 @@
 skit: []
 fakta: []
 lore: []
+# Akun TikTok yang halaman publiknya dibaca (dalang/jaring.py): cukup namanya, animasi cerita sejenis
+tiktok:
+  - salla.inc

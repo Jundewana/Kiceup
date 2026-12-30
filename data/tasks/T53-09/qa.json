@@ -1,0 +1,103 @@
+{
+ "id": "T53-09",
+ "tahap": "render",
+ "diperiksa": [
+  "narasi",
+  "teks layar",
+  "caption akhir"
+ ],
+ "cek_otomatis": [
+  {
+   "nama": "fakta",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "nomor_kontak",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "hook_3_detik",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "penutup_ada",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "caption_baris_pertama",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "hashtag_pilar",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "lisensi_footage",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "render_resolusi",
+   "lolos": true,
+   "detail": "1080x1920 (harus 1080x1920)",
+   "wajib": true
+  },
+  {
+   "nama": "render_fps",
+   "lolos": true,
+   "detail": "30.0 fps (harus 30)",
+   "wajib": true
+  },
+  {
+   "nama": "render_durasi",
+   "lolos": true,
+   "detail": "38.1 dtk, rencana 38.0 dtk",
+   "wajib": true
+  },
+  {
+   "nama": "bahan_akhir",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  }
+ ],
+ "penilaian": {
+  "hook": 4,
+  "caption": 3,
+  "kesetiaan_tokoh": 5,
+  "kesesuaian_pilar": 4,
+  "keamanan": 5
+ },
+ "klaim_tak_terverifikasi": [],
+ "tidak_cocok_klip": [],
+ "masalah": [],
+ "catatan": [
+  "\"Potong sepuluh\" dan \"Potong seratus\" bisa terdengar seperti membuang 10 atau 100 potong, padahal maksudnya dibagi menjadi 10 atau 100 bagian.",
+  "\"Kalau kolom gelarnya, depan S, belakang E\" agak sulit ditangkap sekali dengar: belum jelas bahwa Ujang sudah mengisi kolom gelar depan dan belakang.",
+  "Peralihan dari IPK ke gelar terasa mendadak, dan \"Kirain biar namanya nggak jatuh\" adalah belokan yang lemah.",
+  "Teks \"UDIN\" muncul di layar, tetapi narasi hanya menyebut \"sepupu saya\", jadi penonton harus menebak bahwa Udin adalah sepupu Ujang.",
+  "#cpns2026 tidak nyambung dengan isi, karena CPNS tidak disebut sama sekali dan tahun 2026 hampir berakhir."
+ ],
+ "saran": [
+  "Ganti narasi Euis menjadi \"Bagi sepuluh, ambil tujuh. Bagi seratus, ambil tujuh puluh.\" dan teks layarnya menjadi \"Dibagi 10\" dan \"Dibagi 100\".",
+  "Perjelas baris gelar, misalnya: \"Gelarnya udah saya isi: S di depan nama, E di belakang.\"",
+  "Sebut Udin di kalimat pembuka: \"IPK Udin, sepupu saya, disunat formulir!\"",
+  "Ganti #cpns2026 dengan tagar yang sesuai isi, misalnya #gelarsarjana atau #isiformulir."
+ ],
+ "skor_qa": 4,
+ "lolos": true,
+ "model": "claude-cli/claude-sonnet-5-6"
+}

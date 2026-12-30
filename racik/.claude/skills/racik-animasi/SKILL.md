@@ -24,6 +24,9 @@ gaya ke berkas ini.
   `audio.narasi`), `kreatif.json`, `config/akun.yaml`, `racik/work/<ID>/lembar_stills.jpg` (cek frame).
 - Wajib: `data/tasks/<ID>/caption.json` = `{"caption": "…", "hashtags": ["#…"]}`, hook di baris pertama, penutup. QA menolak
   bila tidak ada, atau bila kode/narasi berubah sesudah render.
+- **Gerakan besar harus berbunyi, getaran harus bersebab.** Benda yang meluncur, jatuh, terulur, atau menghantam diberi efek di detik geraknya; gerakan
+  lebih dari ±0,5 detik memakai bunyi sepanjang itu (`{"t": 10.8, "jenis": "nyerosot", "lama": 1.4}`), bukan satu `whoosh` pendek. `hentak` kamera hanya
+  dipakai saat ada hantaman yang terlihat di layar pada detik yang sama, beserta `thump`. Layar yang bergetar sendiri terasa seperti galat.
 - Musik dan efek suara: `racik/work/<ID>/musik.json`, contoh `{"lagu": "auto", "hening": [[17.2, 17.8]], "sfx": [{"t": 2.1, "jenis": "whoosh"}]}`.
   `lagu`: `auto` (dipilih program menurut mood resep), atau satu id dari `config/musik.yaml` bila `cocok`-nya pas dengan cerita. `hening`:
   detik musik berhenti, untuk jeda sebelum punchline. `pudar: [masuk, keluar]` = detik musik membesar dan mengecil pelan, `geser_db` (-12..0) = musik lebih kecil. Jangan memasang lagu lain atau `<Audio>` sendiri.
@@ -43,6 +46,10 @@ gaya ke berkas ini.
 - `waktuKata(data, 'kata', detikAwalAdegan)` mencocokkan awalan kata ("jas" kena "jasa"): selalu beri detik awal.
 - Bentuk benda (motor, helm, orang) bebas dirancang. Kendaraan yang berjalan menempel pada jalannya bila ada jalan (jalan
   perspektif = posisi dihitung dari kurva jalan yang sama). Tidak ada benda melayang atau menembus tanpa alasan cerita.
+- **Sentuhan harus napak.** Benda yang dipegang menempel di telapak dengan jari melingkar di depannya, dan ikut gerak tangan itu; benda di
+  lantai punya bayangan sentuh. Benda berlapis (tali sandal dan jari kaki, gelang, tas) lewat di celah atau di atas kulit, tidak menembusnya.
+  Kaki bersandal memakai `Kaki3D` (lima jari, tali di sela jempol); jangan menggambar sendiri. Bagian yang di-close-up wajib dilihat
+  sebesar layar penuh pada detik itu, bukan hanya di lembar frame kecil: di situ jari yang tembus tidak kelihatan.
 - Impor hanya dari `react`, `remotion`, `../../kit`, `../../kit3d`, `three`, `@react-three/fiber`, `@remotion/three`,
   `@remotion/transitions`, `@remotion/shapes`, `@remotion/paths`, `@remotion/motion-blur`, `@remotion/effects`, atau `./Nama`.
 

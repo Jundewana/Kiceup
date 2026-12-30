@@ -3,11 +3,12 @@
 Aman secara rancangan:
 - hanya IG_TARGET=test (IG_TEST_USER_ID, IG_TEST_ACCESS_TOKEN); production ditolak di prototipe;
 - sebelum memposting, nama akun dibaca dari Meta dan ditolak bila bukan akun_unggah di config/akun.yaml;
-- berkas hanya dibuka lewat tunnel sementara dengan alamat acak selama proses unggah, lalu ditutup;
+- video dikirim langsung ke server unggah Meta; gambar dibuka lewat tunnel sementara beralamat acak, lalu ditutup;
 - token tidak pernah ditulis ke berkas, papan, atau pesan galat; `--dry-run` tidak menyentuh jaringan.
 
 Alur Meta (dokumentasi Content Publishing): buat container (POST /<IG_ID>/media) → tunggu FINISHED → POST /<IG_ID>/media_publish.
-Meta mengambil foto/video dari alamat internet publik, jadi berkas lokal disajikan lewat Penyaji + Cloudflared.
+Foto diambil Meta dari alamat internet publik, jadi gambar disajikan lewat Penyaji + Cloudflared. Token IGAA (graph.instagram.com) juga
+memakai jalan itu untuk video, karena kiriman langsung hanya ada di graph.facebook.com.
 """
 
 from __future__ import annotations
@@ -41,8 +42,10 @@ from dalang.schemas import Format, Status
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSI_BAWAAN = "v27.0"                       # contoh yang dipakai dokumentasi Meta; ganti lewat IG_GRAPH_VERSION
+HOST_BERKAS = "rupload.facebook.com"         # tujuan kiriman video langsung; hanya untuk HOST_BAWAAN
 HOST_BAWAAN = "graph.facebook.com"           # token Halaman Facebook; token "Instagram Login" memakai graph.instagram.com
 BATAS_CAPTION, BATAS_HASHTAG = 2200, 30
+SAMPUL_MS = "1600"                           # frame hook untuk sampul Reels (rentang yang sama dengan dalang/sampul.py)
 POLA_ALAMAT = re.compile(r"https://[a-z0-9-]+\.trycloudflare\.com")
 FORMAT_REELS = {Format.reels_broll.value, Format.reels_bicara.value, Format.before_after.value}
 SEMUA_SOF = set(range(0xC0, 0xD0)) - {0xC4, 0xC8, 0xCC}
@@ -171,7 +174,7 @@ def _ffprobe(path: Path) -> dict:
     a = next((s for s in d.get("streams", []) if s.get("codec_type") == "audio"), {})
     pembilang, _, penyebut = str(v.get("r_frame_rate", "0/1")).partition("/")
     fps = float(pembilang) / float(penyebut or 1) if float(penyebut or 1) else 0.0
-    return {"codec": v.get("codec_name"), "audio": a.get("codec_name"), "lebar": int(v.get("width", 0)), "tinggi": int(v.get("height", 0)),
+    return {"codec": v.get("codec_name"), "audio": a.get("codec_name"), "hz": int(a.get("sample_rate") or 0), "lebar": int(v.get("width", 0)), "tinggi": int(v.get("height", 0)),
             "fps": fps, "detik": float(d.get("format", {}).get("duration", 0)), "mb": float(d.get("format", {}).get("size", 0)) / 1e6}
 
 
@@ -313,12 +316,16 @@ class Cloudflared:
                 self.proses.kill()
 
 
+MAKS_HZ = 48000                     # batas frekuensi suara video di Instagram
+
+
 def _remux(src: Path, dst: Path) -> None:
-    """Salin video dengan moov di depan (syarat Meta) tanpa mengubah isinya."""
+    """Salin video dengan moov di depan (syarat Meta). Batas suara Meta 48 kHz; di atas itu hanya suaranya diubah."""
     exe = shutil.which("ffmpeg")
     if not exe:
         raise UnggahGagal("ffmpeg tidak ditemukan.")
-    r = subprocess.run([exe, "-v", "error", "-y", "-i", str(src), "-c", "copy", "-movflags", "+faststart", str(dst)],
+    suara = ["-c:a", "aac", "-b:a", "192k", "-ar", str(MAKS_HZ)] if _ffprobe(src)["hz"] > MAKS_HZ else ["-c:a", "copy"]
+    r = subprocess.run([exe, "-v", "error", "-y", "-i", str(src), "-c:v", "copy", *suara, "-movflags", "+faststart", str(dst)],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
     if r.returncode:
         raise UnggahGagal(f"ffmpeg gagal menyiapkan video: {r.stderr.strip()[-200:]}")
@@ -348,6 +355,20 @@ class Graph:
             raise UnggahGagal(f"Meta menolak ({r.status_code}): {str(e.get('message') or 'tanpa keterangan')[:300]} "
                               f"(kode {e.get('code')}/{e.get('error_subcode')})")
         return j
+
+
+def _kirim_langsung(g: Graph, k: Konfigurasi, video: Path, **isi: str) -> str:
+    """Container video yang berkasnya dikirim langsung ke server unggah Meta, tanpa tunnel. Belum terbit. → ID container."""
+    j = g.post(f"{k.user_id}/media", upload_type="resumable", **isi)
+    alamat, c = httpx.URL(str(j.get("uri") or "")), str(j.get("id") or "")
+    if alamat.scheme != "https" or alamat.host != HOST_BERKAS or not c:      # token hanya boleh pergi ke server unggah Meta
+        raise UnggahGagal("Meta tidak memberi alamat unggah yang sah.")
+    with video.open("rb") as f:
+        r = g.http.post(alamat, content=f, timeout=600, headers={"Authorization": f"OAuth {k.token}", "offset": "0",
+                                                                 "file_size": str(video.stat().st_size), "Content-Type": "application/octet-stream"})
+    if g._hasil(r).get("success") is False:
+        raise UnggahGagal("Meta tidak menerima kiriman videonya.")
+    return c
 
 
 def _tunggu_selesai(g: Graph, container: str, tidur: Callable[[float], None], percobaan: int = 15, jeda: float = 20) -> None:
@@ -447,7 +468,7 @@ def cek_akun(root: Path = ROOT, *, env: Mapping[str, str], http: httpx.Client | 
 
 
 def keadaan(env: Mapping[str, str], http: httpx.Client, root: Path = ROOT) -> dict:
-    """Status Instagram untuk Panggung (hanya membaca). `siap` = tersambung, terdaftar, izinnya cukup, dan tunnel terpasang."""
+    """Status Instagram untuk Panggung (hanya membaca). `siap` = tersambung, terdaftar, izinnya cukup, dan tunnel terpasang bila videonya membutuhkannya."""
     d = {"tersambung": False, "akun": [], "siap": False, "masalah": ""}
     try:
         g = Graph(http, konfigurasi(env))
@@ -462,7 +483,7 @@ def keadaan(env: Mapping[str, str], http: httpx.Client, root: Path = ROOT) -> di
     kurang = izin_kurang(izin) if izin is not None else {}
     masalah = (tolak_akun_lain(nama, root, "instagram")
                or ("Token belum punya izin instagram_content_publish." if "instagram_content_publish" in kurang else "")
-               or ("" if shutil.which("cloudflared") else "cloudflared belum terpasang; tanpa itu Meta tidak bisa mengambil videonya."))
+               or ("" if g.k.host == HOST_BAWAAN or shutil.which("cloudflared") else "cloudflared belum terpasang; tanpa itu Meta tidak bisa mengambil videonya."))
     return {"tersambung": True, "akun": [{"nama": f"@{nama}", "url": f"https://www.instagram.com/{nama}/"}], "siap": not masalah, "masalah": masalah}
 
 
@@ -606,31 +627,44 @@ def _terbitkan(t, m, teks: str, root: Path, board: Board, *, env, http, tunnel, 
         raise UnggahGagal("Dibatalkan sebelum mengirim apa pun.")
 
     containers: list[str] = []
-    with Penyaji() as p:
-        nama = [p.tambah(f, remux or _remux) for f in m.berkas]
-        nama_sampul = p.tambah(m.sampul, remux or _remux) if m.sampul else None
-        with (tunnel or Cloudflared)(p.port) as dasar:
-            url = [f"{dasar}/{p.token}/{n}" for n in nama]
-            cover = {"cover_url": f"{dasar}/{p.token}/{nama_sampul}"} if nama_sampul else {}
-            log(f"Berkas dibuka sementara lewat tunnel; membuat container di @{username}.")
-            if m.jenis == "carousel":
-                for u in url:
-                    c = g.post(f"{k.user_id}/media", image_url=u, is_carousel_item="true")["id"]
-                    containers.append(c)
-                    _tunggu_selesai(g, c, tidur)
-                induk = g.post(f"{k.user_id}/media", media_type="CAROUSEL", children=",".join(containers), caption=teks)["id"]
-            elif m.jenis == "foto":
-                induk = g.post(f"{k.user_id}/media", image_url=url[0], caption=teks)["id"]
-            elif m.jenis == "story":
-                induk = g.post(f"{k.user_id}/media", media_type="STORIES", video_url=url[0])["id"]
-            else:
-                induk = g.post(f"{k.user_id}/media", media_type="REELS", video_url=url[0], caption=teks, share_to_feed="true", **cover)["id"]
-            containers.append(induk)
-            _tunggu_selesai(g, induk, tidur)
-            log("Container siap; menerbitkan.")
-            d.mkdir(parents=True, exist_ok=True)
-            revisi.tulis_atomik(d / "unggah.json", {"user": username, "menerbitkan": induk})
-            media_id = str(g.post(f"{k.user_id}/media_publish", creation_id=induk)["id"])
+
+    def terbitkan(induk: str) -> str:
+        containers.append(induk)
+        _tunggu_selesai(g, induk, tidur)
+        log("Container siap; menerbitkan.")
+        d.mkdir(parents=True, exist_ok=True)
+        revisi.tulis_atomik(d / "unggah.json", {"user": username, "menerbitkan": induk})
+        return str(g.post(f"{k.user_id}/media_publish", creation_id=induk)["id"])
+
+    if m.jenis in ("reels", "story") and k.host == HOST_BAWAAN:
+        with tempfile.TemporaryDirectory(prefix="gatotkaca_") as tmp:
+            video = Path(tmp) / "video.mp4"
+            (remux or _remux)(m.berkas[0], video)
+            log(f"Mengirim video langsung ke Meta untuk @{username}.")
+            isi = ({"media_type": "STORIES"} if m.jenis == "story" else
+                   {"media_type": "REELS", "caption": teks, "share_to_feed": "true", "thumb_offset": SAMPUL_MS})
+            media_id = terbitkan(_kirim_langsung(g, k, video, **isi))
+    else:
+        with Penyaji() as p:
+            nama = [p.tambah(f, remux or _remux) for f in m.berkas]
+            nama_sampul = p.tambah(m.sampul, remux or _remux) if m.sampul else None
+            with (tunnel or Cloudflared)(p.port) as dasar:
+                url = [f"{dasar}/{p.token}/{n}" for n in nama]
+                cover = {"cover_url": f"{dasar}/{p.token}/{nama_sampul}"} if nama_sampul else {}
+                log(f"Berkas dibuka sementara lewat tunnel; membuat container di @{username}.")
+                if m.jenis == "carousel":
+                    for u in url:
+                        c = g.post(f"{k.user_id}/media", image_url=u, is_carousel_item="true")["id"]
+                        containers.append(c)
+                        _tunggu_selesai(g, c, tidur)
+                    induk = g.post(f"{k.user_id}/media", media_type="CAROUSEL", children=",".join(containers), caption=teks)["id"]
+                elif m.jenis == "foto":
+                    induk = g.post(f"{k.user_id}/media", image_url=url[0], caption=teks)["id"]
+                elif m.jenis == "story":
+                    induk = g.post(f"{k.user_id}/media", media_type="STORIES", video_url=url[0])["id"]
+                else:
+                    induk = g.post(f"{k.user_id}/media", media_type="REELS", video_url=url[0], caption=teks, share_to_feed="true", **cover)["id"]
+                media_id = terbitkan(induk)
 
     state = {"user": username, "container": containers, "media_id": media_id}
     revisi.tulis_atomik(d / "unggah.json", state)             # sebelum papan: bila papan gagal, tidak diposting dua kali

@@ -7,7 +7,7 @@ import pytest
 
 from autoreels.musik_sintesis import SFX_KINDS, sfx_track, validate_score
 from autoreels.render.sfx import SR, _write
-from racik import sfx
+from racik import musik, sfx
 
 
 def _bunyi(path, hening=0.0, detik=0.2):
@@ -24,6 +24,15 @@ def test_jenis_baru_sah_dan_berbunyi_tanpa_rekaman():
     assert {"kertas", "lucu"} <= set(SFX_KINDS)
     assert validate_score({"bpm": 100, "sfx": peristiwa}) == []
     assert np.abs(sfx_track(peristiwa, 3.0)).max() > 0.1
+
+
+def test_nyerosot_sepanjang_geraknya():
+    for lama in (0.6, 1.4):
+        keras = np.abs(sfx_track([{"t": 1.0, "jenis": "nyerosot", "lama": lama}], 4.0)[:, 0])
+        aktif = np.nonzero(keras > 0.01)[0] / SR
+        assert aktif[0] == pytest.approx(1.0, abs=0.1) and aktif[-1] == pytest.approx(1.0 + lama, abs=0.1)
+    assert musik._cek({"sfx": [{"t": 1, "jenis": "nyerosot", "lama": 1.4}]}, False) == []
+    assert musik._cek({"sfx": [{"t": 1, "jenis": "nyerosot", "lama": 9}]}, False)
 
 
 def test_bank_hanya_memuat_berkas_yang_tercatat(tmp_path):
@@ -60,3 +69,19 @@ def test_siapkan_memotong_hening_awal_dari_paket(tmp_path):
     assert dibuat == ["rekaman/pop_1.wav"] and hilang == ["Tidak/Ada.wav"]
     data = sfx_track([{"t": 0.0, "jenis": "pop"}], 1.0, sfx.bank(tujuan))
     assert np.nonzero(np.abs(data[:, 0]) > 0.05)[0][0] / SR < 0.05
+
+
+def test_semua_jenis_berbunyi_tanpa_rekaman():
+    for jenis in SFX_KINDS:
+        assert np.abs(sfx_track([{"t": 0.5, "jenis": jenis}], 3.0)).max() > 0.1, jenis
+    keras = np.abs(sfx_track([{"t": 1.0, "jenis": "jatuh", "lama": 1.5}], 4.0)[:, 0])
+    aktif = np.nonzero(keras > 0.01)[0] / SR
+    assert aktif[0] == pytest.approx(1.0, abs=0.1) and aktif[-1] == pytest.approx(2.5, abs=0.12)
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="butuh ffmpeg")
+def test_bunyi_cc0_ikut_git_dan_terpakai():
+    ada = sfx.bank()
+    for jenis in ("gedebuk", "chat", "turun", "level", "salah"):
+        assert ada[jenis] and np.abs(sfx_track([{"t": 0.2, "jenis": jenis}], 2.0, ada)).max() > 0.3, jenis
+    assert all("CC0" in b["lisensi"] for b in sfx._baris(sfx.DIR) if b["berkas"].startswith("cc0/"))

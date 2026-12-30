@@ -22,7 +22,10 @@ from pydantic import BaseModel, Field, ValidationError, field_validator
 from dalang import brief, revisi, tren
 
 ROOT = Path(__file__).resolve().parent.parent
-MAKS_BARU = 5
+MAKS_BARU = 8
+SIMPAN_CONTOH = 12              # pelajaran dari video contoh yang disimpan
+TARGET_HIDUP = 10               # kartu yang bisa dipakai sekaligus; di bawah ini Anoman diminta mencari yang baru (operator 30 Des 2026: 3 kartu terlalu sedikit)
+MIN_BARU = 4                    # yang ditagih sehari paling banyak sekian, supaya kuota dan mutunya terjaga
 MAKS_PERPANJANG = 14            # hari dari hari ini; tren yang masih ramai dinilai lagi besok
 SIMPAN_LEWAT = 14               # kartu dan catatan yang sudah lewat selama ini dibuang dari berkas
 JEDA_ULANG = 4 * 3600           # sesudah gagal, dicoba lagi paling cepat sekian detik kemudian
@@ -44,10 +47,20 @@ class Ubah(BaseModel):
         return v if not isinstance(v, str) or len(v) <= 300 else v[:299].rsplit(" ", 1)[0] + "…"
 
 
+class Pelajaran(BaseModel):
+    """Yang bisa ditiru caranya dari satu contoh bertayangan besar yang dibedah program (dalang/contoh.py)."""
+    url: str
+    cerita: str = Field(min_length=20, max_length=500)      # alurnya, dengan kalimat sendiri
+    bunyi: str = Field(min_length=5, max_length=300)
+    pelajaran: str = Field(min_length=20, max_length=300)   # yang bisa dipakai di cerita kita
+
+
 class Jawaban(BaseModel):
+    contoh: list[Pelajaran] = Field(default=[], max_length=3)
     ubah: list[Ubah] = []
     kartu_baru: list[tren.KartuTren] = Field(default=[], max_length=MAKS_BARU)
     audio: list[brief.Audio] = Field(default=[], max_length=brief.MAX_ITEM)
+    kandidat: list[brief.Kandidat] = Field(default=[], max_length=40)      # semua nama yang dilihat hari ini, juga yang tidak dipilih
 
 
 def minggu_ini(hari: date) -> str:
@@ -95,6 +108,56 @@ def periksa(teks: str, hari: date, root: Path = ROOT) -> tuple[Jawaban | None, l
     return j, galat
 
 
+def kurang(j: Jawaban, hari: date, root: Path = ROOT) -> int:
+    """Berapa tren baru lagi yang ditagih hari ini. 0 = daftar kartu yang bisa dipakai sudah cukup."""
+    basi = {u.nama.lower() for u in j.ubah if u.status == "basi" or u.risiko == "hindari"}
+    hidup = sum(k.nama.lower() not in basi for k in tren.siap(root, hari))
+    return max(0, min(TARGET_HIDUP - hidup, MIN_BARU) - sum(not tren.alasan_tolak(k, hari) for k in j.kartu_baru))
+
+
+def gabung(dasar: Jawaban, teks: str) -> str:
+    """Jawaban tagihan hanya berisi tambahan `kartu_baru` dan `kandidat`; sisanya dari jawaban pertama yang sudah lolos."""
+    try:
+        d = ambil_json(teks)
+    except ValueError:
+        return teks
+    asal = dasar.model_dump(mode="json")
+    for kunci, maks in (("kartu_baru", MAKS_BARU), ("kandidat", 40)):
+        ada = {x["nama"].lower() for x in asal[kunci]}
+        asal[kunci] = [*asal[kunci], *(x for x in d.get(kunci) or [] if isinstance(x, dict) and str(x.get("nama", "")).lower() not in ada)][:maks]
+    return json.dumps(asal, ensure_ascii=False)
+
+
+def sisihkan(teks: str, hari: date, root: Path = ROOT) -> str:
+    """Buang kartu baru yang tidak lolos sendiri-sendiri: satu kartu cacat tidak boleh menggagalkan tujuh yang lain."""
+    try:
+        d = ambil_json(teks)
+    except ValueError:
+        return teks
+    bagus, ada = [], {k.nama.lower() for k in tren.terbaru(root, hari)}
+    for x in d.get("kartu_baru") or []:
+        try:
+            k = tren.KartuTren.model_validate(x)
+        except ValidationError:
+            continue
+        if k.nama.lower() not in ada and not tren.periksa([k], hari, root):
+            bagus.append(x)
+            ada.add(k.nama.lower())
+    lihat = []
+    for x in d.get("kandidat") or []:
+        try:
+            lihat.append(brief.Kandidat.model_validate(x).model_dump())
+        except ValidationError:
+            continue
+    contoh = []
+    for x in d.get("contoh") or []:
+        try:
+            contoh.append(Pelajaran.model_validate(x).model_dump())
+        except ValidationError:
+            continue
+    return json.dumps({**d, "contoh": contoh[:3], "kartu_baru": bagus[:MAKS_BARU], "kandidat": lihat[:40]}, ensure_ascii=False)
+
+
 def _riwayat(h: dict) -> list[dict]:
     """[{tanggal, baru}] tiap pembaruan; berkas dari sebelum riwayat ada dihitung sebagai satu kali jalan."""
     if "riwayat" in h or not h["diperbarui"]:
@@ -112,6 +175,8 @@ def selang(env: Mapping[str, str]) -> int:
 
 def simpan(j: Jawaban, hari: date, root: Path = ROOT) -> dict:
     lama, batas = tren.harian(root), hari - timedelta(days=SIMPAN_LEWAT)
+    dilihat = {v["url"]: v["judul"] for v in (_pantau_terakhir(root).get("contoh") or {}).get("video") or []}
+    contoh = {c.url: {**c.model_dump(), "judul": dilihat[c.url], "tanggal": hari.isoformat()} for c in j.contoh if c.url in dilihat}     # tautan karangan tidak masuk
     baru = {u.nama.lower() for u in j.ubah}
     d = {
         "diperbarui": hari.isoformat(), "pukul": time.strftime("%H.%M"),
@@ -121,6 +186,8 @@ def simpan(j: Jawaban, hari: date, root: Path = ROOT) -> dict:
         + [{"tanggal": hari.isoformat(), "kartu": k.model_dump(mode="json")} for k in j.kartu_baru],
         # tidak menemukan sound baru hari ini bukan alasan mengosongkan daftar kemarin
         "audio": [a.model_dump(mode="json") for a in j.audio] or lama["audio"],
+        "kandidat": [k.model_dump(mode="json") for k in j.kandidat] or lama.get("kandidat") or [],
+        "contoh": [*(c for c in lama.get("contoh") or [] if c["url"] not in contoh), *contoh.values()][-SIMPAN_CONTOH:],
         "audio_diperbarui": hari.isoformat() if j.audio else lama.get("audio_diperbarui", ""),
         # bahan memutuskan selang penilaian: berapa kali tren baru yang layak (punya ide) benar-benar ditemukan
         "riwayat": [r for r in _riwayat(lama) if r["tanggal"] != hari.isoformat()][-29:]
@@ -192,25 +259,40 @@ def susun_prompt(hari: date, root: Path = ROOT, asal: Path | None = None) -> str
     """`root` = tempat kartunya, `asal` = tempat promptnya (berbeda hanya saat eval)."""
     berkas = (asal or root) / "prompts" / "tren_harian.md"
     utama = (berkas if berkas.exists() else ROOT / "prompts" / "tren_harian.md").read_text(encoding="utf-8").split("<!-- PERBAIKI -->")[0]
-    return utama.replace("{hari}", hari.isoformat()).replace("{minggu}", minggu_ini(hari)).replace("{bahan}", bahan(hari, root))
+    kurangnya = max(0, min(TARGET_HIDUP - len(tren.siap(root, hari)), MIN_BARU))
+    return utama.replace("{hari}", hari.isoformat()).replace("{minimal}", str(kurangnya)).replace("{maksimal}", str(MAKS_BARU)).replace("{minggu}", minggu_ini(hari)).replace("{bahan}", bahan(hari, root))
 
 
 def jalankan(root: Path, claude: revisi.Claude, perintah: revisi.Perintah, tahap: Callable[[str, str], None], hari: date | None = None) -> dict:
     """Ambil data pantau hari ini, minta Anoman menilai, periksa, simpan. Dipanggil dalang/antrean.py."""
     hari = hari or date.today()
     minggu = minggu_ini(hari)
-    tahap("Mengambil data tren (Instagram, Google Trends)", "Riset")
+    tahap("Mengambil data tren dan contoh yang ramai", "Riset")
     perintah(["dalang.cli", "pantau", minggu])             # gagal tidak menghentikan: Anoman tetap punya pencarian web
     berkas = root / "prompts" / "tren_harian.md"
     perbaiki = (berkas if berkas.exists() else ROOT / "prompts" / "tren_harian.md").read_text(encoding="utf-8").split("<!-- PERBAIKI -->")[1]
+    perbaiki, _, tagih = perbaiki.partition("<!-- TAGIH -->")
     prompt = susun_prompt(hari, root)
-    sesi, galat = None, []
-    for ke in range(3):
-        tahap("Menilai tren hari ini" if not ke else "Memperbaiki hasil tren", "Riset")
-        jawaban, sesi = claude(prompt, f"tren:{minggu}", sesi)
-        j, galat = periksa(jawaban, hari, root)
+    sesi, galat, dasar = None, [], None                      # dasar = jawaban yang sudah lolos, tinggal ditambah
+    for ke in range(4):
+        tahap("Mencari tren tambahan" if dasar else "Menilai tren hari ini" if not ke else "Memperbaiki hasil tren", "Riset")
+        try:
+            jawaban, sesi = claude(prompt, f"tren:{minggu}", sesi)
+        except Exception:                                    # kuota habis saat menagih tambahan: hasil yang sudah lolos tetap disimpan
+            if dasar:
+                return simpan(dasar, hari, root)
+            raise
+        teks = gabung(dasar, jawaban) if dasar else jawaban
+        j, galat = periksa(teks, hari, root)
+        if galat and (dasar or ke):                          # sudah pernah diminta memperbaiki: yang cacat ditinggal, sisanya dipakai
+            j, galat = periksa(sisihkan(teks, hari, root), hari, root)
         if j and not galat:
-            return simpan(j, hari, root)
+            if dasar or not (n := kurang(j, hari, root)) or not tagih:
+                return simpan(j, hari, root)
+            dasar, prompt = j, tagih.replace("{kurang}", str(n)).strip()
+            continue
+        if dasar:
+            return simpan(dasar, hari, root)
         prompt = perbaiki.replace("{galat}", "\n".join(f"- {g}" for g in galat)[-2500:]).strip()
     raise revisi.RevisiGagal("Tren hari ini belum lolos pemeriksaan; daftar kemarin tetap dipakai. " + galat[0][:200])
 
@@ -294,8 +376,12 @@ def untuk_web(root: Path = ROOT, hari: date | None = None, env: Mapping[str, str
         "diperbarui": h["diperbarui"] or (b.tanggal_riset.isoformat() if b else ""), "pukul": h.get("pukul", ""), "hari_ini": hari.isoformat(),
         "selang": selang(env or {}), "riwayat": _riwayat(h)[-UJI_SELANG:], "uji_selang": UJI_SELANG,
         "kartu": kartu, "audio": audio_tren.terbaru(root, hari)[:8], "audio_diperbarui": h.get("audio_diperbarui", ""),
+        "kandidat": [k for k in h.get("kandidat") or [] if k["nama"].lower() not in {x["nama"].lower() for x in kartu}],
         "nyangkut": [{"id": i, "pesan": s} for i, s in nyangkut(root, hari).items()],
         "pekerjaan": {k: job.get(k) for k in ("status", "tahap", "pesan")} if job else None,
+        "contoh": {**((p.get("contoh") or {}).get("ringkas") or {"video": 0, "tema": [], "bentuk": []}),
+                   "teratas": [{k: v[k] for k in ("judul", "kanal", "platform", "tayangan", "lipat", "durasi", "url")} for v in ((p.get("contoh") or {}).get("video") or [])[:8]],
+                   "pelajaran": (h.get("contoh") or [])[::-1][:6]},
         "pantau": {"diambil": p.get("diambil", ""), "banding": {"kita": kita.get("banding") or [], "lintas": lintas.get("banding") or []},
                    "pola": [{k: x[k] for k in ("pola", "median_rasio", "n", "akun")} for x in (kita.get("pola_hook") or []) if x["median_rasio"] > 1][:4],
                    "menonjol": [{k: x.get(k) for k in ("akun", "jenis", "rasio", "hook", "permalink", "tanggal")} for x in (lintas.get("menonjol") or [])[:6]]},

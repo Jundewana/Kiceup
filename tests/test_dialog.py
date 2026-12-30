@@ -167,6 +167,115 @@ def test_transkripsi_mati_tetap_bersuara_tetapi_tidak_disimpan(tmp_path, mesin, 
     assert len(n["kata"]) == 3 and "Puck" in n["suara"] and not (tmp_path / "cache").exists()
 
 
+def _telinga(monkeypatch, *terdengar):
+    """Groq palsu: tiap rekaman terdengar sebagai teks berikutnya; yang terakhir diulang."""
+    sisa = list(terdengar)
+
+    def dengar(_):
+        teks = sisa.pop(0) if len(sisa) > 1 else sisa[0]
+        return [{"start": i * 0.3, "end": i * 0.3 + 0.25, "text": w} for i, w in enumerate(teks.split())]
+
+    monkeypatch.setattr(voice, "_groq", dengar)
+
+
+def test_jang_yang_terdengar_jan_direkam_ulang(tmp_path, mesin, monkeypatch):
+    catatan, _ = mesin
+    _telinga(monkeypatch, "Itu rambut, Jan", "Itu rambut, Jang")
+    for _ in range(2):
+        tts.sintesis("Euis: Itu rambut, Jang.", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    assert len(catatan) == 2                                    # satu ulangan, lalu hasil yang benar dipakai dari simpanan
+
+
+def test_ulangan_lafal_dibatasi_dan_tidak_mengganti_suara(tmp_path, mesin, monkeypatch):
+    catatan, _ = mesin
+    _telinga(monkeypatch, "Itu rambut, Jan")
+    for _ in range(2):
+        n = tts.sintesis("Euis: Itu rambut, Jang.", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    assert len(catatan) == 1 + dialog.ULANG_LAFAL and "Euis=Leda" in n["suara"]
+
+
+def test_kuota_habis_saat_mengulang_lafal_memakai_rekaman_yang_ada(tmp_path, mesin, monkeypatch):
+    _, gagal = mesin
+    _telinga(monkeypatch, "Itu rambut, Jan")
+    asli = voice._groq
+    monkeypatch.setattr(voice, "_groq", lambda f: (gagal.add("Leda"), asli(f))[1])
+    n = tts.sintesis("Euis: Itu rambut, Jang.", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    assert "Euis=Leda" in n["suara"]
+
+
+def _rekaman_bernada(monkeypatch, tmp_path, catatan, *hz):
+    """Gemini palsu yang nadanya berurutan; yang terakhir diulang."""
+    sisa = list(hz)
+
+    def panggil(teks, cfg, kunci):
+        f = sisa.pop(0) if len(sisa) > 1 else sisa[0]
+        catatan.append((f, cfg["arahan"]))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"sine=f={f}:d=1", "-ar", "48000", "-ac", "1", str(tmp_path / "x.wav")], check=True)
+        return (tmp_path / "x.wav").read_bytes()
+
+    monkeypatch.setattr(tts_gemini, "_panggil", panggil)
+
+
+def test_nada_yang_melenceng_direkam_ulang(tmp_path, mesin, monkeypatch):
+    catatan = []
+    _rekaman_bernada(monkeypatch, tmp_path, catatan, 110, 190)
+    for _ in range(2):
+        tts.sintesis("Ujang: Halo semua.", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    assert [f for f, _ in catatan] == [110, 190]                # yang kedua cocok, lalu dipakai dari simpanan
+    assert catatan[0][1] == catatan[1][1]                       # arahannya tetap: arahan nada mengubah perannya
+
+
+def test_nada_tetap_melenceng_dipilih_yang_terdekat(tmp_path, mesin, monkeypatch):
+    catatan = []
+    _rekaman_bernada(monkeypatch, tmp_path, catatan, 100, 125, 90)
+    for _ in range(2):
+        tts.sintesis("Ujang: Halo semua.", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    assert len(catatan) == 1 + dialog.ULANG_LAFAL
+    assert dialog._nada(dialog._baca(next((tmp_path / "cache").glob("*.wav")))) == pytest.approx(125, rel=0.02)
+
+
+def _satu_tarikan(tmp_path, monkeypatch, catatan, jeda):
+    """Gemini palsu: dua baris bernada 200 dan 210 Hz yang dipisah `jeda` detik hening."""
+    t = np.arange(48000) / 48000
+    y = np.concatenate([np.sin(2 * np.pi * 200 * t) * 0.5, np.zeros(int(48000 * jeda)), np.sin(2 * np.pi * 210 * t) * 0.5])
+    dialog._tulis(tmp_path / "dua.wav", y)
+    monkeypatch.setattr(tts_gemini, "_panggil", lambda teks, cfg, kunci: (catatan.append((teks, cfg["arahan"])), (tmp_path / "dua.wav").read_bytes())[1])
+    monkeypatch.setattr(voice, "_groq", lambda f: [{"start": 0.0, "end": 0.5, "text": "Halo"}, {"start": 0.5, "end": 1.0, "text": "semua"},
+                                                   {"start": 1 + jeda, "end": 2 + jeda, "text": "Pulang."}])
+
+
+def test_semua_baris_satu_tokoh_direkam_sekali(tmp_path, mesin, monkeypatch):
+    catatan = []
+    _satu_tarikan(tmp_path, monkeypatch, catatan, 1.2)
+    for _ in range(2):
+        n = tts.sintesis("Ujang: Halo semua.\nEuis: Cape, ih.\nUjang: Pulang.", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    assert [c[0] for c in catatan] == ["Halo semua.\n\nPulang."] and "SAME character" in catatan[0][1] and "ONE line" not in catatan[0][1]
+    a, _, b = n["ucapan"]
+    assert a["end"] - a["start"] == pytest.approx(0.8, abs=0.12) and b["end"] - b["start"] == pytest.approx(0.8, abs=0.12)
+    y = dialog._baca(tmp_path / "n.wav")
+    potong = lambda u: dialog._nada(y[int(u["start"] * dialog.SR):int(u["end"] * dialog.SR)])
+    assert potong(b) / potong(a) == pytest.approx(1.05, abs=0.02)
+
+
+def test_tarikan_tanpa_jeda_tidak_dipaksa_dibelah():
+    y = np.sin(2 * np.pi * 200 * np.arange(48000 * 2) / 48000) * 0.5
+    kata = [{"start": 0.0, "end": 1.0, "text": "halo"}, {"start": 1.0, "end": 2.0, "text": "pulang"}]
+    assert dialog._belah(y, kata, ["Halo.", "Pulang."]) is None and dialog._belah(y, kata[:1], ["Halo.", "Pulang."]) is None
+
+
+def test_gaya_tidak_ditahan_nadanya(tmp_path, mesin, monkeypatch):
+    catatan = []
+    _rekaman_bernada(monkeypatch, tmp_path, catatan, 400)
+    tts.sintesis("Euis (panik): Air galonnya habis!", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)
+    assert len(catatan) == 1
+
+
+@pytest.mark.parametrize("naskah, terdengar, hilang", [("Itu rambut, Jang.", "itu rambut jan", ["jang"]), ("Jangan, Jang!", "Jangan Jang", []),
+                                                       ("Uang makan Bang Jan", "uang makan bang jan", []), ("Yang mana?", "yang mana", [])])
+def test_sengau_hilang(naskah, terdengar, hilang):
+    assert dialog._sengau_hilang(naskah, [{"text": w} for w in terdengar.split()]) == hilang
+
+
 def test_tokoh_belum_aktif_ditolak(tmp_path, mesin):
     with pytest.raises(tts.TTSGagal, match="belum aktif"):
         tts.sintesis("Ujang: Halo.\nBi Kasbon: Cuma info.", tmp_path / "n.wav", mesin="gemini", log=lambda *_: None)

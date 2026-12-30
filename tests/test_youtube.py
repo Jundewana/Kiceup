@@ -237,3 +237,14 @@ def test_sampul_frame_hook_ikut_dipasang_dan_kegagalannya_tidak_menggagalkan_ung
 
     alasan = youtube.pasang_sampul("T01-01", proyek, env=ENV, http=httpx.Client(transport=httpx.MockTransport(tolak)))
     assert "terverifikasi" in alasan
+
+
+def test_judul_dari_hook_bukan_caption(tmp_path):
+    d = tmp_path / "data" / "tasks" / "T01-01"
+    d.mkdir(parents=True)
+    (d / "caption.json").write_text('{"caption": "Caption panjang yang bukan judul", "hashtags": ["#a"]}', encoding="utf-8")
+    t = SimpleNamespace(id="T01-01", judul_kerja="Judul kerja")
+    assert youtube._judul_dan_uraian(t, tmp_path)[0] == "Caption panjang yang bukan judul"
+    (d / "kreatif.json").write_text('{"hook": "Resolusi saya cuma satu!"}', encoding="utf-8")
+    judul, uraian = youtube._judul_dan_uraian(t, tmp_path)
+    assert judul == "Resolusi saya cuma satu!" and uraian.startswith("Caption panjang")

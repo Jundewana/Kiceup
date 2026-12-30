@@ -1,8 +1,8 @@
 """Dialog berjudul nama tokoh → narasi.wav dengan suara tiap tokoh + waktu kata, kalimat, dan ucapan.
 
-Resep suara (pilihan operator) di `tokoh:` config/suara.yaml. Tiap baris direkam sendiri lewat Gemini TTS, diolah ffmpeg (nada, tempo,
-gema galon), lalu disambung dengan jeda. Rekaman disimpan di racik/work/_suara/, jadi mengubah satu baris tidak menghabiskan kuota untuk
-baris lain. Bila Gemini gagal untuk satu baris, SEMUA baris tokoh itu memakai Edge TTS supaya suaranya tidak berganti di tengah video.
+Resep suara (pilihan operator) di `tokoh:` config/suara.yaml. Semua baris satu tokoh direkam dalam satu tarikan lewat Gemini TTS
+supaya suaranya sama sepanjang video, dibelah per baris, diolah ffmpeg (nada, tempo, gema galon), lalu disambung dengan jeda. Rekaman
+disimpan di racik/work/_suara/; mengubah satu baris merekam ulang tokoh itu saja (satu permintaan; kuota gratis 10 sehari per kunci per model). Bila Gemini gagal untuk satu baris, SEMUA baris tokoh itu memakai Edge TTS supaya suaranya tidak berganti di tengah video.
 """
 
 from __future__ import annotations
@@ -28,6 +28,8 @@ MAKS_SEMITONE = 2                          # lebih dari ini suaranya terdengar p
 JEDA, JEDA_TANYA, JEDA_BARIS_KOSONG = 0.22, 0.32, 0.75
 TUNGGU_KUOTA, ULANG_KUOTA = 62.0, 2       # batas per menit Gemini gratis: tunggu lalu ulangi baris yang gagal, paling banyak dua kali
 JEDA_DALAM = 0.4                           # hening terpanjang di tengah satu ucapan (dtk, sesudah tempo); ditimpa `jeda_maks` per tokoh
+ULANG_LAFAL = 2                            # rekaman tambahan bila "-ng" di ujung kata terdengar "-n" ("Jang" jadi "Jan") atau nadanya melenceng
+MELENCENG = 5.0                            # semitone dari `nada` tokoh; lebih jauh dari ini terdengar seperti orang lain
 GEMA = "equalizer=f=240:t=q:w=1:g=3,apad=pad_dur=0.25,aecho=0.9:0.8:31|53|97:0.32|0.24|0.15"
 
 
@@ -119,7 +121,37 @@ def resep(b, cfg: dict, suara_narator: str, rate_narator: str = "+0%") -> dict:
     if gaya and g is None:                                      # gaya bebas, mis. (berbisik)
         arahan += f" Cara bicara baris ini: {gaya}."
     return r | {"arahan": arahan + ("\nLine:" if r.get("bahasa") == "en" else "\nBaris:"), "lisan": khas.get("lisan", b.teks),
-                "rekaman": khas.get("rekaman")}
+                "rekaman": khas.get("rekaman"), "nada": (g or {}).get("nada", 0) if gaya else t.get("nada", 0)}   # panik memang boleh melengking
+
+
+def _nada(y: np.ndarray) -> float:
+    """Nada tengah suara (Hz) lewat autokorelasi; 0 bila tidak ada bagian bersuara."""
+    n, geser, lo, hi = int(SR * 0.04), int(SR * 0.02), SR // 450, SR // 75
+    jendela, keras, hasil = np.hanning(n), np.sqrt((y ** 2).mean()) * 0.4 if len(y) else 0, []
+    for i in range(0, len(y) - n, geser):
+        w = y[i:i + n]
+        if np.sqrt((w ** 2).mean()) < max(keras, 1e-4):
+            continue
+        f = np.fft.rfft((w - w.mean()) * jendela, 2 * n)
+        r = np.fft.irfft(np.abs(f) ** 2)[:hi]
+        k = lo + int(r[lo:].argmax())
+        if r[k] > 0.45 * r[0]:
+            hasil.append(SR / k)
+    return float(np.median(hasil)) if hasil else 0.0
+
+
+def _selisih_nada(y: np.ndarray, r: dict) -> float:
+    """Jarak nada rekaman (sesudah diolah) dari `nada` tokohnya, dalam semitone; 0 bila tokohnya tidak punya patokan."""
+    if not r.get("nada") or not (f := _nada(y)):
+        return 0.0
+    return 12 * float(np.log2(f / r["nada"])) + max(-MAKS_SEMITONE, min(MAKS_SEMITONE, float(r.get("semitone", 0))))
+
+
+def _sengau_hilang(lisan: str, dengar: list[dict]) -> list[str]:
+    """Kata berakhiran "-ng" yang terdengar "-n". Gemini kadang menelan ujungnya: "Jang" (panggilan Ujang) jadi "Jan"."""
+    naskah, telinga = [[tts_gemini._norm(w) for w in ks] for ks in (lisan.split(), [k["text"] for k in dengar])]
+    return [w for w in dict.fromkeys(naskah) if w.endswith("ng") and telinga.count(w) < naskah.count(w)
+            and telinga.count(w[:-1]) > naskah.count(w[:-1])]
 
 
 def _rekam(r: dict, cfg: dict, kunci: list[str], transkripsi) -> tuple[np.ndarray, list[dict]]:
@@ -131,17 +163,31 @@ def _rekam(r: dict, cfg: dict, kunci: list[str], transkripsi) -> tuple[np.ndarra
                            check=True)
             return _baca(Path(tmp, "r.wav")), json.loads(f.with_suffix(".json").read_text(encoding="utf-8"))
     sidik = hashlib.sha256(json.dumps([r["suara"], r["arahan"], r["lisan"]], ensure_ascii=False).encode()).hexdigest()[:20]
-    wav, dengar = CACHE / f"{sidik}.wav", CACHE / f"{sidik}.json"
+    wav, dengar, menyerah = CACHE / f"{sidik}.wav", CACHE / f"{sidik}.json", CACHE / f"{sidik}.cek"
+    sedia, nilai = None, None                                   # rekaman terbaik sejauh ini, dipakai bila ulangannya tidak lebih baik
+
+    def cacat(y, kata) -> tuple[int, float]:                    # lafal lebih penting daripada nada
+        return len(_sengau_hilang(r["lisan"], kata)), max(0.0, abs(_selisih_nada(y, r)) - MELENCENG)
+
     if wav.is_file() and dengar.is_file():
-        return _baca(wav), json.loads(dengar.read_text(encoding="utf-8"))
+        sedia = _baca(wav), json.loads(dengar.read_text(encoding="utf-8"))
+        nilai = cacat(*sedia)
+        if menyerah.is_file() or not kunci or not any(nilai):
+            return sedia
     if not kunci:
         raise tts.TTSGagal("GEMINI_API_KEY belum diisi di .env.")
     n = len(r["lisan"].split())
-    for _ in range(2):                                          # sekali diulang bila model ikut membacakan arahan
+    salah = lafal = 0
+    while salah < 2 and lafal <= ULANG_LAFAL:                   # sekali diulang bila model ikut membacakan arahan
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp, "r.wav")
-            audio = tts_gemini._panggil(r["lisan"], {"model": (cfg.get("gemini") or {}).get("model"), "suara": r["suara"],
-                                                     "arahan": r["arahan"]}, kunci)
+            try:
+                audio = tts_gemini._panggil(r["lisan"], {"model": (cfg.get("gemini") or {}).get("model"), "suara": r["suara"],
+                                                         "arahan": r["arahan"]}, kunci)
+            except tts.TTSGagal:
+                if sedia:                                       # kuota habis saat mengulang: rekaman yang ada tetap dipakai
+                    return sedia
+                raise
             try:
                 tts_gemini._ke_wav(audio, f)
             except (subprocess.CalledProcessError, OSError) as e:
@@ -153,14 +199,122 @@ def _rekam(r: dict, cfg: dict, kunci: list[str], transkripsi) -> tuple[np.ndarra
             except Exception:                                   # Groq mati atau kuota habis: rekamannya tetap bagus
                 kata = None
             if len(kata or []) > tts_gemini.BATAS_KATA * n + 2 or not 0.1 * n < z - a < 1.5 * n + 4:
+                salah += 1
                 continue
             kata = [{"start": k["start"], "end": k["end"], "text": k["text"]} for k in kata or []]
+            baru = cacat(y, kata)
+            if sedia and baru >= nilai:                         # ulangannya tidak lebih baik
+                lafal += 1
+                continue
             if kata:                                            # tanpa waktu kata tidak disimpan, supaya dicoba lagi lain kali
                 CACHE.mkdir(parents=True, exist_ok=True)
                 wav.write_bytes(f.read_bytes())
                 dengar.write_text(json.dumps(kata, ensure_ascii=False), encoding="utf-8")
-            return y, kata
+            if not any(baru):
+                return y, kata
+            sedia, nilai = (y, kata), baru
+            lafal += 1
+    if sedia:
+        if lafal > ULANG_LAFAL and wav.is_file():
+            menyerah.touch()                                    # sudah dicoba cukup: jangan menghabiskan kuota lagi tiap render
+        return sedia
     raise tts.TTSGagal("Gemini TTS tidak mengucapkan baris sesuai naskah.")
+
+
+SATU_SUARA = {"en": (("ONE line of dialogue", "several separate lines of dialogue"),
+                     " All lines belong to the SAME character: keep exactly the same voice, pitch and energy in every line. "
+                     "Leave a silent pause of about one and a half seconds between lines.\nLines:"),
+              "id": (("SATU baris dialog", "beberapa baris dialog"),
+                     " Semua baris diucapkan tokoh yang SAMA: suara, nada, dan tenaganya harus sama di setiap baris. "
+                     "Beri jeda hening sekitar satu setengah detik di antara baris.\nBaris:")}
+JEDA_BELAH = 0.25                          # hening terpendek yang dianggap batas antarbaris (dtk)
+
+
+def _belah(y: np.ndarray, dengar: list[dict], lisan: list[str]) -> list[tuple[np.ndarray, list[dict]]] | None:
+    """Satu rekaman berisi beberapa baris → potongan per baris, dipotong di hening terpanjang di antara dua baris. None bila tidak yakin."""
+    naskah = [(tts_gemini._norm(w), i) for i, teks in enumerate(lisan) for w in teks.split()]
+    telinga = [tts_gemini._norm(k["text"]) for k in dengar]
+    cocok: dict[int, list[int]] = {}
+    for a, b, n in difflib.SequenceMatcher(None, [w for w, _ in naskah], telinga, autojunk=False).get_matching_blocks():
+        for d in range(n):
+            cocok.setdefault(naskah[a + d][1], []).append(b + d)
+    if len(cocok) < len(lisan):                                 # ada baris yang sama sekali tidak terdengar
+        return None
+    n = SR // 100
+    kotak = y[:len(y) // n * n].reshape(-1, n)
+    rms = np.sqrt((kotak ** 2).mean(axis=1))
+    hening = rms < rms.max() * 10 ** (-35 / 20)
+    batas = [0]
+    for i in range(len(lisan) - 1):
+        a, z = int(dengar[cocok[i][-1]]["start"] * 100), int(dengar[cocok[i + 1][0]]["end"] * 100)
+        mulai, terbaik = None, (0, 0)
+        for t in range(a, min(z, len(hening)) + 1):
+            if t < min(z, len(hening)) and hening[t]:
+                mulai = t if mulai is None else mulai
+            elif mulai is not None:
+                terbaik, mulai = max(terbaik, (t - mulai, mulai)), None
+        if terbaik[0] < JEDA_BELAH * 100:
+            return None
+        batas.append((terbaik[1] + terbaik[0] // 2) * n)
+    batas.append(len(y))
+    hasil = []
+    for a, z in zip(batas, batas[1:]):
+        ks = [k | {"start": max(0.0, k["start"] - a / SR), "end": min(z / SR, k["end"]) - a / SR} for k in dengar
+              if a / SR <= (k["start"] + k["end"]) / 2 < z / SR]
+        hasil.append((y[a:z], ks))
+    return hasil
+
+
+def _rekam_bersama(rs: list[dict], cfg: dict, kunci: list[str], transkripsi) -> list[tuple[np.ndarray, list[dict]]] | None:
+    """Semua baris satu tokoh dalam SATU rekaman, lalu dibelah. Direkam sendiri-sendiri, Gemini memerankan ulang tokohnya tiap baris dan
+    suaranya berganti di tengah video. None bila rekamannya tidak bisa dibelah dengan yakin (pemanggil kembali ke cara per baris)."""
+    r, lisan = rs[0], [x["lisan"] for x in rs]
+    (dari, jadi), aturan = SATU_SUARA["en" if r.get("bahasa") == "en" else "id"]
+    arahan = r["arahan"].rpartition("\n")[0].replace(dari, jadi) + aturan
+    sidik = hashlib.sha256(json.dumps([r["suara"], arahan, lisan], ensure_ascii=False).encode()).hexdigest()[:20]
+    wav, dengar, cukup = CACHE / f"{sidik}.wav", CACHE / f"{sidik}.json", CACHE / f"{sidik}.cek"
+
+    def nilai(bagian) -> tuple[int, float]:
+        nada = [x for x in (_selisih_nada(y, r) for y, _ in bagian) if x]
+        tengah = float(np.median(nada)) if nada else 0.0
+        return (sum(len(_sengau_hilang(t, k)) for t, (_, k) in zip(lisan, bagian)),
+                sum(max(0.0, abs(x - tengah) - MELENCENG) for x in nada) + max(0.0, abs(tengah) - MELENCENG))
+
+    sedia, skor = None, None
+    if wav.is_file() and dengar.is_file():
+        sedia = _belah(_baca(wav), json.loads(dengar.read_text(encoding="utf-8")), lisan)
+        skor = nilai(sedia) if sedia else None
+        if sedia and (cukup.is_file() or not kunci or not any(skor)):
+            return sedia
+    if not kunci:
+        raise tts.TTSGagal("GEMINI_API_KEY belum diisi di .env.")
+    for _ in range(1 + ULANG_LAFAL):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp, "r.wav")
+            try:
+                tts_gemini._ke_wav(tts_gemini._panggil("\n\n".join(lisan), {"model": (cfg.get("gemini") or {}).get("model"), "suara": r["suara"],
+                                                                            "arahan": arahan}, kunci), f)
+            except (tts.TTSGagal, subprocess.CalledProcessError, OSError):
+                if sedia:
+                    return sedia
+                raise
+            try:
+                kata = [{q: k[q] for q in ("start", "end", "text")} for k in transkripsi(f)]
+            except Exception:                                   # tanpa transkripsi batas barisnya tidak diketahui
+                return sedia
+            y = _baca(f)
+            bagian = _belah(y, kata, lisan)
+            if not bagian or (sedia and nilai(bagian) >= skor):
+                continue
+            sedia, skor = bagian, nilai(bagian)
+            CACHE.mkdir(parents=True, exist_ok=True)
+            wav.write_bytes(f.read_bytes())
+            dengar.write_text(json.dumps(kata, ensure_ascii=False), encoding="utf-8")
+            if not any(skor):
+                return sedia
+    if sedia:
+        cukup.touch()
+    return sedia
 
 
 def _rekam_edge(r: dict) -> tuple[np.ndarray, list[dict]]:
@@ -260,14 +414,29 @@ def sintesis(teks: str, keluar_wav: Path, *, suara: str = tts.SUARA_DEFAULT, rat
     rekam_cadangan = _rekam_kokoro if luring else _rekam_edge
     edge = {b.tokoh for b in baris} if mesin in ("edge", "kokoro") else set()
     if mesin not in ("edge", "kokoro"):
+        telinga = transkripsi or voice._groq
+        rombongan: dict[tuple, list[int]] = {}
+        for i, (b, r) in enumerate(zip(baris, rs)):             # baris bergaya lain dan rekaman pilihan operator tetap sendiri
+            rombongan.setdefault((b.tokoh, r["arahan"], i if r.get("rekaman") else -1), []).append(i)
+
         def satu(i: int):
             try:
-                return _rekam(rs[i], cfg, kunci, transkripsi or voice._groq)
+                return _rekam(rs[i], cfg, kunci, telinga)
             except tts.TTSGagal as e:
                 return e
 
+        def bersama(ii: list[int]) -> dict[int, object]:
+            if len(ii) > 1:
+                try:
+                    if h := _rekam_bersama([rs[i] for i in ii], cfg, kunci, telinga):
+                        return dict(zip(ii, h))
+                    log(f"Rekaman {baris[ii[0]].nama or 'Narator'} tidak bisa dibelah; direkam per baris.")
+                except (tts.TTSGagal, subprocess.CalledProcessError, OSError) as e:
+                    return {i: e if isinstance(e, tts.TTSGagal) else tts.TTSGagal(str(e)) for i in ii}
+            return {i: satu(i) for i in ii}
+
         with ThreadPoolExecutor(3) as kolam:
-            semua = dict(enumerate(kolam.map(satu, range(len(baris)))))
+            semua = {i: h for g in kolam.map(bersama, list(rombongan.values())) for i, h in g.items()}
             for _ in range(ULANG_KUOTA):                        # naskah panjang melewati batas per menit; tanpa ini satu baris mengubah suara tokohnya
                 gagal = [i for i, h in semua.items() if isinstance(h, tts.TTSGagal) and ("HTTP 429" in str(h) or "dilewati" in str(h))]
                 if not gagal:
@@ -275,7 +444,8 @@ def sintesis(teks: str, keluar_wav: Path, *, suara: str = tts.SUARA_DEFAULT, rat
                 log(f"Kuota per menit Gemini habis; {len(gagal)} baris dicoba lagi dalam {TUNGGU_KUOTA:.0f} detik.")
                 time.sleep(TUNGGU_KUOTA)
                 tts_gemini.HABIS.clear()
-                semua.update(zip(gagal, kolam.map(satu, gagal)))
+                ulang = [ii for ii in rombongan.values() if set(ii) & set(gagal)]
+                semua.update({i: h for g in kolam.map(bersama, ulang) for i, h in g.items()})
             for i, h in semua.items():
                 if isinstance(h, tts.TTSGagal):
                     log(f"{h} {baris[i].nama or 'Narator'} memakai Edge TTS sebagai cadangan.")

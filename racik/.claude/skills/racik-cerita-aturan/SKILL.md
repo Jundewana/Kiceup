@@ -54,7 +54,16 @@ rendah. Muncul di awal, di puncak, dan sebagai penutup. Kata ini satu-satunya ca
 - Wajah tenang di sebagian besar waktu; ekspresi besar hanya di titik balik. Reaksi mulai 6 sampai 8 frame sesudah kejadian.
 - Satu stiker per momen, 0,5 sampai 2 detik, jatuh tepat di katanya, tidak menutupi wajah: "???", "ZZZ", "+1", "1 JAM KEMUDIAN".
 - Warga di latar melakukan sesuatu, tidak serempak, dan tidak bergerak di depan punchline.
-- Efek suara hanya di kejadian yang terlihat; bunyi yang sama paling banyak dua kali berturut. Musik `hening` sekejap sebelum belokan.
+- Efek suara hanya di kejadian yang terlihat. Bunyi hiasan yang sama paling banyak dua kali berturut; bunyi khas aturannya justru selalu sama.
+
+## Diperankan atau dinarasikan (diukur dari lima video 0,98 sampai 8,5 juta tayangan, 30 Des 2026; rinciannya di `data/referensi.md`)
+Tentukan satu di awal, karena bunyi dan potongannya berlawanan:
+- **Dinarasikan** (satu suara bercerita): ±130 kata per menit, bidikan 1,9 sampai 2,9 detik, tidak ada hening. Aturan potongan di atas berlaku.
+- **Diperankan** (tokoh berdialog): ±36 kata per menit, bidikan 3 sampai 5 detik boleh, wajah diam boleh lama asal penonton sedang menunggu akibatnya.
+  - Pilih SATU bunyi khas untuk akibat aturannya (mis. `hilang`), ulangi tepat di detik akibatnya, 5 kali atau lebih, tanpa bunyi lain di detik itu.
+  - Hening 1 sampai 2 detik sesudah pertanyaan yang menjebak dan sebelum akibat terbesar: beri `(jeda 1.5)` di naskah dan `hening` di musik.json.
+  - Musik kecil (`geser_db` -6) dan berhenti sama sekali di puncak. Bunyi khasnya paling keras di puncak, lebih kecil di awal.
+- Celah aturannya dipakai tokoh berkali-kali untuk kebiasaan yang dikenal semua orang, lalu berbalik. Kata tren paling pas menjadi celah itu.
 
 ## Yang membuatnya terasa murah
 Kamera di dalam dinding atau kepala, bahu yang memenuhi gambar, tokoh meluncur tanpa melangkah, semua tokoh tersenyum sama, wajah kaget

@@ -328,7 +328,8 @@ def render(task_id: str, loudness: bool = typer.Option(True, help="normalisasi â
     _node(["remotion", "render", "src/index.ts", task_id, str(raw), "--codec=h264", "--crf=18", "--log=error",
            *([f"--gl={gl}"] if gl else [])])
     if loudness:
-        run_ffmpeg(["-i", str(raw), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac",
+        run_ffmpeg(["-i", str(raw), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-ar", "48000",  # loudnorm keluar 96 kHz; Meta maks 48
+                   
                     "-b:a", "192k", str(final)])
         raw.unlink()
     else:

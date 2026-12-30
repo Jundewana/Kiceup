@@ -1,0 +1,21 @@
+Ujang: Di kos ini, tiap saya gengsi, barang saya hilang satu.
+(jeda 0.9)
+Euis: Jang, lagi di mana?
+Ujang: Di kafe.
+(jeda 1.1)
+Euis: Kopinya berapa?
+Ujang: Murah. Lima puluh ribu doang!
+(jeda 1.1)
+Euis: Siapa yang bayar?
+Ujang: Saya traktir semua!
+(jeda 1.8)
+Euis: Itu bunyi apa?
+Ujang: Musik jazz.
+(jeda 2.0)
+Euis: Jang. Kita sebelahan.
+Ujang: Kafenya konsep terbuka.
+(jeda 3.2)
+Euis: Lantainya mana?
+Ujang: Lagi direnovasi!
+(jeda 0.9)
+Euis: Kamu terakhir gengsi soal apa?

@@ -33,7 +33,9 @@ NOTE = {"C": 0, "C#": 1, "DB": 1, "D": 2, "D#": 3, "EB": 3, "E": 4, "F": 5, "F#"
 SCALE = {"mayor": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10]}
 ROMAN = {"i": 0, "ii": 1, "iii": 2, "iv": 3, "v": 4, "vi": 5, "vii": 6}
 INSTRUMENTS = ("pad", "bass", "drum", "arp", "melodi")
-SFX_KINDS = ("whoosh", "thump", "pop", "ding", "klik", "naik", "kertas", "lucu")
+SFX_KINDS = ("whoosh", "thump", "pop", "ding", "klik", "naik", "kertas", "lucu", "nyerosot",
+             "hilang", "jatuh", "gedebuk", "chat", "turun", "level", "salah")
+SFX_LAMA = (0.3, 4.0)                    # `lama` (detik) hanya untuk "nyerosot" dan "jatuh": sepanjang gerakannya
 
 
 def _hz(midi: float) -> float:
@@ -275,16 +277,61 @@ def compose(score: dict, duration: float) -> np.ndarray:
     return out
 
 
+def _nyerosot(lama: float = 1.2) -> np.ndarray:
+    """Kertas panjang yang terulur makin cepat: gesekan yang mengeras dan menajam, dengan kepakan yang makin rapat."""
+    n, rng = int(SR * lama), np.random.default_rng(7)
+    p = np.arange(n) / n
+    derau = rng.standard_normal(n + 64)
+    kasar = np.convolve(derau, np.ones(12) / 12, "same")[:n]    # gesekan rendah
+    tajam = np.diff(derau)[:n]                                  # desis kertas
+    kepak = 0.35 + 0.65 * np.abs(np.sin(np.pi * 11 * lama * p ** 1.5)) ** 3
+    y = (kasar / kasar.std() * (1 - 0.5 * p) + tajam / tajam.std() * (0.25 + 0.45 * p)) * kepak * (0.25 + 0.75 * p)
+    return y * np.clip(p * lama / 0.04, 0, 1) * np.clip((1 - p) * lama / 0.09, 0, 1)
+
+
+def _hilang() -> np.ndarray:
+    """Benda lenyap jadi asap: letupan pendek yang naik, lalu embusan yang makin tumpul. Dibuat pendek supaya enak diulang sebagai bunyi khas."""
+    n, rng = int(SR * 0.42), np.random.default_rng(11)
+    t = np.arange(n) / SR
+    letup = np.sin(2 * np.pi * np.cumsum(260 + 1500 * np.clip(t / 0.07, 0, 1) ** 1.5) / SR) * np.clip(t / 0.002, 0, 1) * np.exp(-t / 0.028)
+    derau = rng.standard_normal(n)
+    halus, tumpul = np.convolve(derau, np.ones(6) / 6, "same"), np.convolve(derau, np.ones(40) / 40, "same")
+    p = np.clip(t / 0.3, 0, 1)
+    asap = (halus / halus.std() * (1 - p) + tumpul / tumpul.std() * p) * np.clip((t - 0.015) / 0.03, 0, 1) * np.exp(-t / 0.11) * 0.22
+    return (letup + asap) * np.clip((t[-1] - t) / 0.04, 0, 1)
+
+
+def _jatuh(lama: float = 1.0) -> np.ndarray:
+    """Peluit geser yang turun sepanjang jatuhnya."""
+    n = int(SR * lama)
+    p = np.arange(n) / n
+    f = 1650 * (330 / 1650) ** (p ** 1.15) * (1 + 0.012 * np.sin(2 * np.pi * 6.5 * lama * p))
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    y = np.sin(fase) + 0.18 * np.sin(2 * fase) + 0.06 * np.sin(3 * fase)
+    return y * np.clip(p * lama / 0.03, 0, 1) * np.clip((1 - p) * lama / 0.12, 0, 1) * (1 - 0.45 * p) * 0.6
+
+
+def _nada_urut(nada: list[int], selang: float) -> np.ndarray:
+    out = np.zeros(int(SR * (selang * len(nada) + 0.5)))
+    for i, m in enumerate(nada):
+        _add(out, _marimba(_hz(m), 0.5), i * selang)
+    return out
+
+
 def sfx_track(events: list[dict], duration: float, bank: dict[str, list[Path]] | None = None) -> np.ndarray:
     """Jalur efek suara. `bank` (jenis → berkas rekaman) dipakai bergantian; jenis tanpa rekaman disintesis."""
     n = int(SR * duration)
     buf = np.zeros((n, 2))
     gen = {"whoosh": lambda: _whoosh(0.5), "thump": lambda: _thump(0.35), "pop": lambda: _pop(0.12),
-           "ding": _ding, "klik": _klik, "naik": _naik, "kertas": lambda: _whoosh(0.25), "lucu": lambda: _pop(0.2)}
+           "ding": _ding, "klik": _klik, "naik": _naik, "kertas": lambda: _whoosh(0.25), "lucu": lambda: _pop(0.2),
+           "hilang": _hilang, "gedebuk": lambda: _thump(0.4), "chat": lambda: _nada_urut([79, 84], 0.09), "turun": lambda: _nada_urut([67, 63, 58], 0.1),
+           "level": lambda: _nada_urut([72, 76, 79, 84], 0.09), "salah": lambda: _nada_urut([58, 57], 0.14)}
     lead = {"whoosh": 0.22, "naik": 0.4}  # bunyi dimulai sebelum titiknya (puncak tepat di t)
     terpakai: dict[str, int] = {}
     for e in events:
         kind = e["jenis"]
+        gen["nyerosot"] = lambda lama=float(e.get("lama", 1.2)): _nyerosot(lama)
+        gen["jatuh"] = lambda lama=float(e.get("lama", 1.0)): _jatuh(lama)
         rekaman = (bank or {}).get(kind)
         if rekaman:
             sig = _read(rekaman[terpakai.get(kind, 0) % len(rekaman)])

@@ -1,6 +1,6 @@
 """Pantau tren (untuk Anoman): data NYATA dari sumber resmi, bukan artikel tentang tren.
 
-Sumber (semuanya hanya membaca, tanpa login atau scraping):
+Sumber (semuanya hanya membaca, tanpa login):
 - Instagram Business Discovery (Graph API resmi, token akun tes): postingan publik akun bisnis/kreator di `data/pantau/akun.yaml`
   dan `config/competitors.yaml` → postingan yang menonjol dibanding biasanya akun itu, format yang berhasil, hashtag yang
   dipakai banyak akun, kalimat pembuka (hook).
@@ -10,8 +10,10 @@ Sumber (semuanya hanya membaca, tanpa login atau scraping):
   hanya memuat hari ini.
 - YouTube Data API v3 (opsional, `YOUTUBE_API_KEY`, kuota gratis): Shorts Indonesia terpopuler 30 hari terakhir per pilar.
 
-TikTok tidak diambil otomatis: Ketentuan TikTok melarang pengumpulan otomatis dan Research API hanya untuk akademisi; TikTok tetap
-lewat cuplikan pencarian Anoman dan pantauan operator di `data/catatan/<minggu>.md`. Hashtag Search Instagram butuh review
+- Contoh bertayangan besar (dalang/contoh.py): video animasi cerita dari YouTube dan halaman publik akun TikTok yang dipantau
+  (dalang/jaring.py, keputusan operator 30 Des 2026), dengan ringkasan isinya tentang apa dan satu contoh yang dibedah.
+
+Sound TikTok tetap lewat cuplikan pencarian Anoman dan pantauan operator di `data/catatan/<minggu>.md`. Hashtag Search Instagram butuh review
 "Instagram Public Content Access" dari Meta (belum ada), jadi tidak dipakai.
 
 Keluaran: `data/pantau/<minggu>.json` (lengkap) dan `data/pantau/<minggu>.md` (ringkas, dibaca Anoman). Galat satu sumber tidak
@@ -387,8 +389,30 @@ def jalankan(minggu: str, root: Path = ROOT, *, env: Mapping[str, str], http: ht
         data["sumber"]["youtube"] = "dilewati: YOUTUBE_API_KEY belum diisi"
     log(f"YouTube: {data['sumber']['youtube']}")
 
+    _isi_contoh(data, root, kunci, http, hari)
+    log(f"Contoh bertayangan besar: {data['sumber']['contoh']}; TikTok: {data['sumber']['tiktok']}")
+
     tulis(data, root)
     return data
+
+
+def _isi_contoh(data: dict, root: Path, kunci: str, http: httpx.Client, hari: date) -> None:
+    from dalang import contoh, jaring
+
+    video, data["sumber"]["tiktok"] = jaring.baca_semua(root)
+    try:
+        video += contoh.cari(kunci, http, hari) if kunci else []
+        data["sumber"]["contoh"] = "ok" if kunci else "dilewati: YOUTUBE_API_KEY belum diisi"
+    except (contoh.ContohGagal, httpx.HTTPError) as e:
+        data["sumber"]["contoh"] = f"gagal: {str(e)[:160]}"
+    dipilih = contoh.saring(video, hari)
+    data["contoh"] = {"video": dipilih, "ringkas": contoh.rangkum(dipilih), "bedah": None}
+    if dipilih:
+        data["sumber"]["contoh"] += f", {len(dipilih)} dari {len(video)} video layak dipelajari"
+        try:
+            data["contoh"]["bedah"] = contoh.bedah(dipilih, root)
+        except Exception as e:  # noqa: BLE001  unduhan contoh bisa ditolak kapan saja; daftar contohnya tetap berguna
+            data["sumber"]["contoh"] += f" (bedah gagal: {str(e)[:120]})"
 
 
 def berkas(minggu: str, root: Path = ROOT, akhiran: str = "json") -> Path:
@@ -458,7 +482,10 @@ def ringkasan(d: dict) -> str:
     out += ["", "## YouTube Shorts Indonesia terpopuler 30 hari"]
     out += [f"- {v['tanggal']} [{v['pilar']}] {v['tayangan']:,} tayangan, {v['durasi']} dtk: \"{v['judul'][:90]}\" ({v['kanal']}) {v['url']}"
             for v in yt[:10]] or [f"- ({d['sumber'].get('youtube', 'tidak ada')})"]
-    out += ["", "## Tidak tersedia otomatis", "- TikTok dan audio trending: hanya dari pantauan operator di data/catatan/<minggu>.md "
+    from dalang import contoh
+
+    out += contoh.baris(d)
+    out += ["", "## Tidak tersedia otomatis", "- Audio trending: hanya dari pantauan operator di data/catatan/<minggu>.md "
             "(lihat data/pantau/CONTOH_catatan.md) atau cuplikan pencarian."]
     return "\n".join(out) + "\n"
 
@@ -485,7 +512,7 @@ def indeks_tanggal(root: Path = ROOT) -> dict[str, date]:
         gtr = d if isinstance(d, list) else d.get("google_trends", [])
         for p in (d.get("posting", []) if isinstance(d, dict) else []):
             catat(p.get("permalink", ""), p.get("tanggal", ""))
-        for v in (d.get("youtube", []) if isinstance(d, dict) else []):
+        for v in ([*d.get("youtube", []), *(d.get("contoh") or {}).get("video", [])] if isinstance(d, dict) else []):
             catat(v.get("url", ""), v.get("tanggal", ""))
         for x in gtr:
             for b in x.get("berita", []):

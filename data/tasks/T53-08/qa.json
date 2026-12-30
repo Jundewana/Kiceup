@@ -1,0 +1,98 @@
+{
+ "id": "T53-08",
+ "tahap": "render",
+ "diperiksa": [
+  "narasi",
+  "teks layar",
+  "caption akhir"
+ ],
+ "cek_otomatis": [
+  {
+   "nama": "fakta",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "nomor_kontak",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "hook_3_detik",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "penutup_ada",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "caption_baris_pertama",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "hashtag_pilar",
+   "lolos": true,
+   "detail": "",
+   "wajib": false
+  },
+  {
+   "nama": "lisensi_footage",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  },
+  {
+   "nama": "render_resolusi",
+   "lolos": true,
+   "detail": "1080x1920 (harus 1080x1920)",
+   "wajib": true
+  },
+  {
+   "nama": "render_fps",
+   "lolos": true,
+   "detail": "30.0 fps (harus 30)",
+   "wajib": true
+  },
+  {
+   "nama": "render_durasi",
+   "lolos": true,
+   "detail": "26.6 dtk, rencana 23.0 dtk",
+   "wajib": true
+  },
+  {
+   "nama": "bahan_akhir",
+   "lolos": true,
+   "detail": "",
+   "wajib": true
+  }
+ ],
+ "penilaian": {
+  "hook": 4,
+  "caption": 4,
+  "kesetiaan_tokoh": 5,
+  "kesesuaian_pilar": 5,
+  "keamanan": 5
+ },
+ "klaim_tak_terverifikasi": [],
+ "tidak_cocok_klip": [],
+ "masalah": [],
+ "catatan": [
+  "Penutup 'Resolusi kamu macet dari tahun berapa?' lebih lemah daripada punchline sandal ('Udah kebeli satu!'), sehingga energi agak turun di akhir.",
+  "Caption: '2026, 2025, dan seterusnya' terbalik arah. Urutannya mundur ke masa lalu, jadi seharusnya 'dan sebelumnya'."
+ ],
+ "saran": [
+  "Ganti caption menjadi: 'Resolusi 2027: ngelunasin resolusi 2026, 2025, dan sebelum-sebelumnya 😭 Tag temen kamu yang kayak Ujang.'",
+  "Opsional: tutup dengan jawaban Ujang yang absurd atas pertanyaan Euis, misalnya 'Sakedap, saya hitung dulu.', supaya akhirnya lebih nendang."
+ ],
+ "skor_qa": 5,
+ "lolos": true,
+ "model": "claude-cli/claude-sonnet-5-6"
+}

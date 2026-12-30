@@ -1,0 +1,84 @@
+{
+ "id": "T53-08",
+ "format": "reels_broll",
+ "judul": "Resolusi Ujang cuma satu",
+ "hook": "Resolusi saya cuma satu!",
+ "struktur": [
+  {
+   "urutan": 1,
+   "peran": "hook",
+   "teks_layar": "Ujang: \"Resolusi saya cuma satu!\"",
+   "visual": "Ujang bangga memegang ujung gulungan kertas berjudul RESOLUSI 2027.",
+   "durasi_detik": 2.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 2,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Tumben. Apa?\"\nUjang: \"Nyelesaiin resolusi tahun lalu.\"",
+   "visual": "Kertas terulur satu lembar: isinya menyelesaikan resolusi 2026.",
+   "durasi_detik": 4.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 3,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Tahun lalu apa?\"\nUjang: \"Sama. Yang tahun lalunya lagi.\"",
+   "visual": "Kertasnya jatuh menggelinding di lantai, tahun demi tahun, sampai kaki Euis.",
+   "durasi_detik": 5.5,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 4,
+   "peran": "isi",
+   "teks_layar": "Euis: \"Yang paling awal apa?\"\nUjang: \"Beli sandal yang sepasang.\"",
+   "visual": "Lembar terakhir terbuka: BELI SANDAL SEPASANG. Kamera turun ke sandal Ujang yang beda sebelah. Cap BEDA SEBELAH jatuh menghantam.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 5,
+   "peran": "isi",
+   "teks_layar": "Ujang: \"Tenang. Udah kebeli satu!\"\nEuis: \"Itu beda lagi, Jang.\"",
+   "visual": "Ujang mengangkat satu sandal baru. Ketiga sandalnya dilingkari: semuanya beda.",
+   "durasi_detik": 4.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  },
+  {
+   "urutan": 6,
+   "peran": "cta",
+   "teks_layar": "Euis: \"Resolusi kamu macet dari tahun berapa?\"",
+   "visual": "Euis menepuk dahi di samping Ujang yang tetap bangga.",
+   "durasi_detik": 3.0,
+   "jenis_halaman": null,
+   "isi": null,
+   "coret": null
+  }
+ ],
+ "naskah_bicara": null,
+ "caption": "Resolusi 2027: ngelunasin resolusi 2026, 2025, dan seterusnya 😭 Tag temen kamu yang kayak Ujang.",
+ "hashtag": [
+  "#gangsakedap",
+  "#ujangyakin",
+  "#anakkos",
+  "#skitreceh",
+  "#brainrotindonesia",
+  "#resolusi2027",
+  "#tahunbaru"
+ ],
+ "cta": "Resolusi kamu macet dari tahun berapa?",
+ "daftar_footage_dicari": [],
+ "catatan_operator": [],
+ "tema": [],
+ "format_carousel": null
+}

@@ -194,7 +194,7 @@ walau kuncinya berlaku.
 
 | Platform | Yang disiapkan |
 |---|---|
-| Instagram | ID akun dan token API Meta di `.env`, serta `cloudflared` |
+| Instagram | ID akun dan token API Meta di `.env`; `cloudflared` hanya untuk konten gambar |
 | Facebook | `FB_APP_ID`, `FB_APP_SECRET`, dan `FB_USER_TOKEN` di `.env`, lalu `python main.py dalang tukar_token_fb` |
 | YouTube | Klien OAuth di `.env`, lalu masuk lewat halaman **Sambungan** |
 

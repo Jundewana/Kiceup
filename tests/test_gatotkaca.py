@@ -1,5 +1,6 @@
 """Gatotkaca: unggah konten yang sudah disetujui ke akun Instagram TES lewat API resmi Meta. Meta dipalsukan dengan MockTransport."""
 
+import subprocess
 import json
 import shutil
 import struct
@@ -77,9 +78,13 @@ class Meta:
 
     def __init__(self, username="akun_decoy", status=("IN_PROGRESS", "FINISHED"), publish_gagal=False):
         self.log, self.username, self.status, self.publish_gagal, self.n = [], username, list(status), publish_gagal, 0
+        self.kiriman, self.host_kirim = [], "rupload.facebook.com"
         self.http = httpx.Client(transport=httpx.MockTransport(self.handler))
 
     def handler(self, req):
+        if req.url.host == "rupload.facebook.com":
+            self.kiriman.append((req.url.path, req.headers["authorization"], req.headers["file_size"], req.content))
+            return httpx.Response(200, json={"success": True})
         data = dict(urllib.parse.parse_qsl(req.content.decode())) if req.method == "POST" else dict(req.url.params)
         self.log.append((req.method, req.url.path.split("/", 2)[2], data))
         jalur = req.url.path.split("/", 2)[2]
@@ -87,7 +92,8 @@ class Meta:
             return httpx.Response(200, json={"username": self.username, "id": UID})
         if req.method == "POST" and jalur == f"{UID}/media":
             self.n += 1
-            return httpx.Response(200, json={"id": f"C{self.n}"})
+            langsung = {"uri": f"https://{self.host_kirim}/ig-api-upload/v27.0/C{self.n}"} if data.get("upload_type") == "resumable" else {}
+            return httpx.Response(200, json={"id": f"C{self.n}", **langsung})
         if req.method == "GET" and jalur.startswith("C"):
             s = self.status.pop(0) if len(self.status) > 1 else self.status[0]
             return httpx.Response(200, json={"status_code": s, "id": jalur})
@@ -195,13 +201,23 @@ def test_reels_diunggah_dan_dicatat_di_papan(tmp_path):
     meta = Meta()
     r = jalankan(tmp_path, meta)
     (_, buat), = meta.pos("/media")
-    assert buat["media_type"] == "REELS" and buat["video_url"].startswith("https://palsu.trycloudflare.com/") and buat["video_url"].endswith(".mp4")
+    assert buat["media_type"] == "REELS" and buat["upload_type"] == "resumable" and "video_url" not in buat
     assert buat["caption"] == "Turun di Stasiun Bandung?\nTag temen kamu.\n\n#gangsakedap #bandung" and buat["access_token"] == TOKEN
     assert meta.pos("/media_publish")[0][1]["creation_id"] == "C1"
     t = papan(tmp_path)
     assert (t.status, t.ig_media_id) == (Status.tayang, "M1") and "akun_decoy" in t.catatan
     assert r["media_id"] == "M1" and r["permalink"].startswith("https://www.instagram.com/")
-    assert TunnelPalsu.ditutup
+    (jalur, izin, ukuran, isi), = meta.kiriman                # berkasnya sendiri yang dikirim, tanpa tunnel
+    assert jalur.endswith("/C1") and izin == f"OAuth {TOKEN}" and int(ukuran) == len(isi) > 0
+
+
+def test_video_tidak_dikirim_ke_server_selain_meta(tmp_path):
+    siapkan(tmp_path)
+    meta = Meta()
+    meta.host_kirim = "rupload.facebook.com.jahat.example"
+    with pytest.raises(gatotkaca.UnggahGagal, match="alamat unggah"):
+        jalankan(tmp_path, meta)
+    assert meta.kiriman == [] and meta.pos("/media_publish") == [] and papan(tmp_path).status == Status.terjadwal
 
 
 def test_token_tidak_tertulis_di_berkas_atau_catatan(tmp_path):
@@ -241,7 +257,7 @@ def test_story_tanpa_caption(tmp_path):
     meta = Meta()
     jalankan(tmp_path, meta)
     (_, buat), = meta.pos("/media")
-    assert buat["media_type"] == "STORIES" and "caption" not in buat and buat["video_url"].endswith(".mp4")
+    assert buat["media_type"] == "STORIES" and "caption" not in buat and len(meta.kiriman) == 1
 
 
 # ------------------------------------------------------------ kegagalan
@@ -250,7 +266,7 @@ def test_container_error_tidak_diterbitkan_dan_papan_tetap(tmp_path):
     meta = Meta(status=("IN_PROGRESS", "ERROR"))
     with pytest.raises(gatotkaca.UnggahGagal, match="ERROR"):
         jalankan(tmp_path, meta)
-    assert meta.pos("/media_publish") == [] and papan(tmp_path).status == Status.terjadwal and TunnelPalsu.ditutup
+    assert meta.pos("/media_publish") == [] and papan(tmp_path).status == Status.terjadwal
 
 
 def test_container_tak_kunjung_selesai(tmp_path):
@@ -429,3 +445,12 @@ def test_satu_konten_tidak_diunggah_dua_proses_sekaligus(tmp_path):
 def test_nama_variabel_tanpa_test_diterima():
     k = gatotkaca.konfigurasi({"IG_USER_ID": UID, "IG_ACCESS_TOKEN": TOKEN})
     assert (k.target, k.user_id, k.token) == ("test", UID, TOKEN)
+
+
+@pytest.mark.parametrize("hz, jadi", [(96000, 48000), (44100, 44100)])
+def test_suara_disesuaikan_dengan_batas_meta(tmp_path, hz, jadi):
+    src, dst = tmp_path / "a.mp4", tmp_path / "b.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=s=320x568:r=30:d=1", "-f", "lavfi", "-i", "sine=d=1",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", str(hz), str(src)], check=True)
+    gatotkaca._remux(src, dst)
+    assert gatotkaca._ffprobe(src)["hz"] == hz and gatotkaca._ffprobe(dst)["hz"] == jadi
